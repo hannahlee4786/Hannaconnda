@@ -1,3 +1,4 @@
+import { INITIAL_WORLD, initialCast, walkable } from "../core/world.ts";
 import {
   SaveSchema,
   type GameState,
@@ -23,6 +24,19 @@ export const DEFAULT_SETTINGS: Settings = {
 
 // Validate relationships as well as shapes before a restored session reaches UI.
 export function validGame(game: GameState): boolean {
+  if (!walkable(game.world, game.world.cast)) return false;
+  if (
+    new Set(game.world.cast.map((a) => a.person)).size !==
+      game.world.cast.length ||
+    game.world.cast.some(
+      (a, i) =>
+        !walkable(
+          a,
+          game.world.cast.filter((_, j) => i !== j),
+        ),
+    )
+  )
+    return false;
   if (
     new Set(game.seen).size !== game.seen.length ||
     new Set(game.learning.discovered).size !== game.learning.discovered.length
@@ -113,11 +127,75 @@ export function readSave(storage: SaveStorage): ReadResult {
       value &&
       typeof value === "object" &&
       "schemaVersion" in value &&
-      (value.schemaVersion !== 1 ||
+      (![1, 2, 3].includes(value.schemaVersion as number) ||
         !("contentVersion" in value) ||
         value.contentVersion !== CONTENT_VERSION)
     )
       return { kind: "unsupported" };
+    // Keep the storage slot. Migrations are read-only until a later successful v3 save.
+    if (
+      value &&
+      typeof value === "object" &&
+      "schemaVersion" in value &&
+      value.schemaVersion === 1
+    ) {
+      const legacy = value as {
+        schemaVersion: number;
+        game?: Omit<GameState, "world"> | null;
+      };
+      if (
+        legacy.game !== null &&
+        legacy.game !== undefined &&
+        (typeof legacy.game !== "object" || Array.isArray(legacy.game))
+      )
+        return { kind: "invalid" };
+      if (legacy.game && "world" in legacy.game) return { kind: "invalid" };
+      value = {
+        ...legacy,
+        schemaVersion: 2,
+        game: legacy.game
+          ? {
+              ...legacy.game,
+              world: {
+                ...INITIAL_WORLD,
+                review:
+                  legacy.game.active?.kind === "review" ||
+                  legacy.game.rank === 2
+                    ? "delivered"
+                    : legacy.game.completed === 3 && legacy.game.readiness >= 4
+                      ? "queued"
+                      : "waiting",
+              },
+            }
+          : legacy.game,
+      };
+    }
+    if (
+      value &&
+      typeof value === "object" &&
+      "schemaVersion" in value &&
+      value.schemaVersion === 2
+    ) {
+      const legacy = value as { schemaVersion: number; game: GameState | null };
+      if (
+        legacy.game !== null &&
+        (typeof legacy.game !== "object" || Array.isArray(legacy.game))
+      )
+        return { kind: "invalid" };
+      const migrated = legacy.game
+        ? { ...legacy.game, world: { ...legacy.game.world, cast: [] } }
+        : null;
+      // Validate before deriving an actor from restored content IDs.
+      const shape = SaveSchema.safeParse({
+        ...legacy,
+        schemaVersion: 3,
+        game: migrated,
+      });
+      if (!shape.success) return { kind: "invalid" };
+      if (shape.data.game)
+        shape.data.game.world.cast = initialCast(shape.data.game);
+      value = shape.data;
+    }
     const parsed = SaveSchema.safeParse(value);
     return parsed.success &&
       (parsed.data.game === null || validGame(parsed.data.game))
@@ -134,7 +212,7 @@ export function writeSave(
 ): boolean {
   try {
     const save = SaveSchema.parse({
-      schemaVersion: 1,
+      schemaVersion: 3,
       contentVersion: CONTENT_VERSION,
       savedAt: new Date().toISOString(),
       game,

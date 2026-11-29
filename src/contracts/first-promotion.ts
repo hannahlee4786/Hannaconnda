@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { WorldSchema } from "../core/world.ts";
 import {
   CONTENT_VERSION,
   PHRASE_BY_ID,
@@ -49,6 +50,7 @@ export const GameSchema = z.strictObject({
   id: z.string().min(1).max(80),
   revision: z.number().int().nonnegative(),
   seed: z.string().min(1).max(80),
+  world: WorldSchema,
   phase: z.enum(["office", "question", "feedback", "promoted", "fired"]),
   rank: z.union([z.literal(1), z.literal(2)]),
   attempt: z.number().int().min(1),
@@ -79,7 +81,7 @@ export const SettingsSchema = z.strictObject({
 });
 export type Settings = z.infer<typeof SettingsSchema>;
 export const SaveSchema = z.strictObject({
-  schemaVersion: z.literal(1),
+  schemaVersion: z.literal(3),
   contentVersion: z.literal(CONTENT_VERSION),
   savedAt: z.iso.datetime(),
   game: GameSchema.nullable(),

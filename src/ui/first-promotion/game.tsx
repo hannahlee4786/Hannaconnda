@@ -12,14 +12,58 @@ import {
 import {
   currentQuestion,
   nextKind,
-  offers,
   orderedChoices,
   type Action,
   type ActionPayload,
 } from "../../core/career.ts";
 import { gameStore, useGameStore } from "./store.ts";
+import { availableOffers, canStart } from "../../core/world.ts";
+import { OfficeWorld } from "./office-world.tsx";
 import { OfficeArt, PixelPerson } from "./office-art.tsx";
 
+const DIGITS = [
+  "111101101101111",
+  "010110010010111",
+  "111001111100111",
+  "111001111001111",
+  "101101111001001",
+  "111100111001111",
+  "111100111101111",
+  "111001001010010",
+  "111101111101111",
+  "111101111001111",
+];
+function RecapNumber({ value }: { value: number }) {
+  const digits = String(value);
+  return (
+    <strong>
+      <span className="sr-only">{digits}</span>
+      <svg
+        className="recap-digits"
+        aria-hidden="true"
+        viewBox={`0 0 ${digits.length * 4 - 1} 5`}
+        width={digits.length * 22 - 6}
+        height="29"
+        shapeRendering="crispEdges"
+      >
+        {[...digits].flatMap((digit, index) =>
+          [...DIGITS[Number(digit)]].map((on, pixel) =>
+            on === "1" ? (
+              <rect
+                key={`${index}:${pixel}`}
+                x={index * 4 + (pixel % 3)}
+                y={Math.floor(pixel / 3)}
+                width="1"
+                height="1"
+                fill="currentColor"
+              />
+            ) : null,
+          ),
+        )}
+      </svg>
+    </strong>
+  );
+}
 type Panel = "journal" | "settings" | "replace" | "clear" | null;
 function Modal({
   title,
@@ -72,9 +116,18 @@ export default function Game({ play = false }: { play?: boolean }) {
   const [stageAction, setStageAction] = useState({ kind: "restore", id: 0 });
   const router = useRouter();
   const heading = useRef<HTMLHeadingElement>(null);
+  const hasGame = !!game;
+  const phase = game?.phase;
+  const step = game?.active?.step;
+  const previousPhase = useRef<string | undefined>(undefined);
   useEffect(() => {
-    if (play && game) heading.current?.focus();
-  }, [play, game?.revision, game]);
+    if (play && hasGame) {
+      if (phase === "office" && previousPhase.current === "feedback")
+        document.querySelector<HTMLElement>(".walkable-office")?.focus();
+      else heading.current?.focus();
+    }
+    previousPhase.current = phase;
+  }, [play, hasGame, phase, step]);
   const dispatch = (action: ActionPayload) => {
     if (game && !blocked)
       setStageAction({ kind: action.type, id: game.revision + 1 });
@@ -241,14 +294,25 @@ export default function Game({ play = false }: { play?: boolean }) {
           </aside>
           <section className="workstation" aria-label="Game">
             <div className="scene-column">
-              <OfficeArt
-                promoted={promoted}
-                npc={question?.npc ?? "dev"}
-                phase={game?.phase ?? "office"}
-                action={stageAction.kind}
-                eventId={stageAction.id}
-                grade={selected?.grade}
-              />
+              {inPlay ? (
+                <OfficeWorld
+                  game={game}
+                  paused={!!panel || blocked}
+                  reducedMotion={settings.reducedMotion}
+                  start={(questionId) =>
+                    dispatch({ type: "start", questionId })
+                  }
+                />
+              ) : (
+                <OfficeArt
+                  promoted={promoted}
+                  npc={question?.npc ?? "dev"}
+                  phase={game?.phase ?? "office"}
+                  action={stageAction.kind}
+                  eventId={stageAction.id}
+                  grade={selected?.grade}
+                />
+              )}
               <div className="scene-caption">
                 <span>
                   {!inPlay
@@ -359,7 +423,7 @@ export default function Game({ play = false }: { play?: boolean }) {
                       </p>
                       <button
                         className="primary"
-                        disabled={blocked}
+                        disabled={blocked || !canStart(game)}
                         onClick={() => dispatch({ type: "start" })}
                       >
                         Enter promotion review →
@@ -378,7 +442,7 @@ export default function Game({ play = false }: { play?: boolean }) {
                       </p>
                       <button
                         className="primary"
-                        disabled={blocked}
+                        disabled={blocked || !canStart(game)}
                         onClick={() => dispatch({ type: "start" })}
                       >
                         Open Inbox Triage →
@@ -393,13 +457,21 @@ export default function Game({ play = false }: { play?: boolean }) {
                             ? "The printer is jammed. The coffee is questionable. Someone already wants to touch base."
                             : "Inbox handled. One more conversation before your review."}
                       </p>
-                      <p className="section-label">Who will you talk to?</p>
+                      <p className="section-label">
+                        {game.world.cast.some(
+                          (a) =>
+                            a.person === availableOffers(game)[0]?.npc &&
+                            a.state === "present",
+                        )
+                          ? "Who will you talk to?"
+                          : "Your coworker is on the way."}
+                      </p>
                       <div className="encounter-list">
-                        {offers(game).map((offer) => (
+                        {availableOffers(game).map((offer) => (
                           <button
                             className="encounter-card"
                             key={offer.id}
-                            disabled={blocked}
+                            disabled={blocked || !canStart(game, offer.id)}
                             onClick={() =>
                               dispatch({ type: "start", questionId: offer.id })
                             }
@@ -591,14 +663,14 @@ export default function Game({ play = false }: { play?: boolean }) {
                   </p>
                   <div className="recap">
                     <span>
-                      <strong>{game.totals.fits}</strong> Fits
+                      <RecapNumber value={game.totals.fits} /> Fits
                     </span>
                     <span>
-                      <strong>{game.totals.awkward}</strong> Awkward
+                      <RecapNumber value={game.totals.awkward} /> Awkward
                     </span>
                     <span>
-                      <strong>{game.learning.discovered.length}</strong> phrases
-                      discovered
+                      <RecapNumber value={game.learning.discovered.length} />{" "}
+                      phrases discovered
                     </span>
                   </div>
                   <p>
@@ -647,9 +719,6 @@ export default function Game({ play = false }: { play?: boolean }) {
         </div>
       </main>
       <footer>
-        <span>
-          Synergia Systems is fictional. The meetings are emotionally plausible.
-        </span>
         <Link href="/">Back to reception</Link>
       </footer>
       {panel && (
@@ -717,7 +786,7 @@ export default function Game({ play = false }: { play?: boolean }) {
                 />
                 <span>
                   <strong>Reduce motion</strong>
-                  <span>Keep the office still.</span>
+                  <span>Skip decorative gestures and walking cycles.</span>
                 </span>
               </label>
               <p className="footnote">

@@ -1,3 +1,4 @@
+import { INITIAL_WORLD, initialCast, face, LOCATIONS } from "./world.ts";
 import {
   CONTENT_VERSION,
   INBOX,
@@ -46,11 +47,12 @@ export function initialLearning(): Learning {
   };
 }
 export function createCareer(seed: string, retained?: Learning): GameState {
-  return {
+  const game: GameState = {
     schemaVersion: 1,
     contentVersion: CONTENT_VERSION,
     id: seed,
     seed,
+    world: { ...INITIAL_WORLD },
     revision: 0,
     phase: "office",
     rank: 1,
@@ -66,6 +68,8 @@ export function createCareer(seed: string, retained?: Learning): GameState {
     learning: retained ? structuredClone(retained) : initialLearning(),
     totals: { fits: 0, awkward: 0, misfires: 0, inboxes: 0 },
   };
+  game.world.cast = initialCast(game);
+  return game;
 }
 export function hash(text: string): number {
   let h = 2166136261;
@@ -154,6 +158,7 @@ export function reduceCareer(state: GameState, action: Action): Transition {
         )
         .slice(0, 2)
         .map((q) => q.id);
+    if (kind === "review") next.world.review = "delivered";
     next.active = {
       id: `${state.id}:${state.revision}`,
       kind,
@@ -161,6 +166,10 @@ export function reduceCareer(state: GameState, action: Action): Transition {
       step: 0,
       answers: [],
     };
+    next.world.facing = face(
+      next.world,
+      LOCATIONS[QUESTION_BY_ID[questionIds[0]].npc],
+    );
     next.result = null;
     next.outcomeGrade = null;
     next.reviewPoints = null;
@@ -226,6 +235,10 @@ export function reduceCareer(state: GameState, action: Action): Transition {
     if (state.active.answers.length < state.active.questionIds.length) {
       next.active!.step++;
       next.phase = "question";
+      next.world.facing = face(
+        next.world,
+        LOCATIONS[currentQuestion(next)!.npc],
+      );
     } else if (state.result === "promoted" || state.result === "fired") {
       next.phase = state.result;
     } else {
@@ -241,6 +254,12 @@ export function reduceCareer(state: GameState, action: Action): Transition {
       next.reviewPoints = null;
     }
   }
+  if (
+    next.completed === 3 &&
+    next.readiness >= 4 &&
+    next.world.review === "waiting"
+  )
+    next.world.review = "queued";
   next.revision++;
   return { ok: true, state: next };
 }

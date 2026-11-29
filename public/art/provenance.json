@@ -44,6 +44,61 @@
       "path": "public/art/office-cast-actions-game.png",
       "bytes": 6256,
       "sha256": "e03c8dca8a15703be6fd909bba79fd9808b663c5b90bfbdc4705f26555be5e59"
+    },
+    {
+      "path": "public/art/jules-directions-master.png",
+      "bytes": 869815,
+      "sha256": "24889668e4fb850082eaee9d1ac1efc9766f06cefd9608e1a648b8fceb5bb99e"
+    },
+    {
+      "path": "public/art/jules-directions-game.png",
+      "bytes": 3916,
+      "sha256": "fad06a3c26a1bf837c3e6744474209d0ae8cdac143da578bf5b14f66f19f70fa"
+    },
+    {
+      "path": "public/art/coworker-directions-master.png",
+      "bytes": 864860,
+      "sha256": "694ee6c2760166291a73ee578adaa9712bdb5e2ed3630b652a3cbb55cf66b0ec"
+    },
+    {
+      "path": "public/art/coworker-directions-game.png",
+      "bytes": 4810,
+      "sha256": "e99a7de18ff98b7286a6e71e35c6606980637570427dc5e6cae72593831dc7e1"
+    },
+    {
+      "path": "public/art/dev-walk-master.png",
+      "bytes": 834211,
+      "sha256": "17a5ae1e0a65caf548ab535da66d06726e8851f5ad2cc888ac223a9fb288e798"
+    },
+    {
+      "path": "public/art/robin-walk-master.png",
+      "bytes": 874868,
+      "sha256": "c13f38f2f63ff829294b2a28a46fb3f726b2af9a7d765cf11d7451854444d018"
+    },
+    {
+      "path": "public/art/mara-walk-master.png",
+      "bytes": 830189,
+      "sha256": "c49a5443d25fdf1c7abb72e5f3cea71e4e59335b3acdc673b001f9505e12a460"
+    },
+    {
+      "path": "public/art/jo-walk-master.png",
+      "bytes": 804026,
+      "sha256": "ec20c0a287bb8f623aa363917b940210dd6be28b4b4780bd53dd170affcb82a2"
+    },
+    {
+      "path": "public/art/coworker-walk-game.png",
+      "bytes": 13865,
+      "sha256": "d221b98504735c483fbf07447b1b1b3ba6e14772e8b46390bf04ee14684ec10e"
+    },
+    {
+      "path": "public/art/jules-watering-master.png",
+      "bytes": 576706,
+      "sha256": "e77ba7f4d3592846ced48cf3d6009f2bf8e266baa2f5834309c645f2d45b6e41"
+    },
+    {
+      "path": "public/art/jules-watering-game.png",
+      "bytes": 1099,
+      "sha256": "e07ee2d8473f54188c11e6ad57ec8d05cc8e142fee49016c01fdda125f0750b5"
     }
   ],
   "spriteOrigin": "Built-in image generation; user-approved master preserved unchanged. Original fictional cast based on supplied pixel-art style references.",
@@ -51,5 +106,9 @@
   "fontOrigin": "Google Fonts google/fonts commit 8b0a1d0f5983c89bc2b93f1b5fb55f9e252744b5, ofl/pixelifysans; SIL OFL 1.1.",
   "animationOrigin": "Built-in image generation of a separate 5-row by 4-column animation extension, preserving the approved cast identities; walking, speaking and reaction cells. Approved idle sheet is not modified.",
   "characterRevision": "Character-only simplification retains cast identities, clothes, poses and atlas layout. Earlier generated masters are preserved. Runtime uses the native game exports; office and interface are unchanged.",
-  "nativeExport": "Deterministic game exports: idle 150x50, actions 160x250 with 40x50 cells. Nearest-neighbor sampling, 16 palette colors, no dithering and binary transparency remove soft edges and shading. Generated masters retained; scripts/export-sprites.mjs reproduces exports. Runtime uses office-cast-idle-game.png and office-cast-actions-game.png."
+  "nativeExport": "Deterministic game exports: idle 150x50, actions 160x250 with 40x50 cells. Nearest-neighbor sampling, 16 palette colors, no dithering and binary transparency remove soft edges and shading. Generated masters retained; scripts/export-sprites.mjs reproduces exports. Runtime uses office-cast-idle-game.png and office-cast-actions-game.png.",
+  "worldAnimationOrigin": "AI-assisted built-in image generation of Jules only, using the unchanged approved cast as reference. Dedicated down/up/left/right columns and idle/two stride rows. scripts/export-world-sprites.mjs normalizes transparent cells to a shared foot baseline and exports 160x150 with 40x50 cells, nearest-neighbor sampling, 16 colors and binary alpha. Room and approved cast masters preserved.",
+  "coworkerDirectionsOrigin": "AI-assisted directional extension of the approved Dev, Robin, Mara and Jo cast. 4 columns down/up/left/right and 4 character rows. Export corrects reversed Dev profile source cells, fixes each foot baseline and quantizes to hard-alpha 16-color native sprites. Approved cast and room masters remain unchanged.",
+  "fullBodyWalkingOrigin": "Four separate AI-assisted full-body movement masters, one per coworker, generated from the approved cast and directional reference. Opposite arm/leg swing, with idle passing poses between two strides. Export assembles Dev/Robin/Mara/Jo groups of three rows and four down/up/left/right columns into 160x600. Direction normalization flips incorrectly facing Dev profiles. No room/master replacement. Native binary alpha and 16 colors, foot baseline row 47 in each 40x50 frame.",
+  "wateringOrigin": "AI-assisted back-facing reach/pour/lower extension of approved Jules. Three generated poses in an untouched master. The exporter measures central hair-to-sole body height and foot center so a raised can does not change character scale, then exports three 64x80 cells at fixed foot row 76, 16 colors and binary alpha. Runtime aligns Jules to a legal watering stance and plays a 2.6 second reach/pour/lower cycle; no floating plant label."
 }
