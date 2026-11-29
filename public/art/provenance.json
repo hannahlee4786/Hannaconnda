@@ -96,9 +96,24 @@
       "sha256": "e77ba7f4d3592846ced48cf3d6009f2bf8e266baa2f5834309c645f2d45b6e41"
     },
     {
-      "path": "public/art/jules-watering-game.png",
+      "path": "public/art/jules-watering-game-v1.png",
       "bytes": 1099,
       "sha256": "e07ee2d8473f54188c11e6ad57ec8d05cc8e142fee49016c01fdda125f0750b5"
+    },
+    {
+      "path": "public/art/jules-watering-master-v2.png",
+      "bytes": 649644,
+      "sha256": "99180e5f5971d9959099904bce30f686a4d09cbe8f1608387960e0f77cd3f159"
+    },
+    {
+      "path": "public/art/jules-watering-game.png",
+      "bytes": 1045,
+      "sha256": "99e2254787322a69c0944fa80986d5a8ee7c9f8170daccdf44b3e539656fbe3a"
+    },
+    {
+      "path": "public/art/jules-watering-master-v3.png",
+      "bytes": 640337,
+      "sha256": "df2cc5821e77189eddb189e5b9660fad4c38629ac7a2f8bd57bdb7f8542b9eda"
     }
   ],
   "spriteOrigin": "Built-in image generation; user-approved master preserved unchanged. Original fictional cast based on supplied pixel-art style references.",
@@ -110,5 +125,7 @@
   "worldAnimationOrigin": "AI-assisted built-in image generation of Jules only, using the unchanged approved cast as reference. Dedicated down/up/left/right columns and idle/two stride rows. scripts/export-world-sprites.mjs normalizes transparent cells to a shared foot baseline and exports 160x150 with 40x50 cells, nearest-neighbor sampling, 16 colors and binary alpha. Room and approved cast masters preserved.",
   "coworkerDirectionsOrigin": "AI-assisted directional extension of the approved Dev, Robin, Mara and Jo cast. 4 columns down/up/left/right and 4 character rows. Export corrects reversed Dev profile source cells, fixes each foot baseline and quantizes to hard-alpha 16-color native sprites. Approved cast and room masters remain unchanged.",
   "fullBodyWalkingOrigin": "Four separate AI-assisted full-body movement masters, one per coworker, generated from the approved cast and directional reference. Opposite arm/leg swing, with idle passing poses between two strides. Export assembles Dev/Robin/Mara/Jo groups of three rows and four down/up/left/right columns into 160x600. Direction normalization flips incorrectly facing Dev profiles. No room/master replacement. Native binary alpha and 16 colors, foot baseline row 47 in each 40x50 frame.",
-  "wateringOrigin": "AI-assisted back-facing reach/pour/lower extension of approved Jules. Three generated poses in an untouched master. The exporter measures central hair-to-sole body height and foot center so a raised can does not change character scale, then exports three 64x80 cells at fixed foot row 76, 16 colors and binary alpha. Runtime aligns Jules to a legal watering stance and plays a 2.6 second reach/pour/lower cycle; no floating plant label."
+  "wateringOrigin": "AI-assisted back-facing reach/pour/lower extension of approved Jules. Three generated poses in an untouched master. The exporter measures central hair-to-sole body height and foot center so a raised can does not change character scale, then exports three 64x80 cells at fixed foot row 76, 16 colors and binary alpha. Runtime aligns Jules to a legal watering stance and plays a 2.6 second reach/pour/lower cycle; no floating plant label.",
+  "wateringHandsRevision": "AI-assisted correction of the preparation pose only: one right hand grips the arched handle and the free left arm rests at the hip. jules-watering-master-v2.png preserves both original pouring master cells pixel-for-pixel. The native export uses the archived v1 palette and preserves the two runtime pouring frames exactly; feet stay at native row 76. The original master and v1 runtime reference remain intact.",
+  "wateringGripRevision": "Built-in image-generation local edit: compact closed right hand wrapped around the top handle with neutral wrist, replacing splayed fingers. Only raised arm and can region composited into v3 master; other regions and both pouring cells preserved from v2. Native export preserves original pouring pixels and palette."
 }

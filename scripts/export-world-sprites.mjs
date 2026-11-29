@@ -146,7 +146,7 @@ console.log(
 );
 
 // Anchor the feet and measure hair-to-sole body height, not the raised can.
-const waterSource = "public/art/jules-watering-master.png";
+const waterSource = "public/art/jules-watering-master-v3.png";
 const waterMeta = await sharp(waterSource).metadata();
 const waterTiles = [];
 for (let col = 0; col < 3; col++) {
@@ -216,7 +216,22 @@ for (let col = 0; col < 3; col++) {
     `Water frame ${col}: body ${hairTop}..${bottom}, native scale ${scale.toFixed(4)}`,
   );
 }
-await sharp({
+// Freeze approved pouring cells and their palette while correcting the first hold.
+const reference = await sharp("public/art/jules-watering-game-v1.png")
+  .ensureAlpha()
+  .raw()
+  .toBuffer({ resolveWithObject: true });
+const palette = [];
+const seen = new Set();
+for (let i = 0; i < reference.data.length; i += 4)
+  if (reference.data[i + 3]) {
+    const key = reference.data.subarray(i, i + 3).join(",");
+    if (!seen.has(key)) {
+      seen.add(key);
+      palette.push([...reference.data.subarray(i, i + 3)]);
+    }
+  }
+const candidate = await sharp({
   create: {
     width: 192,
     height: 80,
@@ -225,5 +240,35 @@ await sharp({
   },
 })
   .composite(waterTiles)
+  .ensureAlpha()
+  .raw()
+  .toBuffer({ resolveWithObject: true });
+for (let y = 0; y < 80; y++)
+  for (let x = 0; x < 192; x++) {
+    const i = (y * 192 + x) * 4;
+    if (x >= 64) {
+      reference.data.copy(candidate.data, i, i, i + 4);
+      continue;
+    }
+    if (candidate.data[i + 3] < 128) {
+      reference.data.copy(candidate.data, i, 0, 4);
+      continue;
+    }
+    let closest = palette[0],
+      distance = Infinity;
+    for (const color of palette) {
+      const d = color.reduce(
+        (sum, c, index) => sum + (c - candidate.data[i + index]) ** 2,
+        0,
+      );
+      if (d < distance) {
+        distance = d;
+        closest = color;
+      }
+    }
+    for (let c = 0; c < 3; c++) candidate.data[i + c] = closest[c];
+    candidate.data[i + 3] = 255;
+  }
+await sharp(candidate.data, { raw: candidate.info })
   .png({ palette: true, colours: 16, dither: 0 })
   .toFile("public/art/jules-watering-game.png");
