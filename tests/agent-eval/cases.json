@@ -1,0 +1,78 @@
+{
+  "version": "office-context-benchmark-1",
+  "source": "Frozen reviewed catalog blueprints; injected scenarios are synthetic, not human evaluations.",
+  "cases": [
+    {
+      "id": "dev-junior",
+      "split": "development",
+      "blueprintId": "kickoff",
+      "fixture": "valid"
+    },
+    {
+      "id": "dev-engineer",
+      "split": "development",
+      "blueprintId": "eng_scope",
+      "fixture": "missing_cue"
+    },
+    {
+      "id": "dev-senior",
+      "split": "development",
+      "blueprintId": "r3_ordinary_1",
+      "fixture": "ambiguous_best"
+    },
+    {
+      "id": "dev-lead",
+      "split": "development",
+      "blueprintId": "r4_ordinary_2",
+      "fixture": "valid"
+    },
+    {
+      "id": "dev-manager",
+      "split": "development",
+      "blueprintId": "r5_ordinary_3",
+      "fixture": "valid"
+    },
+    {
+      "id": "dev-vp",
+      "split": "development",
+      "blueprintId": "r7_ordinary_0",
+      "fixture": "valid"
+    },
+    {
+      "id": "held-junior",
+      "split": "heldout",
+      "blueprintId": "handoff",
+      "fixture": "valid"
+    },
+    {
+      "id": "held-engineer",
+      "split": "heldout",
+      "blueprintId": "eng_client",
+      "fixture": "valid"
+    },
+    {
+      "id": "held-senior",
+      "split": "heldout",
+      "blueprintId": "r3_ordinary_2",
+      "fixture": "missing_cue"
+    },
+    {
+      "id": "held-manager",
+      "split": "heldout",
+      "blueprintId": "r5_ordinary_0",
+      "fixture": "valid"
+    },
+    {
+      "id": "held-director",
+      "split": "heldout",
+      "blueprintId": "r6_ordinary_1",
+      "fixture": "ambiguous_best"
+    },
+    {
+      "id": "held-vp",
+      "split": "heldout",
+      "blueprintId": "r7_ordinary_4",
+      "fixture": "valid"
+    }
+  ]
+}

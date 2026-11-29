@@ -2912,6 +2912,7 @@ Read the room: The cost could change approval. You may pause the vote for a cost
 - No further promotion reviews.
 - Two warnings end this junior career.
 - “Just a gurl in a big corporate world.”
+- MONDAY / 9:01 AM
 - MEETING RESCUE
 - PROMOTION REVIEW
 - PERSONNEL UPDATE
@@ -2929,6 +2930,8 @@ Read the room: The cost could change approval. You may pause the vote for a cost
 - readiness points open your review after
 - activities.
 - Two warnings mean an awkward exit.
+- Meeting Rescue / Two decisions
+- Inbox / Reply required
 - Performance review
 - Personnel update
 - Office conversations
@@ -2963,6 +2966,9 @@ Read the room: The cost could change approval. You may pause the vote for a cost
 - Handle the consequence
 - of 2)
 - Inbox messages
+- Live AI situation / reviewed replies
+- Injected-provider test situation / reviewed replies
+- Authored situation
 - Read the room
 - Choose your reply
 - What do you say? Click a reply or press 1, 2, or 3.
@@ -3023,6 +3029,30 @@ Read the room: The cost could change approval. You may pause the vote for a cost
 - Clear everything
 - Keep my save
 
+### src/ui/first-promotion/director-controls.tsx
+
+- Situation source
+- Try AI situations
+- Your next conversation will ask for a new fictional situation. Replies and points stay tied to reviewed game content.
+- You're playing the authored situations. Practice choices still adapt to your replies.
+- Preparing and checking your situation…
+- Cancel preparation
+- Use authored scene
+- Practice notes
+- Selected using your phrase practice history.
+- No recorded practice for this phrase yet.
+- The next activity uses authored content.
+- graded replies recorded. Recent phrases get a break before another practice scene, when another target is available.
+- Situation accepted
+- AI unavailable
+- provider calls,
+- ms.
+- No checks rejected the candidate.
+- No AI requests recorded in this career.
+- A context-writing change is proposed after
+- failed checks. It hasn’t been activated; comparison and review are still required.
+- Practice adapts to recent choices. No improvement in learning or director quality has been established.
+
 ### src/ui/first-promotion/office-world.tsx
 
 - Plant watered. A small win for the floor.
@@ -3059,7 +3089,11 @@ Read the room: The cost could change approval. You may pause the vote for a cost
 - This browser can't save right now. Your progress in this session won't be saved.
 - Progress isn't saving. Your game is still here in this tab. Free up browser storage, then retry.
 - Another tab changed the save. Reload its progress or keep this tab as a temporary session.
+- AI situations have reached the server's call or spending limit. You can keep playing with the authored scene.
+- An AI situation isn't available right now. You can keep playing with the authored scene.
+- That situation didn't come through. No points or warnings changed. You can use the authored scene.
 - Temporary career. The existing browser save won't be changed.
+- AI preparation cancelled. No points or warnings changed.
 - You're playing temporarily. Progress in this tab won't replace your saved career.
 - The browser couldn't clear the save. Check storage permissions and try again.
 

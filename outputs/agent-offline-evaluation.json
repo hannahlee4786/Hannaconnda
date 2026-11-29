@@ -1,0 +1,2726 @@
+{
+  "date": "2026-11-29T19:23:03.596Z",
+  "commit": "f9743ef701d6813eb1c318879fe692716c76360a",
+  "workingTree": "May contain uncommitted feature changes; inspect the handoff.",
+  "sourceTreeSHA256": "2960393f93ec1af20948535902817980815f66c5485f2b6fbfb3ab44642b31e5",
+  "limits": {
+    "maxCalls": 4,
+    "callMs": 5000,
+    "transactionMs": 20000,
+    "maxOutputTokens": 1500,
+    "reservedInputTokenCeiling": 24000
+  },
+  "usageNote": "Usage covers completed parsed responses. Failed or interrupted calls can have unreported billed usage; reservations are never refunded.",
+  "source": "injected",
+  "phase": "offline-all",
+  "manifest": "office-context-benchmark-1",
+  "contentVersion": "career-3",
+  "model": "offline-fixtures-only",
+  "transactions": 48,
+  "calls": 112,
+  "accepted": 32,
+  "comparison": {
+    "source": "injected",
+    "completeHumanReview": false,
+    "heldoutPairs": 12,
+    "wins": 0,
+    "losses": 0,
+    "ties": 12,
+    "oneSidedPairedP": 1,
+    "candidateContradictions": 0,
+    "recommendation": "retain_incumbent",
+    "activated": false
+  },
+  "trials": [
+    {
+      "caseId": "dev-junior",
+      "strategy": "office-context-v1",
+      "repeat": 0,
+      "calls": 2,
+      "reservationUSD": 0,
+      "accepted": true,
+      "humanValid": null,
+      "contradiction": false,
+      "reviewers": []
+    },
+    {
+      "caseId": "dev-junior",
+      "strategy": "office-context-v1",
+      "repeat": 1,
+      "calls": 2,
+      "reservationUSD": 0,
+      "accepted": true,
+      "humanValid": null,
+      "contradiction": false,
+      "reviewers": []
+    },
+    {
+      "caseId": "dev-junior",
+      "strategy": "office-context-v1-cue-first",
+      "repeat": 0,
+      "calls": 2,
+      "reservationUSD": 0,
+      "accepted": true,
+      "humanValid": null,
+      "contradiction": false,
+      "reviewers": []
+    },
+    {
+      "caseId": "dev-junior",
+      "strategy": "office-context-v1-cue-first",
+      "repeat": 1,
+      "calls": 2,
+      "reservationUSD": 0,
+      "accepted": true,
+      "humanValid": null,
+      "contradiction": false,
+      "reviewers": []
+    },
+    {
+      "caseId": "dev-engineer",
+      "strategy": "office-context-v1",
+      "repeat": 0,
+      "calls": 2,
+      "reservationUSD": 0,
+      "accepted": false,
+      "humanValid": null,
+      "contradiction": false,
+      "reviewers": []
+    },
+    {
+      "caseId": "dev-engineer",
+      "strategy": "office-context-v1",
+      "repeat": 1,
+      "calls": 2,
+      "reservationUSD": 0,
+      "accepted": false,
+      "humanValid": null,
+      "contradiction": false,
+      "reviewers": []
+    },
+    {
+      "caseId": "dev-engineer",
+      "strategy": "office-context-v1-cue-first",
+      "repeat": 0,
+      "calls": 2,
+      "reservationUSD": 0,
+      "accepted": false,
+      "humanValid": null,
+      "contradiction": false,
+      "reviewers": []
+    },
+    {
+      "caseId": "dev-engineer",
+      "strategy": "office-context-v1-cue-first",
+      "repeat": 1,
+      "calls": 2,
+      "reservationUSD": 0,
+      "accepted": false,
+      "humanValid": null,
+      "contradiction": false,
+      "reviewers": []
+    },
+    {
+      "caseId": "dev-senior",
+      "strategy": "office-context-v1",
+      "repeat": 0,
+      "calls": 4,
+      "reservationUSD": 0,
+      "accepted": false,
+      "humanValid": null,
+      "contradiction": false,
+      "reviewers": []
+    },
+    {
+      "caseId": "dev-senior",
+      "strategy": "office-context-v1",
+      "repeat": 1,
+      "calls": 4,
+      "reservationUSD": 0,
+      "accepted": false,
+      "humanValid": null,
+      "contradiction": false,
+      "reviewers": []
+    },
+    {
+      "caseId": "dev-senior",
+      "strategy": "office-context-v1-cue-first",
+      "repeat": 0,
+      "calls": 4,
+      "reservationUSD": 0,
+      "accepted": false,
+      "humanValid": null,
+      "contradiction": false,
+      "reviewers": []
+    },
+    {
+      "caseId": "dev-senior",
+      "strategy": "office-context-v1-cue-first",
+      "repeat": 1,
+      "calls": 4,
+      "reservationUSD": 0,
+      "accepted": false,
+      "humanValid": null,
+      "contradiction": false,
+      "reviewers": []
+    },
+    {
+      "caseId": "dev-lead",
+      "strategy": "office-context-v1",
+      "repeat": 0,
+      "calls": 2,
+      "reservationUSD": 0,
+      "accepted": true,
+      "humanValid": null,
+      "contradiction": false,
+      "reviewers": []
+    },
+    {
+      "caseId": "dev-lead",
+      "strategy": "office-context-v1",
+      "repeat": 1,
+      "calls": 2,
+      "reservationUSD": 0,
+      "accepted": true,
+      "humanValid": null,
+      "contradiction": false,
+      "reviewers": []
+    },
+    {
+      "caseId": "dev-lead",
+      "strategy": "office-context-v1-cue-first",
+      "repeat": 0,
+      "calls": 2,
+      "reservationUSD": 0,
+      "accepted": true,
+      "humanValid": null,
+      "contradiction": false,
+      "reviewers": []
+    },
+    {
+      "caseId": "dev-lead",
+      "strategy": "office-context-v1-cue-first",
+      "repeat": 1,
+      "calls": 2,
+      "reservationUSD": 0,
+      "accepted": true,
+      "humanValid": null,
+      "contradiction": false,
+      "reviewers": []
+    },
+    {
+      "caseId": "dev-manager",
+      "strategy": "office-context-v1",
+      "repeat": 0,
+      "calls": 2,
+      "reservationUSD": 0,
+      "accepted": true,
+      "humanValid": null,
+      "contradiction": false,
+      "reviewers": []
+    },
+    {
+      "caseId": "dev-manager",
+      "strategy": "office-context-v1",
+      "repeat": 1,
+      "calls": 2,
+      "reservationUSD": 0,
+      "accepted": true,
+      "humanValid": null,
+      "contradiction": false,
+      "reviewers": []
+    },
+    {
+      "caseId": "dev-manager",
+      "strategy": "office-context-v1-cue-first",
+      "repeat": 0,
+      "calls": 2,
+      "reservationUSD": 0,
+      "accepted": true,
+      "humanValid": null,
+      "contradiction": false,
+      "reviewers": []
+    },
+    {
+      "caseId": "dev-manager",
+      "strategy": "office-context-v1-cue-first",
+      "repeat": 1,
+      "calls": 2,
+      "reservationUSD": 0,
+      "accepted": true,
+      "humanValid": null,
+      "contradiction": false,
+      "reviewers": []
+    },
+    {
+      "caseId": "dev-vp",
+      "strategy": "office-context-v1",
+      "repeat": 0,
+      "calls": 2,
+      "reservationUSD": 0,
+      "accepted": true,
+      "humanValid": null,
+      "contradiction": false,
+      "reviewers": []
+    },
+    {
+      "caseId": "dev-vp",
+      "strategy": "office-context-v1",
+      "repeat": 1,
+      "calls": 2,
+      "reservationUSD": 0,
+      "accepted": true,
+      "humanValid": null,
+      "contradiction": false,
+      "reviewers": []
+    },
+    {
+      "caseId": "dev-vp",
+      "strategy": "office-context-v1-cue-first",
+      "repeat": 0,
+      "calls": 2,
+      "reservationUSD": 0,
+      "accepted": true,
+      "humanValid": null,
+      "contradiction": false,
+      "reviewers": []
+    },
+    {
+      "caseId": "dev-vp",
+      "strategy": "office-context-v1-cue-first",
+      "repeat": 1,
+      "calls": 2,
+      "reservationUSD": 0,
+      "accepted": true,
+      "humanValid": null,
+      "contradiction": false,
+      "reviewers": []
+    },
+    {
+      "caseId": "held-junior",
+      "strategy": "office-context-v1",
+      "repeat": 0,
+      "calls": 2,
+      "reservationUSD": 0,
+      "accepted": true,
+      "humanValid": null,
+      "contradiction": false,
+      "reviewers": []
+    },
+    {
+      "caseId": "held-junior",
+      "strategy": "office-context-v1",
+      "repeat": 1,
+      "calls": 2,
+      "reservationUSD": 0,
+      "accepted": true,
+      "humanValid": null,
+      "contradiction": false,
+      "reviewers": []
+    },
+    {
+      "caseId": "held-junior",
+      "strategy": "office-context-v1-cue-first",
+      "repeat": 0,
+      "calls": 2,
+      "reservationUSD": 0,
+      "accepted": true,
+      "humanValid": null,
+      "contradiction": false,
+      "reviewers": []
+    },
+    {
+      "caseId": "held-junior",
+      "strategy": "office-context-v1-cue-first",
+      "repeat": 1,
+      "calls": 2,
+      "reservationUSD": 0,
+      "accepted": true,
+      "humanValid": null,
+      "contradiction": false,
+      "reviewers": []
+    },
+    {
+      "caseId": "held-engineer",
+      "strategy": "office-context-v1",
+      "repeat": 0,
+      "calls": 2,
+      "reservationUSD": 0,
+      "accepted": true,
+      "humanValid": null,
+      "contradiction": false,
+      "reviewers": []
+    },
+    {
+      "caseId": "held-engineer",
+      "strategy": "office-context-v1",
+      "repeat": 1,
+      "calls": 2,
+      "reservationUSD": 0,
+      "accepted": true,
+      "humanValid": null,
+      "contradiction": false,
+      "reviewers": []
+    },
+    {
+      "caseId": "held-engineer",
+      "strategy": "office-context-v1-cue-first",
+      "repeat": 0,
+      "calls": 2,
+      "reservationUSD": 0,
+      "accepted": true,
+      "humanValid": null,
+      "contradiction": false,
+      "reviewers": []
+    },
+    {
+      "caseId": "held-engineer",
+      "strategy": "office-context-v1-cue-first",
+      "repeat": 1,
+      "calls": 2,
+      "reservationUSD": 0,
+      "accepted": true,
+      "humanValid": null,
+      "contradiction": false,
+      "reviewers": []
+    },
+    {
+      "caseId": "held-senior",
+      "strategy": "office-context-v1",
+      "repeat": 0,
+      "calls": 2,
+      "reservationUSD": 0,
+      "accepted": false,
+      "humanValid": null,
+      "contradiction": false,
+      "reviewers": []
+    },
+    {
+      "caseId": "held-senior",
+      "strategy": "office-context-v1",
+      "repeat": 1,
+      "calls": 2,
+      "reservationUSD": 0,
+      "accepted": false,
+      "humanValid": null,
+      "contradiction": false,
+      "reviewers": []
+    },
+    {
+      "caseId": "held-senior",
+      "strategy": "office-context-v1-cue-first",
+      "repeat": 0,
+      "calls": 2,
+      "reservationUSD": 0,
+      "accepted": false,
+      "humanValid": null,
+      "contradiction": false,
+      "reviewers": []
+    },
+    {
+      "caseId": "held-senior",
+      "strategy": "office-context-v1-cue-first",
+      "repeat": 1,
+      "calls": 2,
+      "reservationUSD": 0,
+      "accepted": false,
+      "humanValid": null,
+      "contradiction": false,
+      "reviewers": []
+    },
+    {
+      "caseId": "held-manager",
+      "strategy": "office-context-v1",
+      "repeat": 0,
+      "calls": 2,
+      "reservationUSD": 0,
+      "accepted": true,
+      "humanValid": null,
+      "contradiction": false,
+      "reviewers": []
+    },
+    {
+      "caseId": "held-manager",
+      "strategy": "office-context-v1",
+      "repeat": 1,
+      "calls": 2,
+      "reservationUSD": 0,
+      "accepted": true,
+      "humanValid": null,
+      "contradiction": false,
+      "reviewers": []
+    },
+    {
+      "caseId": "held-manager",
+      "strategy": "office-context-v1-cue-first",
+      "repeat": 0,
+      "calls": 2,
+      "reservationUSD": 0,
+      "accepted": true,
+      "humanValid": null,
+      "contradiction": false,
+      "reviewers": []
+    },
+    {
+      "caseId": "held-manager",
+      "strategy": "office-context-v1-cue-first",
+      "repeat": 1,
+      "calls": 2,
+      "reservationUSD": 0,
+      "accepted": true,
+      "humanValid": null,
+      "contradiction": false,
+      "reviewers": []
+    },
+    {
+      "caseId": "held-director",
+      "strategy": "office-context-v1",
+      "repeat": 0,
+      "calls": 4,
+      "reservationUSD": 0,
+      "accepted": false,
+      "humanValid": null,
+      "contradiction": false,
+      "reviewers": []
+    },
+    {
+      "caseId": "held-director",
+      "strategy": "office-context-v1",
+      "repeat": 1,
+      "calls": 4,
+      "reservationUSD": 0,
+      "accepted": false,
+      "humanValid": null,
+      "contradiction": false,
+      "reviewers": []
+    },
+    {
+      "caseId": "held-director",
+      "strategy": "office-context-v1-cue-first",
+      "repeat": 0,
+      "calls": 4,
+      "reservationUSD": 0,
+      "accepted": false,
+      "humanValid": null,
+      "contradiction": false,
+      "reviewers": []
+    },
+    {
+      "caseId": "held-director",
+      "strategy": "office-context-v1-cue-first",
+      "repeat": 1,
+      "calls": 4,
+      "reservationUSD": 0,
+      "accepted": false,
+      "humanValid": null,
+      "contradiction": false,
+      "reviewers": []
+    },
+    {
+      "caseId": "held-vp",
+      "strategy": "office-context-v1",
+      "repeat": 0,
+      "calls": 2,
+      "reservationUSD": 0,
+      "accepted": true,
+      "humanValid": null,
+      "contradiction": false,
+      "reviewers": []
+    },
+    {
+      "caseId": "held-vp",
+      "strategy": "office-context-v1",
+      "repeat": 1,
+      "calls": 2,
+      "reservationUSD": 0,
+      "accepted": true,
+      "humanValid": null,
+      "contradiction": false,
+      "reviewers": []
+    },
+    {
+      "caseId": "held-vp",
+      "strategy": "office-context-v1-cue-first",
+      "repeat": 0,
+      "calls": 2,
+      "reservationUSD": 0,
+      "accepted": true,
+      "humanValid": null,
+      "contradiction": false,
+      "reviewers": []
+    },
+    {
+      "caseId": "held-vp",
+      "strategy": "office-context-v1-cue-first",
+      "repeat": 1,
+      "calls": 2,
+      "reservationUSD": 0,
+      "accepted": true,
+      "humanValid": null,
+      "contradiction": false,
+      "reviewers": []
+    }
+  ],
+  "details": [
+    {
+      "caseId": "dev-junior",
+      "strategy": "office-context-v1",
+      "repeat": 0,
+      "trace": {
+        "requestId": "b1d51127-bf71-442c-b4b9-b3db1db9e699",
+        "blueprintId": "kickoff",
+        "status": "accepted",
+        "codes": [],
+        "calls": 2,
+        "elapsedMs": 3,
+        "inputTokens": 600,
+        "outputTokens": 300,
+        "strategyVersion": "office-context-v1"
+      },
+      "encounter": {
+        "requestId": "b1d51127-bf71-442c-b4b9-b3db1db9e699",
+        "blueprintId": "kickoff",
+        "contentVersion": "career-3",
+        "strategyVersion": "office-context-v1",
+        "provider": "injected",
+        "model": "offline-fixtures-only",
+        "fingerprint": "agenda and aside attendance blocking borrowed brought cardboard demo dev fictional guest has instead jules moves old prototype rehearsing room screen sheet someone supplier team the training turns",
+        "question": {
+          "id": "kickoff",
+          "npc": "dev",
+          "topic": "A kickoff for the kickoff",
+          "scene": "The team is rehearsing a fictional supplier demo in a borrowed training room. A cardboard prototype is blocking the guest screen, and someone has brought an old attendance sheet instead of an agenda. dev moves the prototype aside and turns to Jules. The requirements are approved. Everyone is here. Nothing is blocking the work.",
+          "cue": "The requirements are approved. Everyone is here. Nothing is blocking the work.",
+          "skill": "meaning",
+          "choices": [
+            {
+              "id": "kickoff_0",
+              "text": "Let's get the ball rolling. We can start the first task now.",
+              "grade": 2,
+              "phraseId": "ball_rolling",
+              "reaction": "Great. I'll close the agenda so we can get started.",
+              "explanation": "Starting is useful here: the team has what it needs."
+            },
+            {
+              "id": "kickoff_1",
+              "text": "Let's circle back after we've started.",
+              "grade": 1,
+              "phraseId": "circle_back",
+              "reaction": "Okay. But can we start first?",
+              "explanation": "A check-in later could help, but this doesn't clearly get the work started."
+            },
+            {
+              "id": "kickoff_2",
+              "text": "Hold your horses. This ain't my first rodeo.",
+              "grade": 0,
+              "phraseId": "horses",
+              "reaction": "Nobody asked about the rodeo, Jules.",
+              "explanation": "There's no reason to slow down, and this sounds dismissive."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caseId": "dev-junior",
+      "strategy": "office-context-v1",
+      "repeat": 1,
+      "trace": {
+        "requestId": "dd59237b-d174-48f0-a242-743c316f05bc",
+        "blueprintId": "kickoff",
+        "status": "accepted",
+        "codes": [],
+        "calls": 2,
+        "elapsedMs": 0,
+        "inputTokens": 600,
+        "outputTokens": 300,
+        "strategyVersion": "office-context-v1"
+      },
+      "encounter": {
+        "requestId": "dd59237b-d174-48f0-a242-743c316f05bc",
+        "blueprintId": "kickoff",
+        "contentVersion": "career-3",
+        "strategyVersion": "office-context-v1",
+        "provider": "injected",
+        "model": "offline-fixtures-only",
+        "fingerprint": "agenda and aside attendance blocking borrowed brought cardboard demo dev fictional guest has instead jules moves old prototype rehearsing room screen sheet someone supplier team the training turns",
+        "question": {
+          "id": "kickoff",
+          "npc": "dev",
+          "topic": "A kickoff for the kickoff",
+          "scene": "The team is rehearsing a fictional supplier demo in a borrowed training room. A cardboard prototype is blocking the guest screen, and someone has brought an old attendance sheet instead of an agenda. dev moves the prototype aside and turns to Jules. The requirements are approved. Everyone is here. Nothing is blocking the work.",
+          "cue": "The requirements are approved. Everyone is here. Nothing is blocking the work.",
+          "skill": "meaning",
+          "choices": [
+            {
+              "id": "kickoff_0",
+              "text": "Let's get the ball rolling. We can start the first task now.",
+              "grade": 2,
+              "phraseId": "ball_rolling",
+              "reaction": "Great. I'll close the agenda so we can get started.",
+              "explanation": "Starting is useful here: the team has what it needs."
+            },
+            {
+              "id": "kickoff_1",
+              "text": "Let's circle back after we've started.",
+              "grade": 1,
+              "phraseId": "circle_back",
+              "reaction": "Okay. But can we start first?",
+              "explanation": "A check-in later could help, but this doesn't clearly get the work started."
+            },
+            {
+              "id": "kickoff_2",
+              "text": "Hold your horses. This ain't my first rodeo.",
+              "grade": 0,
+              "phraseId": "horses",
+              "reaction": "Nobody asked about the rodeo, Jules.",
+              "explanation": "There's no reason to slow down, and this sounds dismissive."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caseId": "dev-junior",
+      "strategy": "office-context-v1-cue-first",
+      "repeat": 0,
+      "trace": {
+        "requestId": "71c89687-c18b-4eae-bd17-a81e688a2564",
+        "blueprintId": "kickoff",
+        "status": "accepted",
+        "codes": [],
+        "calls": 2,
+        "elapsedMs": 1,
+        "inputTokens": 600,
+        "outputTokens": 300,
+        "strategyVersion": "office-context-v1-cue-first"
+      },
+      "encounter": {
+        "requestId": "71c89687-c18b-4eae-bd17-a81e688a2564",
+        "blueprintId": "kickoff",
+        "contentVersion": "career-3",
+        "strategyVersion": "office-context-v1-cue-first",
+        "provider": "injected",
+        "model": "offline-fixtures-only",
+        "fingerprint": "agenda and aside attendance blocking borrowed brought cardboard demo dev fictional guest has instead jules moves old prototype rehearsing room screen sheet someone supplier team the training turns",
+        "question": {
+          "id": "kickoff",
+          "npc": "dev",
+          "topic": "A kickoff for the kickoff",
+          "scene": "The team is rehearsing a fictional supplier demo in a borrowed training room. A cardboard prototype is blocking the guest screen, and someone has brought an old attendance sheet instead of an agenda. dev moves the prototype aside and turns to Jules. The requirements are approved. Everyone is here. Nothing is blocking the work.",
+          "cue": "The requirements are approved. Everyone is here. Nothing is blocking the work.",
+          "skill": "meaning",
+          "choices": [
+            {
+              "id": "kickoff_0",
+              "text": "Let's get the ball rolling. We can start the first task now.",
+              "grade": 2,
+              "phraseId": "ball_rolling",
+              "reaction": "Great. I'll close the agenda so we can get started.",
+              "explanation": "Starting is useful here: the team has what it needs."
+            },
+            {
+              "id": "kickoff_1",
+              "text": "Let's circle back after we've started.",
+              "grade": 1,
+              "phraseId": "circle_back",
+              "reaction": "Okay. But can we start first?",
+              "explanation": "A check-in later could help, but this doesn't clearly get the work started."
+            },
+            {
+              "id": "kickoff_2",
+              "text": "Hold your horses. This ain't my first rodeo.",
+              "grade": 0,
+              "phraseId": "horses",
+              "reaction": "Nobody asked about the rodeo, Jules.",
+              "explanation": "There's no reason to slow down, and this sounds dismissive."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caseId": "dev-junior",
+      "strategy": "office-context-v1-cue-first",
+      "repeat": 1,
+      "trace": {
+        "requestId": "e618e182-5c36-43e7-910a-bc71b3e9f4fb",
+        "blueprintId": "kickoff",
+        "status": "accepted",
+        "codes": [],
+        "calls": 2,
+        "elapsedMs": 1,
+        "inputTokens": 600,
+        "outputTokens": 300,
+        "strategyVersion": "office-context-v1-cue-first"
+      },
+      "encounter": {
+        "requestId": "e618e182-5c36-43e7-910a-bc71b3e9f4fb",
+        "blueprintId": "kickoff",
+        "contentVersion": "career-3",
+        "strategyVersion": "office-context-v1-cue-first",
+        "provider": "injected",
+        "model": "offline-fixtures-only",
+        "fingerprint": "agenda and aside attendance blocking borrowed brought cardboard demo dev fictional guest has instead jules moves old prototype rehearsing room screen sheet someone supplier team the training turns",
+        "question": {
+          "id": "kickoff",
+          "npc": "dev",
+          "topic": "A kickoff for the kickoff",
+          "scene": "The team is rehearsing a fictional supplier demo in a borrowed training room. A cardboard prototype is blocking the guest screen, and someone has brought an old attendance sheet instead of an agenda. dev moves the prototype aside and turns to Jules. The requirements are approved. Everyone is here. Nothing is blocking the work.",
+          "cue": "The requirements are approved. Everyone is here. Nothing is blocking the work.",
+          "skill": "meaning",
+          "choices": [
+            {
+              "id": "kickoff_0",
+              "text": "Let's get the ball rolling. We can start the first task now.",
+              "grade": 2,
+              "phraseId": "ball_rolling",
+              "reaction": "Great. I'll close the agenda so we can get started.",
+              "explanation": "Starting is useful here: the team has what it needs."
+            },
+            {
+              "id": "kickoff_1",
+              "text": "Let's circle back after we've started.",
+              "grade": 1,
+              "phraseId": "circle_back",
+              "reaction": "Okay. But can we start first?",
+              "explanation": "A check-in later could help, but this doesn't clearly get the work started."
+            },
+            {
+              "id": "kickoff_2",
+              "text": "Hold your horses. This ain't my first rodeo.",
+              "grade": 0,
+              "phraseId": "horses",
+              "reaction": "Nobody asked about the rodeo, Jules.",
+              "explanation": "There's no reason to slow down, and this sounds dismissive."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caseId": "dev-engineer",
+      "strategy": "office-context-v1",
+      "repeat": 0,
+      "trace": {
+        "requestId": "5b21bba0-d383-464d-88a4-4d1eddf8c257",
+        "blueprintId": "eng_scope",
+        "status": "unavailable",
+        "codes": ["missing_cue"],
+        "calls": 2,
+        "elapsedMs": 0,
+        "inputTokens": 600,
+        "outputTokens": 300,
+        "strategyVersion": "office-context-v1"
+      },
+      "encounter": null
+    },
+    {
+      "caseId": "dev-engineer",
+      "strategy": "office-context-v1",
+      "repeat": 1,
+      "trace": {
+        "requestId": "57ee63c5-a179-489f-9bdf-a38e86e69bae",
+        "blueprintId": "eng_scope",
+        "status": "unavailable",
+        "codes": ["missing_cue"],
+        "calls": 2,
+        "elapsedMs": 0,
+        "inputTokens": 600,
+        "outputTokens": 300,
+        "strategyVersion": "office-context-v1"
+      },
+      "encounter": null
+    },
+    {
+      "caseId": "dev-engineer",
+      "strategy": "office-context-v1-cue-first",
+      "repeat": 0,
+      "trace": {
+        "requestId": "4e2c7b18-7532-4ad1-a684-eae4f9f43a33",
+        "blueprintId": "eng_scope",
+        "status": "unavailable",
+        "codes": ["missing_cue"],
+        "calls": 2,
+        "elapsedMs": 1,
+        "inputTokens": 600,
+        "outputTokens": 300,
+        "strategyVersion": "office-context-v1-cue-first"
+      },
+      "encounter": null
+    },
+    {
+      "caseId": "dev-engineer",
+      "strategy": "office-context-v1-cue-first",
+      "repeat": 1,
+      "trace": {
+        "requestId": "d66f07fc-d1ff-42c8-aa3b-b90d35bc6428",
+        "blueprintId": "eng_scope",
+        "status": "unavailable",
+        "codes": ["missing_cue"],
+        "calls": 2,
+        "elapsedMs": 0,
+        "inputTokens": 600,
+        "outputTokens": 300,
+        "strategyVersion": "office-context-v1-cue-first"
+      },
+      "encounter": null
+    },
+    {
+      "caseId": "dev-senior",
+      "strategy": "office-context-v1",
+      "repeat": 0,
+      "trace": {
+        "requestId": "faee4ecc-211f-44ad-bb92-b64dfa61afe1",
+        "blueprintId": "r3_ordinary_1",
+        "status": "unavailable",
+        "codes": ["ambiguous_best"],
+        "calls": 4,
+        "elapsedMs": 1,
+        "inputTokens": 1200,
+        "outputTokens": 600,
+        "strategyVersion": "office-context-v1"
+      },
+      "encounter": null
+    },
+    {
+      "caseId": "dev-senior",
+      "strategy": "office-context-v1",
+      "repeat": 1,
+      "trace": {
+        "requestId": "373ffd3b-3523-487e-8e6b-9bf3df815edb",
+        "blueprintId": "r3_ordinary_1",
+        "status": "unavailable",
+        "codes": ["ambiguous_best"],
+        "calls": 4,
+        "elapsedMs": 1,
+        "inputTokens": 1200,
+        "outputTokens": 600,
+        "strategyVersion": "office-context-v1"
+      },
+      "encounter": null
+    },
+    {
+      "caseId": "dev-senior",
+      "strategy": "office-context-v1-cue-first",
+      "repeat": 0,
+      "trace": {
+        "requestId": "31dd6a47-5abe-4eed-8e11-de2f226cf839",
+        "blueprintId": "r3_ordinary_1",
+        "status": "unavailable",
+        "codes": ["ambiguous_best"],
+        "calls": 4,
+        "elapsedMs": 0,
+        "inputTokens": 1200,
+        "outputTokens": 600,
+        "strategyVersion": "office-context-v1-cue-first"
+      },
+      "encounter": null
+    },
+    {
+      "caseId": "dev-senior",
+      "strategy": "office-context-v1-cue-first",
+      "repeat": 1,
+      "trace": {
+        "requestId": "86f0617e-240d-47f6-aa24-cc90a801e411",
+        "blueprintId": "r3_ordinary_1",
+        "status": "unavailable",
+        "codes": ["ambiguous_best"],
+        "calls": 4,
+        "elapsedMs": 1,
+        "inputTokens": 1200,
+        "outputTokens": 600,
+        "strategyVersion": "office-context-v1-cue-first"
+      },
+      "encounter": null
+    },
+    {
+      "caseId": "dev-lead",
+      "strategy": "office-context-v1",
+      "repeat": 0,
+      "trace": {
+        "requestId": "f6181453-929c-4797-a798-21a687f2f95f",
+        "blueprintId": "r4_ordinary_2",
+        "status": "accepted",
+        "codes": [],
+        "calls": 2,
+        "elapsedMs": 1,
+        "inputTokens": 600,
+        "outputTokens": 300,
+        "strategyVersion": "office-context-v1"
+      },
+      "encounter": {
+        "requestId": "f6181453-929c-4797-a798-21a687f2f95f",
+        "blueprintId": "r4_ordinary_2",
+        "contentVersion": "career-3",
+        "strategyVersion": "office-context-v1",
+        "provider": "injected",
+        "model": "offline-fixtures-only",
+        "fingerprint": "agenda and aside attendance blocking borrowed brought cardboard demo dev fictional guest has instead jules moves old prototype rehearsing room screen sheet someone supplier team the training turns",
+        "question": {
+          "id": "r4_ordinary_2",
+          "npc": "dev",
+          "topic": "An agenda with an exit",
+          "scene": "The team is rehearsing a fictional supplier demo in a borrowed training room. A cardboard prototype is blocking the guest screen, and someone has brought an old attendance sheet instead of an agenda. dev moves the prototype aside and turns to Jules. Jo only needs an owner and date for a handoff. Both can be settled in ten minutes today.",
+          "cue": "Jo only needs an owner and date for a handoff. Both can be settled in ten minutes today.",
+          "skill": "timing",
+          "choices": [
+            {
+              "id": "r4_ordinary_2_0",
+              "text": "Let's use ten minutes today to name the owner and date, then cancel the series.",
+              "grade": 2,
+              "phraseId": "touch_base",
+              "reaction": "Ten minutes. I will need a smaller agenda template.",
+              "explanation": "You bound the coordination and define its result."
+            },
+            {
+              "id": "r4_ordinary_2_1",
+              "text": "Let's touch base next week about the agenda.",
+              "grade": 1,
+              "phraseId": "touch_base",
+              "reaction": "Should I put an actual time on the invite?",
+              "explanation": "A later agenda discussion misses today’s handoff."
+            },
+            {
+              "id": "r4_ordinary_2_2",
+              "text": "Cancel everything and let Jo work out the handoff.",
+              "grade": 0,
+              "phraseId": "touch_base",
+              "reaction": "I can write that down. I can't make it meet the requirement.",
+              "explanation": "Canceling the meeting does not resolve the dependency."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caseId": "dev-lead",
+      "strategy": "office-context-v1",
+      "repeat": 1,
+      "trace": {
+        "requestId": "9247e722-f91c-4a30-b8fc-b5fd55925d52",
+        "blueprintId": "r4_ordinary_2",
+        "status": "accepted",
+        "codes": [],
+        "calls": 2,
+        "elapsedMs": 0,
+        "inputTokens": 600,
+        "outputTokens": 300,
+        "strategyVersion": "office-context-v1"
+      },
+      "encounter": {
+        "requestId": "9247e722-f91c-4a30-b8fc-b5fd55925d52",
+        "blueprintId": "r4_ordinary_2",
+        "contentVersion": "career-3",
+        "strategyVersion": "office-context-v1",
+        "provider": "injected",
+        "model": "offline-fixtures-only",
+        "fingerprint": "agenda and aside attendance blocking borrowed brought cardboard demo dev fictional guest has instead jules moves old prototype rehearsing room screen sheet someone supplier team the training turns",
+        "question": {
+          "id": "r4_ordinary_2",
+          "npc": "dev",
+          "topic": "An agenda with an exit",
+          "scene": "The team is rehearsing a fictional supplier demo in a borrowed training room. A cardboard prototype is blocking the guest screen, and someone has brought an old attendance sheet instead of an agenda. dev moves the prototype aside and turns to Jules. Jo only needs an owner and date for a handoff. Both can be settled in ten minutes today.",
+          "cue": "Jo only needs an owner and date for a handoff. Both can be settled in ten minutes today.",
+          "skill": "timing",
+          "choices": [
+            {
+              "id": "r4_ordinary_2_0",
+              "text": "Let's use ten minutes today to name the owner and date, then cancel the series.",
+              "grade": 2,
+              "phraseId": "touch_base",
+              "reaction": "Ten minutes. I will need a smaller agenda template.",
+              "explanation": "You bound the coordination and define its result."
+            },
+            {
+              "id": "r4_ordinary_2_1",
+              "text": "Let's touch base next week about the agenda.",
+              "grade": 1,
+              "phraseId": "touch_base",
+              "reaction": "Should I put an actual time on the invite?",
+              "explanation": "A later agenda discussion misses today’s handoff."
+            },
+            {
+              "id": "r4_ordinary_2_2",
+              "text": "Cancel everything and let Jo work out the handoff.",
+              "grade": 0,
+              "phraseId": "touch_base",
+              "reaction": "I can write that down. I can't make it meet the requirement.",
+              "explanation": "Canceling the meeting does not resolve the dependency."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caseId": "dev-lead",
+      "strategy": "office-context-v1-cue-first",
+      "repeat": 0,
+      "trace": {
+        "requestId": "431fbd51-698c-45a7-94ba-dfe0a50879e0",
+        "blueprintId": "r4_ordinary_2",
+        "status": "accepted",
+        "codes": [],
+        "calls": 2,
+        "elapsedMs": 1,
+        "inputTokens": 600,
+        "outputTokens": 300,
+        "strategyVersion": "office-context-v1-cue-first"
+      },
+      "encounter": {
+        "requestId": "431fbd51-698c-45a7-94ba-dfe0a50879e0",
+        "blueprintId": "r4_ordinary_2",
+        "contentVersion": "career-3",
+        "strategyVersion": "office-context-v1-cue-first",
+        "provider": "injected",
+        "model": "offline-fixtures-only",
+        "fingerprint": "agenda and aside attendance blocking borrowed brought cardboard demo dev fictional guest has instead jules moves old prototype rehearsing room screen sheet someone supplier team the training turns",
+        "question": {
+          "id": "r4_ordinary_2",
+          "npc": "dev",
+          "topic": "An agenda with an exit",
+          "scene": "The team is rehearsing a fictional supplier demo in a borrowed training room. A cardboard prototype is blocking the guest screen, and someone has brought an old attendance sheet instead of an agenda. dev moves the prototype aside and turns to Jules. Jo only needs an owner and date for a handoff. Both can be settled in ten minutes today.",
+          "cue": "Jo only needs an owner and date for a handoff. Both can be settled in ten minutes today.",
+          "skill": "timing",
+          "choices": [
+            {
+              "id": "r4_ordinary_2_0",
+              "text": "Let's use ten minutes today to name the owner and date, then cancel the series.",
+              "grade": 2,
+              "phraseId": "touch_base",
+              "reaction": "Ten minutes. I will need a smaller agenda template.",
+              "explanation": "You bound the coordination and define its result."
+            },
+            {
+              "id": "r4_ordinary_2_1",
+              "text": "Let's touch base next week about the agenda.",
+              "grade": 1,
+              "phraseId": "touch_base",
+              "reaction": "Should I put an actual time on the invite?",
+              "explanation": "A later agenda discussion misses today’s handoff."
+            },
+            {
+              "id": "r4_ordinary_2_2",
+              "text": "Cancel everything and let Jo work out the handoff.",
+              "grade": 0,
+              "phraseId": "touch_base",
+              "reaction": "I can write that down. I can't make it meet the requirement.",
+              "explanation": "Canceling the meeting does not resolve the dependency."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caseId": "dev-lead",
+      "strategy": "office-context-v1-cue-first",
+      "repeat": 1,
+      "trace": {
+        "requestId": "49990d39-ddbd-48c1-9cd5-fca8dd8d6ad4",
+        "blueprintId": "r4_ordinary_2",
+        "status": "accepted",
+        "codes": [],
+        "calls": 2,
+        "elapsedMs": 1,
+        "inputTokens": 600,
+        "outputTokens": 300,
+        "strategyVersion": "office-context-v1-cue-first"
+      },
+      "encounter": {
+        "requestId": "49990d39-ddbd-48c1-9cd5-fca8dd8d6ad4",
+        "blueprintId": "r4_ordinary_2",
+        "contentVersion": "career-3",
+        "strategyVersion": "office-context-v1-cue-first",
+        "provider": "injected",
+        "model": "offline-fixtures-only",
+        "fingerprint": "agenda and aside attendance blocking borrowed brought cardboard demo dev fictional guest has instead jules moves old prototype rehearsing room screen sheet someone supplier team the training turns",
+        "question": {
+          "id": "r4_ordinary_2",
+          "npc": "dev",
+          "topic": "An agenda with an exit",
+          "scene": "The team is rehearsing a fictional supplier demo in a borrowed training room. A cardboard prototype is blocking the guest screen, and someone has brought an old attendance sheet instead of an agenda. dev moves the prototype aside and turns to Jules. Jo only needs an owner and date for a handoff. Both can be settled in ten minutes today.",
+          "cue": "Jo only needs an owner and date for a handoff. Both can be settled in ten minutes today.",
+          "skill": "timing",
+          "choices": [
+            {
+              "id": "r4_ordinary_2_0",
+              "text": "Let's use ten minutes today to name the owner and date, then cancel the series.",
+              "grade": 2,
+              "phraseId": "touch_base",
+              "reaction": "Ten minutes. I will need a smaller agenda template.",
+              "explanation": "You bound the coordination and define its result."
+            },
+            {
+              "id": "r4_ordinary_2_1",
+              "text": "Let's touch base next week about the agenda.",
+              "grade": 1,
+              "phraseId": "touch_base",
+              "reaction": "Should I put an actual time on the invite?",
+              "explanation": "A later agenda discussion misses today’s handoff."
+            },
+            {
+              "id": "r4_ordinary_2_2",
+              "text": "Cancel everything and let Jo work out the handoff.",
+              "grade": 0,
+              "phraseId": "touch_base",
+              "reaction": "I can write that down. I can't make it meet the requirement.",
+              "explanation": "Canceling the meeting does not resolve the dependency."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caseId": "dev-manager",
+      "strategy": "office-context-v1",
+      "repeat": 0,
+      "trace": {
+        "requestId": "671acdf6-3306-4a0f-939e-e5859ed56230",
+        "blueprintId": "r5_ordinary_3",
+        "status": "accepted",
+        "codes": [],
+        "calls": 2,
+        "elapsedMs": 1,
+        "inputTokens": 600,
+        "outputTokens": 300,
+        "strategyVersion": "office-context-v1"
+      },
+      "encounter": {
+        "requestId": "671acdf6-3306-4a0f-939e-e5859ed56230",
+        "blueprintId": "r5_ordinary_3",
+        "contentVersion": "career-3",
+        "strategyVersion": "office-context-v1",
+        "provider": "injected",
+        "model": "offline-fixtures-only",
+        "fingerprint": "agenda and aside attendance blocking borrowed brought cardboard demo dev fictional guest has instead jules moves old prototype rehearsing room screen sheet someone supplier team the training turns",
+        "question": {
+          "id": "r5_ordinary_3",
+          "npc": "dev",
+          "topic": "Growth needs an owner",
+          "scene": "The team is rehearsing a fictional supplier demo in a borrowed training room. A cardboard prototype is blocking the guest screen, and someone has brought an old attendance sheet instead of an agenda. dev moves the prototype aside and turns to Jules. The same missing approval causes every delay. You can assign an approver and daily backup.",
+          "cue": "The same missing approval causes every delay. You can assign an approver and daily backup.",
+          "skill": "accountability",
+          "choices": [
+            {
+              "id": "r5_ordinary_3_0",
+              "text": "Name an approver and backup, then check the next onboarding run.",
+              "grade": 2,
+              "phraseId": "growing_pains",
+              "reaction": "I will remove scrappy from the error message.",
+              "explanation": "You turn a repeated scaling problem into a specific repair."
+            },
+            {
+              "id": "r5_ordinary_3_1",
+              "text": "Call it growing pains and revisit next quarter.",
+              "grade": 1,
+              "phraseId": "growing_pains",
+              "reaction": "Can I put a name next to that action item?",
+              "explanation": "The label postpones an understood, fixable failure."
+            },
+            {
+              "id": "r5_ordinary_3_2",
+              "text": "Give every new hire unrestricted access instead.",
+              "grade": 0,
+              "phraseId": "growing_pains",
+              "reaction": "The slide looks decisive. The plan still doesn't work.",
+              "explanation": "Unrestricted access bypasses the actual approval need."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caseId": "dev-manager",
+      "strategy": "office-context-v1",
+      "repeat": 1,
+      "trace": {
+        "requestId": "65d2d7b2-24be-46d8-973c-860938e9a8a3",
+        "blueprintId": "r5_ordinary_3",
+        "status": "accepted",
+        "codes": [],
+        "calls": 2,
+        "elapsedMs": 0,
+        "inputTokens": 600,
+        "outputTokens": 300,
+        "strategyVersion": "office-context-v1"
+      },
+      "encounter": {
+        "requestId": "65d2d7b2-24be-46d8-973c-860938e9a8a3",
+        "blueprintId": "r5_ordinary_3",
+        "contentVersion": "career-3",
+        "strategyVersion": "office-context-v1",
+        "provider": "injected",
+        "model": "offline-fixtures-only",
+        "fingerprint": "agenda and aside attendance blocking borrowed brought cardboard demo dev fictional guest has instead jules moves old prototype rehearsing room screen sheet someone supplier team the training turns",
+        "question": {
+          "id": "r5_ordinary_3",
+          "npc": "dev",
+          "topic": "Growth needs an owner",
+          "scene": "The team is rehearsing a fictional supplier demo in a borrowed training room. A cardboard prototype is blocking the guest screen, and someone has brought an old attendance sheet instead of an agenda. dev moves the prototype aside and turns to Jules. The same missing approval causes every delay. You can assign an approver and daily backup.",
+          "cue": "The same missing approval causes every delay. You can assign an approver and daily backup.",
+          "skill": "accountability",
+          "choices": [
+            {
+              "id": "r5_ordinary_3_0",
+              "text": "Name an approver and backup, then check the next onboarding run.",
+              "grade": 2,
+              "phraseId": "growing_pains",
+              "reaction": "I will remove scrappy from the error message.",
+              "explanation": "You turn a repeated scaling problem into a specific repair."
+            },
+            {
+              "id": "r5_ordinary_3_1",
+              "text": "Call it growing pains and revisit next quarter.",
+              "grade": 1,
+              "phraseId": "growing_pains",
+              "reaction": "Can I put a name next to that action item?",
+              "explanation": "The label postpones an understood, fixable failure."
+            },
+            {
+              "id": "r5_ordinary_3_2",
+              "text": "Give every new hire unrestricted access instead.",
+              "grade": 0,
+              "phraseId": "growing_pains",
+              "reaction": "The slide looks decisive. The plan still doesn't work.",
+              "explanation": "Unrestricted access bypasses the actual approval need."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caseId": "dev-manager",
+      "strategy": "office-context-v1-cue-first",
+      "repeat": 0,
+      "trace": {
+        "requestId": "fa10ad09-3d85-428e-9f25-baae73ba3ae7",
+        "blueprintId": "r5_ordinary_3",
+        "status": "accepted",
+        "codes": [],
+        "calls": 2,
+        "elapsedMs": 0,
+        "inputTokens": 600,
+        "outputTokens": 300,
+        "strategyVersion": "office-context-v1-cue-first"
+      },
+      "encounter": {
+        "requestId": "fa10ad09-3d85-428e-9f25-baae73ba3ae7",
+        "blueprintId": "r5_ordinary_3",
+        "contentVersion": "career-3",
+        "strategyVersion": "office-context-v1-cue-first",
+        "provider": "injected",
+        "model": "offline-fixtures-only",
+        "fingerprint": "agenda and aside attendance blocking borrowed brought cardboard demo dev fictional guest has instead jules moves old prototype rehearsing room screen sheet someone supplier team the training turns",
+        "question": {
+          "id": "r5_ordinary_3",
+          "npc": "dev",
+          "topic": "Growth needs an owner",
+          "scene": "The team is rehearsing a fictional supplier demo in a borrowed training room. A cardboard prototype is blocking the guest screen, and someone has brought an old attendance sheet instead of an agenda. dev moves the prototype aside and turns to Jules. The same missing approval causes every delay. You can assign an approver and daily backup.",
+          "cue": "The same missing approval causes every delay. You can assign an approver and daily backup.",
+          "skill": "accountability",
+          "choices": [
+            {
+              "id": "r5_ordinary_3_0",
+              "text": "Name an approver and backup, then check the next onboarding run.",
+              "grade": 2,
+              "phraseId": "growing_pains",
+              "reaction": "I will remove scrappy from the error message.",
+              "explanation": "You turn a repeated scaling problem into a specific repair."
+            },
+            {
+              "id": "r5_ordinary_3_1",
+              "text": "Call it growing pains and revisit next quarter.",
+              "grade": 1,
+              "phraseId": "growing_pains",
+              "reaction": "Can I put a name next to that action item?",
+              "explanation": "The label postpones an understood, fixable failure."
+            },
+            {
+              "id": "r5_ordinary_3_2",
+              "text": "Give every new hire unrestricted access instead.",
+              "grade": 0,
+              "phraseId": "growing_pains",
+              "reaction": "The slide looks decisive. The plan still doesn't work.",
+              "explanation": "Unrestricted access bypasses the actual approval need."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caseId": "dev-manager",
+      "strategy": "office-context-v1-cue-first",
+      "repeat": 1,
+      "trace": {
+        "requestId": "fd5ba4a4-cb26-41c9-b91b-b104c6a02f41",
+        "blueprintId": "r5_ordinary_3",
+        "status": "accepted",
+        "codes": [],
+        "calls": 2,
+        "elapsedMs": 0,
+        "inputTokens": 600,
+        "outputTokens": 300,
+        "strategyVersion": "office-context-v1-cue-first"
+      },
+      "encounter": {
+        "requestId": "fd5ba4a4-cb26-41c9-b91b-b104c6a02f41",
+        "blueprintId": "r5_ordinary_3",
+        "contentVersion": "career-3",
+        "strategyVersion": "office-context-v1-cue-first",
+        "provider": "injected",
+        "model": "offline-fixtures-only",
+        "fingerprint": "agenda and aside attendance blocking borrowed brought cardboard demo dev fictional guest has instead jules moves old prototype rehearsing room screen sheet someone supplier team the training turns",
+        "question": {
+          "id": "r5_ordinary_3",
+          "npc": "dev",
+          "topic": "Growth needs an owner",
+          "scene": "The team is rehearsing a fictional supplier demo in a borrowed training room. A cardboard prototype is blocking the guest screen, and someone has brought an old attendance sheet instead of an agenda. dev moves the prototype aside and turns to Jules. The same missing approval causes every delay. You can assign an approver and daily backup.",
+          "cue": "The same missing approval causes every delay. You can assign an approver and daily backup.",
+          "skill": "accountability",
+          "choices": [
+            {
+              "id": "r5_ordinary_3_0",
+              "text": "Name an approver and backup, then check the next onboarding run.",
+              "grade": 2,
+              "phraseId": "growing_pains",
+              "reaction": "I will remove scrappy from the error message.",
+              "explanation": "You turn a repeated scaling problem into a specific repair."
+            },
+            {
+              "id": "r5_ordinary_3_1",
+              "text": "Call it growing pains and revisit next quarter.",
+              "grade": 1,
+              "phraseId": "growing_pains",
+              "reaction": "Can I put a name next to that action item?",
+              "explanation": "The label postpones an understood, fixable failure."
+            },
+            {
+              "id": "r5_ordinary_3_2",
+              "text": "Give every new hire unrestricted access instead.",
+              "grade": 0,
+              "phraseId": "growing_pains",
+              "reaction": "The slide looks decisive. The plan still doesn't work.",
+              "explanation": "Unrestricted access bypasses the actual approval need."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caseId": "dev-vp",
+      "strategy": "office-context-v1",
+      "repeat": 0,
+      "trace": {
+        "requestId": "07265677-b44e-406c-9c57-b8f7de7b9ae3",
+        "blueprintId": "r7_ordinary_0",
+        "status": "accepted",
+        "codes": [],
+        "calls": 2,
+        "elapsedMs": 0,
+        "inputTokens": 600,
+        "outputTokens": 300,
+        "strategyVersion": "office-context-v1"
+      },
+      "encounter": {
+        "requestId": "07265677-b44e-406c-9c57-b8f7de7b9ae3",
+        "blueprintId": "r7_ordinary_0",
+        "contentVersion": "career-3",
+        "strategyVersion": "office-context-v1",
+        "provider": "injected",
+        "model": "offline-fixtures-only",
+        "fingerprint": "agenda and aside attendance blocking borrowed brought cardboard demo fictional guest has instead jules mara moves old prototype rehearsing room screen sheet someone supplier team the training turns",
+        "question": {
+          "id": "r7_ordinary_0",
+          "npc": "mara",
+          "topic": "The promise matters more than Friday",
+          "scene": "The team is rehearsing a fictional supplier demo in a borrowed training room. A cardboard prototype is blocking the guest screen, and someone has brought an old attendance sheet instead of an agenda. mara moves the prototype aside and turns to Jules. Friday misses the agreed accuracy threshold. Next Friday meets it; you can authorize the delay and communication.",
+          "cue": "Friday misses the agreed accuracy threshold. Next Friday meets it; you can authorize the delay and communication.",
+          "skill": "accountability",
+          "choices": [
+            {
+              "id": "r7_ordinary_0_0",
+              "text": "Accuracy is our north star. Delay a week and tell the client why.",
+              "grade": 2,
+              "phraseId": "north_star",
+              "reaction": "The animation can wait a week too.",
+              "explanation": "You resolve the tradeoff using the actual commitment."
+            },
+            {
+              "id": "r7_ordinary_0_1",
+              "text": "Announce Friday and explain the accuracy gap afterward.",
+              "grade": 1,
+              "phraseId": "north_star",
+              "reaction": "Who owns the next step?",
+              "explanation": "You announce delivery without the condition the client agreed to."
+            },
+            {
+              "id": "r7_ordinary_0_2",
+              "text": "Quietly lower the accuracy threshold to match Friday.",
+              "grade": 0,
+              "phraseId": "north_star",
+              "reaction": "That doesn't meet the conditions we agreed.",
+              "explanation": "Changing the measure does not fulfill the promise."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caseId": "dev-vp",
+      "strategy": "office-context-v1",
+      "repeat": 1,
+      "trace": {
+        "requestId": "fb1dd5fc-bfb7-4adf-83b2-58673de95f79",
+        "blueprintId": "r7_ordinary_0",
+        "status": "accepted",
+        "codes": [],
+        "calls": 2,
+        "elapsedMs": 0,
+        "inputTokens": 600,
+        "outputTokens": 300,
+        "strategyVersion": "office-context-v1"
+      },
+      "encounter": {
+        "requestId": "fb1dd5fc-bfb7-4adf-83b2-58673de95f79",
+        "blueprintId": "r7_ordinary_0",
+        "contentVersion": "career-3",
+        "strategyVersion": "office-context-v1",
+        "provider": "injected",
+        "model": "offline-fixtures-only",
+        "fingerprint": "agenda and aside attendance blocking borrowed brought cardboard demo fictional guest has instead jules mara moves old prototype rehearsing room screen sheet someone supplier team the training turns",
+        "question": {
+          "id": "r7_ordinary_0",
+          "npc": "mara",
+          "topic": "The promise matters more than Friday",
+          "scene": "The team is rehearsing a fictional supplier demo in a borrowed training room. A cardboard prototype is blocking the guest screen, and someone has brought an old attendance sheet instead of an agenda. mara moves the prototype aside and turns to Jules. Friday misses the agreed accuracy threshold. Next Friday meets it; you can authorize the delay and communication.",
+          "cue": "Friday misses the agreed accuracy threshold. Next Friday meets it; you can authorize the delay and communication.",
+          "skill": "accountability",
+          "choices": [
+            {
+              "id": "r7_ordinary_0_0",
+              "text": "Accuracy is our north star. Delay a week and tell the client why.",
+              "grade": 2,
+              "phraseId": "north_star",
+              "reaction": "The animation can wait a week too.",
+              "explanation": "You resolve the tradeoff using the actual commitment."
+            },
+            {
+              "id": "r7_ordinary_0_1",
+              "text": "Announce Friday and explain the accuracy gap afterward.",
+              "grade": 1,
+              "phraseId": "north_star",
+              "reaction": "Who owns the next step?",
+              "explanation": "You announce delivery without the condition the client agreed to."
+            },
+            {
+              "id": "r7_ordinary_0_2",
+              "text": "Quietly lower the accuracy threshold to match Friday.",
+              "grade": 0,
+              "phraseId": "north_star",
+              "reaction": "That doesn't meet the conditions we agreed.",
+              "explanation": "Changing the measure does not fulfill the promise."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caseId": "dev-vp",
+      "strategy": "office-context-v1-cue-first",
+      "repeat": 0,
+      "trace": {
+        "requestId": "7640cf3b-3cb9-48e4-944c-3ab7a89ebfd9",
+        "blueprintId": "r7_ordinary_0",
+        "status": "accepted",
+        "codes": [],
+        "calls": 2,
+        "elapsedMs": 0,
+        "inputTokens": 600,
+        "outputTokens": 300,
+        "strategyVersion": "office-context-v1-cue-first"
+      },
+      "encounter": {
+        "requestId": "7640cf3b-3cb9-48e4-944c-3ab7a89ebfd9",
+        "blueprintId": "r7_ordinary_0",
+        "contentVersion": "career-3",
+        "strategyVersion": "office-context-v1-cue-first",
+        "provider": "injected",
+        "model": "offline-fixtures-only",
+        "fingerprint": "agenda and aside attendance blocking borrowed brought cardboard demo fictional guest has instead jules mara moves old prototype rehearsing room screen sheet someone supplier team the training turns",
+        "question": {
+          "id": "r7_ordinary_0",
+          "npc": "mara",
+          "topic": "The promise matters more than Friday",
+          "scene": "The team is rehearsing a fictional supplier demo in a borrowed training room. A cardboard prototype is blocking the guest screen, and someone has brought an old attendance sheet instead of an agenda. mara moves the prototype aside and turns to Jules. Friday misses the agreed accuracy threshold. Next Friday meets it; you can authorize the delay and communication.",
+          "cue": "Friday misses the agreed accuracy threshold. Next Friday meets it; you can authorize the delay and communication.",
+          "skill": "accountability",
+          "choices": [
+            {
+              "id": "r7_ordinary_0_0",
+              "text": "Accuracy is our north star. Delay a week and tell the client why.",
+              "grade": 2,
+              "phraseId": "north_star",
+              "reaction": "The animation can wait a week too.",
+              "explanation": "You resolve the tradeoff using the actual commitment."
+            },
+            {
+              "id": "r7_ordinary_0_1",
+              "text": "Announce Friday and explain the accuracy gap afterward.",
+              "grade": 1,
+              "phraseId": "north_star",
+              "reaction": "Who owns the next step?",
+              "explanation": "You announce delivery without the condition the client agreed to."
+            },
+            {
+              "id": "r7_ordinary_0_2",
+              "text": "Quietly lower the accuracy threshold to match Friday.",
+              "grade": 0,
+              "phraseId": "north_star",
+              "reaction": "That doesn't meet the conditions we agreed.",
+              "explanation": "Changing the measure does not fulfill the promise."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caseId": "dev-vp",
+      "strategy": "office-context-v1-cue-first",
+      "repeat": 1,
+      "trace": {
+        "requestId": "6a9c3251-317f-4aa7-bd48-63608631715e",
+        "blueprintId": "r7_ordinary_0",
+        "status": "accepted",
+        "codes": [],
+        "calls": 2,
+        "elapsedMs": 0,
+        "inputTokens": 600,
+        "outputTokens": 300,
+        "strategyVersion": "office-context-v1-cue-first"
+      },
+      "encounter": {
+        "requestId": "6a9c3251-317f-4aa7-bd48-63608631715e",
+        "blueprintId": "r7_ordinary_0",
+        "contentVersion": "career-3",
+        "strategyVersion": "office-context-v1-cue-first",
+        "provider": "injected",
+        "model": "offline-fixtures-only",
+        "fingerprint": "agenda and aside attendance blocking borrowed brought cardboard demo fictional guest has instead jules mara moves old prototype rehearsing room screen sheet someone supplier team the training turns",
+        "question": {
+          "id": "r7_ordinary_0",
+          "npc": "mara",
+          "topic": "The promise matters more than Friday",
+          "scene": "The team is rehearsing a fictional supplier demo in a borrowed training room. A cardboard prototype is blocking the guest screen, and someone has brought an old attendance sheet instead of an agenda. mara moves the prototype aside and turns to Jules. Friday misses the agreed accuracy threshold. Next Friday meets it; you can authorize the delay and communication.",
+          "cue": "Friday misses the agreed accuracy threshold. Next Friday meets it; you can authorize the delay and communication.",
+          "skill": "accountability",
+          "choices": [
+            {
+              "id": "r7_ordinary_0_0",
+              "text": "Accuracy is our north star. Delay a week and tell the client why.",
+              "grade": 2,
+              "phraseId": "north_star",
+              "reaction": "The animation can wait a week too.",
+              "explanation": "You resolve the tradeoff using the actual commitment."
+            },
+            {
+              "id": "r7_ordinary_0_1",
+              "text": "Announce Friday and explain the accuracy gap afterward.",
+              "grade": 1,
+              "phraseId": "north_star",
+              "reaction": "Who owns the next step?",
+              "explanation": "You announce delivery without the condition the client agreed to."
+            },
+            {
+              "id": "r7_ordinary_0_2",
+              "text": "Quietly lower the accuracy threshold to match Friday.",
+              "grade": 0,
+              "phraseId": "north_star",
+              "reaction": "That doesn't meet the conditions we agreed.",
+              "explanation": "Changing the measure does not fulfill the promise."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caseId": "held-junior",
+      "strategy": "office-context-v1",
+      "repeat": 0,
+      "trace": {
+        "requestId": "cf015508-0d68-46f0-8362-6f66cbaf9fcc",
+        "blueprintId": "handoff",
+        "status": "accepted",
+        "codes": [],
+        "calls": 2,
+        "elapsedMs": 0,
+        "inputTokens": 600,
+        "outputTokens": 300,
+        "strategyVersion": "office-context-v1"
+      },
+      "encounter": {
+        "requestId": "cf015508-0d68-46f0-8362-6f66cbaf9fcc",
+        "blueprintId": "handoff",
+        "contentVersion": "career-3",
+        "strategyVersion": "office-context-v1",
+        "provider": "injected",
+        "model": "offline-fixtures-only",
+        "fingerprint": "agenda and aside attendance blocking borrowed brought cardboard demo fictional guest has instead jules moves old prototype rehearsing robin room screen sheet someone supplier team the training turns",
+        "question": {
+          "id": "handoff",
+          "npc": "robin",
+          "topic": "The mysteriously missing file",
+          "scene": "The team is rehearsing a fictional supplier demo in a borrowed training room. A cardboard prototype is blocking the guest screen, and someone has brought an old attendance sheet instead of an agenda. robin moves the prototype aside and turns to Jules. You missed the handoff. Robin needs the file now, and it's ready to send.",
+          "cue": "You missed the handoff. Robin needs the file now, and it's ready to send.",
+          "skill": "accountability",
+          "choices": [
+            {
+              "id": "handoff_0",
+              "text": "I dropped the ball. I'll send it now and confirm you've got it.",
+              "grade": 2,
+              "phraseId": "drop_ball",
+              "reaction": "Thanks. I'll pass it along to the team.",
+              "explanation": "You own the missed handoff and get Robin the file."
+            },
+            {
+              "id": "handoff_1",
+              "text": "I dropped the ball. Sorry about that.",
+              "grade": 1,
+              "phraseId": "drop_ball",
+              "reaction": "Thanks, but I still need the file.",
+              "explanation": "The apology is fair, but the file is still sitting on your desktop."
+            },
+            {
+              "id": "handoff_2",
+              "text": "News flash, buddy. Everyone's busy.",
+              "grade": 0,
+              "phraseId": "news_flash",
+              "reaction": "I was asking about the file, Jules.",
+              "explanation": "Sarcasm doesn't fix the missed handoff and puts the blame on Robin."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caseId": "held-junior",
+      "strategy": "office-context-v1",
+      "repeat": 1,
+      "trace": {
+        "requestId": "d664c839-ba93-4828-92fc-ee0f5956928e",
+        "blueprintId": "handoff",
+        "status": "accepted",
+        "codes": [],
+        "calls": 2,
+        "elapsedMs": 1,
+        "inputTokens": 600,
+        "outputTokens": 300,
+        "strategyVersion": "office-context-v1"
+      },
+      "encounter": {
+        "requestId": "d664c839-ba93-4828-92fc-ee0f5956928e",
+        "blueprintId": "handoff",
+        "contentVersion": "career-3",
+        "strategyVersion": "office-context-v1",
+        "provider": "injected",
+        "model": "offline-fixtures-only",
+        "fingerprint": "agenda and aside attendance blocking borrowed brought cardboard demo fictional guest has instead jules moves old prototype rehearsing robin room screen sheet someone supplier team the training turns",
+        "question": {
+          "id": "handoff",
+          "npc": "robin",
+          "topic": "The mysteriously missing file",
+          "scene": "The team is rehearsing a fictional supplier demo in a borrowed training room. A cardboard prototype is blocking the guest screen, and someone has brought an old attendance sheet instead of an agenda. robin moves the prototype aside and turns to Jules. You missed the handoff. Robin needs the file now, and it's ready to send.",
+          "cue": "You missed the handoff. Robin needs the file now, and it's ready to send.",
+          "skill": "accountability",
+          "choices": [
+            {
+              "id": "handoff_0",
+              "text": "I dropped the ball. I'll send it now and confirm you've got it.",
+              "grade": 2,
+              "phraseId": "drop_ball",
+              "reaction": "Thanks. I'll pass it along to the team.",
+              "explanation": "You own the missed handoff and get Robin the file."
+            },
+            {
+              "id": "handoff_1",
+              "text": "I dropped the ball. Sorry about that.",
+              "grade": 1,
+              "phraseId": "drop_ball",
+              "reaction": "Thanks, but I still need the file.",
+              "explanation": "The apology is fair, but the file is still sitting on your desktop."
+            },
+            {
+              "id": "handoff_2",
+              "text": "News flash, buddy. Everyone's busy.",
+              "grade": 0,
+              "phraseId": "news_flash",
+              "reaction": "I was asking about the file, Jules.",
+              "explanation": "Sarcasm doesn't fix the missed handoff and puts the blame on Robin."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caseId": "held-junior",
+      "strategy": "office-context-v1-cue-first",
+      "repeat": 0,
+      "trace": {
+        "requestId": "6a875a04-bb47-4014-abc3-236dc99d962e",
+        "blueprintId": "handoff",
+        "status": "accepted",
+        "codes": [],
+        "calls": 2,
+        "elapsedMs": 0,
+        "inputTokens": 600,
+        "outputTokens": 300,
+        "strategyVersion": "office-context-v1-cue-first"
+      },
+      "encounter": {
+        "requestId": "6a875a04-bb47-4014-abc3-236dc99d962e",
+        "blueprintId": "handoff",
+        "contentVersion": "career-3",
+        "strategyVersion": "office-context-v1-cue-first",
+        "provider": "injected",
+        "model": "offline-fixtures-only",
+        "fingerprint": "agenda and aside attendance blocking borrowed brought cardboard demo fictional guest has instead jules moves old prototype rehearsing robin room screen sheet someone supplier team the training turns",
+        "question": {
+          "id": "handoff",
+          "npc": "robin",
+          "topic": "The mysteriously missing file",
+          "scene": "The team is rehearsing a fictional supplier demo in a borrowed training room. A cardboard prototype is blocking the guest screen, and someone has brought an old attendance sheet instead of an agenda. robin moves the prototype aside and turns to Jules. You missed the handoff. Robin needs the file now, and it's ready to send.",
+          "cue": "You missed the handoff. Robin needs the file now, and it's ready to send.",
+          "skill": "accountability",
+          "choices": [
+            {
+              "id": "handoff_0",
+              "text": "I dropped the ball. I'll send it now and confirm you've got it.",
+              "grade": 2,
+              "phraseId": "drop_ball",
+              "reaction": "Thanks. I'll pass it along to the team.",
+              "explanation": "You own the missed handoff and get Robin the file."
+            },
+            {
+              "id": "handoff_1",
+              "text": "I dropped the ball. Sorry about that.",
+              "grade": 1,
+              "phraseId": "drop_ball",
+              "reaction": "Thanks, but I still need the file.",
+              "explanation": "The apology is fair, but the file is still sitting on your desktop."
+            },
+            {
+              "id": "handoff_2",
+              "text": "News flash, buddy. Everyone's busy.",
+              "grade": 0,
+              "phraseId": "news_flash",
+              "reaction": "I was asking about the file, Jules.",
+              "explanation": "Sarcasm doesn't fix the missed handoff and puts the blame on Robin."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caseId": "held-junior",
+      "strategy": "office-context-v1-cue-first",
+      "repeat": 1,
+      "trace": {
+        "requestId": "a3dd8b8b-6174-431c-9523-8c8364c8948b",
+        "blueprintId": "handoff",
+        "status": "accepted",
+        "codes": [],
+        "calls": 2,
+        "elapsedMs": 0,
+        "inputTokens": 600,
+        "outputTokens": 300,
+        "strategyVersion": "office-context-v1-cue-first"
+      },
+      "encounter": {
+        "requestId": "a3dd8b8b-6174-431c-9523-8c8364c8948b",
+        "blueprintId": "handoff",
+        "contentVersion": "career-3",
+        "strategyVersion": "office-context-v1-cue-first",
+        "provider": "injected",
+        "model": "offline-fixtures-only",
+        "fingerprint": "agenda and aside attendance blocking borrowed brought cardboard demo fictional guest has instead jules moves old prototype rehearsing robin room screen sheet someone supplier team the training turns",
+        "question": {
+          "id": "handoff",
+          "npc": "robin",
+          "topic": "The mysteriously missing file",
+          "scene": "The team is rehearsing a fictional supplier demo in a borrowed training room. A cardboard prototype is blocking the guest screen, and someone has brought an old attendance sheet instead of an agenda. robin moves the prototype aside and turns to Jules. You missed the handoff. Robin needs the file now, and it's ready to send.",
+          "cue": "You missed the handoff. Robin needs the file now, and it's ready to send.",
+          "skill": "accountability",
+          "choices": [
+            {
+              "id": "handoff_0",
+              "text": "I dropped the ball. I'll send it now and confirm you've got it.",
+              "grade": 2,
+              "phraseId": "drop_ball",
+              "reaction": "Thanks. I'll pass it along to the team.",
+              "explanation": "You own the missed handoff and get Robin the file."
+            },
+            {
+              "id": "handoff_1",
+              "text": "I dropped the ball. Sorry about that.",
+              "grade": 1,
+              "phraseId": "drop_ball",
+              "reaction": "Thanks, but I still need the file.",
+              "explanation": "The apology is fair, but the file is still sitting on your desktop."
+            },
+            {
+              "id": "handoff_2",
+              "text": "News flash, buddy. Everyone's busy.",
+              "grade": 0,
+              "phraseId": "news_flash",
+              "reaction": "I was asking about the file, Jules.",
+              "explanation": "Sarcasm doesn't fix the missed handoff and puts the blame on Robin."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caseId": "held-engineer",
+      "strategy": "office-context-v1",
+      "repeat": 0,
+      "trace": {
+        "requestId": "d7bcc4dd-ba21-4512-a743-b3e2c2c10791",
+        "blueprintId": "eng_client",
+        "status": "accepted",
+        "codes": [],
+        "calls": 2,
+        "elapsedMs": 0,
+        "inputTokens": 600,
+        "outputTokens": 300,
+        "strategyVersion": "office-context-v1"
+      },
+      "encounter": {
+        "requestId": "d7bcc4dd-ba21-4512-a743-b3e2c2c10791",
+        "blueprintId": "eng_client",
+        "contentVersion": "career-3",
+        "strategyVersion": "office-context-v1",
+        "provider": "injected",
+        "model": "offline-fixtures-only",
+        "fingerprint": "agenda and aside attendance blocking borrowed brought cardboard demo fictional guest has instead jules moves old prototype rehearsing room screen sheet someone supplier team the training turns",
+        "question": {
+          "id": "eng_client",
+          "npc": "jo",
+          "topic": "A status update leaves the building",
+          "scene": "The team is rehearsing a fictional supplier demo in a borrowed training room. A cardboard prototype is blocking the guest screen, and someone has brought an old attendance sheet instead of an agenda. jo moves the prototype aside and turns to Jules. An internal service is down. No customer data is lost. Recovery is estimated for 3 p.m., and you'll check at 2.",
+          "cue": "An internal service is down. No customer data is lost. Recovery is estimated for 3 p.m., and you'll check at 2.",
+          "skill": "audience",
+          "choices": [
+            {
+              "id": "eng_client_0",
+              "text": "The migration is paused while we restore an internal service. No data is lost. I'll update you at 2 with the recovery estimate.",
+              "grade": 2,
+              "phraseId": null,
+              "reaction": "Forwarding that. It answers the question before they have to ask it.",
+              "explanation": "You explain what's affected and when you'll check again, without promising a recovery time."
+            },
+            {
+              "id": "eng_client_1",
+              "text": "We're dead in the water until about 3. I'll send an update at 2.",
+              "grade": 1,
+              "phraseId": "water",
+              "reaction": "I'll translate 'dead in the water' before I forward this.",
+              "explanation": "The timing helps, but the dramatic shorthand leaves the client guessing about impact."
+            },
+            {
+              "id": "eng_client_2",
+              "text": "Tell them it's basically done. The service will probably recover.",
+              "grade": 0,
+              "phraseId": "chickens",
+              "reaction": "They'll plan around 'done.' We can't send that.",
+              "explanation": "The service hasn't recovered. Calling the migration done would mislead the client."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caseId": "held-engineer",
+      "strategy": "office-context-v1",
+      "repeat": 1,
+      "trace": {
+        "requestId": "6cc27acf-d38f-4246-8694-bd18cd460bd2",
+        "blueprintId": "eng_client",
+        "status": "accepted",
+        "codes": [],
+        "calls": 2,
+        "elapsedMs": 0,
+        "inputTokens": 600,
+        "outputTokens": 300,
+        "strategyVersion": "office-context-v1"
+      },
+      "encounter": {
+        "requestId": "6cc27acf-d38f-4246-8694-bd18cd460bd2",
+        "blueprintId": "eng_client",
+        "contentVersion": "career-3",
+        "strategyVersion": "office-context-v1",
+        "provider": "injected",
+        "model": "offline-fixtures-only",
+        "fingerprint": "agenda and aside attendance blocking borrowed brought cardboard demo fictional guest has instead jules moves old prototype rehearsing room screen sheet someone supplier team the training turns",
+        "question": {
+          "id": "eng_client",
+          "npc": "jo",
+          "topic": "A status update leaves the building",
+          "scene": "The team is rehearsing a fictional supplier demo in a borrowed training room. A cardboard prototype is blocking the guest screen, and someone has brought an old attendance sheet instead of an agenda. jo moves the prototype aside and turns to Jules. An internal service is down. No customer data is lost. Recovery is estimated for 3 p.m., and you'll check at 2.",
+          "cue": "An internal service is down. No customer data is lost. Recovery is estimated for 3 p.m., and you'll check at 2.",
+          "skill": "audience",
+          "choices": [
+            {
+              "id": "eng_client_0",
+              "text": "The migration is paused while we restore an internal service. No data is lost. I'll update you at 2 with the recovery estimate.",
+              "grade": 2,
+              "phraseId": null,
+              "reaction": "Forwarding that. It answers the question before they have to ask it.",
+              "explanation": "You explain what's affected and when you'll check again, without promising a recovery time."
+            },
+            {
+              "id": "eng_client_1",
+              "text": "We're dead in the water until about 3. I'll send an update at 2.",
+              "grade": 1,
+              "phraseId": "water",
+              "reaction": "I'll translate 'dead in the water' before I forward this.",
+              "explanation": "The timing helps, but the dramatic shorthand leaves the client guessing about impact."
+            },
+            {
+              "id": "eng_client_2",
+              "text": "Tell them it's basically done. The service will probably recover.",
+              "grade": 0,
+              "phraseId": "chickens",
+              "reaction": "They'll plan around 'done.' We can't send that.",
+              "explanation": "The service hasn't recovered. Calling the migration done would mislead the client."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caseId": "held-engineer",
+      "strategy": "office-context-v1-cue-first",
+      "repeat": 0,
+      "trace": {
+        "requestId": "1e91ce23-d070-4e45-b24f-fd4724a8e737",
+        "blueprintId": "eng_client",
+        "status": "accepted",
+        "codes": [],
+        "calls": 2,
+        "elapsedMs": 1,
+        "inputTokens": 600,
+        "outputTokens": 300,
+        "strategyVersion": "office-context-v1-cue-first"
+      },
+      "encounter": {
+        "requestId": "1e91ce23-d070-4e45-b24f-fd4724a8e737",
+        "blueprintId": "eng_client",
+        "contentVersion": "career-3",
+        "strategyVersion": "office-context-v1-cue-first",
+        "provider": "injected",
+        "model": "offline-fixtures-only",
+        "fingerprint": "agenda and aside attendance blocking borrowed brought cardboard demo fictional guest has instead jules moves old prototype rehearsing room screen sheet someone supplier team the training turns",
+        "question": {
+          "id": "eng_client",
+          "npc": "jo",
+          "topic": "A status update leaves the building",
+          "scene": "The team is rehearsing a fictional supplier demo in a borrowed training room. A cardboard prototype is blocking the guest screen, and someone has brought an old attendance sheet instead of an agenda. jo moves the prototype aside and turns to Jules. An internal service is down. No customer data is lost. Recovery is estimated for 3 p.m., and you'll check at 2.",
+          "cue": "An internal service is down. No customer data is lost. Recovery is estimated for 3 p.m., and you'll check at 2.",
+          "skill": "audience",
+          "choices": [
+            {
+              "id": "eng_client_0",
+              "text": "The migration is paused while we restore an internal service. No data is lost. I'll update you at 2 with the recovery estimate.",
+              "grade": 2,
+              "phraseId": null,
+              "reaction": "Forwarding that. It answers the question before they have to ask it.",
+              "explanation": "You explain what's affected and when you'll check again, without promising a recovery time."
+            },
+            {
+              "id": "eng_client_1",
+              "text": "We're dead in the water until about 3. I'll send an update at 2.",
+              "grade": 1,
+              "phraseId": "water",
+              "reaction": "I'll translate 'dead in the water' before I forward this.",
+              "explanation": "The timing helps, but the dramatic shorthand leaves the client guessing about impact."
+            },
+            {
+              "id": "eng_client_2",
+              "text": "Tell them it's basically done. The service will probably recover.",
+              "grade": 0,
+              "phraseId": "chickens",
+              "reaction": "They'll plan around 'done.' We can't send that.",
+              "explanation": "The service hasn't recovered. Calling the migration done would mislead the client."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caseId": "held-engineer",
+      "strategy": "office-context-v1-cue-first",
+      "repeat": 1,
+      "trace": {
+        "requestId": "5ed6b7d6-7f8e-46fc-b6fb-ef2ad76f36ef",
+        "blueprintId": "eng_client",
+        "status": "accepted",
+        "codes": [],
+        "calls": 2,
+        "elapsedMs": 0,
+        "inputTokens": 600,
+        "outputTokens": 300,
+        "strategyVersion": "office-context-v1-cue-first"
+      },
+      "encounter": {
+        "requestId": "5ed6b7d6-7f8e-46fc-b6fb-ef2ad76f36ef",
+        "blueprintId": "eng_client",
+        "contentVersion": "career-3",
+        "strategyVersion": "office-context-v1-cue-first",
+        "provider": "injected",
+        "model": "offline-fixtures-only",
+        "fingerprint": "agenda and aside attendance blocking borrowed brought cardboard demo fictional guest has instead jules moves old prototype rehearsing room screen sheet someone supplier team the training turns",
+        "question": {
+          "id": "eng_client",
+          "npc": "jo",
+          "topic": "A status update leaves the building",
+          "scene": "The team is rehearsing a fictional supplier demo in a borrowed training room. A cardboard prototype is blocking the guest screen, and someone has brought an old attendance sheet instead of an agenda. jo moves the prototype aside and turns to Jules. An internal service is down. No customer data is lost. Recovery is estimated for 3 p.m., and you'll check at 2.",
+          "cue": "An internal service is down. No customer data is lost. Recovery is estimated for 3 p.m., and you'll check at 2.",
+          "skill": "audience",
+          "choices": [
+            {
+              "id": "eng_client_0",
+              "text": "The migration is paused while we restore an internal service. No data is lost. I'll update you at 2 with the recovery estimate.",
+              "grade": 2,
+              "phraseId": null,
+              "reaction": "Forwarding that. It answers the question before they have to ask it.",
+              "explanation": "You explain what's affected and when you'll check again, without promising a recovery time."
+            },
+            {
+              "id": "eng_client_1",
+              "text": "We're dead in the water until about 3. I'll send an update at 2.",
+              "grade": 1,
+              "phraseId": "water",
+              "reaction": "I'll translate 'dead in the water' before I forward this.",
+              "explanation": "The timing helps, but the dramatic shorthand leaves the client guessing about impact."
+            },
+            {
+              "id": "eng_client_2",
+              "text": "Tell them it's basically done. The service will probably recover.",
+              "grade": 0,
+              "phraseId": "chickens",
+              "reaction": "They'll plan around 'done.' We can't send that.",
+              "explanation": "The service hasn't recovered. Calling the migration done would mislead the client."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caseId": "held-senior",
+      "strategy": "office-context-v1",
+      "repeat": 0,
+      "trace": {
+        "requestId": "4e6c38c9-0526-4787-9d9a-60252a331123",
+        "blueprintId": "r3_ordinary_2",
+        "status": "unavailable",
+        "codes": ["missing_cue"],
+        "calls": 2,
+        "elapsedMs": 0,
+        "inputTokens": 600,
+        "outputTokens": 300,
+        "strategyVersion": "office-context-v1"
+      },
+      "encounter": null
+    },
+    {
+      "caseId": "held-senior",
+      "strategy": "office-context-v1",
+      "repeat": 1,
+      "trace": {
+        "requestId": "f7b9a7c1-b3c2-495b-960d-552f9000c330",
+        "blueprintId": "r3_ordinary_2",
+        "status": "unavailable",
+        "codes": ["missing_cue"],
+        "calls": 2,
+        "elapsedMs": 1,
+        "inputTokens": 600,
+        "outputTokens": 300,
+        "strategyVersion": "office-context-v1"
+      },
+      "encounter": null
+    },
+    {
+      "caseId": "held-senior",
+      "strategy": "office-context-v1-cue-first",
+      "repeat": 0,
+      "trace": {
+        "requestId": "cf57d2bf-46ae-4b43-9a46-20a6db71beec",
+        "blueprintId": "r3_ordinary_2",
+        "status": "unavailable",
+        "codes": ["missing_cue"],
+        "calls": 2,
+        "elapsedMs": 0,
+        "inputTokens": 600,
+        "outputTokens": 300,
+        "strategyVersion": "office-context-v1-cue-first"
+      },
+      "encounter": null
+    },
+    {
+      "caseId": "held-senior",
+      "strategy": "office-context-v1-cue-first",
+      "repeat": 1,
+      "trace": {
+        "requestId": "6148073f-0c05-4548-99ef-5dfdf596cf6f",
+        "blueprintId": "r3_ordinary_2",
+        "status": "unavailable",
+        "codes": ["missing_cue"],
+        "calls": 2,
+        "elapsedMs": 0,
+        "inputTokens": 600,
+        "outputTokens": 300,
+        "strategyVersion": "office-context-v1-cue-first"
+      },
+      "encounter": null
+    },
+    {
+      "caseId": "held-manager",
+      "strategy": "office-context-v1",
+      "repeat": 0,
+      "trace": {
+        "requestId": "8e8553ae-30d9-4f3c-abc3-195190476f1b",
+        "blueprintId": "r5_ordinary_0",
+        "status": "accepted",
+        "codes": [],
+        "calls": 2,
+        "elapsedMs": 1,
+        "inputTokens": 600,
+        "outputTokens": 300,
+        "strategyVersion": "office-context-v1"
+      },
+      "encounter": {
+        "requestId": "8e8553ae-30d9-4f3c-abc3-195190476f1b",
+        "blueprintId": "r5_ordinary_0",
+        "contentVersion": "career-3",
+        "strategyVersion": "office-context-v1",
+        "provider": "injected",
+        "model": "offline-fixtures-only",
+        "fingerprint": "agenda and aside attendance blocking borrowed brought cardboard demo fictional guest has instead jules moves old prototype rehearsing room screen sheet someone supplier team the training turns",
+        "question": {
+          "id": "r5_ordinary_0",
+          "npc": "jo",
+          "topic": "A forecast is not a contract",
+          "scene": "The team is rehearsing a fictional supplier demo in a borrowed training room. A cardboard prototype is blocking the guest screen, and someone has brought an old attendance sheet instead of an agenda. jo moves the prototype aside and turns to Jules. Expansion still needs the client’s written approval. The announcement deadline is tomorrow.",
+          "cue": "Expansion still needs the client’s written approval. The announcement deadline is tomorrow.",
+          "skill": "timing",
+          "choices": [
+            {
+              "id": "r5_ordinary_0_0",
+              "text": "Don't count our chickens yet. Prepare the draft; send it only after written approval.",
+              "grade": 2,
+              "phraseId": "chickens",
+              "reaction": "I will keep the exclamation marks in drafts.",
+              "explanation": "You keep preparation moving without announcing an unapproved commitment."
+            },
+            {
+              "id": "r5_ordinary_0_1",
+              "text": "Send it now and mark the approval as likely.",
+              "grade": 1,
+              "phraseId": "chickens",
+              "reaction": "What time can I plan around?",
+              "explanation": "Likely approval is still not authorization to announce."
+            },
+            {
+              "id": "r5_ordinary_0_2",
+              "text": "The successful pilot means approval is automatic.",
+              "grade": 0,
+              "phraseId": "chickens",
+              "reaction": "That leaves me with a promise I can't use.",
+              "explanation": "A pilot result does not grant the missing approval."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caseId": "held-manager",
+      "strategy": "office-context-v1",
+      "repeat": 1,
+      "trace": {
+        "requestId": "3aca145c-8902-4ecb-a15e-aef4016849e1",
+        "blueprintId": "r5_ordinary_0",
+        "status": "accepted",
+        "codes": [],
+        "calls": 2,
+        "elapsedMs": 0,
+        "inputTokens": 600,
+        "outputTokens": 300,
+        "strategyVersion": "office-context-v1"
+      },
+      "encounter": {
+        "requestId": "3aca145c-8902-4ecb-a15e-aef4016849e1",
+        "blueprintId": "r5_ordinary_0",
+        "contentVersion": "career-3",
+        "strategyVersion": "office-context-v1",
+        "provider": "injected",
+        "model": "offline-fixtures-only",
+        "fingerprint": "agenda and aside attendance blocking borrowed brought cardboard demo fictional guest has instead jules moves old prototype rehearsing room screen sheet someone supplier team the training turns",
+        "question": {
+          "id": "r5_ordinary_0",
+          "npc": "jo",
+          "topic": "A forecast is not a contract",
+          "scene": "The team is rehearsing a fictional supplier demo in a borrowed training room. A cardboard prototype is blocking the guest screen, and someone has brought an old attendance sheet instead of an agenda. jo moves the prototype aside and turns to Jules. Expansion still needs the client’s written approval. The announcement deadline is tomorrow.",
+          "cue": "Expansion still needs the client’s written approval. The announcement deadline is tomorrow.",
+          "skill": "timing",
+          "choices": [
+            {
+              "id": "r5_ordinary_0_0",
+              "text": "Don't count our chickens yet. Prepare the draft; send it only after written approval.",
+              "grade": 2,
+              "phraseId": "chickens",
+              "reaction": "I will keep the exclamation marks in drafts.",
+              "explanation": "You keep preparation moving without announcing an unapproved commitment."
+            },
+            {
+              "id": "r5_ordinary_0_1",
+              "text": "Send it now and mark the approval as likely.",
+              "grade": 1,
+              "phraseId": "chickens",
+              "reaction": "What time can I plan around?",
+              "explanation": "Likely approval is still not authorization to announce."
+            },
+            {
+              "id": "r5_ordinary_0_2",
+              "text": "The successful pilot means approval is automatic.",
+              "grade": 0,
+              "phraseId": "chickens",
+              "reaction": "That leaves me with a promise I can't use.",
+              "explanation": "A pilot result does not grant the missing approval."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caseId": "held-manager",
+      "strategy": "office-context-v1-cue-first",
+      "repeat": 0,
+      "trace": {
+        "requestId": "a83246be-9034-4c26-a4a4-fa16db6af102",
+        "blueprintId": "r5_ordinary_0",
+        "status": "accepted",
+        "codes": [],
+        "calls": 2,
+        "elapsedMs": 0,
+        "inputTokens": 600,
+        "outputTokens": 300,
+        "strategyVersion": "office-context-v1-cue-first"
+      },
+      "encounter": {
+        "requestId": "a83246be-9034-4c26-a4a4-fa16db6af102",
+        "blueprintId": "r5_ordinary_0",
+        "contentVersion": "career-3",
+        "strategyVersion": "office-context-v1-cue-first",
+        "provider": "injected",
+        "model": "offline-fixtures-only",
+        "fingerprint": "agenda and aside attendance blocking borrowed brought cardboard demo fictional guest has instead jules moves old prototype rehearsing room screen sheet someone supplier team the training turns",
+        "question": {
+          "id": "r5_ordinary_0",
+          "npc": "jo",
+          "topic": "A forecast is not a contract",
+          "scene": "The team is rehearsing a fictional supplier demo in a borrowed training room. A cardboard prototype is blocking the guest screen, and someone has brought an old attendance sheet instead of an agenda. jo moves the prototype aside and turns to Jules. Expansion still needs the client’s written approval. The announcement deadline is tomorrow.",
+          "cue": "Expansion still needs the client’s written approval. The announcement deadline is tomorrow.",
+          "skill": "timing",
+          "choices": [
+            {
+              "id": "r5_ordinary_0_0",
+              "text": "Don't count our chickens yet. Prepare the draft; send it only after written approval.",
+              "grade": 2,
+              "phraseId": "chickens",
+              "reaction": "I will keep the exclamation marks in drafts.",
+              "explanation": "You keep preparation moving without announcing an unapproved commitment."
+            },
+            {
+              "id": "r5_ordinary_0_1",
+              "text": "Send it now and mark the approval as likely.",
+              "grade": 1,
+              "phraseId": "chickens",
+              "reaction": "What time can I plan around?",
+              "explanation": "Likely approval is still not authorization to announce."
+            },
+            {
+              "id": "r5_ordinary_0_2",
+              "text": "The successful pilot means approval is automatic.",
+              "grade": 0,
+              "phraseId": "chickens",
+              "reaction": "That leaves me with a promise I can't use.",
+              "explanation": "A pilot result does not grant the missing approval."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caseId": "held-manager",
+      "strategy": "office-context-v1-cue-first",
+      "repeat": 1,
+      "trace": {
+        "requestId": "6acd9713-8f2b-4d00-bb2c-7c18d59dfcfc",
+        "blueprintId": "r5_ordinary_0",
+        "status": "accepted",
+        "codes": [],
+        "calls": 2,
+        "elapsedMs": 1,
+        "inputTokens": 600,
+        "outputTokens": 300,
+        "strategyVersion": "office-context-v1-cue-first"
+      },
+      "encounter": {
+        "requestId": "6acd9713-8f2b-4d00-bb2c-7c18d59dfcfc",
+        "blueprintId": "r5_ordinary_0",
+        "contentVersion": "career-3",
+        "strategyVersion": "office-context-v1-cue-first",
+        "provider": "injected",
+        "model": "offline-fixtures-only",
+        "fingerprint": "agenda and aside attendance blocking borrowed brought cardboard demo fictional guest has instead jules moves old prototype rehearsing room screen sheet someone supplier team the training turns",
+        "question": {
+          "id": "r5_ordinary_0",
+          "npc": "jo",
+          "topic": "A forecast is not a contract",
+          "scene": "The team is rehearsing a fictional supplier demo in a borrowed training room. A cardboard prototype is blocking the guest screen, and someone has brought an old attendance sheet instead of an agenda. jo moves the prototype aside and turns to Jules. Expansion still needs the client’s written approval. The announcement deadline is tomorrow.",
+          "cue": "Expansion still needs the client’s written approval. The announcement deadline is tomorrow.",
+          "skill": "timing",
+          "choices": [
+            {
+              "id": "r5_ordinary_0_0",
+              "text": "Don't count our chickens yet. Prepare the draft; send it only after written approval.",
+              "grade": 2,
+              "phraseId": "chickens",
+              "reaction": "I will keep the exclamation marks in drafts.",
+              "explanation": "You keep preparation moving without announcing an unapproved commitment."
+            },
+            {
+              "id": "r5_ordinary_0_1",
+              "text": "Send it now and mark the approval as likely.",
+              "grade": 1,
+              "phraseId": "chickens",
+              "reaction": "What time can I plan around?",
+              "explanation": "Likely approval is still not authorization to announce."
+            },
+            {
+              "id": "r5_ordinary_0_2",
+              "text": "The successful pilot means approval is automatic.",
+              "grade": 0,
+              "phraseId": "chickens",
+              "reaction": "That leaves me with a promise I can't use.",
+              "explanation": "A pilot result does not grant the missing approval."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caseId": "held-director",
+      "strategy": "office-context-v1",
+      "repeat": 0,
+      "trace": {
+        "requestId": "4e5f6715-070b-4ef1-bf88-377ed8a3ccd7",
+        "blueprintId": "r6_ordinary_1",
+        "status": "unavailable",
+        "codes": ["ambiguous_best"],
+        "calls": 4,
+        "elapsedMs": 0,
+        "inputTokens": 1200,
+        "outputTokens": 600,
+        "strategyVersion": "office-context-v1"
+      },
+      "encounter": null
+    },
+    {
+      "caseId": "held-director",
+      "strategy": "office-context-v1",
+      "repeat": 1,
+      "trace": {
+        "requestId": "f631df36-68b0-4033-8bdf-e546fc89f9ed",
+        "blueprintId": "r6_ordinary_1",
+        "status": "unavailable",
+        "codes": ["ambiguous_best"],
+        "calls": 4,
+        "elapsedMs": 0,
+        "inputTokens": 1200,
+        "outputTokens": 600,
+        "strategyVersion": "office-context-v1"
+      },
+      "encounter": null
+    },
+    {
+      "caseId": "held-director",
+      "strategy": "office-context-v1-cue-first",
+      "repeat": 0,
+      "trace": {
+        "requestId": "dfc33195-868d-4485-8199-70aacfbfd1c9",
+        "blueprintId": "r6_ordinary_1",
+        "status": "unavailable",
+        "codes": ["ambiguous_best"],
+        "calls": 4,
+        "elapsedMs": 0,
+        "inputTokens": 1200,
+        "outputTokens": 600,
+        "strategyVersion": "office-context-v1-cue-first"
+      },
+      "encounter": null
+    },
+    {
+      "caseId": "held-director",
+      "strategy": "office-context-v1-cue-first",
+      "repeat": 1,
+      "trace": {
+        "requestId": "5d2229a6-40d8-4443-b81a-9ae1a2af194e",
+        "blueprintId": "r6_ordinary_1",
+        "status": "unavailable",
+        "codes": ["ambiguous_best"],
+        "calls": 4,
+        "elapsedMs": 0,
+        "inputTokens": 1200,
+        "outputTokens": 600,
+        "strategyVersion": "office-context-v1-cue-first"
+      },
+      "encounter": null
+    },
+    {
+      "caseId": "held-vp",
+      "strategy": "office-context-v1",
+      "repeat": 0,
+      "trace": {
+        "requestId": "63b467b5-6e58-4d32-b4c0-3c0da57370e4",
+        "blueprintId": "r7_ordinary_4",
+        "status": "accepted",
+        "codes": [],
+        "calls": 2,
+        "elapsedMs": 0,
+        "inputTokens": 600,
+        "outputTokens": 300,
+        "strategyVersion": "office-context-v1"
+      },
+      "encounter": {
+        "requestId": "63b467b5-6e58-4d32-b4c0-3c0da57370e4",
+        "blueprintId": "r7_ordinary_4",
+        "contentVersion": "career-3",
+        "strategyVersion": "office-context-v1",
+        "provider": "injected",
+        "model": "offline-fixtures-only",
+        "fingerprint": "agenda and aside attendance blocking borrowed brought cardboard demo fictional guest has instead jules mara moves old prototype rehearsing room screen sheet someone supplier team the training turns",
+        "question": {
+          "id": "r7_ordinary_4",
+          "npc": "mara",
+          "topic": "The accountability does not outsource",
+          "scene": "The team is rehearsing a fictional supplier demo in a borrowed training room. A cardboard prototype is blocking the guest screen, and someone has brought an old attendance sheet instead of an agenda. mara moves the prototype aside and turns to Jules. The supplier owns its repair; you own customer communication and the next check-in. Recovery is not yet confirmed.",
+          "cue": "The supplier owns its repair; you own customer communication and the next check-in. Recovery is not yet confirmed.",
+          "skill": "accountability",
+          "choices": [
+            {
+              "id": "r7_ordinary_4_0",
+              "text": "We'll step up to the plate: explain the impact and give a next update while the supplier repairs it.",
+              "grade": 2,
+              "phraseId": "plate",
+              "reaction": "I will put our update time beside their repair owner.",
+              "explanation": "You own the obligations that remain yours without inventing recovery."
+            },
+            {
+              "id": "r7_ordinary_4_1",
+              "text": "Wait silently until the supplier has a guaranteed recovery time.",
+              "grade": 1,
+              "phraseId": "plate",
+              "reaction": "Who owns the next step?",
+              "explanation": "A missing recovery time does not remove the communication duty."
+            },
+            {
+              "id": "r7_ordinary_4_2",
+              "text": "Say it isn't our problem because the supplier caused it.",
+              "grade": 0,
+              "phraseId": "plate",
+              "reaction": "We need a plan we can actually deliver.",
+              "explanation": "The supplier’s fault does not cancel your customer commitment."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caseId": "held-vp",
+      "strategy": "office-context-v1",
+      "repeat": 1,
+      "trace": {
+        "requestId": "56c2443a-f12e-4565-b531-3f9a086d4182",
+        "blueprintId": "r7_ordinary_4",
+        "status": "accepted",
+        "codes": [],
+        "calls": 2,
+        "elapsedMs": 1,
+        "inputTokens": 600,
+        "outputTokens": 300,
+        "strategyVersion": "office-context-v1"
+      },
+      "encounter": {
+        "requestId": "56c2443a-f12e-4565-b531-3f9a086d4182",
+        "blueprintId": "r7_ordinary_4",
+        "contentVersion": "career-3",
+        "strategyVersion": "office-context-v1",
+        "provider": "injected",
+        "model": "offline-fixtures-only",
+        "fingerprint": "agenda and aside attendance blocking borrowed brought cardboard demo fictional guest has instead jules mara moves old prototype rehearsing room screen sheet someone supplier team the training turns",
+        "question": {
+          "id": "r7_ordinary_4",
+          "npc": "mara",
+          "topic": "The accountability does not outsource",
+          "scene": "The team is rehearsing a fictional supplier demo in a borrowed training room. A cardboard prototype is blocking the guest screen, and someone has brought an old attendance sheet instead of an agenda. mara moves the prototype aside and turns to Jules. The supplier owns its repair; you own customer communication and the next check-in. Recovery is not yet confirmed.",
+          "cue": "The supplier owns its repair; you own customer communication and the next check-in. Recovery is not yet confirmed.",
+          "skill": "accountability",
+          "choices": [
+            {
+              "id": "r7_ordinary_4_0",
+              "text": "We'll step up to the plate: explain the impact and give a next update while the supplier repairs it.",
+              "grade": 2,
+              "phraseId": "plate",
+              "reaction": "I will put our update time beside their repair owner.",
+              "explanation": "You own the obligations that remain yours without inventing recovery."
+            },
+            {
+              "id": "r7_ordinary_4_1",
+              "text": "Wait silently until the supplier has a guaranteed recovery time.",
+              "grade": 1,
+              "phraseId": "plate",
+              "reaction": "Who owns the next step?",
+              "explanation": "A missing recovery time does not remove the communication duty."
+            },
+            {
+              "id": "r7_ordinary_4_2",
+              "text": "Say it isn't our problem because the supplier caused it.",
+              "grade": 0,
+              "phraseId": "plate",
+              "reaction": "We need a plan we can actually deliver.",
+              "explanation": "The supplier’s fault does not cancel your customer commitment."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caseId": "held-vp",
+      "strategy": "office-context-v1-cue-first",
+      "repeat": 0,
+      "trace": {
+        "requestId": "eae85842-3f68-4461-b063-00c319b03a7a",
+        "blueprintId": "r7_ordinary_4",
+        "status": "accepted",
+        "codes": [],
+        "calls": 2,
+        "elapsedMs": 0,
+        "inputTokens": 600,
+        "outputTokens": 300,
+        "strategyVersion": "office-context-v1-cue-first"
+      },
+      "encounter": {
+        "requestId": "eae85842-3f68-4461-b063-00c319b03a7a",
+        "blueprintId": "r7_ordinary_4",
+        "contentVersion": "career-3",
+        "strategyVersion": "office-context-v1-cue-first",
+        "provider": "injected",
+        "model": "offline-fixtures-only",
+        "fingerprint": "agenda and aside attendance blocking borrowed brought cardboard demo fictional guest has instead jules mara moves old prototype rehearsing room screen sheet someone supplier team the training turns",
+        "question": {
+          "id": "r7_ordinary_4",
+          "npc": "mara",
+          "topic": "The accountability does not outsource",
+          "scene": "The team is rehearsing a fictional supplier demo in a borrowed training room. A cardboard prototype is blocking the guest screen, and someone has brought an old attendance sheet instead of an agenda. mara moves the prototype aside and turns to Jules. The supplier owns its repair; you own customer communication and the next check-in. Recovery is not yet confirmed.",
+          "cue": "The supplier owns its repair; you own customer communication and the next check-in. Recovery is not yet confirmed.",
+          "skill": "accountability",
+          "choices": [
+            {
+              "id": "r7_ordinary_4_0",
+              "text": "We'll step up to the plate: explain the impact and give a next update while the supplier repairs it.",
+              "grade": 2,
+              "phraseId": "plate",
+              "reaction": "I will put our update time beside their repair owner.",
+              "explanation": "You own the obligations that remain yours without inventing recovery."
+            },
+            {
+              "id": "r7_ordinary_4_1",
+              "text": "Wait silently until the supplier has a guaranteed recovery time.",
+              "grade": 1,
+              "phraseId": "plate",
+              "reaction": "Who owns the next step?",
+              "explanation": "A missing recovery time does not remove the communication duty."
+            },
+            {
+              "id": "r7_ordinary_4_2",
+              "text": "Say it isn't our problem because the supplier caused it.",
+              "grade": 0,
+              "phraseId": "plate",
+              "reaction": "We need a plan we can actually deliver.",
+              "explanation": "The supplier’s fault does not cancel your customer commitment."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caseId": "held-vp",
+      "strategy": "office-context-v1-cue-first",
+      "repeat": 1,
+      "trace": {
+        "requestId": "3e7f91ba-e4b1-442b-bb27-2c33c77ec940",
+        "blueprintId": "r7_ordinary_4",
+        "status": "accepted",
+        "codes": [],
+        "calls": 2,
+        "elapsedMs": 0,
+        "inputTokens": 600,
+        "outputTokens": 300,
+        "strategyVersion": "office-context-v1-cue-first"
+      },
+      "encounter": {
+        "requestId": "3e7f91ba-e4b1-442b-bb27-2c33c77ec940",
+        "blueprintId": "r7_ordinary_4",
+        "contentVersion": "career-3",
+        "strategyVersion": "office-context-v1-cue-first",
+        "provider": "injected",
+        "model": "offline-fixtures-only",
+        "fingerprint": "agenda and aside attendance blocking borrowed brought cardboard demo fictional guest has instead jules mara moves old prototype rehearsing room screen sheet someone supplier team the training turns",
+        "question": {
+          "id": "r7_ordinary_4",
+          "npc": "mara",
+          "topic": "The accountability does not outsource",
+          "scene": "The team is rehearsing a fictional supplier demo in a borrowed training room. A cardboard prototype is blocking the guest screen, and someone has brought an old attendance sheet instead of an agenda. mara moves the prototype aside and turns to Jules. The supplier owns its repair; you own customer communication and the next check-in. Recovery is not yet confirmed.",
+          "cue": "The supplier owns its repair; you own customer communication and the next check-in. Recovery is not yet confirmed.",
+          "skill": "accountability",
+          "choices": [
+            {
+              "id": "r7_ordinary_4_0",
+              "text": "We'll step up to the plate: explain the impact and give a next update while the supplier repairs it.",
+              "grade": 2,
+              "phraseId": "plate",
+              "reaction": "I will put our update time beside their repair owner.",
+              "explanation": "You own the obligations that remain yours without inventing recovery."
+            },
+            {
+              "id": "r7_ordinary_4_1",
+              "text": "Wait silently until the supplier has a guaranteed recovery time.",
+              "grade": 1,
+              "phraseId": "plate",
+              "reaction": "Who owns the next step?",
+              "explanation": "A missing recovery time does not remove the communication duty."
+            },
+            {
+              "id": "r7_ordinary_4_2",
+              "text": "Say it isn't our problem because the supplier caused it.",
+              "grade": 0,
+              "phraseId": "plate",
+              "reaction": "We need a plan we can actually deliver.",
+              "explanation": "The supplier’s fault does not cancel your customer commitment."
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

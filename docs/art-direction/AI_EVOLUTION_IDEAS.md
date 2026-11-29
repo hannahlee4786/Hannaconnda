@@ -138,3 +138,7 @@ Target phrase IDs remain reviewed catalog entries initially. The AI can invent s
 - Compare delayed success on independently reviewed transfer cases against a fixed-selection baseline before claiming learning gains. A higher immediate win rate alone is not proof of retention or director improvement.
 
 The player-practice loop and self-improvement loop connect: observed content validity and practice-selection failures can motivate strategy experiments. Player mistakes alone never justify making the agent's questions easier or altering grading to increase its own success metric.
+
+## November 29 implementation status
+
+The feature-branch local integration now implements ordinary context generation, phrase/context scheduling, finite critique memory, verified-practice callback context and a bounded strategy-proposal/comparison foundation. See [AI_DIRECTOR.md](../AI_DIRECTOR.md) and its verification ledger for exact scope. These replace earlier statements that those pieces are entirely unimplemented. No live-provider access, educational gain or evaluated agent improvement has been established. Approved art remains unchanged; automatic strategy promotion and broader simulated coworkers remain outside this slice.

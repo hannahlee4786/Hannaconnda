@@ -253,9 +253,14 @@ test("published main v4 careers migrate read-only at every pending/feedback stat
     if (result.kind === "ok") {
       const g = result.save.game!;
       durable(g);
-      assert.deepEqual(g.learning, save.game.learning);
+      assert.deepEqual(g.learning, {
+        ...save.game.learning,
+        clock: 0,
+        phrases: [],
+        recent: [],
+      });
       assert.deepEqual(g.totals, save.game.totals);
-      assert.equal(result.save.schemaVersion, 5);
+      assert.equal(result.save.schemaVersion, 6);
       if (g.phase === "promoted" && g.rank === 3) {
         const continued = durable(act(g, { type: "enter-chapter" }));
         assert.equal(continued.rank, 3);

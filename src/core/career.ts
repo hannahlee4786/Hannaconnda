@@ -1,3 +1,12 @@
+import { reflection } from "../director/strategy.ts";
+import {
+  initialDirector,
+  EncounterSchema,
+  validEncounter,
+  type Encounter,
+  type DirectorTrace,
+} from "../director/contracts.ts";
+import { practiceOffers, observeReply } from "../director/practice.ts";
 import { rankInfo, type PlayableRank } from "../content/ranks.ts";
 import { meetingFor } from "../content/later-career.ts";
 import {
@@ -67,7 +76,10 @@ function secondWarning(game: GameState) {
 export type Action = { careerId: string; expectedRevision: number } & (
   | { type: "enter-engineer" }
   | { type: "enter-chapter" }
-  | { type: "start"; questionId?: string }
+  | { type: "director-mode"; mode: "authored" | "ai" }
+  | { type: "director-request" }
+  | { type: "director-result"; trace: DirectorTrace }
+  | { type: "start"; questionId?: string; encounter?: Encounter }
   | { type: "reply"; sessionId: string; questionId: string; choiceId: string }
   | { type: "continue"; sessionId: string }
 );
@@ -82,6 +94,9 @@ export type Transition =
 export function initialLearning(): Learning {
   const estimate = () => ({ alpha: 1, beta: 1, observations: 0 });
   return {
+    clock: 0,
+    phrases: [],
+    recent: [],
     discovered: [],
     skills: {
       meaning: estimate(),
@@ -93,6 +108,7 @@ export function initialLearning(): Learning {
 }
 export function createCareer(seed: string, retained?: Learning): GameState {
   const game: GameState = {
+    director: initialDirector(),
     schemaVersion: 1,
     contentVersion: CONTENT_VERSION,
     id: seed,
@@ -138,24 +154,13 @@ export function nextKind(game: GameState): Session["kind"] {
 }
 export function offers(game: GameState): Question[] {
   if (game.phase !== "office" || nextKind(game) !== "ordinary") return [];
-  const weakest = Object.entries(game.learning.skills).sort(
-    ([a, x], [b, y]) =>
-      x.alpha / (x.alpha + x.beta) - y.alpha / (y.alpha + y.beta) ||
-      a.localeCompare(b),
-  )[0][0];
-  return [...chapter(game).ordinary]
-    .sort(
-      (a, b) =>
-        Number(game.seen.includes(a.id)) - Number(game.seen.includes(b.id)) ||
-        Number(b.skill === weakest) - Number(a.skill === weakest) ||
-        hash(`${game.seed}:${game.attempt}:${game.completed}:${a.id}`) -
-          hash(`${game.seed}:${game.attempt}:${game.completed}:${b.id}`),
-    )
-    .slice(0, 2);
+  return practiceOffers(game);
 }
 export function currentQuestion(game: GameState): Question | null {
   return game.active
-    ? (QUESTION_BY_ID[game.active.questionIds[game.active.step]] ?? null)
+    ? (game.active.encounter?.question ??
+        QUESTION_BY_ID[game.active.questionIds[game.active.step]] ??
+        null)
     : null;
 }
 export function normalizeInbox(grades: Grade[]): Grade {
@@ -189,7 +194,43 @@ export function reduceCareer(state: GameState, action: Action): Transition {
   )
     return { ok: false, error: "STALE_REVISION" };
   const next = structuredClone(state);
-  if (action.type === "enter-engineer" || action.type === "enter-chapter") {
+  if (action.type === "director-mode") {
+    if (state.phase !== "office") return { ok: false, error: "WRONG_PHASE" };
+    next.director.mode = action.mode;
+  } else if (action.type === "director-request") {
+    if (
+      state.phase !== "office" ||
+      nextKind(state) !== "ordinary" ||
+      state.director.requests >= 100000
+    )
+      return { ok: false, error: "WRONG_PHASE" };
+    next.director.requests++;
+  } else if (action.type === "director-result") {
+    if (
+      state.phase !== "office" ||
+      state.director.traces.some((t) => t.requestId === action.trace.requestId)
+    )
+      return { ok: false, error: "WRONG_PHASE" };
+    next.director.traces = [...next.director.traces, action.trace].slice(-12);
+    for (const code of new Set(action.trace.codes)) {
+      const row = next.director.critiques.find(
+        (c) => c.blueprintId === action.trace.blueprintId && c.code === code,
+      );
+      if (row) row.count = Math.min(100, row.count + 1);
+      else
+        next.director.critiques.push({
+          blueprintId: action.trace.blueprintId,
+          code,
+          count: 1,
+        });
+    }
+    next.director.critiques = next.director.critiques.slice(-8);
+    const proposal = reflection(next.director.critiques);
+    if (proposal) next.director.proposals = [proposal];
+  } else if (
+    action.type === "enter-engineer" ||
+    action.type === "enter-chapter"
+  ) {
     if (
       state.phase !== "promoted" ||
       state.rank >= 8 ||
@@ -211,6 +252,14 @@ export function reduceCareer(state: GameState, action: Action): Transition {
     if (kind === "ordinary") {
       if (!offers(state).some((q) => q.id === action.questionId))
         return { ok: false, error: "INVALID_ID" };
+      if (
+        action.encounter &&
+        (!EncounterSchema.safeParse(action.encounter).success ||
+          !validEncounter(action.encounter) ||
+          action.encounter.blueprintId !== action.questionId ||
+          state.director.recentScenes.includes(action.encounter.fingerprint))
+      )
+        return { ok: false, error: "INVALID_ID" };
       questionIds = [action.questionId!];
     } else if (kind === "inbox")
       questionIds = chapter(state).inbox.map((q) => q.id);
@@ -228,14 +277,22 @@ export function reduceCareer(state: GameState, action: Action): Transition {
         )
         .slice(0, rankRules(state.rank).reviewQuestions)
         .map((q) => q.id);
+    if (action.encounter && kind !== "ordinary")
+      return { ok: false, error: "INVALID_ID" };
     if (kind === "review") next.world.review = "delivered";
     next.active = {
+      encounter: action.encounter ? structuredClone(action.encounter) : null,
       id: `${state.id}:${state.revision}`,
       kind,
       questionIds,
       step: 0,
       answers: [],
     };
+    if (action.encounter)
+      next.director.recentScenes = [
+        ...next.director.recentScenes,
+        action.encounter.fingerprint,
+      ].slice(-12);
     next.world.facing = face(
       next.world,
       next.world.cast.find(
@@ -267,6 +324,12 @@ export function reduceCareer(state: GameState, action: Action): Transition {
       next.active!.questionIds[1] = packet.followups[choice.grade].id;
       next.seen = [...new Set([...next.seen, next.active!.questionIds[1]])];
     }
+    observeReply(
+      next.learning,
+      question,
+      choice,
+      `${session.id}:${question.id}`,
+    );
     const estimate = next.learning.skills[question.skill];
     estimate.alpha += choice.grade / 2;
     estimate.beta += 1 - choice.grade / 2;

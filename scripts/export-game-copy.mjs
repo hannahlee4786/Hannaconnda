@@ -25,6 +25,7 @@ for (const q of QUESTIONS)
 sections.push("## Interface wording");
 for (const path of [
   "src/ui/first-promotion/game.tsx",
+  "src/ui/first-promotion/director-controls.tsx",
   "src/ui/first-promotion/office-world.tsx",
   "src/ui/first-promotion/office-art.tsx",
   "src/ui/first-promotion/store.ts",
@@ -47,7 +48,7 @@ for (const path of [
         ts.isJsxAttribute(node.parent) &&
         node.parent.name.getText(file) === "className"
       ) &&
-      !node.text.includes("/") &&
+      !/^[/#.]|^[a-z]+:\/\//i.test(node.text) &&
       !/^[a-z0-9-]+$/.test(node.text) &&
       !node.text.includes("${") &&
       !(

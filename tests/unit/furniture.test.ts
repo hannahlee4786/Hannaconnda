@@ -1,3 +1,4 @@
+import { publishedGame } from "./helpers.ts";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
@@ -72,7 +73,7 @@ test("saved feet inside newly widened furniture relocate read-only without chang
     contentVersion: g.contentVersion,
     savedAt: "2026-11-29T18:00:00.000Z",
     settings: DEFAULT_SETTINGS,
-    game: g,
+    game: publishedGame(g),
   });
   let writes = 0;
   const result = readSave({

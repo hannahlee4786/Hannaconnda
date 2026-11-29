@@ -103,3 +103,7 @@ The proposed `npm run eval:agent` should default to offline fixtures. Require an
 M0 proves the chosen model is accessible to the team's account, accepts the selected schema transport, reports usable token accounting, and can produce/review a scene within the configured bounds. Documentation availability isn't account access. If the proposed model fails, record the error and compare a replacement against the same 12 cases before changing the default.
 
 Missing key, missing authorization to spend, quota exhaustion and network failure are legitimate authored-development states. The competition demo must label them honestly. A recording of a real earlier run can illustrate the agent during an outage only when labeled with its date and conditions; it cannot be presented as current live generation.
+
+## November 29 implementation update
+
+The local review implementation is now documented in [AI_DIRECTOR.md](AI_DIRECTOR.md). It supersedes the proposed two-rank/band assumptions above with actual seven-rank chapter eligibility, save v6, phrase/context practice and a real bounded server transaction. Only scene context is generated; reactions and the complete reply/rubric remain reviewed. Production strategy stays pinned; reflection creates proposals and external comparisons, not automatic improvement. See the verification ledger before making any live-quality claim.

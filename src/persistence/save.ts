@@ -1,3 +1,6 @@
+import { focusPhrase } from "../director/practice.ts";
+import { SaveSchema as CareerV5SaveSchema } from "../contracts/career-v5.ts";
+import { initialDirector, validEncounter } from "../director/contracts.ts";
 import { SaveSchema as EngineerSaveSchema } from "../contracts/engineer-v4.ts";
 import { validEngineerGame } from "./engineer-v4.ts";
 import { meetingFor } from "../content/later-career.ts";
@@ -59,7 +62,42 @@ export function validGame(game: GameState, oldFootprint = false): boolean {
   )
     return false;
   if (game.readiness > game.completed * 2) return false;
+  if (
+    new Set(game.learning.phrases.map((p) => `${p.phraseId}:${p.skill}`))
+      .size !== game.learning.phrases.length ||
+    game.learning.phrases.some(
+      (p) =>
+        p.last > game.learning.clock ||
+        p.due < p.last ||
+        p.observations > game.learning.clock ||
+        p.streak > p.observations ||
+        Math.abs(p.alpha + p.beta - 2 - p.observations) > 0.00001,
+    ) ||
+    game.learning.recent.length > game.learning.clock ||
+    new Set(game.learning.recent.map((e) => e.eventId)).size !==
+      game.learning.recent.length ||
+    game.learning.recent.some((e) => {
+      const q = QUESTION_BY_ID[e.questionId];
+      return (
+        !q ||
+        q.npc !== e.npc ||
+        q.skill !== e.skill ||
+        focusPhrase(q) !== e.phraseId
+      );
+    }) ||
+    new Set(game.director.traces.map((t) => t.requestId)).size !==
+      game.director.traces.length
+  )
+    return false;
   const s = game.active;
+  if (
+    s?.encounter &&
+    (s.kind !== "ordinary" ||
+      s.questionIds.length !== 1 ||
+      s.encounter.blueprintId !== s.questionIds[0] ||
+      !validEncounter(s.encounter))
+  )
+    return false;
   if (game.phase === "promoted")
     return (
       game.rank >= 2 &&
@@ -304,7 +342,7 @@ export function readSave(storage: SaveStorage): ReadResult {
       value &&
       typeof value === "object" &&
       "schemaVersion" in value &&
-      (![1, 2, 3, 4, 5].includes(value.schemaVersion as number) ||
+      (![1, 2, 3, 4, 5, 6].includes(value.schemaVersion as number) ||
         !("contentVersion" in value) ||
         ![CONTENT_VERSION, "engineer-2", "first-promotion-1"].includes(
           value.contentVersion as string,
@@ -389,6 +427,16 @@ export function readSave(storage: SaveStorage): ReadResult {
       if (shape.data.game)
         shape.data.game.world.cast = initialCast({
           ...shape.data.game,
+          director: initialDirector(),
+          learning: {
+            ...shape.data.game.learning,
+            clock: 0,
+            phrases: [],
+            recent: [],
+          },
+          active: shape.data.game.active
+            ? { ...shape.data.game.active, encounter: null }
+            : null,
           contentVersion: CONTENT_VERSION,
           world: {
             ...shape.data.game.world,
@@ -460,8 +508,16 @@ export function readSave(storage: SaveStorage): ReadResult {
       )
         return { kind: "invalid" };
       const old = legacy.data.game;
-      const game: GameState | null = old
-        ? { ...old, contentVersion: CONTENT_VERSION }
+      const game = old
+        ? {
+            ...old,
+            contentVersion: CONTENT_VERSION,
+            world: {
+              ...old.world,
+              reviewRank: old.world
+                .reviewRank as GameState["world"]["reviewRank"],
+            },
+          }
         : null;
       if (game?.phase === "promoted") {
         game.attempt = 1;
@@ -477,6 +533,34 @@ export function readSave(storage: SaveStorage): ReadResult {
         schemaVersion: 5,
         contentVersion: CONTENT_VERSION,
         game,
+      };
+    }
+    if (
+      value &&
+      typeof value === "object" &&
+      "schemaVersion" in value &&
+      value.schemaVersion === 5
+    ) {
+      const old = CareerV5SaveSchema.safeParse(value);
+      if (!old.success) return { kind: "invalid" };
+      value = {
+        ...old.data,
+        schemaVersion: 6,
+        game: old.data.game
+          ? {
+              ...old.data.game,
+              director: initialDirector(),
+              learning: {
+                ...old.data.game.learning,
+                clock: 0,
+                phrases: [],
+                recent: [],
+              },
+              active: old.data.game.active
+                ? { ...old.data.game.active, encounter: null }
+                : null,
+            }
+          : null,
       };
     }
     const parsed = SaveSchema.safeParse(value);
@@ -500,14 +584,16 @@ export function writeSave(
 ): boolean {
   try {
     const save = SaveSchema.parse({
-      schemaVersion: 5,
+      schemaVersion: 6,
       contentVersion: CONTENT_VERSION,
       savedAt: new Date().toISOString(),
       game,
       settings,
     });
     if (game && !validGame(game)) return false;
-    storage.setItem(SAVE_KEY, JSON.stringify(save));
+    const serialized = JSON.stringify(save);
+    if (serialized.length > 64000) return false;
+    storage.setItem(SAVE_KEY, serialized);
     return true;
   } catch {
     return false;

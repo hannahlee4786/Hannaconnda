@@ -1,5 +1,7 @@
 "use client";
 
+import { DirectorControls } from "./director-controls.tsx";
+
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -597,6 +599,7 @@ export default function Game({
                     </>
                   ) : (
                     <>
+                      <DirectorControls />
                       <p className="lead">
                         {game.attempt > 1 && game.completed === 0
                           ? "No new badge this time. A fresh set of activities gives you another shot at promotion."
@@ -618,7 +621,11 @@ export default function Game({
                           <button
                             className="encounter-card"
                             key={offer.id}
-                            disabled={blocked || !canStart(game, offer.id)}
+                            disabled={
+                              blocked ||
+                              snapshot.directing ||
+                              !canStart(game, offer.id)
+                            }
                             onClick={() =>
                               dispatch({ type: "start", questionId: offer.id })
                             }
@@ -698,6 +705,15 @@ export default function Game({
                       <span>{PEOPLE[question.npc].role}</span>
                     </div>
                   </div>
+                  {session.kind === "ordinary" && (
+                    <p className="section-label">
+                      {session.encounter
+                        ? session.encounter.provider === "openai"
+                          ? "Live AI situation / reviewed replies"
+                          : "Injected-provider test situation / reviewed replies"
+                        : "Authored situation"}
+                    </p>
+                  )}
                   <p className="scene-text">{question.scene}</p>
                   <p className="cue">
                     <span>Read the room</span>

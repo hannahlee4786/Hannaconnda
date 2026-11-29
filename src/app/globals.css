@@ -2015,3 +2015,39 @@ footer {
     background-position-x: 50%;
   }
 }
+
+.director-controls {
+  margin: 0 0 1.25rem;
+  padding: 1rem;
+  border: 1px solid var(--line, #c8bfae);
+  border-radius: 0;
+  background: rgba(244, 237, 218, 0.65);
+}
+.director-controls p {
+  margin: 0.6rem 0;
+}
+.director-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-weight: 700;
+  min-height: 44px;
+  cursor: pointer;
+}
+.director-toggle input {
+  width: 20px;
+  height: 20px;
+  accent-color: #315747;
+}
+.director-notes {
+  margin-top: 0.8rem;
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+.director-notes summary {
+  cursor: pointer;
+  padding: 0.5rem 0;
+}
+.director-notes ul {
+  padding-left: 1.25rem;
+}

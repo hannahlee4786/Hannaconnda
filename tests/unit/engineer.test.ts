@@ -1,3 +1,4 @@
+import { publishedGame } from "./helpers.ts";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createCareer, nextKind, reduceCareer } from "../../src/core/career.ts";
@@ -236,7 +237,9 @@ test("published v1/v2/v3 saves migrate read-only, including promotion, Inbox, re
   states.push({ ...g, phase: "promoted" as const });
   for (const version of [1, 2, 3])
     for (const source of [...states, null]) {
-      const game = source ? JSON.parse(JSON.stringify(source)) : null;
+      const game = source
+        ? JSON.parse(JSON.stringify(publishedGame(source)))
+        : null;
       if (game) {
         game.contentVersion = "first-promotion-1";
         delete game.world.reviewRank;
@@ -268,7 +271,12 @@ test("published v1/v2/v3 saves migrate read-only, including promotion, Inbox, re
       assert.equal(writes, 0);
       assert.equal(storage.getItem(), raw);
       if (result.kind === "ok" && source) {
-        assert.deepEqual(result.save.game?.learning, source.learning);
+        assert.deepEqual(result.save.game?.learning, {
+          ...publishedGame(source).learning,
+          clock: 0,
+          phrases: [],
+          recent: [],
+        });
         assert.deepEqual(result.save.game?.totals, source.totals);
         if (source.phase === "promoted")
           assert.equal(
@@ -284,7 +292,7 @@ test("published retry with an old delivered flag migrates into a fresh schedulab
   let g = createCareer("old-retry");
   for (const grades of [[2], [2, 2, 2], [2], [0, 0]] as Grade[][])
     g = session(g, grades);
-  const game = JSON.parse(JSON.stringify(g));
+  const game = JSON.parse(JSON.stringify(publishedGame(g)));
   game.contentVersion = "first-promotion-1";
   game.world.review = "delivered";
   delete game.world.reviewRank;
@@ -332,7 +340,7 @@ test("rank-local invalid sessions, fake aggregates and future/unknown legacy con
   review = reply(review, 2);
   assert.equal(validGame({ ...review, reviewPoints: 3 }), false);
   for (const [schemaVersion, contentVersion] of [
-    [6, "engineer-2"],
+    [7, "engineer-2"],
     [3, "future-content"],
   ] as const) {
     const raw = JSON.stringify({ schemaVersion, contentVersion });

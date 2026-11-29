@@ -1,3 +1,4 @@
+import { publishedGame } from "./helpers.ts";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createCareer } from "../../src/core/career.ts";
@@ -105,6 +106,7 @@ test("v1 saves migrate without storage writes or career changes; v3 retains plan
   const g = createCareer("legacy");
   assert.equal(writeSave(storage, g, DEFAULT_SETTINGS), true);
   const legacy = JSON.parse(raw);
+  legacy.game = publishedGame(g);
   legacy.schemaVersion = 1;
   legacy.contentVersion = "first-promotion-1";
   legacy.game.contentVersion = "first-promotion-1";

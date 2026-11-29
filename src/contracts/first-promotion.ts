@@ -1,3 +1,8 @@
+import {
+  DirectorMemorySchema,
+  EncounterSchema,
+  PhraseObservationSchema,
+} from "../director/contracts.ts";
 import { z } from "zod";
 import { WorldSchema } from "../core/world.ts";
 import {
@@ -21,6 +26,23 @@ export const EstimateSchema = z.strictObject({
   observations: z.number().int().min(0).max(100000),
 });
 export const LearningSchema = z.strictObject({
+  clock: z.number().int().min(0).max(1000000),
+  phrases: z.array(PhraseObservationSchema).max(PHRASES.length * 4),
+  recent: z
+    .array(
+      z.strictObject({
+        eventId: z.string().min(1).max(250),
+        questionId: z.string().refine((id) => !!QUESTION_BY_ID[id]),
+        phraseId: z
+          .string()
+          .nullable()
+          .refine((id) => id === null || !!PHRASE_BY_ID[id]),
+        skill: SkillSchema,
+        grade: GradeSchema,
+        npc: z.enum(["dev", "robin", "mara", "jo"]),
+      }),
+    )
+    .max(12),
   discovered: z
     .array(z.string().refine((id) => !!PHRASE_BY_ID[id]))
     .max(PHRASES.length),
@@ -39,6 +61,7 @@ const AnswerSchema = z
       false,
   );
 const SessionSchema = z.strictObject({
+  encounter: EncounterSchema.nullable(),
   id: z.string().min(1).max(100),
   kind: z.enum(["ordinary", "inbox", "meeting", "review"]),
   questionIds: z
@@ -49,6 +72,7 @@ const SessionSchema = z.strictObject({
   answers: z.array(AnswerSchema).max(3),
 });
 export const GameSchema = z.strictObject({
+  director: DirectorMemorySchema,
   schemaVersion: z.literal(1),
   contentVersion: z.literal(CONTENT_VERSION),
   id: z.string().min(1).max(80),
@@ -96,7 +120,7 @@ export const SettingsSchema = z.strictObject({
 });
 export type Settings = z.infer<typeof SettingsSchema>;
 export const SaveSchema = z.strictObject({
-  schemaVersion: z.literal(5),
+  schemaVersion: z.literal(6),
   contentVersion: z.literal(CONTENT_VERSION),
   savedAt: z.iso.datetime(),
   game: GameSchema.nullable(),
