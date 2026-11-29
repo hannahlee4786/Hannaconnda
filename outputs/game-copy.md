@@ -2884,6 +2884,11 @@ Read the room: The cost could change approval. You may pause the vote for a cost
 - Story mode
 - Phrasebook
 - Settings
+- Level testing
+- Test level
+- Your saved career won’t change. Reload this page to start the test level again.
+- Choose another test level
+- Return to your saved career
 - Reload saved progress
 - Keep this session temporarily
 - Play a temporary career
@@ -3055,3 +3060,9 @@ Read the room: The cost could change approval. You may pause the vote for a cost
 
 - Corporate Ladder | Hannaconnda
 - Read the room, survive the inbox and work your way from Junior Engineer to CEO.
+
+### src/app/test/page.tsx
+
+- Choose a level to test
+- Each link opens a temporary career. Your saved progress stays where you left it.
+- Return to your saved career

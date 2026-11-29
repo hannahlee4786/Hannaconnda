@@ -1,3 +1,4 @@
+import { createPreview } from "../../core/preview.ts";
 import {
   step,
   canStart,
@@ -103,6 +104,7 @@ function persist(next: Snapshot) {
   emit(next);
 }
 function storageChanged(event: StorageEvent) {
+  if (getSnapshot().temporary) return;
   if (event.key === SAVE_KEY || event.key === null)
     emit({
       ...getSnapshot(),
@@ -123,6 +125,17 @@ export function useGameStore() {
   return useSyncExternalStore(subscribe, getSnapshot, () => server);
 }
 export const gameStore = {
+  preview(rank: number) {
+    const prev = getSnapshot();
+    emit({
+      ...prev,
+      game: createPreview(rank, crypto.randomUUID()),
+      loaded: true,
+      blocked: false,
+      temporary: true,
+      notice: null,
+    });
+  },
   start(temporary = false) {
     const prev = getSnapshot();
     const game = createCareer(crypto.randomUUID(), prev.game?.learning);

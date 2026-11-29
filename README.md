@@ -89,3 +89,7 @@ Engineer implementation and evidence: [verification](docs/verification/ENGINEER.
 Eight coordinated office designs progress from the shared floor to a glass executive suite. All seven working ranks now use their offices, and CEO concludes in the glass suite. Selected-image failures retain the original furnished room. Watering now plays its full 2.6-second cycle. See [office verification](docs/verification/OFFICE_PROGRESSION.md) and [evolving agent ideas](docs/art-direction/AI_EVOLUTION_IDEAS.md); live AI remains proposed work.
 
 Remaining career implementation: [rules, save migration and verification](docs/verification/LATER_CAREER.md). Authored content still needs independent team review for ambiguity and pacing.
+
+## Test a specific level
+
+Open `/test` for the level selector, or `/test/1` through `/test/8` for a direct start. These are clearly marked temporary careers: they never replace your saved progress. Reload restarts the test level; returning to `/play` restores your saved career. `/test/8` previews the CEO ending.

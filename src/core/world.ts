@@ -145,14 +145,22 @@ export function route(from: Point, to: Point, blockers?: Point[]): Point[] {
 }
 export function interactions(game: GameState) {
   if (game.phase !== "office") return [];
-  const options = availableOffers(game)
+  const options: {
+    id: string;
+    person: Actor["person"];
+    label: string;
+    questionId: string;
+    point: Point;
+  }[] = availableOffers(game)
     .filter((q) => present(game, q.npc))
     .map((q) => ({
       id: `npc:${q.npc}:${q.id}`,
       person: q.npc,
       label: q.topic,
       questionId: q.id,
-      point: LOCATIONS[q.npc],
+      point: game.world.cast.find(
+        (a) => a.person === q.npc && a.state === "present",
+      )!,
     }));
   if (
     nextKind(game) === "inbox" ||
@@ -174,7 +182,9 @@ export function interactions(game: GameState) {
       person: "mara",
       label: "Enter promotion review",
       questionId: "",
-      point: LOCATIONS.mara,
+      point: game.world.cast.find(
+        (a) => a.person === "mara" && a.state === "present",
+      )! as Point,
     });
   return options;
 }
@@ -237,6 +247,31 @@ export function canStart(game: GameState, questionId?: string) {
       : availableOffers(game).find((q) => q.id === questionId)?.npc;
   return !!person && present(game, person);
 }
+// Prefer standing beside Jules so conversation sprites do not merge vertically.
+// Derive a fresh legal spot from the live position on every arrival tick.
+export function arrivalPoint(
+  actor: Point,
+  player: Point,
+  others: Point[] = [],
+): Point | null {
+  const candidates: Point[] = [];
+  for (let dx = -24; dx <= 24; dx += 4)
+    for (let dy = -24; dy <= 24; dy += 4) {
+      const point = { x: player.x + dx, y: player.y + dy };
+      if (near(point, player) && walkable(point, [player, ...others]))
+        candidates.push(point);
+    }
+  return (
+    candidates.sort(
+      (a, b) =>
+        Math.abs(b.x - player.x) - Math.abs(a.x - player.x) ||
+        Math.hypot(b.x - player.x, b.y - player.y) -
+          Math.hypot(a.x - player.x, a.y - player.y) ||
+        Math.hypot(a.x - actor.x, a.y - actor.y) -
+          Math.hypot(b.x - actor.x, b.y - actor.y),
+    )[0] ?? null
+  );
+}
 // Presence is story state. Only idle office ticks reconcile it; dialogue freezes the cast.
 export function tickActors(game: GameState): World {
   if (game.phase !== "office") return game.world;
@@ -254,13 +289,18 @@ export function tickActors(game: GameState): World {
   for (let i = 0; i < cast.length; i++) {
     const a = cast[i];
     if (a.state === "present") continue;
-    const goal = a.state === "leaving" ? DOOR : LOCATIONS[a.person];
+    // Arrivals follow live Jules coordinates, never a previous attempt's meeting
+    // point. Once nearby they settle; leaving actors still head for the door.
+    const others = cast.filter((_, index) => index !== i);
+    const goal =
+      a.state === "leaving" ? DOOR : arrivalPoint(a, game.world, others);
+    if (!goal) continue;
     if (a.x === goal.x && a.y === goal.y) {
       if (a.state === "leaving") {
         cast.splice(i--, 1);
         continue;
       }
-      cast[i] = { ...a, state: "present" };
+      cast[i] = { ...a, state: "present", facing: face(a, game.world) };
       continue;
     }
     const blockers = [game.world, ...cast.filter((_, index) => index !== i)];

@@ -5,6 +5,7 @@ import {
   INITIAL_WORLD,
   NPC_IDS,
   approach,
+  arrivalPoint,
   tickActors,
   desiredPerson,
   present,
@@ -201,4 +202,61 @@ test("chapter flow sends coworkers through the door, saves arrivals, and never c
   assert.ok(g.world.cast.some((a) => a.state === "present"));
   const active = start(g);
   assert.deepEqual(tickActors(active), active.world);
+});
+
+test("a retry reopens arrival and retargets incoming coworkers when Jules moves", () => {
+  let g = createCareer("moving-retry");
+  g = advance(reply(start(g), 1));
+  g = start(g);
+  for (let i = 0; i < 3; i++) g = advance(reply(g, 1));
+  g = reply(start(g), 1);
+  g = { ...g, world: { ...g.world, x: 240, y: 164 } };
+  g = advance(g);
+  assert.equal(g.attempt, 2);
+  assert.ok(g.world.cast.every((a) => a.state === "arriving"));
+  // Let the new coworker enter, then move Jules away from the earlier position.
+  for (let i = 0; i < 100; i++) {
+    g = { ...g, world: tickActors(g) };
+    if (g.world.cast.some((a) => a.state === "arriving" && a.x < 292)) break;
+  }
+  g = { ...g, world: { ...g.world, x: 112, y: 104 } };
+  for (
+    let i = 0;
+    i < 400 && !g.world.cast.some((a) => a.state === "present");
+    i++
+  ) {
+    g = { ...g, world: tickActors(g) };
+    assert.ok(walkable(g.world, g.world.cast));
+    for (const actor of g.world.cast) assert.ok(walkable(actor, [g.world]));
+  }
+  const actor = g.world.cast.find((a) => a.state === "present")!;
+  assert.ok(actor);
+  assert.ok(near(actor, g.world));
+  assert.ok(!near(actor, { x: 240, y: 164 }));
+  const target = interactions(g).find((t) => t.person === actor.person)!;
+  assert.deepEqual(target.point, actor);
+  const settled = structuredClone(g.world.cast);
+  g = { ...g, world: { ...g.world, x: 144, y: 164 } };
+  assert.deepEqual(tickActors(g).cast, settled);
+});
+
+test("arrival spacing prefers a clear side and can fall back around furniture", () => {
+  for (const player of [
+    { x: 144, y: 152 },
+    { x: 112, y: 104 },
+    { x: 152, y: 96 },
+    { x: 16, y: 164 },
+    { x: 304, y: 164 },
+  ]) {
+    const target = arrivalPoint({ x: 296, y: 88 }, player)!;
+    assert.ok(target);
+    assert.ok(near(target, player));
+    assert.ok(walkable(target, [player]));
+    const sides = [
+      { x: player.x - 24, y: player.y },
+      { x: player.x + 24, y: player.y },
+    ];
+    if (sides.some((p) => walkable(p, [player])))
+      assert.equal(Math.abs(target.x - player.x), 24);
+  }
 });

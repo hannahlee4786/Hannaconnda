@@ -41,6 +41,11 @@ function resetAttempt(game: GameState, preserveWarnings = false) {
   game.world.review = "waiting";
   game.world.reviewRank = game.rank;
   game.world.reviewAttempt = game.attempt;
+  if (preserveWarnings)
+    game.world.cast = game.world.cast.map((actor) => ({
+      ...actor,
+      state: "arriving",
+    }));
 }
 function secondWarning(game: GameState) {
   if (game.rank === 1) {
@@ -227,7 +232,9 @@ export function reduceCareer(state: GameState, action: Action): Transition {
     };
     next.world.facing = face(
       next.world,
-      LOCATIONS[QUESTION_BY_ID[questionIds[0]].npc],
+      next.world.cast.find(
+        (a) => a.person === QUESTION_BY_ID[questionIds[0]].npc,
+      ) ?? LOCATIONS[QUESTION_BY_ID[questionIds[0]].npc],
     );
     next.result = null;
     next.outcomeGrade = null;
@@ -310,7 +317,8 @@ export function reduceCareer(state: GameState, action: Action): Transition {
       next.phase = "question";
       next.world.facing = face(
         next.world,
-        LOCATIONS[currentQuestion(next)!.npc],
+        next.world.cast.find((a) => a.person === currentQuestion(next)!.npc) ??
+          LOCATIONS[currentQuestion(next)!.npc],
       );
     } else if (state.result === "promoted" || state.result === "fired") {
       next.phase = state.result;

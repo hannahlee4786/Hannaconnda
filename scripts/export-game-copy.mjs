@@ -29,6 +29,7 @@ for (const path of [
   "src/ui/first-promotion/office-art.tsx",
   "src/ui/first-promotion/store.ts",
   "src/app/layout.tsx",
+  "src/app/test/page.tsx",
 ]) {
   const source = await readFile(path, "utf8");
   const file = ts.createSourceFile(path, source, ts.ScriptTarget.Latest, true);

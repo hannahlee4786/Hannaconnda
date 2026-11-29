@@ -294,3 +294,64 @@ test("Director failed review retries locally, then a second warning demotes exac
     fullPage: true,
   });
 });
+
+test("retry arrivals approach Jules current position and E talks to the moved coworker", async ({
+  page,
+}, info) => {
+  let g = createCareer("retry-live-position");
+  for (let activityIndex = 0; activityIndex < 3; activityIndex++) {
+    g = action(g, { type: "start", questionId: offers(g)[0]?.id });
+    const count = g.active!.questionIds.length;
+    for (let i = 0; i < count; i++) {
+      const q = currentQuestion(g)!;
+      g = action(g, {
+        type: "reply",
+        sessionId: g.active!.id,
+        questionId: q.id,
+        choiceId: q.choices.find((c) => c.grade === 1)!.id,
+      });
+      if (activityIndex !== 2 || i !== count - 1)
+        g = action(g, { type: "continue", sessionId: g.active!.id });
+    }
+  }
+  expect(g.result).toBe("retry");
+  const fixture = saveFor(g);
+  fixture.game.world.cast = [];
+  await restore(page, fixture);
+  await continueReply(page);
+  expect((await state(page)).attempt).toBe(2);
+  const old = (await state(page)).world;
+  const room = page.getByRole("region", { name: "Walkable office" }),
+    box = (await room.boundingBox())!;
+  await room.click({
+    position: { x: (box.width * 112) / 320, y: (box.height * 104) / 180 },
+  });
+  await expect
+    .poll(
+      async () => {
+        const w = (await state(page)).world;
+        return Math.abs(w.x - 112) + Math.abs(w.y - 104);
+      },
+      { timeout: 10000 },
+    )
+    .toBeLessThanOrEqual(12);
+  await expect
+    .poll(
+      async () =>
+        (await state(page)).world.cast.some((a) => a.state === "present"),
+      { timeout: 15000 },
+    )
+    .toBe(true);
+  const current = (await state(page)).world,
+    actor = current.cast.find((a) => a.state === "present")!;
+  expect(
+    Math.hypot(actor.x - current.x, actor.y - current.y),
+  ).toBeLessThanOrEqual(24);
+  expect(Math.hypot(actor.x - old.x, actor.y - old.y)).toBeGreaterThan(24);
+  await page.keyboard.press("e");
+  await expect(page.locator(".choices button")).toHaveCount(3);
+  await page.screenshot({
+    path: `docs/verification/images/later-career/retry-live-position-${info.project.name}.png`,
+    fullPage: true,
+  });
+});

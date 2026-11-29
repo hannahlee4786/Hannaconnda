@@ -111,9 +111,20 @@ function Modal({
     </dialog>
   );
 }
-export default function Game({ play = false }: { play?: boolean }) {
+export default function Game({
+  play = false,
+  testRank,
+}: {
+  play?: boolean;
+  testRank?: number;
+}) {
   const snapshot = useGameStore();
   const { game, settings, loaded, notice, blocked, temporary } = snapshot;
+  useEffect(() => {
+    if (testRank === undefined) return;
+    gameStore.preview(testRank);
+    return () => gameStore.reload();
+  }, [testRank]);
   const [panel, setPanel] = useState<Panel>(null);
   const [stageAction, setStageAction] = useState({ kind: "restore", id: 0 });
   const router = useRouter();
@@ -141,6 +152,11 @@ export default function Game({ play = false }: { play?: boolean }) {
       } as Action);
   };
   const start = (temp = false) => {
+    if (testRank !== undefined) {
+      gameStore.preview(testRank);
+      setPanel(null);
+      return;
+    }
     gameStore.start(temp);
     setPanel(null);
     router.push("/play");
@@ -238,6 +254,22 @@ export default function Game({ play = false }: { play?: boolean }) {
         </div>
       </div>
       <main id="main-content" tabIndex={-1}>
+        {testRank !== undefined && (
+          <nav className="save-notice" aria-label="Level testing">
+            <strong>
+              Test level {testRank}: {rankInfo(testRank).title}
+              {testRank === 8 ? " ending" : ""}
+            </strong>
+            <p>
+              Your saved career won’t change. Reload this page to start the test
+              level again.
+            </p>
+            <div className="inline-actions">
+              <Link href="/test">Choose another test level</Link>
+              <Link href="/play">Return to your saved career</Link>
+            </div>
+          </nav>
+        )}
         {notice && (
           <aside className="save-notice" role="status">
             <p>{notice}</p>
@@ -258,6 +290,7 @@ export default function Game({ play = false }: { play?: boolean }) {
                   )}
                 </>
               ) : (
+                !temporary &&
                 game && (
                   <button onClick={() => gameStore.retrySave()}>
                     Retry saving
@@ -929,9 +962,11 @@ export default function Game({ play = false }: { play?: boolean }) {
                 There’s no sound and no timed questions. Progress stays in this
                 browser.
               </p>
-              <button className="danger" onClick={() => setPanel("clear")}>
-                Clear save and phrasebook
-              </button>
+              {!temporary && (
+                <button className="danger" onClick={() => setPanel("clear")}>
+                  Clear save and phrasebook
+                </button>
+              )}
             </>
           ) : panel === "replace" ? (
             <>
@@ -959,6 +994,7 @@ export default function Game({ play = false }: { play?: boolean }) {
                 <button
                   className="danger"
                   onClick={() => {
+                    if (temporary) return;
                     gameStore.clear();
                     setPanel(null);
                     router.push("/");
