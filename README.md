@@ -2,9 +2,9 @@
 
 A single-player corporate comedy. You're Jules, a junior engineer at Synergia Systems, trying to read the room, survive the inbox, and earn a better title.
 
-**The first promotion is playable.** Choose between coworkers, reply with the right corporate lingo, clear a three-message inbox, and face a two-question promotion review. Two warnings end the career; what you learned stays in your phrasebook when you try again.
+**Junior and Engineer are playable.** Walk to coworkers, reply with the right corporate lingo, clear a three-message inbox, and face a two-question promotion review. Junior’s second warning ends the career. Engineer’s second warning returns you to Junior; your phrasebook and experience stay with you.
 
-This chapter has a detailed pixel office and approved character sprites, local save/resume, readable-text and reduced-motion settings, and tests for progression and recovery. It ends at engineer. Live AI, Meeting Rescue and the upper ranks are still proposed work. No API key or database is needed, and no gameplay is sent to a service.
+Both chapters use rank-specific backgrounds in a walkable pixel office, directional full-body characters, chapter-based coworker arrivals/departures, a saved plant interaction, local save/resume, readable-text and reduced-motion settings, and tests for progression and recovery. An explicit continuation after the first promotion opens Engineer: four activities, six readiness points, then a two-question review requiring three of four points. The slice ends at the Senior Engineer milestone. Live AI, Meeting Rescue and playable higher ranks are still proposed work. No API key or database is needed, and no gameplay is sent to a service.
 
 ## Run locally
 
@@ -18,6 +18,8 @@ npm run dev
 ```
 
 Open [localhost:3000](http://localhost:3000). `/` is reception; `/play` opens the career. If the port is busy, use the URL Next.js prints. Keep private values in ignored local environment files if future features need them; never put a secret in `NEXT_PUBLIC_` variables.
+
+Focus the room and use arrows/WASD to walk, or click/tap the floor to route around obstacles. E, Enter, Space or the nearby action button interacts; touch users also have step buttons. The conversation list is a nonspatial alternative. Coworkers come and go with chapter progress, and Mara’s review waits for a safe idle moment.
 
 The browser saves after accepted actions. Invalid or incompatible saves aren't silently replaced. A temporary session leaves the existing browser save alone. Settings offers a confirmed **Clear save and phrasebook** action. There is no cloud sync.
 
@@ -52,15 +54,17 @@ CI also installs Linux browser dependencies and runs browser checks. `npm ci` ca
 | ---------------------------------- | ------------------------------------------------------ |
 | `src/contracts/first-promotion.ts` | Runtime schemas and slice types.                       |
 | `src/core/career.ts`               | Pure state machine, scoring, offers and choice order.  |
+| `src/content/catalog.ts`           | Rank-aware catalog and shared ID lookup.               |
+| `src/content/engineer.ts`          | Six Engineer scenes, Inbox and four curated reviews.   |
 | `src/content/junior.ts`            | Thirteen written questions and twelve phrase cards.    |
 | `src/persistence/save.ts`          | Validated browser save boundary.                       |
 | `src/ui/first-promotion/`          | Playable UI, browser store and pixel-art office scene. |
 | `src/app/`                         | Routes, layout and global styling.                     |
 | `tests/unit/`, `tests/e2e/`        | Rules/recovery tests and visible browser journeys.     |
 
-Read [implementation status](docs/IMPLEMENTATION_STATUS.md) for Joyce's push review, concrete contracts, integration seams and differences from the broader proposals. The [current handoff](docs/handoffs/FIRST_PROMOTION.md) has exact continuation steps. [Verification](docs/verification/FIRST_PROMOTION.md) separates completed checks from human review still needed.
+Read [implementation status](docs/IMPLEMENTATION_STATUS.md) for Joyce's push review, concrete contracts, integration seams and differences from the broader proposals. The [current handoff](docs/handoffs/ENGINEER_CHAPTER.md) has exact continuation steps. [Verification](docs/verification/ENGINEER.md) separates completed checks from human review still needed.
 
-Sprite exports: `npm run assets:sprites` rebuilds the coarse, 16-color game atlases from the preserved masters. Future movement, NPC triggers and optional office props are scoped in [world interactions](docs/FUTURE_WORLD_INTERACTIONS.md).
+Sprite exports: `npm run assets:sprites` rebuilds the coarse, 16-color game atlases from the preserved masters. The office supports movement, solid furniture/people/walls, eligible NPC interactions and a scheduled review. [World interactions](docs/FUTURE_WORLD_INTERACTIONS.md) separates this implemented slice from future props and autonomous routines.
 
 ## Build together
 
@@ -77,3 +81,9 @@ The full-game documents are design proposals. Their original README-only baselin
 - [Visual direction](docs/DESIGN_BRIEF.md), [QA/demo](docs/QA_AND_DEMO.md) and [research](docs/RESEARCH.md)
 
 The repository owner still needs to choose a project license. Artwork and the locally bundled Pixelify Sans font are documented in [Credits](CREDITS.md). No remote art or font requests are made at runtime. Independent content review and club playtesting are still needed before making claims about fairness or fun.
+
+Engineer implementation and evidence: [verification](docs/verification/ENGINEER.md), [design contract](docs/verification/ENGINEER_DESIGN.md). Saves stay in the same browser slot; validated published v1/v2/v3 saves migrate read-only to envelope v4 with catalog `engineer-2`.
+
+## Office progression and next AI phase
+
+Eight coordinated office designs progress from the shared floor to a glass executive suite. Junior and Engineer remain the playable chapters, Senior the ending, and higher ranks prepared art. Selected-image failures retain the original furnished room. Watering now plays its full 2.6-second cycle. See [office verification](docs/verification/OFFICE_PROGRESSION.md) and [evolving agent ideas](docs/art-direction/AI_EVOLUTION_IDEAS.md); live AI remains proposed work.

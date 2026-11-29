@@ -1,3 +1,5 @@
+> Historical implementation brief. The working-tree continuation is documented in [WALKABLE_OFFICE.md](WALKABLE_OFFICE.md). Do not restart from this brief or treat its original open findings as current verification.
+
 # Handoff: make the office playable
 
 > Continuation context from the first-chapter implementation and the user's latest playtest. Read this document, verify the checkout, and begin the next feature. The issues below are open; this handoff does not claim they were fixed by publishing the first chapter.

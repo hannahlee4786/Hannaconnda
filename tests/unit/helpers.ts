@@ -6,7 +6,7 @@ import {
   reduceCareer,
   type Action,
 } from "../../src/core/career.ts";
-import type { Grade } from "../../src/content/junior.ts";
+import type { Grade } from "../../src/content/catalog.ts";
 export type Payload = Action extends infer A
   ? A extends Action
     ? Omit<A, "careerId" | "expectedRevision">

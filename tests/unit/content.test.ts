@@ -7,7 +7,7 @@ import {
   REVIEWS,
   PHRASES,
   validateContent,
-} from "../../src/content/junior.ts";
+} from "../../src/content/catalog.ts";
 test("catalog has complete first-chapter pools and valid references", () => {
   assert.deepEqual(validateContent(), []);
   assert.equal(ORDINARY.length, 6);

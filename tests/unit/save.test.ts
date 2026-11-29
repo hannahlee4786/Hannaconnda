@@ -47,7 +47,7 @@ test("missing, corrupt, oversized and future saves never overwrite their input",
     ["{oops", "invalid"],
     ["x".repeat(64001), "invalid"],
     [
-      JSON.stringify({ schemaVersion: 2, contentVersion: CONTENT_VERSION }),
+      JSON.stringify({ schemaVersion: 99, contentVersion: CONTENT_VERSION }),
       "unsupported",
     ],
   ] as const) {
@@ -93,5 +93,24 @@ test("settings can persist before a career exists", () => {
   if (result.kind === "ok") {
     assert.equal(result.save.game, null);
     assert.equal(result.save.settings.readable, true);
+  }
+});
+
+test("malformed migration inputs stay invalid rather than becoming temporary sessions", () => {
+  const s = storage();
+  for (const game of [false, 0, "bad", [], {}, { world: null }]) {
+    s.setItem(
+      SAVE_KEY,
+      JSON.stringify({
+        schemaVersion: 2,
+        contentVersion: CONTENT_VERSION,
+        savedAt: new Date().toISOString(),
+        game,
+        settings: DEFAULT_SETTINGS,
+      }),
+    );
+    const before = s.getItem(SAVE_KEY);
+    assert.equal(readSave(s).kind, "invalid");
+    assert.equal(s.getItem(SAVE_KEY), before);
   }
 });

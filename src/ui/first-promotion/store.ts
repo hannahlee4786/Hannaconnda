@@ -1,3 +1,12 @@
+import {
+  step,
+  canStart,
+  tickActors,
+  near,
+  LOCATIONS,
+  reviewDue,
+  type Facing,
+} from "../../core/world.ts";
 import { useSyncExternalStore } from "react";
 import { createCareer, reduceCareer, type Action } from "../../core/career.ts";
 import type { GameState, Settings } from "../../contracts/first-promotion.ts";
@@ -129,8 +138,52 @@ export const gameStore = {
   dispatch(action: Action) {
     const prev = getSnapshot();
     if (!prev.game || prev.blocked) return;
+    if (action.type === "start" && !canStart(prev.game, action.questionId))
+      return;
     const result = reduceCareer(prev.game, action);
     if (result.ok) persist({ ...prev, game: result.state });
+  },
+  world(
+    action:
+      | { type: "step"; facing: Facing }
+      | { type: "water" }
+      | { type: "face"; facing: Facing },
+  ) {
+    const prev = getSnapshot();
+    if (!prev.game || prev.blocked || prev.game.phase !== "office") return;
+    const world = prev.game.world;
+    if (
+      action.type === "water" &&
+      (world.watered || !near(world, LOCATIONS["prop:desk_plant"]))
+    )
+      return;
+    const next =
+      action.type === "step"
+        ? step(world, action.facing)
+        : action.type === "face"
+          ? { ...world, facing: action.facing }
+          : { ...world, watered: true };
+    if (JSON.stringify(world) !== JSON.stringify(next))
+      persist({ ...prev, game: { ...prev.game, world: next } });
+  },
+  currentGame() {
+    return getSnapshot().game;
+  },
+  tickActors() {
+    const prev = getSnapshot();
+    if (!prev.game || prev.blocked) return;
+    const world = tickActors(prev.game);
+    if (world !== prev.game.world)
+      persist({ ...prev, game: { ...prev.game, world } });
+  },
+  scheduledReview() {
+    const game = getSnapshot().game;
+    if (game && reviewDue(game, !getSnapshot().blocked))
+      this.dispatch({
+        type: "start",
+        careerId: game.id,
+        expectedRevision: game.revision,
+      });
   },
   settings(update: Partial<Settings>) {
     const prev = getSnapshot();

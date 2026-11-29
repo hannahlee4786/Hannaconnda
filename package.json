@@ -18,7 +18,7 @@
     "test": "node --test tests/unit/*.test.ts",
     "test:e2e": "playwright test",
     "validate:content": "node --test tests/unit/content.test.ts",
-    "assets:sprites": "node scripts/export-sprites.mjs"
+    "assets:sprites": "node scripts/export-sprites.mjs && node scripts/export-world-sprites.mjs"
   },
   "dependencies": {
     "next": "16.4.6",
