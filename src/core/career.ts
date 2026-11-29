@@ -1,3 +1,5 @@
+import { boardFor, evaluatePlan } from "./priority-board.ts";
+import { BOARD_BY_ID } from "../content/priority-board.ts";
 import { reflection } from "../director/strategy.ts";
 import {
   initialDirector,
@@ -74,6 +76,16 @@ function secondWarning(game: GameState) {
   }
 }
 export type Action = { careerId: string; expectedRevision: number } & (
+  | { type: "board-start" }
+  | {
+      type: "board-move";
+      planId: string;
+      taskId: string;
+      direction: "up" | "down";
+    }
+  | { type: "board-cancel"; planId: string }
+  | { type: "board-submit"; planId: string }
+  | { type: "board-continue"; planId: string }
   | { type: "enter-engineer" }
   | { type: "enter-chapter" }
   | { type: "director-mode"; mode: "authored" | "ai" }
@@ -108,6 +120,7 @@ export function initialLearning(): Learning {
 }
 export function createCareer(seed: string, retained?: Learning): GameState {
   const game: GameState = {
+    board: null,
     director: initialDirector(),
     schemaVersion: 1,
     contentVersion: CONTENT_VERSION,
@@ -194,7 +207,91 @@ export function reduceCareer(state: GameState, action: Action): Transition {
   )
     return { ok: false, error: "STALE_REVISION" };
   const next = structuredClone(state);
-  if (action.type === "director-mode") {
+  if (action.type === "board-start") {
+    if (
+      state.phase !== "office" ||
+      state.rank >= 8 ||
+      nextKind(state) !== "ordinary"
+    )
+      return { ok: false, error: "WRONG_PHASE" };
+    const board = boardFor(state);
+    next.board = {
+      id: `${state.id}:${state.revision}`,
+      boardId: board.id,
+      before: {
+        attempt: state.attempt,
+        completed: state.completed,
+        readiness: state.readiness,
+        warnings: state.warnings,
+      },
+      order: [...board.tasks]
+        .sort(
+          (a, b) =>
+            hash(`${state.seed}:${state.revision}:${a.id}`) -
+            hash(`${state.seed}:${state.revision}:${b.id}`),
+        )
+        .map((t) => t.id) as ("a" | "b" | "c" | "d")[],
+    };
+    next.phase = "planning";
+  } else if (
+    action.type === "board-move" ||
+    action.type === "board-cancel" ||
+    action.type === "board-submit" ||
+    action.type === "board-continue"
+  ) {
+    if (
+      !("planId" in action) ||
+      !state.board ||
+      action.planId !== state.board.id
+    )
+      return { ok: false, error: "INVALID_ID" };
+    if (action.type === "board-continue") {
+      if (state.phase !== "plan-feedback")
+        return { ok: false, error: "WRONG_PHASE" };
+      if (state.result === "fired") {
+        next.phase = "fired";
+      } else {
+        if (state.result === "retry") resetAttempt(next, true);
+        next.board = null;
+        next.phase = "office";
+        next.result = null;
+        next.outcomeGrade = null;
+      }
+    } else {
+      if (state.phase !== "planning")
+        return { ok: false, error: "WRONG_PHASE" };
+      if (action.type === "board-move") {
+        const index = state.board.order.indexOf(action.taskId as "a");
+        const target = index + (action.direction === "up" ? -1 : 1);
+        if (
+          index < 0 ||
+          target < 0 ||
+          target >= 4 ||
+          !["up", "down"].includes(action.direction)
+        )
+          return { ok: false, error: "INVALID_ID" };
+        const order = next.board!.order;
+        [order[index], order[target]] = [order[target], order[index]];
+      } else if (action.type === "board-cancel") {
+        next.board = null;
+        next.phase = "office";
+      } else if (action.type === "board-submit") {
+        const result = evaluatePlan(
+          BOARD_BY_ID[state.board.boardId],
+          state.board.order,
+        );
+        finishRegular(next, result.grade);
+        next.totals[
+          result.grade === 2
+            ? "fits"
+            : result.grade === 1
+              ? "awkward"
+              : "misfires"
+        ]++;
+        next.phase = "plan-feedback";
+      } else return { ok: false, error: "INVALID_ID" };
+    }
+  } else if (action.type === "director-mode") {
     if (state.phase !== "office") return { ok: false, error: "WRONG_PHASE" };
     next.director.mode = action.mode;
   } else if (action.type === "director-request") {

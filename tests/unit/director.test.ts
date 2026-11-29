@@ -24,7 +24,10 @@ import {
   observeReply,
   focusPhrase,
 } from "../../src/director/practice.ts";
-import { validateCandidate } from "../../src/director/validation.ts";
+import {
+  validateCandidate,
+  fingerprint,
+} from "../../src/director/validation.ts";
 import {
   directEncounter,
   type DirectorProvider,
@@ -606,4 +609,72 @@ test("fixed cues cannot disguise a repeated authored scene or count as new conte
     "duplicate_scene",
   );
 });
-import { fingerprint } from "../../src/director/text.ts";
+
+test("new scenes stay concise through bounded repair while previously saved longer encounters still restore", async () => {
+  let g = createCareer("concise-scene");
+  const b = offers(g)[0];
+  const intro =
+    "The office is rehearsing a supplier demonstration downstairs beside a cardboard prototype, guest screen, attendance sheets and misplaced agenda.";
+  const longScene = `${intro} ${"Draft ".repeat(101 - intro.split(/\s+/u).length - b.cue.trim().split(/\s+/u).length)}${b.cue}`;
+  assert.equal(longScene.trim().split(/\s+/u).length, 101);
+  assert.equal(
+    validateCandidate({ scene: longScene, angle: "Overlong setup" }, b, [])
+      .code,
+    "bad_schema",
+  );
+  let generated = 0;
+  const result = await directEncounter(
+    g,
+    b.id,
+    crypto.randomUUID(),
+    injected(b, (input) => {
+      if (input.kind !== "generate") return undefined;
+      assert.match(
+        input.instructions,
+        /60–85 words total, never more than 100/,
+      );
+      generated++;
+      if (generated === 1) return { scene: longScene, angle: "Overlong setup" };
+      assert.ok(JSON.stringify(input.data).includes("100 words or fewer"));
+      return candidateFor(b);
+    }),
+    signal(),
+  );
+  assert.ok(result.encounter);
+  assert.equal(result.trace.calls, 3);
+  assert.deepEqual(result.trace.codes, ["bad_schema"]);
+  assert.ok(result.encounter.question.scene.trim().split(/\s+/u).length <= 100);
+  const old = structuredClone(result.encounter);
+  old.question.scene = longScene;
+  old.fingerprint = fingerprint(longScene, b.cue);
+  assert.equal(validEncounter(old), true);
+  g = act(g, { type: "start", questionId: b.id, encounter: old });
+  let raw = "";
+  assert.equal(
+    writeSave(
+      {
+        getItem: () => raw,
+        setItem: (_, v) => {
+          raw = v;
+        },
+        removeItem() {},
+      },
+      g,
+      DEFAULT_SETTINGS,
+    ),
+    true,
+  );
+  const restored = readSave({
+    getItem: () => raw,
+    setItem() {
+      throw Error("read-only");
+    },
+    removeItem() {},
+  });
+  assert.equal(restored.kind, "ok");
+  if (restored.kind === "ok")
+    assert.equal(
+      restored.save.game!.active!.encounter!.question.scene,
+      longScene,
+    );
+});

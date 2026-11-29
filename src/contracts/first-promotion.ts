@@ -3,6 +3,7 @@ import {
   EncounterSchema,
   PhraseObservationSchema,
 } from "../director/contracts.ts";
+import { BoardPlanSchema } from "../core/priority-board.ts";
 import { z } from "zod";
 import { WorldSchema } from "../core/world.ts";
 import {
@@ -72,6 +73,7 @@ const SessionSchema = z.strictObject({
   answers: z.array(AnswerSchema).max(3),
 });
 export const GameSchema = z.strictObject({
+  board: BoardPlanSchema.nullable(),
   director: DirectorMemorySchema,
   schemaVersion: z.literal(1),
   contentVersion: z.literal(CONTENT_VERSION),
@@ -79,7 +81,15 @@ export const GameSchema = z.strictObject({
   revision: z.number().int().nonnegative(),
   seed: z.string().min(1).max(80),
   world: WorldSchema,
-  phase: z.enum(["office", "question", "feedback", "promoted", "fired"]),
+  phase: z.enum([
+    "office",
+    "question",
+    "feedback",
+    "promoted",
+    "fired",
+    "planning",
+    "plan-feedback",
+  ]),
   rank: z.union([
     z.literal(1),
     z.literal(2),
@@ -120,7 +130,7 @@ export const SettingsSchema = z.strictObject({
 });
 export type Settings = z.infer<typeof SettingsSchema>;
 export const SaveSchema = z.strictObject({
-  schemaVersion: z.literal(6),
+  schemaVersion: z.literal(7),
   contentVersion: z.literal(CONTENT_VERSION),
   savedAt: z.iso.datetime(),
   game: GameSchema.nullable(),

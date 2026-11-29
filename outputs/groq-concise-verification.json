@@ -1,0 +1,27 @@
+{
+  "date": "2026-11-29T21:06:46.539Z",
+  "source": "live",
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "accepted": true,
+  "scene": "The printer hums beside the shared coffee machine, and the inbox shows an overdue task flag. Robin leans against the whiteboard, tapping a marker, reminding you that the file you promised yesterday is still pending. You glance at your desktop and see the missing document sitting right next to a folder labeled FINAL_final_2. You missed the handoff. Robin needs the file now, and it's ready to send.",
+  "blueprintId": "handoff",
+  "trace": {
+    "requestId": "0894154f-ea13-4116-be8d-8781007e75c7",
+    "blueprintId": "handoff",
+    "status": "accepted",
+    "codes": [],
+    "calls": 2,
+    "elapsedMs": 1113,
+    "inputTokens": 1545,
+    "outputTokens": 252,
+    "strategyVersion": "office-context-v1"
+  },
+  "reloadStable": true,
+  "feedbackReloadStable": true,
+  "learningEventsAdded": 1,
+  "readinessAdded": 2,
+  "browserErrors": [],
+  "isolatedBrowserContext": true,
+  "sceneWords": 67
+}

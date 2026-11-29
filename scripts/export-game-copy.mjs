@@ -1,3 +1,4 @@
+import { PRIORITY_BOARDS } from "../src/content/priority-board.ts";
 import ts from "typescript";
 import { readFile, writeFile } from "node:fs/promises";
 import { QUESTIONS, PHRASES, PEOPLE } from "../src/content/catalog.ts";
@@ -22,9 +23,17 @@ for (const q of QUESTIONS)
   sections.push(
     `## ${q.id}: ${q.topic}\n\n${q.scene}\n\nRead the room: ${q.cue}\n\n${q.choices.map((c) => `- ${["Misfire", "Awkward", "Fit"][c.grade]}: ${c.text}\n\n  Reaction: ${c.reaction}\n\n  Why: ${c.explanation}`).join("\n\n")}`,
   );
+sections.push(
+  "## Priority Board scenarios",
+  ...PRIORITY_BOARDS.map(
+    (board) =>
+      `### ${board.title} (rank ${board.rank})\n\n${board.brief}\n\n${board.tasks.map((t) => `- ${t.title} (${t.minutes} minutes): ${t.detail}`).join("\n")}\n\n${board.rules.map((r) => r.reason).join("\n\n")}`,
+  ),
+);
 sections.push("## Interface wording");
 for (const path of [
   "src/ui/first-promotion/game.tsx",
+  "src/ui/first-promotion/priority-board.tsx",
   "src/ui/first-promotion/director-controls.tsx",
   "src/ui/first-promotion/office-world.tsx",
   "src/ui/first-promotion/office-art.tsx",

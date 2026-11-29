@@ -2867,6 +2867,218 @@ Read the room: The cost could change approval. You may pause the vote for a cost
 
   Why: Announcing it doesn't fix the wrong record.
 
+## Priority Board scenarios
+
+### The printer has a queue (rank 1)
+
+Robin needs a hand before the morning demo. One task at a time, and yes, the printer counts as a task.
+
+- Send Robin the access code (5 minutes): The demo room closes its guest list in 5 minutes.
+- Check the sample file (10 minutes): Check the figures before anything goes to print.
+- Print the handouts (10 minutes): Use the checked sample file.
+- Leave handouts in the room (5 minutes): Deliver the printed stack. The stapler is optional.
+
+Robin needs the code before the guest list closes.
+
+Check the figures before printing them.
+
+The handouts need to exist before you can deliver them.
+
+### Welcome aboard. Please wait. (rank 1)
+
+A new starter is waiting downstairs. Dev has sent you four small requests and called them a quick favor.
+
+- Confirm the visitor's name (5 minutes): Reception needs a name within 15 minutes.
+- Activate the spare badge (10 minutes): The spare badge is still disabled.
+- Bring the badge downstairs (5 minutes): Reception needs the activated badge within 20 minutes.
+- Sort the welcome stickers (10 minutes): No deadline today. There are three shades of green.
+
+Confirm the name before reception releases the visitor slot.
+
+Activate the badge before bringing it downstairs.
+
+Deliver the working badge before the visitor briefing starts.
+
+### A build with somewhere to be (rank 2)
+
+The test server is free for half an hour. Robin wants a checked build, not a confident guess.
+
+- Reserve the test server (5 minutes): The reservation window closes in 5 minutes.
+- Run the smoke tests (15 minutes): Use the reserved server to check the build.
+- Package the checked build (10 minutes): Package only after the smoke tests finish.
+- Send the build to Robin (5 minutes): Robin needs the packaged build, not the source folder.
+
+Reserve the server while the window is open.
+
+The package must come from the tested build.
+
+Send the package after it has been created.
+
+### One missing line (rank 2)
+
+A small release is ready. The release note currently says “various improvements,” which has improved nobody's understanding.
+
+- Confirm the release slot (5 minutes): The coordinator needs confirmation within 15 minutes.
+- Verify the fixed bug (10 minutes): Check the reproduction steps against the fix.
+- Write the release note (10 minutes): Describe the verified fix before the review in 25 minutes.
+- Tidy the screenshots folder (5 minutes): This can wait until after review.
+
+Keep the release slot by confirming it on time.
+
+Verify the fix before describing it as fixed.
+
+The note must be ready for the review.
+
+### The incident after the incident (rank 3)
+
+The service is back. Now the team needs a reliable handoff before the next person goes on call.
+
+- Acknowledge the on-call handoff (5 minutes): The outgoing engineer signs off in 5 minutes.
+- Check the incident timeline (15 minutes): Confirm the sequence against the service logs.
+- Write the handoff summary (10 minutes): Use the checked timeline, including what remains uncertain.
+- Brief the next on-call (10 minutes): Walk through the finished summary together.
+
+Acknowledge before the outgoing engineer leaves.
+
+Check the timeline before summarizing it.
+
+Brief the next engineer using the completed summary.
+
+### The review before the review (rank 3)
+
+Two teams are waiting on a design decision. Your job is to give them something they can actually review.
+
+- Confirm the reviewer (10 minutes): The reviewer list closes in 20 minutes.
+- Measure the slow path (10 minutes): Use a small test to check the suspected bottleneck.
+- Update the design sketch (10 minutes): Include the measured result before the review in 30 minutes.
+- Rename the diagram layers (5 minutes): The current names are untidy but readable.
+
+Get a reviewer onto the list before it closes.
+
+Measure before making the design claim.
+
+Have the updated sketch ready when review begins.
+
+### Everyone has a calendar (rank 4)
+
+A teammate is out tomorrow. Jo needs a coverage plan before today's planning meeting ends.
+
+- Confirm who is available (5 minutes): Availability responses close in 5 minutes.
+- List the uncovered tasks (10 minutes): Identify what actually needs an owner.
+- Assign the coverage (10 minutes): Use the task list rather than everyone's job title.
+- Publish the handoff (5 minutes): Send the agreed assignments to the team.
+
+Check availability while people can still respond.
+
+List the gaps before assigning coverage.
+
+Publish the assignments after making them.
+
+### A demo, allegedly (rank 4)
+
+The team demo is in half an hour. Dev has prepared a transition animation. The actual feature still needs a check.
+
+- Confirm the demo machine (5 minutes): The equipment desk needs an answer in 15 minutes.
+- Test the demo path (10 minutes): Run the steps on the selected machine.
+- Prepare the fallback notes (10 minutes): Use the test result; notes are due in 25 minutes.
+- Polish the transition slide (5 minutes): A plain transition is acceptable.
+
+Keep the machine reservation by confirming it.
+
+Test before writing a fallback for what failed.
+
+Get the fallback notes ready before the demo briefing.
+
+### A person is not a spreadsheet cell (rank 5)
+
+Two projects want the same engineer. Mara wants a staffing recommendation with an actual basis.
+
+- Hold the decision slot (5 minutes): Mara's assistant needs confirmation in 5 minutes.
+- Check the two project deadlines (10 minutes): Read the commitments before moving anyone.
+- Compare the staffing options (15 minutes): Use the confirmed deadlines and existing coverage.
+- Send the recommendation (5 minutes): Share the comparison with your recommendation.
+
+Confirm the decision slot before it is reassigned.
+
+Check commitments before comparing options.
+
+Finish the comparison before sending a recommendation.
+
+### The update has an audience (rank 5)
+
+A customer update is due soon. The account team needs facts it can repeat without calling you back.
+
+- Acknowledge the account team's request (5 minutes): They need confirmation within 20 minutes.
+- Verify the delivery date (15 minutes): Confirm the date with the delivery owner.
+- Write the customer update (10 minutes): Use the verified date; the update is due in 30 minutes.
+- Reformat the status spreadsheet (10 minutes): The current sheet is readable and has no deadline.
+
+Acknowledge while the account team is planning its call.
+
+Verify the date before making a customer-facing claim.
+
+Deliver the update before the customer call.
+
+### The budget has questions (rank 6)
+
+Finance needs a decision brief. A slide full of arrows will not count as a cost estimate.
+
+- Confirm the finance slot (10 minutes): Finance closes its agenda in 10 minutes.
+- Validate the cost estimate (15 minutes): Check the estimate with the budget owner.
+- Compare the funding options (10 minutes): Use the validated estimate to compare scope.
+- Send the decision brief (10 minutes): Include the comparison in the brief.
+
+Confirm before finance closes the agenda.
+
+Validate costs before comparing funding options.
+
+Complete the comparison before circulating the brief.
+
+### Two roadmaps, one dependency (rank 6)
+
+Two departments need the same release. Your briefing needs a date both teams have actually agreed to.
+
+- Reserve the joint check-in (5 minutes): The shared calendar slot expires in 20 minutes.
+- Confirm the dependency date (15 minutes): Get the date from the team doing the work.
+- Update the shared roadmap (10 minutes): Use the confirmed date before the briefing in 30 minutes.
+- Recolor the roadmap lanes (10 minutes): Nobody is blocked by the current colors.
+
+Keep the only shared calendar slot.
+
+Confirm the dependency before updating its date.
+
+Have the updated roadmap ready for the briefing.
+
+### The promise leaves the building (rank 7)
+
+A partner wants a launch commitment. Jo has asked you to make sure the organization can keep it.
+
+- Acknowledge the partner's request (5 minutes): The partner needs confirmation within 5 minutes.
+- Check delivery capacity (15 minutes): Validate capacity with the delivery leads.
+- Approve a launch window (10 minutes): Choose a window supported by the capacity check.
+- Send the partner commitment (10 minutes): Communicate only the approved launch window.
+
+Acknowledge before the partner closes today's planning window.
+
+Check capacity before approving a launch window.
+
+Approve the window before making the external commitment.
+
+### A board packet with numbers (rank 7)
+
+The board packet closes soon. The chart is attractive. Jo would also like it to be correct.
+
+- Confirm the packet slot (5 minutes): The coordinator closes submissions in 20 minutes.
+- Validate the forecast (15 minutes): Check the numbers with finance.
+- Write the board summary (15 minutes): Use the validated forecast; the summary is due in 35 minutes.
+- Adjust the chart colors (5 minutes): The existing chart is legible.
+
+Confirm the submission slot while it is open.
+
+Validate the forecast before summarizing it.
+
+Finish the summary before the packet closes.
+
 ## Interface wording
 
 ### src/ui/first-promotion/game.tsx
@@ -2913,6 +3125,7 @@ Read the room: The cost could change approval. You may pause the vote for a cost
 - Two warnings end this junior career.
 - “Just a gurl in a big corporate world.”
 - MONDAY / 9:01 AM
+- PRIORITY BOARD
 - MEETING RESCUE
 - PROMOTION REVIEW
 - PERSONNEL UPDATE
@@ -2930,6 +3143,7 @@ Read the room: The cost could change approval. You may pause the vote for a cost
 - readiness points open your review after
 - activities.
 - Two warnings mean an awkward exit.
+- Priority Board / Make a plan
 - Meeting Rescue / Two decisions
 - Inbox / Reply required
 - Performance review
@@ -2940,7 +3154,7 @@ Read the room: The cost could change approval. You may pause the vote for a cost
 - Start a new career
 - Opening the office…
 - Continue career
-- Seven written chapters, two mini-games and a CEO ending, saved in this browser. Live AI encounters are still to come.
+- Seven chapters, three mini-games and a CEO ending, saved in this browser. Optional AI situations add new context to office conversations.
 - Mara has noticed your progress. She has
 - questions, a clipboard, and somewhere else to be.
 - Score at least
@@ -2955,6 +3169,10 @@ Read the room: The cost could change approval. You may pause the vote for a cost
 - Your inbox has three new messages. None of them say “no action needed.”
 - Reply to each message. Your three replies become one activity result: 5–6 points earns a Fit, 3–4 is Awkward, and 0–2 is a Misfire.
 - Open Inbox Triage →
+- A different kind of office problem
+- Four requests. One plan.
+- Put deadlines and dependencies in order. Priority Board counts as one activity, just like a conversation.
+- Open Priority Board →
 - No new badge this time. A fresh set of activities gives you another shot at promotion.
 - The printer is jammed. The coffee is questionable. Someone already wants to touch base.
 - Keep going; your review comes after the remaining conversations.
@@ -3028,6 +3246,31 @@ Read the room: The cost could change approval. You may pause the vote for a cost
 - This removes your career, phrasebook, and settings from this browser. It can’t be undone.
 - Clear everything
 - Keep my save
+
+### src/ui/first-promotion/priority-board.tsx
+
+- The constraints
+- One task at a time. The clock starts at minute 0 when the work begins. There’s no timer while you plan.
+- Move the tasks into order, then submit your plan. Meet all 3 constraints for a Fit (+2 readiness), 2 for Awkward (+1), or 0–1 for a Misfire (one warning).
+- Submitted plan
+- Your task order
+- Minute
+- minutes
+- Move up ↑
+- Move down ↓
+- Plan result:
+- of 3 constraints met.
+- This counts as one activity.
+- That’s the second warning. You’re back at
+- with a fresh attempt. Your phrasebook stays with you.
+- That’s the second warning. Your exit interview is next.
+- Not enough readiness for promotion this round. Start a fresh attempt at the same rank.
+- Review unlocked. Mara would like a word.
+- Attend exit interview
+- Start another attempt
+- Submitting scores this plan once. You can’t change it afterward. This activity practices planning; it doesn’t add phrasebook practice.
+- Submit plan →
+- Cancel plan
 
 ### src/ui/first-promotion/director-controls.tsx
 

@@ -47,8 +47,9 @@ export function session(game: GameState, grades: Grade[]): GameState {
 
 // Build historical fixtures with their published shape, never future memory fields.
 export function publishedGame(game: GameState) {
-  const { director, learning, active, ...rest } = structuredClone(game);
+  const { board, director, learning, active, ...rest } = structuredClone(game);
   const { clock, phrases, recent, ...oldLearning } = learning;
+  void board;
   void director;
   void clock;
   void phrases;

@@ -1,0 +1,305 @@
+[
+  {
+    "schemaVersion": 6,
+    "contentVersion": "career-3",
+    "savedAt": "2026-11-29T20:00:00.000Z",
+    "game": {
+      "director": {
+        "proposals": [],
+        "mode": "authored",
+        "requests": 0,
+        "recentScenes": [],
+        "traces": [],
+        "critiques": []
+      },
+      "schemaVersion": 1,
+      "contentVersion": "career-3",
+      "id": "published-groq-v6",
+      "seed": "published-groq-v6",
+      "world": {
+        "room": "engineering",
+        "x": 144,
+        "y": 152,
+        "facing": "down",
+        "watered": false,
+        "review": "waiting",
+        "reviewRank": 1,
+        "reviewAttempt": 1,
+        "cast": [
+          {
+            "person": "robin",
+            "x": 112,
+            "y": 132,
+            "facing": "down",
+            "state": "present"
+          }
+        ]
+      },
+      "revision": 0,
+      "phase": "office",
+      "rank": 1,
+      "attempt": 1,
+      "readiness": 0,
+      "completed": 0,
+      "warnings": 0,
+      "active": null,
+      "result": null,
+      "outcomeGrade": null,
+      "reviewPoints": null,
+      "seen": [],
+      "learning": {
+        "clock": 0,
+        "phrases": [],
+        "recent": [],
+        "discovered": [],
+        "skills": {
+          "meaning": {
+            "alpha": 1,
+            "beta": 1,
+            "observations": 0
+          },
+          "timing": {
+            "alpha": 1,
+            "beta": 1,
+            "observations": 0
+          },
+          "audience": {
+            "alpha": 1,
+            "beta": 1,
+            "observations": 0
+          },
+          "accountability": {
+            "alpha": 1,
+            "beta": 1,
+            "observations": 0
+          }
+        }
+      },
+      "totals": {
+        "fits": 0,
+        "awkward": 0,
+        "misfires": 0,
+        "inboxes": 0
+      }
+    },
+    "settings": {
+      "readable": false,
+      "reducedMotion": false
+    }
+  },
+  {
+    "schemaVersion": 6,
+    "contentVersion": "career-3",
+    "savedAt": "2026-11-29T20:00:00.000Z",
+    "game": {
+      "director": {
+        "proposals": [],
+        "mode": "authored",
+        "requests": 0,
+        "recentScenes": [],
+        "traces": [],
+        "critiques": []
+      },
+      "schemaVersion": 1,
+      "contentVersion": "career-3",
+      "id": "published-groq-v6",
+      "seed": "published-groq-v6",
+      "world": {
+        "room": "engineering",
+        "x": 144,
+        "y": 152,
+        "facing": "left",
+        "watered": false,
+        "review": "waiting",
+        "reviewRank": 1,
+        "reviewAttempt": 1,
+        "cast": [
+          {
+            "person": "robin",
+            "x": 112,
+            "y": 132,
+            "facing": "down",
+            "state": "present"
+          }
+        ]
+      },
+      "revision": 1,
+      "phase": "question",
+      "rank": 1,
+      "attempt": 1,
+      "readiness": 0,
+      "completed": 0,
+      "warnings": 0,
+      "active": {
+        "encounter": null,
+        "id": "published-groq-v6:0",
+        "kind": "ordinary",
+        "questionIds": ["handoff"],
+        "step": 0,
+        "answers": []
+      },
+      "result": null,
+      "outcomeGrade": null,
+      "reviewPoints": null,
+      "seen": ["handoff"],
+      "learning": {
+        "clock": 0,
+        "phrases": [],
+        "recent": [],
+        "discovered": [],
+        "skills": {
+          "meaning": {
+            "alpha": 1,
+            "beta": 1,
+            "observations": 0
+          },
+          "timing": {
+            "alpha": 1,
+            "beta": 1,
+            "observations": 0
+          },
+          "audience": {
+            "alpha": 1,
+            "beta": 1,
+            "observations": 0
+          },
+          "accountability": {
+            "alpha": 1,
+            "beta": 1,
+            "observations": 0
+          }
+        }
+      },
+      "totals": {
+        "fits": 0,
+        "awkward": 0,
+        "misfires": 0,
+        "inboxes": 0
+      }
+    },
+    "settings": {
+      "readable": false,
+      "reducedMotion": false
+    }
+  },
+  {
+    "schemaVersion": 6,
+    "contentVersion": "career-3",
+    "savedAt": "2026-11-29T20:00:00.000Z",
+    "game": {
+      "director": {
+        "proposals": [],
+        "mode": "authored",
+        "requests": 0,
+        "recentScenes": [],
+        "traces": [],
+        "critiques": []
+      },
+      "schemaVersion": 1,
+      "contentVersion": "career-3",
+      "id": "published-groq-v6",
+      "seed": "published-groq-v6",
+      "world": {
+        "room": "engineering",
+        "x": 144,
+        "y": 152,
+        "facing": "left",
+        "watered": false,
+        "review": "waiting",
+        "reviewRank": 1,
+        "reviewAttempt": 1,
+        "cast": [
+          {
+            "person": "robin",
+            "x": 112,
+            "y": 132,
+            "facing": "down",
+            "state": "present"
+          }
+        ]
+      },
+      "revision": 2,
+      "phase": "feedback",
+      "rank": 1,
+      "attempt": 1,
+      "readiness": 2,
+      "completed": 1,
+      "warnings": 0,
+      "active": {
+        "encounter": null,
+        "id": "published-groq-v6:0",
+        "kind": "ordinary",
+        "questionIds": ["handoff"],
+        "step": 0,
+        "answers": [
+          {
+            "questionId": "handoff",
+            "choiceId": "handoff_0"
+          }
+        ]
+      },
+      "result": "continue",
+      "outcomeGrade": 2,
+      "reviewPoints": null,
+      "seen": ["handoff"],
+      "learning": {
+        "clock": 1,
+        "phrases": [
+          {
+            "phraseId": "drop_ball",
+            "skill": "accountability",
+            "alpha": 2,
+            "beta": 1,
+            "observations": 1,
+            "last": 1,
+            "due": 8,
+            "streak": 1
+          }
+        ],
+        "recent": [
+          {
+            "eventId": "published-groq-v6:0:handoff",
+            "questionId": "handoff",
+            "phraseId": "drop_ball",
+            "skill": "accountability",
+            "grade": 2,
+            "npc": "robin"
+          }
+        ],
+        "discovered": ["drop_ball"],
+        "skills": {
+          "meaning": {
+            "alpha": 1,
+            "beta": 1,
+            "observations": 0
+          },
+          "timing": {
+            "alpha": 1,
+            "beta": 1,
+            "observations": 0
+          },
+          "audience": {
+            "alpha": 1,
+            "beta": 1,
+            "observations": 0
+          },
+          "accountability": {
+            "alpha": 2,
+            "beta": 1,
+            "observations": 1
+          }
+        }
+      },
+      "totals": {
+        "fits": 1,
+        "awkward": 0,
+        "misfires": 0,
+        "inboxes": 0
+      }
+    },
+    "settings": {
+      "readable": false,
+      "reducedMotion": false
+    }
+  }
+]

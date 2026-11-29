@@ -340,7 +340,7 @@ test("rank-local invalid sessions, fake aggregates and future/unknown legacy con
   review = reply(review, 2);
   assert.equal(validGame({ ...review, reviewPoints: 3 }), false);
   for (const [schemaVersion, contentVersion] of [
-    [7, "engineer-2"],
+    [8, "engineer-2"],
     [3, "future-content"],
   ] as const) {
     const raw = JSON.stringify({ schemaVersion, contentVersion });

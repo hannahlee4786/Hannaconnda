@@ -2051,3 +2051,114 @@ footer {
 .director-notes ul {
   padding-left: 1.25rem;
 }
+
+/* The planning board keeps the office's paper, ink and inset pixel borders. */
+.board-entry {
+  margin-block: 16px 24px;
+  padding: 16px;
+  border: 2px solid var(--edge);
+  border-top: 6px solid var(--accent);
+  background: #e6e7d2;
+}
+.board-entry h2 {
+  margin-block: 4px 10px;
+  font-size: 1.35rem;
+}
+.board-entry p {
+  margin-block: 6px 12px;
+}
+.board-entry .section-label {
+  margin: 0;
+}
+.board-brief {
+  padding: 14px 16px;
+  background: #e6e7d2;
+  border-inline-start: 4px solid #7b8d6c;
+}
+.board-brief p {
+  margin-block: 8px;
+}
+.board-brief ul {
+  padding-inline-start: 20px;
+}
+.board-brief li {
+  margin-block: 10px;
+}
+.board-tasks {
+  list-style: none;
+  padding: 0;
+  margin-block: 20px;
+  display: grid;
+  gap: 12px;
+}
+.board-tasks > li {
+  border: 1px solid var(--edge);
+  border-top: 4px solid #9b9d83;
+  background: #f6f0db;
+  padding: 14px;
+}
+.board-task-top,
+.board-task-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.board-position {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  min-height: 30px;
+  background: var(--accent);
+  color: #fff6df;
+  font-weight: 700;
+}
+.board-time {
+  color: #46584c;
+}
+.board-tasks h2 {
+  font-size: 1.25rem;
+  margin-block: 12px 8px;
+}
+.board-tasks h2:focus {
+  outline: 2px dashed var(--accent);
+  outline-offset: 4px;
+}
+.board-tasks p {
+  margin-block: 8px 16px;
+}
+.board-movers {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.board-movers button {
+  padding: 10px;
+  min-height: 44px;
+}
+.board-checks {
+  list-style: none;
+  padding: 0;
+}
+.board-checks li {
+  padding-block: 12px;
+  border-block-end: 1px solid var(--edge);
+}
+.board-checks p {
+  margin-bottom: 0;
+}
+.board-submit {
+  border-block-start: 2px solid var(--edge);
+}
+@media (max-width: 480px) {
+  .board-movers {
+    width: 100%;
+  }
+  .board-movers button {
+    flex: 1;
+  }
+  .board-tasks > li {
+    padding: 12px;
+  }
+}

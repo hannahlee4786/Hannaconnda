@@ -38,7 +38,7 @@ test("published v5 career snapshots migrate read-only through all seven ranks, p
     assert.equal(writes, 0);
     if (result.kind !== "ok") continue;
     const g = result.save.game!;
-    assert.equal(result.save.schemaVersion, 6);
+    assert.equal(result.save.schemaVersion, 7);
     assert.deepEqual(
       g.active,
       save.game.active ? { ...save.game.active, encounter: null } : null,
@@ -47,10 +47,11 @@ test("published v5 career snapshots migrate read-only through all seven ranks, p
       {
         ...g,
         active: save.game.active,
+        board: undefined,
         director: undefined,
         learning: save.game.learning,
       },
-      { ...save.game, director: undefined },
+      { ...save.game, board: undefined, director: undefined },
     );
     assert.deepEqual(g.learning, {
       ...save.game.learning,

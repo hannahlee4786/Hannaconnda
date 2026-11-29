@@ -2,7 +2,7 @@
 
 A single-player corporate comedy. You're Jules, a junior engineer at Synergia Systems, trying to read the room, survive the inbox, and earn a better title.
 
-**Seven authored ranks are playable, from Junior Engineer through Vice President, ending at CEO.** Walk to coworkers, choose replies that fit the situation, clear an inbox or rescue a meeting, and pass increasingly demanding promotion reviews. Two warnings demote you one rank; at Junior, they end the career. Your phrasebook and experience survive.
+**Seven authored ranks are playable, from Junior Engineer through Vice President, ending at CEO.** Walk to coworkers, choose replies that fit the situation, clear an inbox, rescue a meeting or put a Priority Board in order, and pass increasingly demanding promotion reviews. Two warnings demote you one rank; at Junior, they end the career. Your phrasebook and experience survive.
 
 Each promotion changes the office while retaining the same pixel style. Explicit chapter continuation, directional full-body characters, saved plant watering, local save/resume, readable-text and reduced-motion settings remain. Meeting Rescue has two connected decisions; your first reply determines the second scene. CEO is a terminal ending. Authored play requires no API key or database. Optional AI situations now use a bounded director: Groq generates and reviews fictional setup text while the game preserves authored replies and scoring. Opting in sends a limited game snapshot to the configured provider. See [Groq setup](docs/GROQ.md) and [live verification](docs/verification/GROQ_LIVE.md). Evaluated self-improvement and educational effectiveness remain unproven.
 
@@ -82,7 +82,7 @@ The full-game documents are design proposals. Their original README-only baselin
 
 The repository owner still needs to choose a project license. Artwork and the locally bundled Pixelify Sans font are documented in [Credits](CREDITS.md). No remote art or font requests are made at runtime. Independent content review and club playtesting are still needed before making claims about fairness or fun.
 
-Engineer implementation and evidence: [verification](docs/verification/ENGINEER.md), [design contract](docs/verification/ENGINEER_DESIGN.md). Saves stay in the same browser slot; validated published v1–v5 saves migrate read-only to envelope v6 with catalog `career-3`. Earlier Engineer verification records the historical two-chapter build.
+Engineer implementation and evidence: [verification](docs/verification/ENGINEER.md), [design contract](docs/verification/ENGINEER_DESIGN.md). Saves stay in the same browser slot; validated published v1–v6 saves migrate read-only to envelope v7 with catalog `career-3`. Earlier Engineer verification records the historical two-chapter build.
 
 ## Office progression and next AI phase
 
@@ -93,3 +93,9 @@ Remaining career implementation: [rules, save migration and verification](docs/v
 ## Test a specific level
 
 Open `/test` for the level selector, or `/test/1` through `/test/8` for a direct start. These are clearly marked temporary careers: they never replace your saved progress. Authored previews restart on reload; an accepted AI encounter and its feedback remain stable within that temporary career. Returning to `/play` restores your saved career. `/test/8` previews the CEO ending.
+
+## Priority Board
+
+At an ordinary conversation slot, choose **Open Priority Board**. Arrange four tasks around the stated deadlines and dependencies, then submit the plan. All three constraints earns a Fit and +2 readiness; two earns Awkward and +1; zero or one adds a warning. The board counts as one activity. It does not add phrasebook practice.
+
+There are two authored packets for each of the seven working ranks, alternating across ordinary slots and new attempts. Draft moves save in a normal career; you can cancel without scoring. Preview levels remain temporary and restart on reload. [Gameplay and implementation](docs/PRIORITY_BOARD.md), [verification](docs/verification/PRIORITY_BOARD.md).

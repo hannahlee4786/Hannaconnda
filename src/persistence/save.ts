@@ -1,3 +1,6 @@
+import { SaveSchema as CareerV6SaveSchema } from "../contracts/career-v6.ts";
+import { boardFor, evaluatePlan } from "../core/priority-board.ts";
+import { BOARD_BY_ID } from "../content/priority-board.ts";
 import { focusPhrase } from "../director/practice.ts";
 import { SaveSchema as CareerV5SaveSchema } from "../contracts/career-v5.ts";
 import { initialDirector, validEncounter } from "../director/contracts.ts";
@@ -89,6 +92,59 @@ export function validGame(game: GameState, oldFootprint = false): boolean {
       game.director.traces.length
   )
     return false;
+  if (game.board) {
+    const p = game.board;
+    const board = BOARD_BY_ID[p.boardId];
+    const before = p.before;
+    const rules = rankRules(board.rank);
+    if (
+      game.active ||
+      game.reviewPoints !== null ||
+      !["planning", "plan-feedback", "fired"].includes(game.phase) ||
+      before.completed === 1 ||
+      before.completed >= rules.outcomes ||
+      before.readiness > before.completed * 2 ||
+      boardFor({
+        rank: board.rank,
+        attempt: before.attempt,
+        completed: before.completed,
+      }).id !== board.id
+    )
+      return false;
+    const submitted = game.phase !== "planning";
+    const grade = evaluatePlan(board, p.order).grade;
+    const second = submitted && grade === 0 && before.warnings === 1;
+    const demoted = second && board.rank > 1;
+    const completed = before.completed + (submitted ? 1 : 0);
+    const readiness = before.readiness + (submitted ? grade : 0);
+    const result = !submitted
+      ? null
+      : second
+        ? board.rank === 1
+          ? "fired"
+          : "demoted"
+        : completed < rules.outcomes
+          ? "continue"
+          : readiness >= rules.readiness
+            ? "review-ready"
+            : "retry";
+    return (
+      game.rank === (demoted ? board.rank - 1 : board.rank) &&
+      game.attempt === (demoted ? 1 : before.attempt) &&
+      game.completed === (demoted ? 0 : completed) &&
+      game.readiness === (demoted ? 0 : readiness) &&
+      game.warnings ===
+        (second ? 0 : submitted && grade === 0 ? 1 : before.warnings) &&
+      game.result === result &&
+      game.outcomeGrade === (submitted ? grade : null) &&
+      (game.phase !== "fired" || result === "fired") &&
+      game.world.reviewRank === game.rank &&
+      game.world.reviewAttempt === game.attempt &&
+      game.world.review ===
+        (!demoted && result === "review-ready" ? "queued" : "waiting")
+    );
+  }
+  if (game.phase === "planning" || game.phase === "plan-feedback") return false;
   const s = game.active;
   if (
     s?.encounter &&
@@ -342,7 +398,7 @@ export function readSave(storage: SaveStorage): ReadResult {
       value &&
       typeof value === "object" &&
       "schemaVersion" in value &&
-      (![1, 2, 3, 4, 5, 6].includes(value.schemaVersion as number) ||
+      (![1, 2, 3, 4, 5, 6, 7].includes(value.schemaVersion as number) ||
         !("contentVersion" in value) ||
         ![CONTENT_VERSION, "engineer-2", "first-promotion-1"].includes(
           value.contentVersion as string,
@@ -360,7 +416,7 @@ export function readSave(storage: SaveStorage): ReadResult {
       if (schema && !schema.safeParse(value).success)
         return { kind: "invalid" };
     }
-    // Keep the storage slot. Migrations are read-only until a later successful v5 save.
+    // Keep the storage slot. Migrations are read-only until a later successful current-version save.
     if (
       value &&
       typeof value === "object" &&
@@ -427,6 +483,7 @@ export function readSave(storage: SaveStorage): ReadResult {
       if (shape.data.game)
         shape.data.game.world.cast = initialCast({
           ...shape.data.game,
+          board: null,
           director: initialDirector(),
           learning: {
             ...shape.data.game.learning,
@@ -563,6 +620,20 @@ export function readSave(storage: SaveStorage): ReadResult {
           : null,
       };
     }
+    if (
+      value &&
+      typeof value === "object" &&
+      "schemaVersion" in value &&
+      value.schemaVersion === 6
+    ) {
+      const old = CareerV6SaveSchema.safeParse(value);
+      if (!old.success) return { kind: "invalid" };
+      value = {
+        ...old.data,
+        schemaVersion: 7,
+        game: old.data.game ? { ...old.data.game, board: null } : null,
+      };
+    }
     const parsed = SaveSchema.safeParse(value);
     if (!parsed.success) return { kind: "invalid" };
     if (parsed.data.game) {
@@ -584,7 +655,7 @@ export function writeSave(
 ): boolean {
   try {
     const save = SaveSchema.parse({
-      schemaVersion: 6,
+      schemaVersion: 7,
       contentVersion: CONTENT_VERSION,
       savedAt: new Date().toISOString(),
       game,

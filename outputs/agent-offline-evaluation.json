@@ -1,8 +1,8 @@
 {
-  "date": "2026-11-29T19:56:10.260Z",
-  "commit": "776f57c3771dfa5d548e7b460876a63386ceded9",
+  "date": "2026-11-29T21:05:38.397Z",
+  "commit": "83a3f8dda56c247df12bf7dc711598159eca3b67",
   "workingTree": "May contain uncommitted feature changes; inspect the handoff.",
-  "sourceTreeSHA256": "c4b2c73e379701bc25b21f1379efb67194cbc2839926fc79f5416d26221af677",
+  "sourceTreeSHA256": "2e1b1bf251f57053f11f1e58745fb92a3bbf709b367a67a249dda4a5e18bfd14",
   "limits": {
     "maxCalls": 4,
     "callMs": 5000,
@@ -567,7 +567,7 @@
       "strategy": "office-context-v1",
       "repeat": 0,
       "trace": {
-        "requestId": "18917107-e5e5-4d54-9091-f2d74cf3cdda",
+        "requestId": "55ff703d-3176-4a90-9c19-570c34703457",
         "blueprintId": "kickoff",
         "status": "accepted",
         "codes": [],
@@ -578,7 +578,7 @@
         "strategyVersion": "office-context-v1"
       },
       "encounter": {
-        "requestId": "18917107-e5e5-4d54-9091-f2d74cf3cdda",
+        "requestId": "55ff703d-3176-4a90-9c19-570c34703457",
         "blueprintId": "kickoff",
         "contentVersion": "career-3",
         "strategyVersion": "office-context-v1",
@@ -626,18 +626,18 @@
       "strategy": "office-context-v1",
       "repeat": 1,
       "trace": {
-        "requestId": "e332ec20-f709-4898-91a7-f527a82162c3",
+        "requestId": "0240bc6a-1b59-4f36-85a4-1d74ed33144d",
         "blueprintId": "kickoff",
         "status": "accepted",
         "codes": [],
         "calls": 2,
-        "elapsedMs": 1,
+        "elapsedMs": 0,
         "inputTokens": 600,
         "outputTokens": 300,
         "strategyVersion": "office-context-v1"
       },
       "encounter": {
-        "requestId": "e332ec20-f709-4898-91a7-f527a82162c3",
+        "requestId": "0240bc6a-1b59-4f36-85a4-1d74ed33144d",
         "blueprintId": "kickoff",
         "contentVersion": "career-3",
         "strategyVersion": "office-context-v1",
@@ -685,7 +685,7 @@
       "strategy": "office-context-v1-cue-first",
       "repeat": 0,
       "trace": {
-        "requestId": "55df6415-34b6-4688-a707-fdbbe1d91b40",
+        "requestId": "5bc5d5cf-a5bf-424d-9f39-fb3425b3039b",
         "blueprintId": "kickoff",
         "status": "accepted",
         "codes": [],
@@ -696,7 +696,7 @@
         "strategyVersion": "office-context-v1-cue-first"
       },
       "encounter": {
-        "requestId": "55df6415-34b6-4688-a707-fdbbe1d91b40",
+        "requestId": "5bc5d5cf-a5bf-424d-9f39-fb3425b3039b",
         "blueprintId": "kickoff",
         "contentVersion": "career-3",
         "strategyVersion": "office-context-v1-cue-first",
@@ -744,7 +744,7 @@
       "strategy": "office-context-v1-cue-first",
       "repeat": 1,
       "trace": {
-        "requestId": "e4bee52d-a3d6-467a-bce6-3de0babb342a",
+        "requestId": "875ba177-b2df-46c2-9184-45fedea876f7",
         "blueprintId": "kickoff",
         "status": "accepted",
         "codes": [],
@@ -755,7 +755,7 @@
         "strategyVersion": "office-context-v1-cue-first"
       },
       "encounter": {
-        "requestId": "e4bee52d-a3d6-467a-bce6-3de0babb342a",
+        "requestId": "875ba177-b2df-46c2-9184-45fedea876f7",
         "blueprintId": "kickoff",
         "contentVersion": "career-3",
         "strategyVersion": "office-context-v1-cue-first",
@@ -803,7 +803,7 @@
       "strategy": "office-context-v1",
       "repeat": 0,
       "trace": {
-        "requestId": "92dc21bd-2217-4da9-a74a-f785fc5b8f00",
+        "requestId": "7bb4d77c-8f91-4121-8db3-86721b1874dd",
         "blueprintId": "eng_scope",
         "status": "unavailable",
         "codes": ["missing_cue"],
@@ -820,12 +820,12 @@
       "strategy": "office-context-v1",
       "repeat": 1,
       "trace": {
-        "requestId": "3406512d-8324-400a-9e98-4536f4f2d599",
+        "requestId": "8f353c1d-9866-4851-9ad9-f1d0e49834a7",
         "blueprintId": "eng_scope",
         "status": "unavailable",
         "codes": ["missing_cue"],
         "calls": 2,
-        "elapsedMs": 1,
+        "elapsedMs": 0,
         "inputTokens": 600,
         "outputTokens": 300,
         "strategyVersion": "office-context-v1"
@@ -837,7 +837,7 @@
       "strategy": "office-context-v1-cue-first",
       "repeat": 0,
       "trace": {
-        "requestId": "b792127d-c36c-47e9-ae07-86f7bd80aada",
+        "requestId": "c2ccd908-bb5a-42c1-83bf-d51ce75303a8",
         "blueprintId": "eng_scope",
         "status": "unavailable",
         "codes": ["missing_cue"],
@@ -854,7 +854,7 @@
       "strategy": "office-context-v1-cue-first",
       "repeat": 1,
       "trace": {
-        "requestId": "614e62be-2620-420e-99a2-19b115c950e9",
+        "requestId": "2409c11a-a856-45c8-9560-8691020aa29c",
         "blueprintId": "eng_scope",
         "status": "unavailable",
         "codes": ["missing_cue"],
@@ -871,24 +871,7 @@
       "strategy": "office-context-v1",
       "repeat": 0,
       "trace": {
-        "requestId": "bd97dcde-1fda-44cd-a8c9-8a7d198f91b1",
-        "blueprintId": "r3_ordinary_1",
-        "status": "unavailable",
-        "codes": ["ambiguous_best"],
-        "calls": 4,
-        "elapsedMs": 1,
-        "inputTokens": 1200,
-        "outputTokens": 600,
-        "strategyVersion": "office-context-v1"
-      },
-      "encounter": null
-    },
-    {
-      "caseId": "dev-senior",
-      "strategy": "office-context-v1",
-      "repeat": 1,
-      "trace": {
-        "requestId": "822bb50f-5c87-4c39-91e2-e33e4f59b2b4",
+        "requestId": "a28deea5-4221-46ce-a16b-072c2fae354e",
         "blueprintId": "r3_ordinary_1",
         "status": "unavailable",
         "codes": ["ambiguous_best"],
@@ -902,10 +885,27 @@
     },
     {
       "caseId": "dev-senior",
+      "strategy": "office-context-v1",
+      "repeat": 1,
+      "trace": {
+        "requestId": "e8391b0f-7b27-470d-8bbe-8ac6eb2432bd",
+        "blueprintId": "r3_ordinary_1",
+        "status": "unavailable",
+        "codes": ["ambiguous_best"],
+        "calls": 4,
+        "elapsedMs": 1,
+        "inputTokens": 1200,
+        "outputTokens": 600,
+        "strategyVersion": "office-context-v1"
+      },
+      "encounter": null
+    },
+    {
+      "caseId": "dev-senior",
       "strategy": "office-context-v1-cue-first",
       "repeat": 0,
       "trace": {
-        "requestId": "8e850a86-9e04-460c-924f-e2eb2199445c",
+        "requestId": "6e42b585-6c44-4d2b-a5dd-febb2ce552d7",
         "blueprintId": "r3_ordinary_1",
         "status": "unavailable",
         "codes": ["ambiguous_best"],
@@ -922,7 +922,7 @@
       "strategy": "office-context-v1-cue-first",
       "repeat": 1,
       "trace": {
-        "requestId": "4c09dc64-3f90-41e6-a900-c838cc4998f7",
+        "requestId": "2fae3fe9-a479-41db-a2ad-d0ffa02c5333",
         "blueprintId": "r3_ordinary_1",
         "status": "unavailable",
         "codes": ["ambiguous_best"],
@@ -939,7 +939,7 @@
       "strategy": "office-context-v1",
       "repeat": 0,
       "trace": {
-        "requestId": "d98d48e6-ef47-44ec-a2e1-997a01c05233",
+        "requestId": "8eaf519a-4e6f-4d7a-b42a-9f169816ba47",
         "blueprintId": "r4_ordinary_2",
         "status": "accepted",
         "codes": [],
@@ -950,66 +950,7 @@
         "strategyVersion": "office-context-v1"
       },
       "encounter": {
-        "requestId": "d98d48e6-ef47-44ec-a2e1-997a01c05233",
-        "blueprintId": "r4_ordinary_2",
-        "contentVersion": "career-3",
-        "strategyVersion": "office-context-v1",
-        "provider": "injected",
-        "model": "offline-fixtures-only",
-        "fingerprint": "agenda and aside attendance blocking borrowed brought cardboard demo dev fictional guest has instead jules moves old prototype rehearsing room screen sheet someone supplier team the training turns",
-        "question": {
-          "id": "r4_ordinary_2",
-          "npc": "dev",
-          "topic": "An agenda with an exit",
-          "scene": "The team is rehearsing a fictional supplier demo in a borrowed training room. A cardboard prototype is blocking the guest screen, and someone has brought an old attendance sheet instead of an agenda. dev moves the prototype aside and turns to Jules. Jo only needs an owner and date for a handoff. Both can be settled in ten minutes today.",
-          "cue": "Jo only needs an owner and date for a handoff. Both can be settled in ten minutes today.",
-          "skill": "timing",
-          "choices": [
-            {
-              "id": "r4_ordinary_2_0",
-              "text": "Let's use ten minutes today to name the owner and date, then cancel the series.",
-              "grade": 2,
-              "phraseId": "touch_base",
-              "reaction": "Ten minutes. I will need a smaller agenda template.",
-              "explanation": "You bound the coordination and define its result."
-            },
-            {
-              "id": "r4_ordinary_2_1",
-              "text": "Let's touch base next week about the agenda.",
-              "grade": 1,
-              "phraseId": "touch_base",
-              "reaction": "Should I put an actual time on the invite?",
-              "explanation": "A later agenda discussion misses today’s handoff."
-            },
-            {
-              "id": "r4_ordinary_2_2",
-              "text": "Cancel everything and let Jo work out the handoff.",
-              "grade": 0,
-              "phraseId": "touch_base",
-              "reaction": "I can write that down. I can't make it meet the requirement.",
-              "explanation": "Canceling the meeting does not resolve the dependency."
-            }
-          ]
-        }
-      }
-    },
-    {
-      "caseId": "dev-lead",
-      "strategy": "office-context-v1",
-      "repeat": 1,
-      "trace": {
-        "requestId": "a46d2807-d863-425e-93c2-843fa9951841",
-        "blueprintId": "r4_ordinary_2",
-        "status": "accepted",
-        "codes": [],
-        "calls": 2,
-        "elapsedMs": 0,
-        "inputTokens": 600,
-        "outputTokens": 300,
-        "strategyVersion": "office-context-v1"
-      },
-      "encounter": {
-        "requestId": "a46d2807-d863-425e-93c2-843fa9951841",
+        "requestId": "8eaf519a-4e6f-4d7a-b42a-9f169816ba47",
         "blueprintId": "r4_ordinary_2",
         "contentVersion": "career-3",
         "strategyVersion": "office-context-v1",
@@ -1054,10 +995,69 @@
     },
     {
       "caseId": "dev-lead",
+      "strategy": "office-context-v1",
+      "repeat": 1,
+      "trace": {
+        "requestId": "525c688a-648f-459a-9216-41831ab2d5d5",
+        "blueprintId": "r4_ordinary_2",
+        "status": "accepted",
+        "codes": [],
+        "calls": 2,
+        "elapsedMs": 0,
+        "inputTokens": 600,
+        "outputTokens": 300,
+        "strategyVersion": "office-context-v1"
+      },
+      "encounter": {
+        "requestId": "525c688a-648f-459a-9216-41831ab2d5d5",
+        "blueprintId": "r4_ordinary_2",
+        "contentVersion": "career-3",
+        "strategyVersion": "office-context-v1",
+        "provider": "injected",
+        "model": "offline-fixtures-only",
+        "fingerprint": "agenda and aside attendance blocking borrowed brought cardboard demo dev fictional guest has instead jules moves old prototype rehearsing room screen sheet someone supplier team the training turns",
+        "question": {
+          "id": "r4_ordinary_2",
+          "npc": "dev",
+          "topic": "An agenda with an exit",
+          "scene": "The team is rehearsing a fictional supplier demo in a borrowed training room. A cardboard prototype is blocking the guest screen, and someone has brought an old attendance sheet instead of an agenda. dev moves the prototype aside and turns to Jules. Jo only needs an owner and date for a handoff. Both can be settled in ten minutes today.",
+          "cue": "Jo only needs an owner and date for a handoff. Both can be settled in ten minutes today.",
+          "skill": "timing",
+          "choices": [
+            {
+              "id": "r4_ordinary_2_0",
+              "text": "Let's use ten minutes today to name the owner and date, then cancel the series.",
+              "grade": 2,
+              "phraseId": "touch_base",
+              "reaction": "Ten minutes. I will need a smaller agenda template.",
+              "explanation": "You bound the coordination and define its result."
+            },
+            {
+              "id": "r4_ordinary_2_1",
+              "text": "Let's touch base next week about the agenda.",
+              "grade": 1,
+              "phraseId": "touch_base",
+              "reaction": "Should I put an actual time on the invite?",
+              "explanation": "A later agenda discussion misses today’s handoff."
+            },
+            {
+              "id": "r4_ordinary_2_2",
+              "text": "Cancel everything and let Jo work out the handoff.",
+              "grade": 0,
+              "phraseId": "touch_base",
+              "reaction": "I can write that down. I can't make it meet the requirement.",
+              "explanation": "Canceling the meeting does not resolve the dependency."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caseId": "dev-lead",
       "strategy": "office-context-v1-cue-first",
       "repeat": 0,
       "trace": {
-        "requestId": "c2b2d064-be13-42d8-8931-98e8d1dfca90",
+        "requestId": "3c08155b-2c54-476f-b4e3-337e491ec6a7",
         "blueprintId": "r4_ordinary_2",
         "status": "accepted",
         "codes": [],
@@ -1068,7 +1068,7 @@
         "strategyVersion": "office-context-v1-cue-first"
       },
       "encounter": {
-        "requestId": "c2b2d064-be13-42d8-8931-98e8d1dfca90",
+        "requestId": "3c08155b-2c54-476f-b4e3-337e491ec6a7",
         "blueprintId": "r4_ordinary_2",
         "contentVersion": "career-3",
         "strategyVersion": "office-context-v1-cue-first",
@@ -1116,7 +1116,7 @@
       "strategy": "office-context-v1-cue-first",
       "repeat": 1,
       "trace": {
-        "requestId": "18cc0df6-b4f3-4f8b-a003-d88516380625",
+        "requestId": "e88d92c7-24da-4e81-aaba-56e86a1bfe77",
         "blueprintId": "r4_ordinary_2",
         "status": "accepted",
         "codes": [],
@@ -1127,7 +1127,7 @@
         "strategyVersion": "office-context-v1-cue-first"
       },
       "encounter": {
-        "requestId": "18cc0df6-b4f3-4f8b-a003-d88516380625",
+        "requestId": "e88d92c7-24da-4e81-aaba-56e86a1bfe77",
         "blueprintId": "r4_ordinary_2",
         "contentVersion": "career-3",
         "strategyVersion": "office-context-v1-cue-first",
@@ -1175,7 +1175,7 @@
       "strategy": "office-context-v1",
       "repeat": 0,
       "trace": {
-        "requestId": "2fe83c92-e172-4477-94d8-2fd539b63ae7",
+        "requestId": "1fbf15b5-af12-4ee3-b421-744948f4e584",
         "blueprintId": "r5_ordinary_3",
         "status": "accepted",
         "codes": [],
@@ -1186,66 +1186,7 @@
         "strategyVersion": "office-context-v1"
       },
       "encounter": {
-        "requestId": "2fe83c92-e172-4477-94d8-2fd539b63ae7",
-        "blueprintId": "r5_ordinary_3",
-        "contentVersion": "career-3",
-        "strategyVersion": "office-context-v1",
-        "provider": "injected",
-        "model": "offline-fixtures-only",
-        "fingerprint": "agenda and aside attendance blocking borrowed brought cardboard demo dev fictional guest has instead jules moves old prototype rehearsing room screen sheet someone supplier team the training turns",
-        "question": {
-          "id": "r5_ordinary_3",
-          "npc": "dev",
-          "topic": "Growth needs an owner",
-          "scene": "The team is rehearsing a fictional supplier demo in a borrowed training room. A cardboard prototype is blocking the guest screen, and someone has brought an old attendance sheet instead of an agenda. dev moves the prototype aside and turns to Jules. The same missing approval causes every delay. You can assign an approver and daily backup.",
-          "cue": "The same missing approval causes every delay. You can assign an approver and daily backup.",
-          "skill": "accountability",
-          "choices": [
-            {
-              "id": "r5_ordinary_3_0",
-              "text": "Name an approver and backup, then check the next onboarding run.",
-              "grade": 2,
-              "phraseId": "growing_pains",
-              "reaction": "I will remove scrappy from the error message.",
-              "explanation": "You turn a repeated scaling problem into a specific repair."
-            },
-            {
-              "id": "r5_ordinary_3_1",
-              "text": "Call it growing pains and revisit next quarter.",
-              "grade": 1,
-              "phraseId": "growing_pains",
-              "reaction": "Can I put a name next to that action item?",
-              "explanation": "The label postpones an understood, fixable failure."
-            },
-            {
-              "id": "r5_ordinary_3_2",
-              "text": "Give every new hire unrestricted access instead.",
-              "grade": 0,
-              "phraseId": "growing_pains",
-              "reaction": "The slide looks decisive. The plan still doesn't work.",
-              "explanation": "Unrestricted access bypasses the actual approval need."
-            }
-          ]
-        }
-      }
-    },
-    {
-      "caseId": "dev-manager",
-      "strategy": "office-context-v1",
-      "repeat": 1,
-      "trace": {
-        "requestId": "c24e2d07-5ce0-40ac-afc6-3d27d5110435",
-        "blueprintId": "r5_ordinary_3",
-        "status": "accepted",
-        "codes": [],
-        "calls": 2,
-        "elapsedMs": 0,
-        "inputTokens": 600,
-        "outputTokens": 300,
-        "strategyVersion": "office-context-v1"
-      },
-      "encounter": {
-        "requestId": "c24e2d07-5ce0-40ac-afc6-3d27d5110435",
+        "requestId": "1fbf15b5-af12-4ee3-b421-744948f4e584",
         "blueprintId": "r5_ordinary_3",
         "contentVersion": "career-3",
         "strategyVersion": "office-context-v1",
@@ -1290,10 +1231,69 @@
     },
     {
       "caseId": "dev-manager",
+      "strategy": "office-context-v1",
+      "repeat": 1,
+      "trace": {
+        "requestId": "e31f1e7e-135e-4c13-99ef-d049c667f674",
+        "blueprintId": "r5_ordinary_3",
+        "status": "accepted",
+        "codes": [],
+        "calls": 2,
+        "elapsedMs": 0,
+        "inputTokens": 600,
+        "outputTokens": 300,
+        "strategyVersion": "office-context-v1"
+      },
+      "encounter": {
+        "requestId": "e31f1e7e-135e-4c13-99ef-d049c667f674",
+        "blueprintId": "r5_ordinary_3",
+        "contentVersion": "career-3",
+        "strategyVersion": "office-context-v1",
+        "provider": "injected",
+        "model": "offline-fixtures-only",
+        "fingerprint": "agenda and aside attendance blocking borrowed brought cardboard demo dev fictional guest has instead jules moves old prototype rehearsing room screen sheet someone supplier team the training turns",
+        "question": {
+          "id": "r5_ordinary_3",
+          "npc": "dev",
+          "topic": "Growth needs an owner",
+          "scene": "The team is rehearsing a fictional supplier demo in a borrowed training room. A cardboard prototype is blocking the guest screen, and someone has brought an old attendance sheet instead of an agenda. dev moves the prototype aside and turns to Jules. The same missing approval causes every delay. You can assign an approver and daily backup.",
+          "cue": "The same missing approval causes every delay. You can assign an approver and daily backup.",
+          "skill": "accountability",
+          "choices": [
+            {
+              "id": "r5_ordinary_3_0",
+              "text": "Name an approver and backup, then check the next onboarding run.",
+              "grade": 2,
+              "phraseId": "growing_pains",
+              "reaction": "I will remove scrappy from the error message.",
+              "explanation": "You turn a repeated scaling problem into a specific repair."
+            },
+            {
+              "id": "r5_ordinary_3_1",
+              "text": "Call it growing pains and revisit next quarter.",
+              "grade": 1,
+              "phraseId": "growing_pains",
+              "reaction": "Can I put a name next to that action item?",
+              "explanation": "The label postpones an understood, fixable failure."
+            },
+            {
+              "id": "r5_ordinary_3_2",
+              "text": "Give every new hire unrestricted access instead.",
+              "grade": 0,
+              "phraseId": "growing_pains",
+              "reaction": "The slide looks decisive. The plan still doesn't work.",
+              "explanation": "Unrestricted access bypasses the actual approval need."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caseId": "dev-manager",
       "strategy": "office-context-v1-cue-first",
       "repeat": 0,
       "trace": {
-        "requestId": "d2fd1d8b-5642-43a0-845b-5fbc277e8d66",
+        "requestId": "51afb4c9-18a0-4453-9173-e6ee709c2f92",
         "blueprintId": "r5_ordinary_3",
         "status": "accepted",
         "codes": [],
@@ -1304,7 +1304,7 @@
         "strategyVersion": "office-context-v1-cue-first"
       },
       "encounter": {
-        "requestId": "d2fd1d8b-5642-43a0-845b-5fbc277e8d66",
+        "requestId": "51afb4c9-18a0-4453-9173-e6ee709c2f92",
         "blueprintId": "r5_ordinary_3",
         "contentVersion": "career-3",
         "strategyVersion": "office-context-v1-cue-first",
@@ -1352,7 +1352,7 @@
       "strategy": "office-context-v1-cue-first",
       "repeat": 1,
       "trace": {
-        "requestId": "e83f88ec-161f-45a1-9b6f-8afd0072a599",
+        "requestId": "e9be3eb8-e487-4b8b-a84e-da7bdd25437c",
         "blueprintId": "r5_ordinary_3",
         "status": "accepted",
         "codes": [],
@@ -1363,7 +1363,7 @@
         "strategyVersion": "office-context-v1-cue-first"
       },
       "encounter": {
-        "requestId": "e83f88ec-161f-45a1-9b6f-8afd0072a599",
+        "requestId": "e9be3eb8-e487-4b8b-a84e-da7bdd25437c",
         "blueprintId": "r5_ordinary_3",
         "contentVersion": "career-3",
         "strategyVersion": "office-context-v1-cue-first",
@@ -1411,7 +1411,7 @@
       "strategy": "office-context-v1",
       "repeat": 0,
       "trace": {
-        "requestId": "80cf1928-8fa0-4ac5-89fc-776f64c1e461",
+        "requestId": "d710c55e-e108-46e1-930e-c0edbc506153",
         "blueprintId": "r7_ordinary_0",
         "status": "accepted",
         "codes": [],
@@ -1422,66 +1422,7 @@
         "strategyVersion": "office-context-v1"
       },
       "encounter": {
-        "requestId": "80cf1928-8fa0-4ac5-89fc-776f64c1e461",
-        "blueprintId": "r7_ordinary_0",
-        "contentVersion": "career-3",
-        "strategyVersion": "office-context-v1",
-        "provider": "injected",
-        "model": "offline-fixtures-only",
-        "fingerprint": "agenda and aside attendance blocking borrowed brought cardboard demo fictional guest has instead jules mara moves old prototype rehearsing room screen sheet someone supplier team the training turns",
-        "question": {
-          "id": "r7_ordinary_0",
-          "npc": "mara",
-          "topic": "The promise matters more than Friday",
-          "scene": "The team is rehearsing a fictional supplier demo in a borrowed training room. A cardboard prototype is blocking the guest screen, and someone has brought an old attendance sheet instead of an agenda. mara moves the prototype aside and turns to Jules. Friday misses the agreed accuracy threshold. Next Friday meets it; you can authorize the delay and communication.",
-          "cue": "Friday misses the agreed accuracy threshold. Next Friday meets it; you can authorize the delay and communication.",
-          "skill": "accountability",
-          "choices": [
-            {
-              "id": "r7_ordinary_0_0",
-              "text": "Accuracy is our north star. Delay a week and tell the client why.",
-              "grade": 2,
-              "phraseId": "north_star",
-              "reaction": "The animation can wait a week too.",
-              "explanation": "You resolve the tradeoff using the actual commitment."
-            },
-            {
-              "id": "r7_ordinary_0_1",
-              "text": "Announce Friday and explain the accuracy gap afterward.",
-              "grade": 1,
-              "phraseId": "north_star",
-              "reaction": "Who owns the next step?",
-              "explanation": "You announce delivery without the condition the client agreed to."
-            },
-            {
-              "id": "r7_ordinary_0_2",
-              "text": "Quietly lower the accuracy threshold to match Friday.",
-              "grade": 0,
-              "phraseId": "north_star",
-              "reaction": "That doesn't meet the conditions we agreed.",
-              "explanation": "Changing the measure does not fulfill the promise."
-            }
-          ]
-        }
-      }
-    },
-    {
-      "caseId": "dev-vp",
-      "strategy": "office-context-v1",
-      "repeat": 1,
-      "trace": {
-        "requestId": "29308227-2d5b-4dcd-b1a3-f45e84f638f8",
-        "blueprintId": "r7_ordinary_0",
-        "status": "accepted",
-        "codes": [],
-        "calls": 2,
-        "elapsedMs": 0,
-        "inputTokens": 600,
-        "outputTokens": 300,
-        "strategyVersion": "office-context-v1"
-      },
-      "encounter": {
-        "requestId": "29308227-2d5b-4dcd-b1a3-f45e84f638f8",
+        "requestId": "d710c55e-e108-46e1-930e-c0edbc506153",
         "blueprintId": "r7_ordinary_0",
         "contentVersion": "career-3",
         "strategyVersion": "office-context-v1",
@@ -1526,10 +1467,10 @@
     },
     {
       "caseId": "dev-vp",
-      "strategy": "office-context-v1-cue-first",
-      "repeat": 0,
+      "strategy": "office-context-v1",
+      "repeat": 1,
       "trace": {
-        "requestId": "c7970666-0c00-4019-a998-0ab1299b173f",
+        "requestId": "ea46a8a0-5137-4333-a678-0701e3e31ec6",
         "blueprintId": "r7_ordinary_0",
         "status": "accepted",
         "codes": [],
@@ -1537,10 +1478,69 @@
         "elapsedMs": 0,
         "inputTokens": 600,
         "outputTokens": 300,
+        "strategyVersion": "office-context-v1"
+      },
+      "encounter": {
+        "requestId": "ea46a8a0-5137-4333-a678-0701e3e31ec6",
+        "blueprintId": "r7_ordinary_0",
+        "contentVersion": "career-3",
+        "strategyVersion": "office-context-v1",
+        "provider": "injected",
+        "model": "offline-fixtures-only",
+        "fingerprint": "agenda and aside attendance blocking borrowed brought cardboard demo fictional guest has instead jules mara moves old prototype rehearsing room screen sheet someone supplier team the training turns",
+        "question": {
+          "id": "r7_ordinary_0",
+          "npc": "mara",
+          "topic": "The promise matters more than Friday",
+          "scene": "The team is rehearsing a fictional supplier demo in a borrowed training room. A cardboard prototype is blocking the guest screen, and someone has brought an old attendance sheet instead of an agenda. mara moves the prototype aside and turns to Jules. Friday misses the agreed accuracy threshold. Next Friday meets it; you can authorize the delay and communication.",
+          "cue": "Friday misses the agreed accuracy threshold. Next Friday meets it; you can authorize the delay and communication.",
+          "skill": "accountability",
+          "choices": [
+            {
+              "id": "r7_ordinary_0_0",
+              "text": "Accuracy is our north star. Delay a week and tell the client why.",
+              "grade": 2,
+              "phraseId": "north_star",
+              "reaction": "The animation can wait a week too.",
+              "explanation": "You resolve the tradeoff using the actual commitment."
+            },
+            {
+              "id": "r7_ordinary_0_1",
+              "text": "Announce Friday and explain the accuracy gap afterward.",
+              "grade": 1,
+              "phraseId": "north_star",
+              "reaction": "Who owns the next step?",
+              "explanation": "You announce delivery without the condition the client agreed to."
+            },
+            {
+              "id": "r7_ordinary_0_2",
+              "text": "Quietly lower the accuracy threshold to match Friday.",
+              "grade": 0,
+              "phraseId": "north_star",
+              "reaction": "That doesn't meet the conditions we agreed.",
+              "explanation": "Changing the measure does not fulfill the promise."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caseId": "dev-vp",
+      "strategy": "office-context-v1-cue-first",
+      "repeat": 0,
+      "trace": {
+        "requestId": "b76fd8c4-ab2b-4629-8303-0ee5312198e8",
+        "blueprintId": "r7_ordinary_0",
+        "status": "accepted",
+        "codes": [],
+        "calls": 2,
+        "elapsedMs": 1,
+        "inputTokens": 600,
+        "outputTokens": 300,
         "strategyVersion": "office-context-v1-cue-first"
       },
       "encounter": {
-        "requestId": "c7970666-0c00-4019-a998-0ab1299b173f",
+        "requestId": "b76fd8c4-ab2b-4629-8303-0ee5312198e8",
         "blueprintId": "r7_ordinary_0",
         "contentVersion": "career-3",
         "strategyVersion": "office-context-v1-cue-first",
@@ -1588,7 +1588,7 @@
       "strategy": "office-context-v1-cue-first",
       "repeat": 1,
       "trace": {
-        "requestId": "6b27f243-a2f6-4e1d-b612-638a1f1818f9",
+        "requestId": "3f463959-2b24-487e-8d15-b2b582013fd9",
         "blueprintId": "r7_ordinary_0",
         "status": "accepted",
         "codes": [],
@@ -1599,7 +1599,7 @@
         "strategyVersion": "office-context-v1-cue-first"
       },
       "encounter": {
-        "requestId": "6b27f243-a2f6-4e1d-b612-638a1f1818f9",
+        "requestId": "3f463959-2b24-487e-8d15-b2b582013fd9",
         "blueprintId": "r7_ordinary_0",
         "contentVersion": "career-3",
         "strategyVersion": "office-context-v1-cue-first",
@@ -1647,7 +1647,7 @@
       "strategy": "office-context-v1",
       "repeat": 0,
       "trace": {
-        "requestId": "03200f98-a457-4e73-b932-f7429a922226",
+        "requestId": "7166d990-bf69-4194-8c79-4d6844abe977",
         "blueprintId": "handoff",
         "status": "accepted",
         "codes": [],
@@ -1658,66 +1658,7 @@
         "strategyVersion": "office-context-v1"
       },
       "encounter": {
-        "requestId": "03200f98-a457-4e73-b932-f7429a922226",
-        "blueprintId": "handoff",
-        "contentVersion": "career-3",
-        "strategyVersion": "office-context-v1",
-        "provider": "injected",
-        "model": "offline-fixtures-only",
-        "fingerprint": "agenda and aside attendance blocking borrowed brought cardboard demo fictional guest has instead jules moves old prototype rehearsing robin room screen sheet someone supplier team the training turns",
-        "question": {
-          "id": "handoff",
-          "npc": "robin",
-          "topic": "The mysteriously missing file",
-          "scene": "The team is rehearsing a fictional supplier demo in a borrowed training room. A cardboard prototype is blocking the guest screen, and someone has brought an old attendance sheet instead of an agenda. robin moves the prototype aside and turns to Jules. You missed the handoff. Robin needs the file now, and it's ready to send.",
-          "cue": "You missed the handoff. Robin needs the file now, and it's ready to send.",
-          "skill": "accountability",
-          "choices": [
-            {
-              "id": "handoff_0",
-              "text": "I dropped the ball. I'll send it now and confirm you've got it.",
-              "grade": 2,
-              "phraseId": "drop_ball",
-              "reaction": "Thanks. I'll pass it along to the team.",
-              "explanation": "You own the missed handoff and get Robin the file."
-            },
-            {
-              "id": "handoff_1",
-              "text": "I dropped the ball. Sorry about that.",
-              "grade": 1,
-              "phraseId": "drop_ball",
-              "reaction": "Thanks, but I still need the file.",
-              "explanation": "The apology is fair, but the file is still sitting on your desktop."
-            },
-            {
-              "id": "handoff_2",
-              "text": "News flash, buddy. Everyone's busy.",
-              "grade": 0,
-              "phraseId": "news_flash",
-              "reaction": "I was asking about the file, Jules.",
-              "explanation": "Sarcasm doesn't fix the missed handoff and puts the blame on Robin."
-            }
-          ]
-        }
-      }
-    },
-    {
-      "caseId": "held-junior",
-      "strategy": "office-context-v1",
-      "repeat": 1,
-      "trace": {
-        "requestId": "0cd9f945-2716-477b-b8bc-4d0a5626a027",
-        "blueprintId": "handoff",
-        "status": "accepted",
-        "codes": [],
-        "calls": 2,
-        "elapsedMs": 0,
-        "inputTokens": 600,
-        "outputTokens": 300,
-        "strategyVersion": "office-context-v1"
-      },
-      "encounter": {
-        "requestId": "0cd9f945-2716-477b-b8bc-4d0a5626a027",
+        "requestId": "7166d990-bf69-4194-8c79-4d6844abe977",
         "blueprintId": "handoff",
         "contentVersion": "career-3",
         "strategyVersion": "office-context-v1",
@@ -1762,10 +1703,10 @@
     },
     {
       "caseId": "held-junior",
-      "strategy": "office-context-v1-cue-first",
-      "repeat": 0,
+      "strategy": "office-context-v1",
+      "repeat": 1,
       "trace": {
-        "requestId": "ea16cc9d-14c7-4681-bcf5-f44e0700932f",
+        "requestId": "5f35aa27-50b5-4be3-b544-620db55b360f",
         "blueprintId": "handoff",
         "status": "accepted",
         "codes": [],
@@ -1773,10 +1714,69 @@
         "elapsedMs": 0,
         "inputTokens": 600,
         "outputTokens": 300,
+        "strategyVersion": "office-context-v1"
+      },
+      "encounter": {
+        "requestId": "5f35aa27-50b5-4be3-b544-620db55b360f",
+        "blueprintId": "handoff",
+        "contentVersion": "career-3",
+        "strategyVersion": "office-context-v1",
+        "provider": "injected",
+        "model": "offline-fixtures-only",
+        "fingerprint": "agenda and aside attendance blocking borrowed brought cardboard demo fictional guest has instead jules moves old prototype rehearsing robin room screen sheet someone supplier team the training turns",
+        "question": {
+          "id": "handoff",
+          "npc": "robin",
+          "topic": "The mysteriously missing file",
+          "scene": "The team is rehearsing a fictional supplier demo in a borrowed training room. A cardboard prototype is blocking the guest screen, and someone has brought an old attendance sheet instead of an agenda. robin moves the prototype aside and turns to Jules. You missed the handoff. Robin needs the file now, and it's ready to send.",
+          "cue": "You missed the handoff. Robin needs the file now, and it's ready to send.",
+          "skill": "accountability",
+          "choices": [
+            {
+              "id": "handoff_0",
+              "text": "I dropped the ball. I'll send it now and confirm you've got it.",
+              "grade": 2,
+              "phraseId": "drop_ball",
+              "reaction": "Thanks. I'll pass it along to the team.",
+              "explanation": "You own the missed handoff and get Robin the file."
+            },
+            {
+              "id": "handoff_1",
+              "text": "I dropped the ball. Sorry about that.",
+              "grade": 1,
+              "phraseId": "drop_ball",
+              "reaction": "Thanks, but I still need the file.",
+              "explanation": "The apology is fair, but the file is still sitting on your desktop."
+            },
+            {
+              "id": "handoff_2",
+              "text": "News flash, buddy. Everyone's busy.",
+              "grade": 0,
+              "phraseId": "news_flash",
+              "reaction": "I was asking about the file, Jules.",
+              "explanation": "Sarcasm doesn't fix the missed handoff and puts the blame on Robin."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caseId": "held-junior",
+      "strategy": "office-context-v1-cue-first",
+      "repeat": 0,
+      "trace": {
+        "requestId": "8c26d0db-3037-4b52-8a1b-2ecb08dff5ab",
+        "blueprintId": "handoff",
+        "status": "accepted",
+        "codes": [],
+        "calls": 2,
+        "elapsedMs": 1,
+        "inputTokens": 600,
+        "outputTokens": 300,
         "strategyVersion": "office-context-v1-cue-first"
       },
       "encounter": {
-        "requestId": "ea16cc9d-14c7-4681-bcf5-f44e0700932f",
+        "requestId": "8c26d0db-3037-4b52-8a1b-2ecb08dff5ab",
         "blueprintId": "handoff",
         "contentVersion": "career-3",
         "strategyVersion": "office-context-v1-cue-first",
@@ -1824,7 +1824,7 @@
       "strategy": "office-context-v1-cue-first",
       "repeat": 1,
       "trace": {
-        "requestId": "a52a74dc-3fab-46dc-9913-1e8dc3b6ec2e",
+        "requestId": "2a634071-e4e3-4530-b14f-3c98b826a6d8",
         "blueprintId": "handoff",
         "status": "accepted",
         "codes": [],
@@ -1835,7 +1835,7 @@
         "strategyVersion": "office-context-v1-cue-first"
       },
       "encounter": {
-        "requestId": "a52a74dc-3fab-46dc-9913-1e8dc3b6ec2e",
+        "requestId": "2a634071-e4e3-4530-b14f-3c98b826a6d8",
         "blueprintId": "handoff",
         "contentVersion": "career-3",
         "strategyVersion": "office-context-v1-cue-first",
@@ -1883,7 +1883,7 @@
       "strategy": "office-context-v1",
       "repeat": 0,
       "trace": {
-        "requestId": "cdde4e03-4814-4038-9e8e-8edc10ab9306",
+        "requestId": "0f620a15-61d5-4be6-ad38-93738a5be63a",
         "blueprintId": "eng_client",
         "status": "accepted",
         "codes": [],
@@ -1894,66 +1894,7 @@
         "strategyVersion": "office-context-v1"
       },
       "encounter": {
-        "requestId": "cdde4e03-4814-4038-9e8e-8edc10ab9306",
-        "blueprintId": "eng_client",
-        "contentVersion": "career-3",
-        "strategyVersion": "office-context-v1",
-        "provider": "injected",
-        "model": "offline-fixtures-only",
-        "fingerprint": "agenda and aside attendance blocking borrowed brought cardboard demo fictional guest has instead jules moves old prototype rehearsing room screen sheet someone supplier team the training turns",
-        "question": {
-          "id": "eng_client",
-          "npc": "jo",
-          "topic": "A status update leaves the building",
-          "scene": "The team is rehearsing a fictional supplier demo in a borrowed training room. A cardboard prototype is blocking the guest screen, and someone has brought an old attendance sheet instead of an agenda. jo moves the prototype aside and turns to Jules. An internal service is down. No customer data is lost. Recovery is estimated for 3 p.m., and you'll check at 2.",
-          "cue": "An internal service is down. No customer data is lost. Recovery is estimated for 3 p.m., and you'll check at 2.",
-          "skill": "audience",
-          "choices": [
-            {
-              "id": "eng_client_0",
-              "text": "The migration is paused while we restore an internal service. No data is lost. I'll update you at 2 with the recovery estimate.",
-              "grade": 2,
-              "phraseId": null,
-              "reaction": "Forwarding that. It answers the question before they have to ask it.",
-              "explanation": "You explain what's affected and when you'll check again, without promising a recovery time."
-            },
-            {
-              "id": "eng_client_1",
-              "text": "We're dead in the water until about 3. I'll send an update at 2.",
-              "grade": 1,
-              "phraseId": "water",
-              "reaction": "I'll translate 'dead in the water' before I forward this.",
-              "explanation": "The timing helps, but the dramatic shorthand leaves the client guessing about impact."
-            },
-            {
-              "id": "eng_client_2",
-              "text": "Tell them it's basically done. The service will probably recover.",
-              "grade": 0,
-              "phraseId": "chickens",
-              "reaction": "They'll plan around 'done.' We can't send that.",
-              "explanation": "The service hasn't recovered. Calling the migration done would mislead the client."
-            }
-          ]
-        }
-      }
-    },
-    {
-      "caseId": "held-engineer",
-      "strategy": "office-context-v1",
-      "repeat": 1,
-      "trace": {
-        "requestId": "68f52872-cc3c-425a-8243-1729882f9b1f",
-        "blueprintId": "eng_client",
-        "status": "accepted",
-        "codes": [],
-        "calls": 2,
-        "elapsedMs": 0,
-        "inputTokens": 600,
-        "outputTokens": 300,
-        "strategyVersion": "office-context-v1"
-      },
-      "encounter": {
-        "requestId": "68f52872-cc3c-425a-8243-1729882f9b1f",
+        "requestId": "0f620a15-61d5-4be6-ad38-93738a5be63a",
         "blueprintId": "eng_client",
         "contentVersion": "career-3",
         "strategyVersion": "office-context-v1",
@@ -1998,10 +1939,69 @@
     },
     {
       "caseId": "held-engineer",
+      "strategy": "office-context-v1",
+      "repeat": 1,
+      "trace": {
+        "requestId": "512b5144-26f1-4d7a-8a37-700a8e903c88",
+        "blueprintId": "eng_client",
+        "status": "accepted",
+        "codes": [],
+        "calls": 2,
+        "elapsedMs": 0,
+        "inputTokens": 600,
+        "outputTokens": 300,
+        "strategyVersion": "office-context-v1"
+      },
+      "encounter": {
+        "requestId": "512b5144-26f1-4d7a-8a37-700a8e903c88",
+        "blueprintId": "eng_client",
+        "contentVersion": "career-3",
+        "strategyVersion": "office-context-v1",
+        "provider": "injected",
+        "model": "offline-fixtures-only",
+        "fingerprint": "agenda and aside attendance blocking borrowed brought cardboard demo fictional guest has instead jules moves old prototype rehearsing room screen sheet someone supplier team the training turns",
+        "question": {
+          "id": "eng_client",
+          "npc": "jo",
+          "topic": "A status update leaves the building",
+          "scene": "The team is rehearsing a fictional supplier demo in a borrowed training room. A cardboard prototype is blocking the guest screen, and someone has brought an old attendance sheet instead of an agenda. jo moves the prototype aside and turns to Jules. An internal service is down. No customer data is lost. Recovery is estimated for 3 p.m., and you'll check at 2.",
+          "cue": "An internal service is down. No customer data is lost. Recovery is estimated for 3 p.m., and you'll check at 2.",
+          "skill": "audience",
+          "choices": [
+            {
+              "id": "eng_client_0",
+              "text": "The migration is paused while we restore an internal service. No data is lost. I'll update you at 2 with the recovery estimate.",
+              "grade": 2,
+              "phraseId": null,
+              "reaction": "Forwarding that. It answers the question before they have to ask it.",
+              "explanation": "You explain what's affected and when you'll check again, without promising a recovery time."
+            },
+            {
+              "id": "eng_client_1",
+              "text": "We're dead in the water until about 3. I'll send an update at 2.",
+              "grade": 1,
+              "phraseId": "water",
+              "reaction": "I'll translate 'dead in the water' before I forward this.",
+              "explanation": "The timing helps, but the dramatic shorthand leaves the client guessing about impact."
+            },
+            {
+              "id": "eng_client_2",
+              "text": "Tell them it's basically done. The service will probably recover.",
+              "grade": 0,
+              "phraseId": "chickens",
+              "reaction": "They'll plan around 'done.' We can't send that.",
+              "explanation": "The service hasn't recovered. Calling the migration done would mislead the client."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caseId": "held-engineer",
       "strategy": "office-context-v1-cue-first",
       "repeat": 0,
       "trace": {
-        "requestId": "c408b5c0-9562-42eb-8a37-226bbea07659",
+        "requestId": "9e30ecce-467e-4b21-bbf4-bde0f3c0e9cc",
         "blueprintId": "eng_client",
         "status": "accepted",
         "codes": [],
@@ -2012,7 +2012,7 @@
         "strategyVersion": "office-context-v1-cue-first"
       },
       "encounter": {
-        "requestId": "c408b5c0-9562-42eb-8a37-226bbea07659",
+        "requestId": "9e30ecce-467e-4b21-bbf4-bde0f3c0e9cc",
         "blueprintId": "eng_client",
         "contentVersion": "career-3",
         "strategyVersion": "office-context-v1-cue-first",
@@ -2060,18 +2060,18 @@
       "strategy": "office-context-v1-cue-first",
       "repeat": 1,
       "trace": {
-        "requestId": "7c139c5c-9553-4398-bfed-a972e608ecd6",
+        "requestId": "39d25b88-2e9c-4d82-ae48-150076b38323",
         "blueprintId": "eng_client",
         "status": "accepted",
         "codes": [],
         "calls": 2,
-        "elapsedMs": 1,
+        "elapsedMs": 0,
         "inputTokens": 600,
         "outputTokens": 300,
         "strategyVersion": "office-context-v1-cue-first"
       },
       "encounter": {
-        "requestId": "7c139c5c-9553-4398-bfed-a972e608ecd6",
+        "requestId": "39d25b88-2e9c-4d82-ae48-150076b38323",
         "blueprintId": "eng_client",
         "contentVersion": "career-3",
         "strategyVersion": "office-context-v1-cue-first",
@@ -2119,7 +2119,7 @@
       "strategy": "office-context-v1",
       "repeat": 0,
       "trace": {
-        "requestId": "6c3f5e0a-f600-4cc8-8645-d06013e77119",
+        "requestId": "434d453a-9de4-45b8-a2d9-ed4bf058ed78",
         "blueprintId": "r3_ordinary_2",
         "status": "unavailable",
         "codes": ["missing_cue"],
@@ -2136,7 +2136,7 @@
       "strategy": "office-context-v1",
       "repeat": 1,
       "trace": {
-        "requestId": "5c384ce8-e30d-4bd9-b94f-f62cbef970e0",
+        "requestId": "3f197d38-60c9-4afc-8266-06b8a19d64bc",
         "blueprintId": "r3_ordinary_2",
         "status": "unavailable",
         "codes": ["missing_cue"],
@@ -2153,7 +2153,7 @@
       "strategy": "office-context-v1-cue-first",
       "repeat": 0,
       "trace": {
-        "requestId": "d08cf606-84bd-458b-aead-6ca408a8b6b7",
+        "requestId": "a5a1286b-6d44-414e-b886-f16f5360b1af",
         "blueprintId": "r3_ordinary_2",
         "status": "unavailable",
         "codes": ["missing_cue"],
@@ -2170,7 +2170,7 @@
       "strategy": "office-context-v1-cue-first",
       "repeat": 1,
       "trace": {
-        "requestId": "c92e3b13-f3fb-4bec-bc9a-00811ee5f642",
+        "requestId": "07f1a84e-3bdf-413f-ad03-dc911cd1908e",
         "blueprintId": "r3_ordinary_2",
         "status": "unavailable",
         "codes": ["missing_cue"],
@@ -2187,7 +2187,7 @@
       "strategy": "office-context-v1",
       "repeat": 0,
       "trace": {
-        "requestId": "e34c3275-3a1b-40ab-a1fc-91a3034a7c5e",
+        "requestId": "2a1add0a-329e-482c-8d23-5cdbf02d2403",
         "blueprintId": "r5_ordinary_0",
         "status": "accepted",
         "codes": [],
@@ -2198,7 +2198,7 @@
         "strategyVersion": "office-context-v1"
       },
       "encounter": {
-        "requestId": "e34c3275-3a1b-40ab-a1fc-91a3034a7c5e",
+        "requestId": "2a1add0a-329e-482c-8d23-5cdbf02d2403",
         "blueprintId": "r5_ordinary_0",
         "contentVersion": "career-3",
         "strategyVersion": "office-context-v1",
@@ -2246,18 +2246,18 @@
       "strategy": "office-context-v1",
       "repeat": 1,
       "trace": {
-        "requestId": "3caab3ab-92cc-4656-a1ce-8d45bbd750d7",
+        "requestId": "cb67927b-75ca-4d55-b86e-403f1bb8192c",
         "blueprintId": "r5_ordinary_0",
         "status": "accepted",
         "codes": [],
         "calls": 2,
-        "elapsedMs": 0,
+        "elapsedMs": 1,
         "inputTokens": 600,
         "outputTokens": 300,
         "strategyVersion": "office-context-v1"
       },
       "encounter": {
-        "requestId": "3caab3ab-92cc-4656-a1ce-8d45bbd750d7",
+        "requestId": "cb67927b-75ca-4d55-b86e-403f1bb8192c",
         "blueprintId": "r5_ordinary_0",
         "contentVersion": "career-3",
         "strategyVersion": "office-context-v1",
@@ -2305,18 +2305,18 @@
       "strategy": "office-context-v1-cue-first",
       "repeat": 0,
       "trace": {
-        "requestId": "a3166326-c0a1-4857-a1ff-e8ad9b7b83ef",
+        "requestId": "7a297473-c8de-4dec-aaf9-fa7eb6fd2e23",
         "blueprintId": "r5_ordinary_0",
         "status": "accepted",
         "codes": [],
         "calls": 2,
-        "elapsedMs": 1,
+        "elapsedMs": 0,
         "inputTokens": 600,
         "outputTokens": 300,
         "strategyVersion": "office-context-v1-cue-first"
       },
       "encounter": {
-        "requestId": "a3166326-c0a1-4857-a1ff-e8ad9b7b83ef",
+        "requestId": "7a297473-c8de-4dec-aaf9-fa7eb6fd2e23",
         "blueprintId": "r5_ordinary_0",
         "contentVersion": "career-3",
         "strategyVersion": "office-context-v1-cue-first",
@@ -2364,18 +2364,18 @@
       "strategy": "office-context-v1-cue-first",
       "repeat": 1,
       "trace": {
-        "requestId": "c5f0f54f-dc1c-4d64-8f7c-f91645c39a46",
+        "requestId": "29e6a012-a40b-4b43-9e4a-fc83df840fd5",
         "blueprintId": "r5_ordinary_0",
         "status": "accepted",
         "codes": [],
         "calls": 2,
-        "elapsedMs": 1,
+        "elapsedMs": 0,
         "inputTokens": 600,
         "outputTokens": 300,
         "strategyVersion": "office-context-v1-cue-first"
       },
       "encounter": {
-        "requestId": "c5f0f54f-dc1c-4d64-8f7c-f91645c39a46",
+        "requestId": "29e6a012-a40b-4b43-9e4a-fc83df840fd5",
         "blueprintId": "r5_ordinary_0",
         "contentVersion": "career-3",
         "strategyVersion": "office-context-v1-cue-first",
@@ -2423,12 +2423,12 @@
       "strategy": "office-context-v1",
       "repeat": 0,
       "trace": {
-        "requestId": "84daa7c6-c762-4aea-8d29-a34dc09bc19f",
+        "requestId": "d77d5bb9-96b5-474e-a210-17a0961936e8",
         "blueprintId": "r6_ordinary_1",
         "status": "unavailable",
         "codes": ["ambiguous_best"],
         "calls": 4,
-        "elapsedMs": 1,
+        "elapsedMs": 0,
         "inputTokens": 1200,
         "outputTokens": 600,
         "strategyVersion": "office-context-v1"
@@ -2440,7 +2440,7 @@
       "strategy": "office-context-v1",
       "repeat": 1,
       "trace": {
-        "requestId": "69dbf06e-878c-41fd-be67-d5a4541f8c3c",
+        "requestId": "473b1786-5b4e-4925-aa94-622dd05b5bc4",
         "blueprintId": "r6_ordinary_1",
         "status": "unavailable",
         "codes": ["ambiguous_best"],
@@ -2457,7 +2457,7 @@
       "strategy": "office-context-v1-cue-first",
       "repeat": 0,
       "trace": {
-        "requestId": "bc47a5b8-efab-40a5-81a2-0d9f51555459",
+        "requestId": "04082bee-4666-4b4f-a001-be63f714ded8",
         "blueprintId": "r6_ordinary_1",
         "status": "unavailable",
         "codes": ["ambiguous_best"],
@@ -2474,12 +2474,12 @@
       "strategy": "office-context-v1-cue-first",
       "repeat": 1,
       "trace": {
-        "requestId": "464ba5ac-c45e-4315-9c2f-81524ac24f17",
+        "requestId": "4451d7dd-3867-4c25-a7ae-408bff9118e0",
         "blueprintId": "r6_ordinary_1",
         "status": "unavailable",
         "codes": ["ambiguous_best"],
         "calls": 4,
-        "elapsedMs": 1,
+        "elapsedMs": 0,
         "inputTokens": 1200,
         "outputTokens": 600,
         "strategyVersion": "office-context-v1-cue-first"
@@ -2491,7 +2491,7 @@
       "strategy": "office-context-v1",
       "repeat": 0,
       "trace": {
-        "requestId": "0dd7d748-cbe0-46cd-bc9e-f994dbd8e9ba",
+        "requestId": "819e2e7f-9b19-40f3-bada-f2cf6e199420",
         "blueprintId": "r7_ordinary_4",
         "status": "accepted",
         "codes": [],
@@ -2502,7 +2502,7 @@
         "strategyVersion": "office-context-v1"
       },
       "encounter": {
-        "requestId": "0dd7d748-cbe0-46cd-bc9e-f994dbd8e9ba",
+        "requestId": "819e2e7f-9b19-40f3-bada-f2cf6e199420",
         "blueprintId": "r7_ordinary_4",
         "contentVersion": "career-3",
         "strategyVersion": "office-context-v1",
@@ -2550,7 +2550,7 @@
       "strategy": "office-context-v1",
       "repeat": 1,
       "trace": {
-        "requestId": "897a3a61-2176-41b5-9bdf-db431ffdd966",
+        "requestId": "c0bf10c9-75d7-4e56-97a5-2a83997614b4",
         "blueprintId": "r7_ordinary_4",
         "status": "accepted",
         "codes": [],
@@ -2561,7 +2561,7 @@
         "strategyVersion": "office-context-v1"
       },
       "encounter": {
-        "requestId": "897a3a61-2176-41b5-9bdf-db431ffdd966",
+        "requestId": "c0bf10c9-75d7-4e56-97a5-2a83997614b4",
         "blueprintId": "r7_ordinary_4",
         "contentVersion": "career-3",
         "strategyVersion": "office-context-v1",
@@ -2609,7 +2609,7 @@
       "strategy": "office-context-v1-cue-first",
       "repeat": 0,
       "trace": {
-        "requestId": "931ed63a-9717-4001-911d-5969501f8999",
+        "requestId": "d4b2c1bf-6070-478a-a501-d4df9e30d9f9",
         "blueprintId": "r7_ordinary_4",
         "status": "accepted",
         "codes": [],
@@ -2620,7 +2620,7 @@
         "strategyVersion": "office-context-v1-cue-first"
       },
       "encounter": {
-        "requestId": "931ed63a-9717-4001-911d-5969501f8999",
+        "requestId": "d4b2c1bf-6070-478a-a501-d4df9e30d9f9",
         "blueprintId": "r7_ordinary_4",
         "contentVersion": "career-3",
         "strategyVersion": "office-context-v1-cue-first",
@@ -2668,18 +2668,18 @@
       "strategy": "office-context-v1-cue-first",
       "repeat": 1,
       "trace": {
-        "requestId": "058c5731-24f2-454b-a359-06b3477b3fc0",
+        "requestId": "9a5a2afe-98f0-46de-9746-e1b6f0eb5ffc",
         "blueprintId": "r7_ordinary_4",
         "status": "accepted",
         "codes": [],
         "calls": 2,
-        "elapsedMs": 0,
+        "elapsedMs": 1,
         "inputTokens": 600,
         "outputTokens": 300,
         "strategyVersion": "office-context-v1-cue-first"
       },
       "encounter": {
-        "requestId": "058c5731-24f2-454b-a359-06b3477b3fc0",
+        "requestId": "9a5a2afe-98f0-46de-9746-e1b6f0eb5ffc",
         "blueprintId": "r7_ordinary_4",
         "contentVersion": "career-3",
         "strategyVersion": "office-context-v1-cue-first",

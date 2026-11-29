@@ -1,5 +1,7 @@
 "use client";
 
+import { PriorityBoardPanel } from "./priority-board.tsx";
+import { BOARD_BY_ID } from "../../content/priority-board.ts";
 import { DirectorControls } from "./director-controls.tsx";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
@@ -137,8 +139,17 @@ export default function Game({
   const previousPhase = useRef<string | undefined>(undefined);
   useEffect(() => {
     if (play && hasGame) {
-      if (phase === "office" && previousPhase.current === "feedback")
+      if (
+        phase === "office" &&
+        ["feedback", "plan-feedback", "planning"].includes(
+          previousPhase.current ?? "",
+        )
+      )
         document.querySelector<HTMLElement>(".walkable-office")?.focus();
+      else if (phase === "plan-feedback")
+        document
+          .querySelector<HTMLElement>(".priority-board .feedback h2")
+          ?.focus();
       else heading.current?.focus();
     }
     previousPhase.current = phase;
@@ -190,11 +201,13 @@ export default function Game({
       ? finished
         ? "The top floor. Same Jules."
         : "New title. Same coffee."
-      : game.phase === "fired"
-        ? "A brief career. A strong exit."
-        : game.phase === "office"
-          ? "Welcome to the floor, Jules."
-          : (question?.topic ?? "Your first day");
+      : game.board && game.phase !== "fired"
+        ? BOARD_BY_ID[game.board.boardId].title
+        : game.phase === "fired"
+          ? "A brief career. A strong exit."
+          : game.phase === "office"
+            ? "Welcome to the floor, Jules."
+            : (question?.topic ?? "Your first day");
   useEffect(() => {
     if (!game || panel || blocked || game.phase !== "question") return;
     const onKey = (event: KeyboardEvent) => {
@@ -400,17 +413,19 @@ export default function Game({
                 <span>
                   {!inPlay
                     ? "MONDAY / 9:01 AM"
-                    : session?.kind === "meeting"
-                      ? "MEETING RESCUE"
-                      : session?.kind === "inbox"
-                        ? "INBOX TRIAGE"
-                        : session?.kind === "review"
-                          ? "PROMOTION REVIEW"
-                          : promoted
-                            ? "PERSONNEL UPDATE"
-                            : engineer
-                              ? "ENGINEERING"
-                              : "THE FIRST FLOOR"}
+                    : game.board
+                      ? "PRIORITY BOARD"
+                      : session?.kind === "meeting"
+                        ? "MEETING RESCUE"
+                        : session?.kind === "inbox"
+                          ? "INBOX TRIAGE"
+                          : session?.kind === "review"
+                            ? "PROMOTION REVIEW"
+                            : promoted
+                              ? "PERSONNEL UPDATE"
+                              : engineer
+                                ? "ENGINEERING"
+                                : "THE FIRST FLOOR"}
                 </span>
                 <span>
                   {session &&
@@ -483,15 +498,17 @@ export default function Game({
             </div>
             <div className="story-panel">
               <div className="dialogue-title">
-                {session?.kind === "meeting"
-                  ? "Meeting Rescue / Two decisions"
-                  : session?.kind === "inbox"
-                    ? "Inbox / Reply required"
-                    : session?.kind === "review"
-                      ? "Performance review"
-                      : promoted
-                        ? "Personnel update"
-                        : "Office conversations"}
+                {game?.board && game.phase !== "fired"
+                  ? "Priority Board / Make a plan"
+                  : session?.kind === "meeting"
+                    ? "Meeting Rescue / Two decisions"
+                    : session?.kind === "inbox"
+                      ? "Inbox / Reply required"
+                      : session?.kind === "review"
+                        ? "Performance review"
+                        : promoted
+                          ? "Personnel update"
+                          : "Office conversations"}
               </div>
               <h1 ref={heading} tabIndex={-1}>
                 {title}
@@ -526,8 +543,9 @@ export default function Game({
                     )}
                   </div>
                   <p className="footnote">
-                    Seven written chapters, two mini-games and a CEO ending,
-                    saved in this browser. Live AI encounters are still to come.
+                    Seven chapters, three mini-games and a CEO ending, saved in
+                    this browser. Optional AI situations add new context to
+                    office conversations.
                   </p>
                 </>
               ) : game.phase === "office" ? (
@@ -599,6 +617,25 @@ export default function Game({
                     </>
                   ) : (
                     <>
+                      <div className="board-entry">
+                        <div>
+                          <p className="section-label">
+                            A different kind of office problem
+                          </p>
+                          <h2>Four requests. One plan.</h2>
+                          <p>
+                            Put deadlines and dependencies in order. Priority
+                            Board counts as one activity, just like a
+                            conversation.
+                          </p>
+                        </div>
+                        <button
+                          disabled={blocked || snapshot.directing}
+                          onClick={() => dispatch({ type: "board-start" })}
+                        >
+                          Open Priority Board →
+                        </button>
+                      </div>
                       <DirectorControls />
                       <p className="lead">
                         {game.attempt > 1 && game.completed === 0
@@ -652,6 +689,14 @@ export default function Game({
                     </>
                   )}
                 </>
+              ) : game.board &&
+                (game.phase === "planning" ||
+                  game.phase === "plan-feedback") ? (
+                <PriorityBoardPanel
+                  game={game}
+                  dispatch={dispatch}
+                  blocked={blocked}
+                />
               ) : (game.phase === "question" || game.phase === "feedback") &&
                 question &&
                 session ? (

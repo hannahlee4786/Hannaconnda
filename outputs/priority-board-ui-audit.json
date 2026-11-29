@@ -1,0 +1,39 @@
+{
+  "source": "local-production-rendered",
+  "viewports": [
+    {
+      "width": 320,
+      "overflow": false,
+      "cards": 4,
+      "minButtonHeight": 44
+    },
+    {
+      "width": 390,
+      "overflow": false,
+      "cards": 4,
+      "minButtonHeight": 44
+    },
+    {
+      "width": 768,
+      "overflow": false,
+      "cards": 4,
+      "minButtonHeight": 44
+    },
+    {
+      "width": 1280,
+      "overflow": false,
+      "cards": 4,
+      "minButtonHeight": 44
+    },
+    {
+      "width": 1600,
+      "overflow": false,
+      "cards": 4,
+      "minButtonHeight": 44
+    }
+  ],
+  "enlargedBoardBodyText": "200% at 320px",
+  "enlargedOverflow": false,
+  "forcedColorsFocus": true,
+  "errors": []
+}
