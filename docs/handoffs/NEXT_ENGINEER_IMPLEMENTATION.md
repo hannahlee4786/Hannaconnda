@@ -1,5 +1,7 @@
 # Handoff: Engineer chapter after the walkable office
 
+> Historical launch brief. The Engineer chapter is now implemented locally. Use [the current Engineer handoff](ENGINEER_CHAPTER.md) for verification, review and publication boundaries.
+
 > Read this document and the linked current source once, verify the existing checkout, then begin implementation. The user explicitly asked to publish the approved office feature, create a new handoff and start a new chat on the next major implementation. Do not stop at a plan.
 
 ## Continuation Brief

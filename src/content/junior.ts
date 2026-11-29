@@ -25,7 +25,7 @@ export type Question = {
   choices: [Choice, Choice, Choice];
 };
 
-export const CONTENT_VERSION = "first-promotion-1";
+export const CONTENT_VERSION = "engineer-2";
 export const PEOPLE = {
   dev: {
     name: "Dev",
@@ -144,7 +144,7 @@ export const PHRASES: Phrase[] = [
   },
 ];
 
-function q(
+export function q(
   id: string,
   npc: Question["npc"],
   topic: string,

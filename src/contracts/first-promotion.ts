@@ -4,7 +4,7 @@ import {
   CONTENT_VERSION,
   PHRASE_BY_ID,
   QUESTION_BY_ID,
-} from "../content/junior.ts";
+} from "../content/catalog.ts";
 
 export const GradeSchema = z.union([z.literal(0), z.literal(1), z.literal(2)]);
 export const SkillSchema = z.enum([
@@ -52,18 +52,18 @@ export const GameSchema = z.strictObject({
   seed: z.string().min(1).max(80),
   world: WorldSchema,
   phase: z.enum(["office", "question", "feedback", "promoted", "fired"]),
-  rank: z.union([z.literal(1), z.literal(2)]),
+  rank: z.union([z.literal(1), z.literal(2), z.literal(3)]),
   attempt: z.number().int().min(1),
-  readiness: z.number().int().min(0).max(6),
-  completed: z.number().int().min(0).max(3),
+  readiness: z.number().int().min(0).max(8),
+  completed: z.number().int().min(0).max(4),
   warnings: z.union([z.literal(0), z.literal(1)]),
   active: SessionSchema.nullable(),
   result: z
-    .enum(["continue", "review-ready", "retry", "promoted", "fired"])
+    .enum(["continue", "review-ready", "retry", "promoted", "demoted", "fired"])
     .nullable(),
   outcomeGrade: GradeSchema.nullable(),
   reviewPoints: z.number().int().min(0).max(4).nullable(),
-  seen: z.array(z.string().refine((id) => !!QUESTION_BY_ID[id])).max(14),
+  seen: z.array(z.string().refine((id) => !!QUESTION_BY_ID[id])).max(26),
   learning: LearningSchema,
   totals: z.strictObject({
     fits: z.number().int().nonnegative(),
@@ -81,7 +81,7 @@ export const SettingsSchema = z.strictObject({
 });
 export type Settings = z.infer<typeof SettingsSchema>;
 export const SaveSchema = z.strictObject({
-  schemaVersion: z.literal(3),
+  schemaVersion: z.literal(4),
   contentVersion: z.literal(CONTENT_VERSION),
   savedAt: z.iso.datetime(),
   game: GameSchema.nullable(),

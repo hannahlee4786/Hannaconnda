@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 3,
+  "contentVersion": "first-promotion-1",
+  "savedAt": "2026-11-29T08:00:00.000Z",
+  "settings": {
+    "readable": false,
+    "reducedMotion": false
+  },
+  "game": {
+    "schemaVersion": 1,
+    "contentVersion": "first-promotion-1",
+    "id": "published-d300932",
+    "seed": "published-d300932",
+    "world": {
+      "room": "engineering",
+      "x": 144,
+      "y": 152,
+      "facing": "right",
+      "watered": false,
+      "review": "delivered",
+      "cast": [
+        {
+          "person": "robin",
+          "x": 112,
+          "y": 132,
+          "facing": "down",
+          "state": "present"
+        }
+      ]
+    },
+    "revision": 18,
+    "phase": "promoted",
+    "rank": 2,
+    "attempt": 1,
+    "readiness": 6,
+    "completed": 3,
+    "warnings": 0,
+    "active": {
+      "id": "published-d300932:13",
+      "kind": "review",
+      "questionIds": ["review_reuse", "review_plan"],
+      "step": 1,
+      "answers": [
+        {
+          "questionId": "review_reuse",
+          "choiceId": "review_reuse_0"
+        },
+        {
+          "questionId": "review_plan",
+          "choiceId": "review_plan_0"
+        }
+      ]
+    },
+    "result": "promoted",
+    "outcomeGrade": null,
+    "reviewPoints": 4,
+    "seen": [
+      "handoff",
+      "mail_start",
+      "mail_file",
+      "mail_wait",
+      "capacity",
+      "review_reuse",
+      "review_plan"
+    ],
+    "learning": {
+      "discovered": [
+        "drop_ball",
+        "ball_rolling",
+        "circle_back",
+        "bandwidth",
+        "wheel",
+        "ducks"
+      ],
+      "skills": {
+        "meaning": {
+          "alpha": 3,
+          "beta": 1,
+          "observations": 2
+        },
+        "timing": {
+          "alpha": 3,
+          "beta": 1,
+          "observations": 2
+        },
+        "audience": {
+          "alpha": 2,
+          "beta": 1,
+          "observations": 1
+        },
+        "accountability": {
+          "alpha": 3,
+          "beta": 1,
+          "observations": 2
+        }
+      }
+    },
+    "totals": {
+      "fits": 7,
+      "awkward": 0,
+      "misfires": 0,
+      "inboxes": 1
+    }
+  }
+}

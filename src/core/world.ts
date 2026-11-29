@@ -1,4 +1,4 @@
-import { QUESTION_BY_ID } from "../content/junior.ts";
+import { QUESTION_BY_ID } from "../content/catalog.ts";
 import { z } from "zod";
 import type { GameState } from "../contracts/first-promotion.ts";
 import { offers, nextKind } from "./career.ts";
@@ -13,6 +13,8 @@ export const INITIAL_WORLD = {
   facing: "down" as Facing,
   watered: false,
   review: "waiting" as "waiting" | "queued" | "delivered",
+  reviewRank: 1 as 1 | 2,
+  reviewAttempt: 1,
   cast: [] as Actor[],
 };
 export const ActorSchema = z.strictObject({
@@ -30,6 +32,8 @@ export const WorldSchema = z.strictObject({
   facing: FacingSchema,
   watered: z.boolean(),
   review: z.enum(["waiting", "queued", "delivered"]),
+  reviewRank: z.union([z.literal(1), z.literal(2)]),
+  reviewAttempt: z.number().int().min(1),
   cast: z.array(ActorSchema).max(2),
 });
 export type World = z.infer<typeof WorldSchema>;
@@ -165,6 +169,8 @@ export function reviewDue(game: GameState, safe: boolean) {
     game.phase === "office" &&
     nextKind(game) === "review" &&
     game.world.review === "queued" &&
+    game.world.reviewRank === game.rank &&
+    game.world.reviewAttempt === game.attempt &&
     present(game, "mara") &&
     game.world.cast.every((a) => a.state === "present")
   );

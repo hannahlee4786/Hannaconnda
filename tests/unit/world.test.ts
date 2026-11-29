@@ -85,7 +85,9 @@ test("NPC routes expose only current eligible offers; review waits for safe offi
   g = advance(g);
   g = reply(g, 2);
   g = advance(g);
-  assert.deepEqual(g.world, world);
+  assert.deepEqual(g.world.cast, world.cast);
+  assert.equal(g.world.reviewRank, 2);
+  assert.equal(g.world.review, "waiting");
   assert.equal(g.rank, 2);
 });
 test("v1 saves migrate without storage writes or career changes; v3 retains plant, position and scheduler", () => {
@@ -103,6 +105,8 @@ test("v1 saves migrate without storage writes or career changes; v3 retains plan
   assert.equal(writeSave(storage, g, DEFAULT_SETTINGS), true);
   const legacy = JSON.parse(raw);
   legacy.schemaVersion = 1;
+  legacy.contentVersion = "first-promotion-1";
+  legacy.game.contentVersion = "first-promotion-1";
   delete legacy.game.world;
   raw = JSON.stringify(legacy);
   const before = raw;

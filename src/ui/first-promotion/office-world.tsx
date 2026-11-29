@@ -8,7 +8,7 @@ import {
 } from "react";
 import type { GameState } from "../../contracts/first-promotion.ts";
 import { currentQuestion } from "../../core/career.ts";
-import { PEOPLE } from "../../content/junior.ts";
+import { PEOPLE } from "../../content/catalog.ts";
 import {
   face,
   desiredPerson,
@@ -18,6 +18,7 @@ import {
   near,
   reviewDue,
   route,
+  walkable,
   type Facing,
   type Point,
 } from "../../core/world.ts";
@@ -137,11 +138,29 @@ export function OfficeWorld({
       return;
     }
     const timer = window.setInterval(() => {
-      const next = path.current.shift();
       const world = gameStore.currentGame()!.world;
+      let next = path.current[0];
+      // Coworkers can cross a route after a click. Keep the destination and
+      // replan from the actual feet instead of consuming blocked waypoints.
+      if (
+        next &&
+        (!walkable(next, world.cast) ||
+          Math.abs(next.x - world.x) + Math.abs(next.y - world.y) !== 4)
+      ) {
+        path.current = route(world, path.current.at(-1)!, world.cast);
+        next = path.current[0];
+      }
       const direction = held.current ?? (next ? face(world, next) : null);
       if (direction) {
         gameStore.world({ type: "step", facing: direction });
+        const reached = gameStore.currentGame()!.world;
+        if (
+          !held.current &&
+          next &&
+          reached.x === next.x &&
+          reached.y === next.y
+        )
+          path.current.shift();
         setMoving(true);
       } else {
         setMoving(false);
