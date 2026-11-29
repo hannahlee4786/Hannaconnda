@@ -1,5 +1,7 @@
 # Corporate Ladder: product requirements
 
+> Implementation note: this document describes the planning-stage proposal and its historical baseline. See [current implementation status](IMPLEMENTATION_STATUS.md) for the playable first chapter and its concrete contracts. The full-game/AI proposal is not completion evidence.
+
 Version 1.0, November 28, 2026. Proposed build specification for Scope's evolution competition. Working game title: **Corporate Ladder**. Repository: **Hannaconnda**. The team can rename the game without changing its mechanics.
 
 This is the canonical product specification. [Contracts](CONTRACTS.md) define shared interfaces, [Game Design](GAME_DESIGN.md) defines the rules and content, and [Team Plan](TEAM_PLAN.md) assigns work. If these disagree, stop the affected change and resolve the discrepancy in one PR. New decisions should update every affected document.

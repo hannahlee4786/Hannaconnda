@@ -1,0 +1,166 @@
+import { useSyncExternalStore } from "react";
+import { createCareer, reduceCareer, type Action } from "../../core/career.ts";
+import type { GameState, Settings } from "../../contracts/first-promotion.ts";
+import {
+  DEFAULT_SETTINGS,
+  readSave,
+  SAVE_KEY,
+  writeSave,
+} from "../../persistence/save.ts";
+
+type Snapshot = {
+  loaded: boolean;
+  game: GameState | null;
+  settings: Settings;
+  notice: string | null;
+  blocked: boolean;
+  temporary: boolean;
+};
+const server: Snapshot = {
+  loaded: false,
+  game: null,
+  settings: DEFAULT_SETTINGS,
+  notice: null,
+  blocked: false,
+  temporary: false,
+};
+let snapshot: Snapshot | null = null;
+const listeners = new Set<() => void>();
+function emit(next: Snapshot) {
+  snapshot = next;
+  for (const listener of listeners) listener();
+}
+function read(): Snapshot {
+  if (typeof window === "undefined") return server;
+  try {
+    const result = readSave(window.localStorage);
+    if (result.kind === "ok")
+      return {
+        loaded: true,
+        game: result.save.game,
+        settings: result.save.settings,
+        notice: null,
+        blocked: false,
+        temporary: false,
+      };
+    const unavailable = result.kind === "unavailable";
+    return {
+      ...server,
+      loaded: true,
+      settings: {
+        ...DEFAULT_SETTINGS,
+        reducedMotion: window.matchMedia("(prefers-reduced-motion: reduce)")
+          .matches,
+      },
+      blocked: result.kind === "invalid" || result.kind === "unsupported",
+      temporary: unavailable,
+      notice:
+        result.kind === "missing"
+          ? null
+          : unavailable
+            ? "Browser storage isn't available. You can play, but this session won't be saved."
+            : "This save can't be opened by this build. It hasn't been changed. You can replace it or play a temporary career.",
+    };
+  } catch {
+    return {
+      ...server,
+      loaded: true,
+      temporary: true,
+      notice: "Browser storage isn't available. This session won't be saved.",
+    };
+  }
+}
+function getSnapshot() {
+  if (!snapshot) snapshot = read();
+  return snapshot;
+}
+function persist(next: Snapshot) {
+  if (!next.blocked && !next.temporary) {
+    let saved = false;
+    try {
+      saved = writeSave(window.localStorage, next.game, next.settings);
+    } catch {
+      /* Browser access itself can throw. */
+    }
+    if (!saved)
+      next = {
+        ...next,
+        notice:
+          "Progress isn't saving. Your game is still here in this tab. Free up browser storage, then retry.",
+      };
+    else next = { ...next, notice: null };
+  }
+  emit(next);
+}
+function storageChanged(event: StorageEvent) {
+  if (event.key === SAVE_KEY || event.key === null)
+    emit({
+      ...getSnapshot(),
+      blocked: true,
+      notice:
+        "Another tab changed the save. Reload its progress or keep this tab as a temporary session.",
+    });
+}
+function subscribe(listener: () => void) {
+  listeners.add(listener);
+  if (listeners.size === 1) window.addEventListener("storage", storageChanged);
+  return () => {
+    listeners.delete(listener);
+    if (!listeners.size) window.removeEventListener("storage", storageChanged);
+  };
+}
+export function useGameStore() {
+  return useSyncExternalStore(subscribe, getSnapshot, () => server);
+}
+export const gameStore = {
+  start(temporary = false) {
+    const prev = getSnapshot();
+    const game = createCareer(crypto.randomUUID(), prev.game?.learning);
+    persist({
+      ...prev,
+      game,
+      blocked: false,
+      temporary,
+      notice: temporary
+        ? "Temporary career. The existing browser save won't be changed."
+        : null,
+    });
+  },
+  dispatch(action: Action) {
+    const prev = getSnapshot();
+    if (!prev.game || prev.blocked) return;
+    const result = reduceCareer(prev.game, action);
+    if (result.ok) persist({ ...prev, game: result.state });
+  },
+  settings(update: Partial<Settings>) {
+    const prev = getSnapshot();
+    persist({ ...prev, settings: { ...prev.settings, ...update } });
+  },
+  reload() {
+    emit(read());
+  },
+  temporary() {
+    emit({
+      ...getSnapshot(),
+      blocked: false,
+      temporary: true,
+      notice: "Temporary session. This tab won't write to the browser save.",
+    });
+  },
+  retrySave() {
+    const prev = getSnapshot();
+    persist({ ...prev, temporary: false });
+  },
+  clear() {
+    try {
+      window.localStorage.removeItem(SAVE_KEY);
+      emit({ ...server, loaded: true });
+    } catch {
+      emit({
+        ...getSnapshot(),
+        notice:
+          "The browser couldn't clear the save. Check storage permissions and try again.",
+      });
+    }
+  },
+};

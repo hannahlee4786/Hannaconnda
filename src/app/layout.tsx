@@ -3,8 +3,9 @@ import type { ReactNode } from "react";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Hannaconnda",
-  description: "A corporate comedy game in the making.",
+  title: "Corporate Ladder | Hannaconnda",
+  description:
+    "Your first day in a very unserious office. Read the room, survive your inbox, and earn your first promotion.",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

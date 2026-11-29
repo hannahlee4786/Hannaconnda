@@ -14,14 +14,20 @@
     "typecheck": "next typegen && tsc --noEmit",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "check": "npm run format:check && npm run lint && npm run typecheck && npm run build"
+    "check": "npm run format:check && npm run lint && npm run typecheck && npm test && npm run build",
+    "test": "node --test tests/unit/*.test.ts",
+    "test:e2e": "playwright test",
+    "validate:content": "node --test tests/unit/content.test.ts",
+    "assets:sprites": "node scripts/export-sprites.mjs"
   },
   "dependencies": {
     "next": "16.4.6",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "zod": "4.6.7"
   },
   "devDependencies": {
+    "@playwright/test": "1.65.1",
     "@types/node": "24.19.4",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
@@ -29,5 +35,6 @@
     "eslint-config-next": "16.4.6",
     "prettier": "3.10.1",
     "typescript": "5.9.3"
-  }
+  },
+  "type": "module"
 }
