@@ -1,6 +1,12 @@
 import { rankInfo, type PlayableRank } from "../content/ranks.ts";
 import { meetingFor } from "../content/later-career.ts";
-import { INITIAL_WORLD, initialCast, face, LOCATIONS } from "./world.ts";
+import {
+  INITIAL_WORLD,
+  initialCast,
+  face,
+  LOCATIONS,
+  reconcileWorld,
+} from "./world.ts";
 import {
   CONTENT_VERSION,
   CHAPTERS,
@@ -344,6 +350,7 @@ export function reduceCareer(state: GameState, action: Action): Transition {
     next.world.review === "waiting"
   )
     next.world.review = "queued";
+  next.world = reconcileWorld(next.world);
   next.revision++;
   return { ok: true, state: next };
 }

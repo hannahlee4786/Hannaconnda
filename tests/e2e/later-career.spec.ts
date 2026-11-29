@@ -272,12 +272,35 @@ test("Director failed review retries locally, then a second warning demotes exac
   for (let i = 0; i < 3; i++) {
     await choose(page, 0);
     if (i < 2) expect((await state(page)).warnings).toBe(0);
+    else
+      await expect(page.locator(".feedback")).toContainText(
+        "Passed over for promotion",
+      );
     await continueReply(page);
   }
   let g = await state(page);
   expect(g.rank).toBe(6);
   expect(g.attempt).toBe(2);
   expect(g.warnings).toBe(1);
+  await expect(
+    page.getByRole("heading", {
+      name: "Passed over for promotion",
+      exact: true,
+    }),
+  ).toBeVisible();
+  await page.reload();
+  await expect(
+    page.getByRole("heading", {
+      name: "Passed over for promotion",
+      exact: true,
+    }),
+  ).toBeVisible();
+  expect((await state(page)).attempt).toBe(2);
+  expect((await state(page)).warnings).toBe(1);
+  await page.screenshot({
+    path: `docs/verification/images/later-career/passed-over-${info.project.name}.png`,
+    fullPage: true,
+  });
   await activity(page, 0);
   g = await state(page);
   expect(g.rank).toBe(5);

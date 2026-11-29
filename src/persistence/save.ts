@@ -8,7 +8,13 @@ import {
 } from "../contracts/legacy-first-promotion.ts";
 import { validLegacyGame } from "./legacy.ts";
 import { normalizeInbox, normalizeMeeting, rankRules } from "../core/career.ts";
-import { INITIAL_WORLD, initialCast, walkable } from "../core/world.ts";
+import {
+  INITIAL_WORLD,
+  initialCast,
+  walkable,
+  legacyWalkable,
+  reconcileWorld,
+} from "../core/world.ts";
 import {
   SaveSchema,
   type GameState,
@@ -32,14 +38,15 @@ export const DEFAULT_SETTINGS: Settings = {
 };
 
 // Validate relationships as well as shapes before a restored session reaches UI.
-export function validGame(game: GameState): boolean {
-  if (!walkable(game.world, game.world.cast)) return false;
+export function validGame(game: GameState, oldFootprint = false): boolean {
+  const allowedFooting = oldFootprint ? legacyWalkable : walkable;
+  if (!allowedFooting(game.world, game.world.cast)) return false;
   if (
     new Set(game.world.cast.map((a) => a.person)).size !==
       game.world.cast.length ||
     game.world.cast.some(
       (a, i) =>
-        !walkable(
+        !allowedFooting(
           a,
           game.world.cast.filter((_, j) => i !== j),
         ),
@@ -473,10 +480,15 @@ export function readSave(storage: SaveStorage): ReadResult {
       };
     }
     const parsed = SaveSchema.safeParse(value);
-    return parsed.success &&
-      (parsed.data.game === null || validGame(parsed.data.game))
-      ? { kind: "ok", save: parsed.data }
-      : { kind: "invalid" };
+    if (!parsed.success) return { kind: "invalid" };
+    if (parsed.data.game) {
+      // Check the full career against its published footprint before moving
+      // only newly blocked feet; never repair invalid scores or content IDs.
+      if (!validGame(parsed.data.game, true)) return { kind: "invalid" };
+      parsed.data.game.world = reconcileWorld(parsed.data.game.world);
+      if (!validGame(parsed.data.game)) return { kind: "invalid" };
+    }
+    return { kind: "ok", save: parsed.data };
   } catch {
     return { kind: "unavailable" };
   }

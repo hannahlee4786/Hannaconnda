@@ -8,7 +8,7 @@ function normalizeInbox(grades: number[]): 0 | 1 | 2 {
   const sum = grades.reduce((a, b) => a + b, 0);
   return sum >= 5 ? 2 : sum >= 3 ? 1 : 0;
 }
-import { walkable } from "../core/world.ts";
+import { legacyWalkable as walkable } from "../core/world.ts";
 import {
   CHAPTERS,
   questionRank,

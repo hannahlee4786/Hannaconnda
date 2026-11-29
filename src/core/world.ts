@@ -47,13 +47,21 @@ export const WorldSchema = z.strictObject({
 });
 export type World = z.infer<typeof WorldSchema>;
 // Coordinates describe feet on a 320 × 180 room. Obstacles include a foot margin.
-const SOLIDS = [
+const LEGACY_SOLIDS = [
   { left: 12, right: 92, top: 108, bottom: 160 },
   { left: 112, right: 180, top: 72, bottom: 88 },
   { left: 172, right: 244, top: 80, bottom: 124 },
   { left: 240, right: 276, top: 72, bottom: 92 },
 ];
-export function walkable(p: Point, blockers: Point[] = []) {
+// The room series shares furniture anchors. These bounds include the widest
+// approved furniture and a foot margin, especially the executive right edges.
+export const SOLIDS = [
+  { left: 12, right: 100, top: 104, bottom: 164 },
+  { left: 108, right: 188, top: 72, bottom: 92 },
+  { left: 156, right: 260, top: 80, bottom: 128 },
+  { left: 232, right: 284, top: 60, bottom: 100 },
+];
+function openFloor(p: Point, blockers: Point[], solids: typeof SOLIDS) {
   return (
     p.x >= 16 &&
     p.x <= 304 &&
@@ -62,10 +70,50 @@ export function walkable(p: Point, blockers: Point[] = []) {
     !blockers.some(
       (other) => Math.abs(p.x - other.x) < 24 && Math.abs(p.y - other.y) < 16,
     ) &&
-    !SOLIDS.some(
+    !solids.some(
       (r) => p.x >= r.left && p.x <= r.right && p.y >= r.top && p.y <= r.bottom,
     )
   );
+}
+export function walkable(p: Point, blockers: Point[] = []) {
+  return openFloor(p, blockers, SOLIDS);
+}
+// Only published-save validation uses the former footprint before relocation.
+export function legacyWalkable(p: Point, blockers: Point[] = []) {
+  return openFloor(p, blockers, LEGACY_SOLIDS);
+}
+export function reconcileWorld(world: World): World {
+  if (
+    walkable(world, world.cast) &&
+    world.cast.every((a, i) =>
+      walkable(a, [world, ...world.cast.filter((_, j) => i !== j)]),
+    )
+  )
+    return world;
+  const cells: Point[] = [];
+  for (let y = 88; y <= 164; y += 4)
+    for (let x = 16; x <= 304; x += 4)
+      if (walkable({ x, y })) cells.push({ x, y });
+  const closest = (point: Point, blockers: Point[]) =>
+    cells
+      .filter((p) => walkable(p, blockers))
+      .sort(
+        (a, b) =>
+          Math.hypot(a.x - point.x, a.y - point.y) -
+          Math.hypot(b.x - point.x, b.y - point.y),
+      )[0];
+  const player = walkable(world)
+    ? { x: world.x, y: world.y }
+    : closest(world, []);
+  const cast: Actor[] = [];
+  for (const actor of world.cast)
+    cast.push({
+      ...actor,
+      ...(walkable(actor, [player, ...cast])
+        ? {}
+        : closest(actor, [player, ...cast])),
+    });
+  return { ...world, ...player, cast };
 }
 export const NPC_IDS = ["dev", "robin", "mara", "jo"] as const;
 export const LOCATIONS: Record<string, Point> = {
@@ -275,6 +323,8 @@ export function arrivalPoint(
 // Presence is story state. Only idle office ticks reconcile it; dialogue freezes the cast.
 export function tickActors(game: GameState): World {
   if (game.phase !== "office") return game.world;
+  const corrected = reconcileWorld(game.world);
+  if (corrected !== game.world) game = { ...game, world: corrected };
   const desired = desiredPerson(game);
   const cast = game.world.cast.map((a) =>
     a.person === desired ? a : { ...a, state: "leaving" as const },

@@ -300,6 +300,27 @@ export default function Game({
             </div>
           </aside>
         )}
+        {inPlay &&
+          !finished &&
+          game.attempt > 1 &&
+          game.completed === 0 &&
+          game.phase === "office" && (
+            <aside
+              className="save-notice"
+              role="status"
+              aria-labelledby="retry-title"
+            >
+              <h2 id="retry-title">Passed over for promotion</h2>
+              <p>
+                Your title is still {info.title}. Attempt {game.attempt} starts
+                here. Readiness starts at zero.{" "}
+                {game.warnings
+                  ? "Your warning carries over."
+                  : "You have no warnings."}{" "}
+                Your phrasebook stays with you.
+              </p>
+            </aside>
+          )}
         <div className="game-grid">
           <aside className="personnel">
             <div className="file-tab">PLAYER STATUS</div>
@@ -415,6 +436,9 @@ export default function Game({
                   </>
                 ) : (
                   <>
+                    <p className="section-label">
+                      Attempt {game?.attempt ?? 1}
+                    </p>
                     <h2>Today’s to-do</h2>
                     <ol>
                       <li
@@ -575,7 +599,7 @@ export default function Game({
                     <>
                       <p className="lead">
                         {game.attempt > 1 && game.completed === 0
-                          ? "A fresh attempt. Same desk, a little more experience."
+                          ? "No new badge this time. A fresh set of activities gives you another shot at promotion."
                           : game.completed === 0
                             ? "The printer is jammed. The coffee is questionable. Someone already wants to touch base."
                             : "Keep going; your review comes after the remaining conversations."}
@@ -742,8 +766,8 @@ export default function Game({
                         {game.result === "retry" && (
                           <p className="result-note">
                             {session.kind === "review"
-                              ? "The review didn’t pass. One warning; a fresh attempt starts next."
-                              : "Not quite enough readiness. You’ll keep what you learned and try a fresh set of activities."}
+                              ? `Passed over for promotion. Your review scored ${game.reviewPoints} out of ${rules.reviewQuestions * 2}; you needed ${rules.reviewPoints}. One warning added. You’ll stay at ${info.title} and start another attempt.`
+                              : `Passed over for promotion this round. You earned ${game.readiness} of the ${rules.readiness} readiness points needed. You’ll stay at ${info.title} and try a fresh set of activities.`}
                           </p>
                         )}
                         {game.result === "review-ready" && (
@@ -786,7 +810,9 @@ export default function Game({
                             ? "Collect your promotion"
                             : game.result === "fired"
                               ? "Attend exit interview"
-                              : "Continue"}{" "}
+                              : game.result === "retry"
+                                ? "Start another attempt"
+                                : "Continue"}{" "}
                           →
                         </button>
                       </div>

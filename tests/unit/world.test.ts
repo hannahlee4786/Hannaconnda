@@ -245,7 +245,7 @@ test("arrival spacing prefers a clear side and can fall back around furniture", 
     { x: 144, y: 152 },
     { x: 112, y: 104 },
     { x: 152, y: 96 },
-    { x: 16, y: 164 },
+    { x: 16, y: 100 },
     { x: 304, y: 164 },
   ]) {
     const target = arrivalPoint({ x: 296, y: 88 }, player)!;

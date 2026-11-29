@@ -1,4 +1,4 @@
-import { walkable } from "../core/world.ts";
+import { legacyWalkable as walkable } from "../core/world.ts";
 import type { GameState } from "../contracts/legacy-first-promotion.ts";
 import { INBOX, ORDINARY, REVIEWS, QUESTION_BY_ID } from "../content/junior.ts";
 export function validLegacyGame(game: GameState): boolean {

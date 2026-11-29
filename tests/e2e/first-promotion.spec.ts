@@ -217,6 +217,13 @@ test("a low-readiness attempt retries at the same rank with learning retained", 
   expect(next.phase).toBe("office");
   expect(next.rank).toBe(1);
   expect(next.attempt).toBe(2);
+  await expect(
+    page.getByRole("heading", {
+      name: "Passed over for promotion",
+      exact: true,
+    }),
+  ).toBeVisible();
+  await expect(page.locator(".assignment")).toContainText("Attempt 2");
   expect(next.readiness).toBe(0);
   expect(next.learning.discovered.length).toBeGreaterThan(0);
 });
@@ -416,7 +423,7 @@ test("walls, furniture and people are solid for held keyboard input", async ({
     (s) => availableOffers(createCareer(s))[0]?.npc === "robin",
   )!;
   for (const fixture of [
-    { x: 96, y: 140, key: "ArrowLeft", expectedX: 96 },
+    { x: 104, y: 140, key: "ArrowLeft", expectedX: 104 },
     { x: 16, y: 96, key: "ArrowLeft", expectedX: 16 },
     { x: 136, y: 132, key: "ArrowLeft", expectedX: 136 },
   ]) {

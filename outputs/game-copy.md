@@ -2893,6 +2893,13 @@ Read the room: The cost could change approval. You may pause the vote for a cost
 - Keep this session temporarily
 - Play a temporary career
 - Retry saving
+- Passed over for promotion
+- Your title is still
+- . Attempt
+- starts here. Readiness starts at zero.
+- Your warning carries over.
+- You have no warnings.
+- Your phrasebook stays with you.
 - PLAYER STATUS
 - Jules
 - Department
@@ -2912,6 +2919,7 @@ Read the room: The cost could change approval. You may pause the vote for a cost
 - Goal: earn your first promotion
 - The top floor
 - You reached CEO. Robin still knows where the spare mugs are. Dev has requested one final meeting about having fewer meetings.
+- Attempt
 - Today’s to-do
 - Handle a team decision
 - Meet the team
@@ -2944,7 +2952,7 @@ Read the room: The cost could change approval. You may pause the vote for a cost
 - Your inbox has three new messages. None of them say “no action needed.”
 - Reply to each message. Your three replies become one activity result: 5–6 points earns a Fit, 3–4 is Awkward, and 0–2 is a Misfire.
 - Open Inbox Triage →
-- A fresh attempt. Same desk, a little more experience.
+- No new badge this time. A fresh set of activities gives you another shot at promotion.
 - The printer is jammed. The coffee is questionable. Someone already wants to touch base.
 - Keep going; your review comes after the remaining conversations.
 - Who will you talk to?
@@ -2962,8 +2970,6 @@ Read the room: The cost could change approval. You may pause the vote for a cost
 - Meeting complete:
 - Inbox cleared:
 - reply points. One activity result:
-- The review didn’t pass. One warning; a fresh attempt starts next.
-- Not quite enough readiness. You’ll keep what you learned and try a fresh set of activities.
 - Review unlocked. Mara would like a word. A constructive one, hopefully.
 - That’s the second warning. You’re back at
 - with a fresh attempt and no warnings. Your phrasebook and experience stay with you.
@@ -2972,6 +2978,7 @@ Read the room: The cost could change approval. You may pause the vote for a cost
 - . Your new badge is ready.
 - Collect your promotion
 - Attend exit interview
+- Start another attempt
 - PROMOTED
 - Engineer, officially. Mara even spelled your name right.
 - CEO. The view is better. The questions still need answers.
