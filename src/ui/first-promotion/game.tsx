@@ -1,0 +1,774 @@
+"use client";
+
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import {
+  PEOPLE,
+  PHRASE_BY_ID,
+  QUESTION_BY_ID,
+  type Choice,
+} from "../../content/junior.ts";
+import {
+  currentQuestion,
+  nextKind,
+  offers,
+  orderedChoices,
+  type Action,
+  type ActionPayload,
+} from "../../core/career.ts";
+import { gameStore, useGameStore } from "./store.ts";
+import { OfficeArt, PixelPerson } from "./office-art.tsx";
+
+type Panel = "journal" | "settings" | "replace" | "clear" | null;
+function Modal({
+  title,
+  close,
+  children,
+}: {
+  title: string;
+  close: () => void;
+  children: ReactNode;
+}) {
+  const ref = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const d = ref.current!;
+    const trigger = document.activeElement;
+    d.showModal();
+    return () => {
+      d.close();
+      queueMicrotask(() => {
+        if (trigger instanceof HTMLElement && trigger.isConnected)
+          trigger.focus();
+      });
+    };
+  }, []);
+  return (
+    <dialog
+      ref={ref}
+      aria-labelledby="modal-title"
+      onCancel={(event) => {
+        event.preventDefault();
+        close();
+      }}
+      onClick={(e) => {
+        if (e.target === e.currentTarget) close();
+      }}
+    >
+      <div className="modal-head">
+        <h2 id="modal-title">{title}</h2>
+        <button onClick={close} aria-label="Close dialog" className="quiet">
+          Close
+        </button>
+      </div>
+      {children}
+    </dialog>
+  );
+}
+export default function Game({ play = false }: { play?: boolean }) {
+  const snapshot = useGameStore();
+  const { game, settings, loaded, notice, blocked, temporary } = snapshot;
+  const [panel, setPanel] = useState<Panel>(null);
+  const [stageAction, setStageAction] = useState({ kind: "restore", id: 0 });
+  const router = useRouter();
+  const heading = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    if (play && game) heading.current?.focus();
+  }, [play, game?.revision, game]);
+  const dispatch = (action: ActionPayload) => {
+    if (game && !blocked)
+      setStageAction({ kind: action.type, id: game.revision + 1 });
+    if (game)
+      gameStore.dispatch({
+        ...action,
+        careerId: game.id,
+        expectedRevision: game.revision,
+      } as Action);
+  };
+  const start = (temp = false) => {
+    gameStore.start(temp);
+    setPanel(null);
+    router.push("/play");
+  };
+  const newCareer = () => {
+    if (game || blocked) setPanel("replace");
+    else start(temporary);
+  };
+  const question = game ? currentQuestion(game) : null;
+  const session = game?.active;
+  const selected: Choice | undefined =
+    question && session
+      ? question.choices.find((c) => c.id === session.answers.at(-1)?.choiceId)
+      : undefined;
+  const inPlay = play && !!game;
+  const promoted = game?.phase === "promoted";
+  const title = !inPlay
+    ? "Your first day at Synergia."
+    : promoted
+      ? "New title. Same coffee."
+      : game.phase === "fired"
+        ? "A brief career. A strong exit."
+        : game.phase === "office"
+          ? "Welcome to the floor, Jules."
+          : (question?.topic ?? "Your first day");
+  useEffect(() => {
+    if (!game || panel || blocked || game.phase !== "question") return;
+    const onKey = (event: KeyboardEvent) => {
+      if (
+        event.repeat ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.altKey ||
+        !["1", "2", "3"].includes(event.key)
+      )
+        return;
+      if (
+        event.target instanceof HTMLElement &&
+        event.target.closest("input, textarea, select, [contenteditable=true]")
+      )
+        return;
+      const current = currentQuestion(game);
+      if (!current || !game.active) return;
+      const choice = orderedChoices(current, game.seed)[Number(event.key) - 1];
+      event.preventDefault();
+      setStageAction({ kind: "reply", id: game.revision + 1 });
+      gameStore.dispatch({
+        type: "reply",
+        careerId: game.id,
+        expectedRevision: game.revision,
+        sessionId: game.active.id,
+        questionId: current.id,
+        choiceId: choice.id,
+      });
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [game, panel, blocked]);
+  return (
+    <div
+      className={`game-shell ${!inPlay ? "is-reception" : ""} ${settings.readable ? "readable" : ""} ${settings.reducedMotion ? "still" : ""}`}
+    >
+      <a className="skip-link" href="#main-content">
+        Skip to game
+      </a>
+      <header className="chapter-bar">
+        <span>Synergia Systems</span>
+        <span>Chapter 01 / The first floor</span>
+      </header>
+      <div className="toolbar">
+        <Link href="/" className="game-name">
+          Corporate Ladder
+        </Link>
+        <span className="source-label">Story mode</span>
+        <div className="tools">
+          <button className="quiet" onClick={() => setPanel("journal")}>
+            Phrasebook{game ? ` (${game.learning.discovered.length})` : ""}
+          </button>
+          <button className="quiet" onClick={() => setPanel("settings")}>
+            Settings
+          </button>
+        </div>
+      </div>
+      <main id="main-content" tabIndex={-1}>
+        {notice && (
+          <aside className="save-notice" role="status">
+            <p>{notice}</p>
+            <div className="inline-actions">
+              {blocked ? (
+                <>
+                  <button onClick={() => gameStore.reload()}>
+                    Reload saved progress
+                  </button>
+                  {game ? (
+                    <button onClick={() => gameStore.temporary()}>
+                      Keep this session temporarily
+                    </button>
+                  ) : (
+                    <button onClick={() => start(true)}>
+                      Play a temporary career
+                    </button>
+                  )}
+                </>
+              ) : (
+                game && (
+                  <button onClick={() => gameStore.retrySave()}>
+                    Retry saving
+                  </button>
+                )
+              )}
+            </div>
+          </aside>
+        )}
+        <div className="game-grid">
+          <aside className="personnel">
+            <div className="file-tab">PLAYER STATUS</div>
+            <div className="id-photo">
+              <PixelPerson person="jules" />
+            </div>
+            <p className="id-name">Jules</p>
+            <p className="id-role">
+              {game?.rank === 2 ? "Engineer" : "Junior Engineer"}
+            </p>
+            <div className="badge-line" />
+            <dl>
+              <div>
+                <dt>Department</dt>
+                <dd>Figuring it out</dd>
+              </div>
+              <div>
+                <dt>Current floor</dt>
+                <dd>0{game?.rank ?? 1}</dd>
+              </div>
+            </dl>
+            <div className="career-progress">
+              <span>Ready for review</span>
+              <strong>{game?.readiness ?? 0} pts</strong>
+              <progress
+                value={Math.min(game?.readiness ?? 0, 4)}
+                max={4}
+                aria-label="Ready for review"
+              />
+              <p>{game?.completed ?? 0} of 3 activities complete</p>
+            </div>
+            <div className="warning-status">
+              <span>Warnings</span>
+              <strong>{game?.warnings ?? 0} / 2</strong>
+              <p>Two warnings end this junior career.</p>
+            </div>
+            <p className="sticky-note">
+              “Just a gurl in a big corporate world.”
+            </p>
+          </aside>
+          <section className="workstation" aria-label="Game">
+            <div className="scene-column">
+              <OfficeArt
+                promoted={promoted}
+                npc={question?.npc ?? "dev"}
+                phase={game?.phase ?? "office"}
+                action={stageAction.kind}
+                eventId={stageAction.id}
+                grade={selected?.grade}
+              />
+              <div className="scene-caption">
+                <span>
+                  {!inPlay
+                    ? "MONDAY / 9:01 AM"
+                    : session?.kind === "inbox"
+                      ? "INBOX TRIAGE"
+                      : session?.kind === "review"
+                        ? "PROMOTION REVIEW"
+                        : promoted
+                          ? "PERSONNEL UPDATE"
+                          : "THE FIRST FLOOR"}
+                </span>
+                <span>
+                  {session &&
+                  (game.phase === "question" || game.phase === "feedback")
+                    ? `${session.step + 1} of ${session.questionIds.length}`
+                    : "Goal: earn your first promotion"}
+                </span>
+              </div>
+              <aside className="assignment">
+                <div className="assignment-title">Orientation.txt</div>
+                <h2>Today’s to-do</h2>
+                <ol>
+                  <li
+                    className={(game?.completed ?? 0) >= 1 ? "task-done" : ""}
+                  >
+                    Meet the team
+                  </li>
+                  <li
+                    className={(game?.completed ?? 0) >= 2 ? "task-done" : ""}
+                  >
+                    Clear your inbox
+                  </li>
+                  <li
+                    className={
+                      (game?.completed ?? 0) >= 3 && (game?.readiness ?? 0) >= 4
+                        ? "task-done"
+                        : ""
+                    }
+                  >
+                    Earn a promotion review
+                  </li>
+                </ol>
+                <p>
+                  Four readiness points open your review. Two warnings mean an
+                  awkward exit.
+                </p>
+              </aside>
+            </div>
+            <div className="story-panel">
+              <div className="dialogue-title">
+                {session?.kind === "inbox"
+                  ? "Inbox / Reply required"
+                  : session?.kind === "review"
+                    ? "Performance review"
+                    : promoted
+                      ? "Personnel update"
+                      : "Office conversations"}
+              </div>
+              <h1 ref={heading} tabIndex={-1}>
+                {title}
+              </h1>
+              {!inPlay ? (
+                <>
+                  <p className="lead">
+                    You’re Jules, the new junior engineer. Pick up the office
+                    lingo, get through your inbox, and make a decent impression.
+                  </p>
+                  <p>
+                    Three activities, then a chat with Mara about your first
+                    promotion. You can check your phrasebook any time.
+                  </p>
+                  <div className="actions">
+                    <button
+                      className="primary"
+                      disabled={!loaded}
+                      onClick={newCareer}
+                    >
+                      {game
+                        ? "Start a new career"
+                        : loaded
+                          ? "Clock in"
+                          : "Opening the office…"}
+                      <span aria-hidden="true"> →</span>
+                    </button>
+                    {game && !blocked && (
+                      <Link className="button" href="/play">
+                        Continue career
+                      </Link>
+                    )}
+                  </div>
+                  <p className="footnote">
+                    Written encounters, saved in this browser. Live AI and the
+                    upper floors are still to come.
+                  </p>
+                </>
+              ) : game.phase === "office" ? (
+                <>
+                  {nextKind(game) === "review" ? (
+                    <>
+                      <p className="lead">
+                        Mara has noticed your progress. She has two questions, a
+                        clipboard, and somewhere else to be.
+                      </p>
+                      <p>
+                        Score at least 3 out of 4 in the review to become an
+                        engineer. A failed review adds one warning.
+                      </p>
+                      <button
+                        className="primary"
+                        disabled={blocked}
+                        onClick={() => dispatch({ type: "start" })}
+                      >
+                        Enter promotion review →
+                      </button>
+                    </>
+                  ) : nextKind(game) === "inbox" ? (
+                    <>
+                      <p className="lead">
+                        Your inbox has three new messages. None of them say “no
+                        action needed.”
+                      </p>
+                      <p>
+                        Reply to each message. Your three replies become one
+                        activity result: 5–6 points earns a Fit, 3–4 is Awkward,
+                        and 0–2 is a Misfire.
+                      </p>
+                      <button
+                        className="primary"
+                        disabled={blocked}
+                        onClick={() => dispatch({ type: "start" })}
+                      >
+                        Open Inbox Triage →
+                      </button>
+                    </>
+                  ) : (
+                    <>
+                      <p className="lead">
+                        {game.attempt > 1
+                          ? "A fresh attempt. Same desk, a little more experience."
+                          : game.completed === 0
+                            ? "The printer is jammed. The coffee is questionable. Someone already wants to touch base."
+                            : "Inbox handled. One more conversation before your review."}
+                      </p>
+                      <p className="section-label">Who will you talk to?</p>
+                      <div className="encounter-list">
+                        {offers(game).map((offer) => (
+                          <button
+                            className="encounter-card"
+                            key={offer.id}
+                            disabled={blocked}
+                            onClick={() =>
+                              dispatch({ type: "start", questionId: offer.id })
+                            }
+                          >
+                            <span
+                              className={`mini-portrait ${PEOPLE[offer.npc].color}`}
+                            >
+                              <PixelPerson person={offer.npc} />
+                            </span>
+                            <span>
+                              <strong>{PEOPLE[offer.npc].name}</strong>
+                              <span>{offer.topic}</span>
+                            </span>
+                            <span className="card-arrow" aria-hidden="true">
+                              ↗
+                            </span>
+                          </button>
+                        ))}
+                      </div>
+                      <p className="footnote">
+                        A good Fit earns 2 readiness. Awkward earns 1. A Misfire
+                        earns a warning.
+                      </p>
+                    </>
+                  )}
+                </>
+              ) : (game.phase === "question" || game.phase === "feedback") &&
+                question &&
+                session ? (
+                <>
+                  {session.kind === "inbox" && (
+                    <ol className="inbox-queue" aria-label="Inbox messages">
+                      {session.questionIds.map((id, index) => (
+                        <li
+                          key={id}
+                          className={
+                            index === session.step ? "current-mail" : ""
+                          }
+                          aria-current={
+                            index === session.step ? "step" : undefined
+                          }
+                        >
+                          <span className="mail-number">{index + 1}</span>
+                          <span>
+                            <strong>
+                              {PEOPLE[QUESTION_BY_ID[id].npc].name}
+                            </strong>
+                            <small>
+                              {index < session.answers.length
+                                ? "Reply sent"
+                                : index === session.step
+                                  ? "Open message"
+                                  : "Up next"}
+                            </small>
+                          </span>
+                        </li>
+                      ))}
+                    </ol>
+                  )}
+                  <div className="speaker">
+                    <span
+                      className={`speaker-portrait ${PEOPLE[question.npc].color}`}
+                    >
+                      <PixelPerson person={question.npc} />
+                    </span>
+                    <div>
+                      <strong>{PEOPLE[question.npc].name}</strong>
+                      <span>{PEOPLE[question.npc].role}</span>
+                    </div>
+                  </div>
+                  <p className="scene-text">{question.scene}</p>
+                  <p className="cue">
+                    <span>Read the room</span>
+                    {question.cue}
+                  </p>
+                  {game.phase === "question" ? (
+                    <div className="choices" aria-label="Choose your reply">
+                      <p className="reply-hint">
+                        What do you say? Click a reply or press 1, 2, or 3.
+                      </p>
+                      {orderedChoices(question, game.seed).map((choice, i) => (
+                        <button
+                          key={choice.id}
+                          disabled={blocked}
+                          onClick={() =>
+                            dispatch({
+                              type: "reply",
+                              sessionId: session.id,
+                              questionId: question.id,
+                              choiceId: choice.id,
+                            })
+                          }
+                        >
+                          <span className="choice-number" aria-hidden="true">
+                            {i + 1}
+                          </span>
+                          <span>{choice.text}</span>
+                        </button>
+                      ))}
+                    </div>
+                  ) : (
+                    selected && (
+                      <div className={`feedback grade-${selected.grade}`}>
+                        <span className="grade-label">
+                          {["Misfire", "Awkward", "Fit"][selected.grade]}
+                          {game.outcomeGrade !== null &&
+                          session.kind !== "review"
+                            ? ` / Activity: ${["Misfire", "Awkward", "Fit"][game.outcomeGrade]}`
+                            : ""}
+                        </span>
+                        <p className="said">You: “{selected.text}”</p>
+                        <blockquote>“{selected.reaction}”</blockquote>
+                        <p>{selected.explanation}</p>
+                        {session.kind === "inbox" &&
+                          game.outcomeGrade !== null && (
+                            <p className="result-note">
+                              Inbox cleared:{" "}
+                              {session.answers.reduce(
+                                (sum, answer) =>
+                                  sum +
+                                  (QUESTION_BY_ID[
+                                    answer.questionId
+                                  ].choices.find(
+                                    (c) => c.id === answer.choiceId,
+                                  )?.grade ?? 0),
+                                0,
+                              )}{" "}
+                              / 6 reply points. One activity result:{" "}
+                              {["Misfire", "Awkward", "Fit"][game.outcomeGrade]}
+                              .
+                            </p>
+                          )}
+                        {game.result === "retry" && (
+                          <p className="result-note">
+                            {session.kind === "review"
+                              ? "The review didn’t pass. One warning; a fresh attempt starts next."
+                              : "Not quite enough readiness. You’ll keep what you learned and try a fresh set of activities."}
+                          </p>
+                        )}
+                        {game.result === "review-ready" && (
+                          <p className="result-note">
+                            Review unlocked. Mara would like a word. A
+                            constructive one, hopefully.
+                          </p>
+                        )}
+                        {game.result === "fired" && (
+                          <p className="result-note">
+                            That’s the second warning. Your exit interview is
+                            next.
+                          </p>
+                        )}
+                        {game.result === "promoted" && (
+                          <p className="result-note">
+                            Review passed: {game.reviewPoints} / 4. Your new
+                            badge is ready.
+                          </p>
+                        )}
+                        <button
+                          className="primary"
+                          disabled={blocked}
+                          onClick={() =>
+                            dispatch({
+                              type: "continue",
+                              sessionId: session.id,
+                            })
+                          }
+                        >
+                          {game.result === "promoted"
+                            ? "Collect your promotion"
+                            : game.result === "fired"
+                              ? "Attend exit interview"
+                              : "Continue"}{" "}
+                          →
+                        </button>
+                      </div>
+                    )
+                  )}
+                </>
+              ) : promoted ? (
+                <>
+                  <span className="promotion-stamp">PROMOTED</span>
+                  <p className="lead">
+                    Engineer, officially. Mara even spelled your name right.
+                  </p>
+                  <p>
+                    You read the room, survived the inbox, and earned your first
+                    promotion. Your plant got a new leaf. The printer remains
+                    unimpressed.
+                  </p>
+                  <div className="recap">
+                    <span>
+                      <strong>{game.totals.fits}</strong> Fits
+                    </span>
+                    <span>
+                      <strong>{game.totals.awkward}</strong> Awkward
+                    </span>
+                    <span>
+                      <strong>{game.learning.discovered.length}</strong> phrases
+                      discovered
+                    </span>
+                  </div>
+                  <p>
+                    This is the end of the first playable chapter. The upper
+                    floors and live director are still under construction.
+                  </p>
+                  <div className="actions">
+                    <button
+                      className="primary"
+                      onClick={() => setPanel("journal")}
+                    >
+                      Open your phrasebook
+                    </button>
+                    <button onClick={newCareer}>Try another career</button>
+                  </div>
+                </>
+              ) : (
+                <>
+                  <p className="lead">
+                    Your badge has stopped working. The exit interview is
+                    surprisingly well scheduled.
+                  </p>
+                  <blockquote>
+                    “We’re going in a different direction. Mostly toward the
+                    door.”
+                  </blockquote>
+                  <p>
+                    You keep your phrasebook and what you’ve learned. A new
+                    career starts with no warnings.
+                  </p>
+                  <div className="actions">
+                    <button
+                      className="primary"
+                      onClick={() => start(temporary)}
+                    >
+                      Try another company →
+                    </button>
+                    <button onClick={() => setPanel("journal")}>
+                      Review your phrasebook
+                    </button>
+                  </div>
+                </>
+              )}
+            </div>
+          </section>
+        </div>
+      </main>
+      <footer>
+        <span>
+          Synergia Systems is fictional. The meetings are emotionally plausible.
+        </span>
+        <Link href="/">Back to reception</Link>
+      </footer>
+      {panel && (
+        <Modal
+          title={
+            panel === "journal"
+              ? "Your phrasebook"
+              : panel === "settings"
+                ? "Make yourself comfortable"
+                : panel === "clear"
+                  ? "Clear this browser save?"
+                  : "Start a new career?"
+          }
+          close={() => setPanel(null)}
+        >
+          {panel === "journal" ? (
+            <>
+              {!game?.learning.discovered.length ? (
+                <p>
+                  Nothing here yet. Play a conversation to discover your first
+                  phrases.
+                </p>
+              ) : (
+                <div className="journal-list">
+                  {game.learning.discovered.map((id) => {
+                    const phrase = PHRASE_BY_ID[id];
+                    return (
+                      <article key={id}>
+                        <h3>{phrase.text}</h3>
+                        <p>{phrase.meaning}</p>
+                        <p>
+                          <strong>Fits when:</strong> {phrase.fit}
+                        </p>
+                        <p>
+                          <strong>Watch out:</strong> {phrase.misuse}
+                        </p>
+                      </article>
+                    );
+                  })}
+                </div>
+              )}
+            </>
+          ) : panel === "settings" ? (
+            <>
+              <label className="setting">
+                <input
+                  type="checkbox"
+                  checked={settings.readable}
+                  onChange={(e) =>
+                    gameStore.settings({ readable: e.target.checked })
+                  }
+                />
+                <span>
+                  <strong>Readable text</strong>
+                  <span>Larger type and simpler window lettering.</span>
+                </span>
+              </label>
+              <label className="setting">
+                <input
+                  type="checkbox"
+                  checked={settings.reducedMotion}
+                  onChange={(e) =>
+                    gameStore.settings({ reducedMotion: e.target.checked })
+                  }
+                />
+                <span>
+                  <strong>Reduce motion</strong>
+                  <span>Keep the office still.</span>
+                </span>
+              </label>
+              <p className="footnote">
+                This chapter has no sound and no timers. Progress stays in this
+                browser.
+              </p>
+              <button className="danger" onClick={() => setPanel("clear")}>
+                Clear save and phrasebook
+              </button>
+            </>
+          ) : panel === "replace" ? (
+            <>
+              <p>
+                Your current career will be replaced. You’ll keep discovered
+                phrases, learning, and settings. Warnings and progress start
+                over.
+              </p>
+              <div className="actions">
+                <button className="primary" onClick={() => start(temporary)}>
+                  Start new career
+                </button>
+                <button onClick={() => setPanel(null)}>
+                  Keep current career
+                </button>
+              </div>
+            </>
+          ) : (
+            <>
+              <p>
+                This removes your career, phrasebook, and settings from this
+                browser. It can’t be undone.
+              </p>
+              <div className="actions">
+                <button
+                  className="danger"
+                  onClick={() => {
+                    gameStore.clear();
+                    setPanel(null);
+                    router.push("/");
+                  }}
+                >
+                  Clear everything
+                </button>
+                <button onClick={() => setPanel("settings")}>
+                  Keep my save
+                </button>
+              </div>
+            </>
+          )}
+        </Modal>
+      )}
+    </div>
+  );
+}

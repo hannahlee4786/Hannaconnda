@@ -1,5 +1,7 @@
 # Game design and content guide
 
+> Implementation note: this document describes the planning-stage proposal and its historical baseline. See [current implementation status](IMPLEMENTATION_STATUS.md) for the playable first chapter and its concrete contracts. The full-game/AI proposal is not completion evidence.
+
 This document defines the proposed rules for Corporate Ladder. Read it with the [PRD](PRD.md) and [Contracts](CONTRACTS.md). Numbers are initial balance settings to test, not measured difficulty.
 
 ## 1. What should make it fun

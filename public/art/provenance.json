@@ -1,0 +1,55 @@
+{
+  "assets": [
+    {
+      "path": "public/art/office-cast-approved.png",
+      "bytes": 977239,
+      "sha256": "34b8a832985d3b58181092410be10463dfa072dccba90a68d132389b9b3f933e"
+    },
+    {
+      "path": "public/art/office-room-refined.png",
+      "bytes": 1367711,
+      "sha256": "3cc55b972c413437a084d0547e23e0861716ee9f73af08355c5d83040534a71f"
+    },
+    {
+      "path": "public/fonts/PixelifySans.ttf",
+      "bytes": 79160,
+      "sha256": "9ba86cd010a4de309d263ceff8e8044092c9db7efda869620cb9ff1c4389e8a5"
+    },
+    {
+      "path": "public/fonts/OFL-PixelifySans.txt",
+      "bytes": 4394,
+      "sha256": "62247d172c6173c3deaa58dc9e5e77d7942977048281a40e68fd766c4168e582"
+    },
+    {
+      "path": "public/art/office-cast-actions.png",
+      "bytes": 1882145,
+      "sha256": "1f9f78d40d73e269a85502d59b57d1df3177b0c557817df546fe4546c397dfc1"
+    },
+    {
+      "path": "public/art/office-cast-pixel.png",
+      "bytes": 849227,
+      "sha256": "036be8867dbab1df15c12c7e72971607f694b46b6eb1385d4f030c1e7a7576c4"
+    },
+    {
+      "path": "public/art/office-cast-actions-pixel.png",
+      "bytes": 1859568,
+      "sha256": "1d15ad256cc35302db2ee77f5e9796493d3d5f0e9b4bd45f0d2601bca6906bff"
+    },
+    {
+      "path": "public/art/office-cast-idle-game.png",
+      "bytes": 1545,
+      "sha256": "3757427f088927e9c509b08859fc1409ca005636172842f23b7a491d315108df"
+    },
+    {
+      "path": "public/art/office-cast-actions-game.png",
+      "bytes": 6256,
+      "sha256": "e03c8dca8a15703be6fd909bba79fd9808b663c5b90bfbdc4705f26555be5e59"
+    }
+  ],
+  "spriteOrigin": "Built-in image generation; user-approved master preserved unchanged. Original fictional cast based on supplied pixel-art style references.",
+  "officeOrigin": "Built-in image-generation edit of the preferred simpler illustrated room. Final floor-only revision lowers carpet contrast and removes repeated flecks; furniture and wall composition retained. The approved idle character master is unchanged.",
+  "fontOrigin": "Google Fonts google/fonts commit 8b0a1d0f5983c89bc2b93f1b5fb55f9e252744b5, ofl/pixelifysans; SIL OFL 1.1.",
+  "animationOrigin": "Built-in image generation of a separate 5-row by 4-column animation extension, preserving the approved cast identities; walking, speaking and reaction cells. Approved idle sheet is not modified.",
+  "characterRevision": "Character-only simplification retains cast identities, clothes, poses and atlas layout. Earlier generated masters are preserved. Runtime uses the native game exports; office and interface are unchanged.",
+  "nativeExport": "Deterministic game exports: idle 150x50, actions 160x250 with 40x50 cells. Nearest-neighbor sampling, 16 palette colors, no dithering and binary transparency remove soft edges and shading. Generated masters retained; scripts/export-sprites.mjs reproduces exports. Runtime uses office-cast-idle-game.png and office-cast-actions-game.png."
+}

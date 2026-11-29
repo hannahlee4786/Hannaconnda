@@ -1,12 +1,14 @@
 # Hannaconnda
 
-A corporate comedy game in the making. This repository currently contains a minimal **Next.js + React + TypeScript** starter and earlier game-design proposals.
+A single-player corporate comedy. You're Jules, a junior engineer at Synergia Systems, trying to read the room, survive the inbox, and earn a better title.
 
-The app has one placeholder page. Scoring, career progression, mini-games, art direction, AI behavior/provider, and persistence are still open decisions. No API key or database is needed.
+**The first promotion is playable.** Choose between coworkers, reply with the right corporate lingo, clear a three-message inbox, and face a two-question promotion review. Two warnings end the career; what you learned stays in your phrasebook when you try again.
+
+This chapter has a detailed pixel office and approved character sprites, local save/resume, readable-text and reduced-motion settings, and tests for progression and recovery. It ends at engineer. Live AI, Meeting Rescue and the upper ranks are still proposed work. No API key or database is needed, and no gameplay is sent to a service.
 
 ## Run locally
 
-Install **Node.js 24 LTS** (includes npm 11). If you use nvm, run `nvm install` and `nvm use` in the repository.
+Use **Node.js 24 LTS and npm 11**, matching Joyce's foundation. With nvm, run `nvm install` and `nvm use` in the repository.
 
 ```sh
 git clone https://github.com/hannahlee4786/Hannaconnda.git
@@ -15,56 +17,63 @@ npm ci
 npm run dev
 ```
 
-Open [localhost:3000](http://localhost:3000). Edit `src/app/page.tsx` to change the home page. If port 3000 is busy, Next.js prints the available port it selected.
+Open [localhost:3000](http://localhost:3000). `/` is reception; `/play` opens the career. If the port is busy, use the URL Next.js prints. Keep private values in ignored local environment files if future features need them; never put a secret in `NEXT_PUBLIC_` variables.
 
-No environment setup is required. `.env.example` documents the starting state; future private values belong in the ignored `.env.local` file. Never put secrets in `NEXT_PUBLIC_` variables.
+The browser saves after accepted actions. Invalid or incompatible saves aren't silently replaced. A temporary session leaves the existing browser save alone. Settings offers a confirmed **Clear save and phrasebook** action. There is no cloud sync.
 
 ## Commands
 
-| Command                | Purpose                                                |
-| ---------------------- | ------------------------------------------------------ |
-| `npm run dev`          | Local development with automatic reload.               |
-| `npm run build`        | Create a production build.                             |
-| `npm start`            | Serve the production build after building.             |
-| `npm run lint`         | Check the Next.js/TypeScript lint rules.               |
-| `npm run typecheck`    | Generate route types and check TypeScript.             |
-| `npm run format`       | Format app/config files and root documentation.        |
-| `npm run format:check` | Check formatting without writing files.                |
-| `npm run check`        | Run formatting, lint, typecheck, and production build. |
+| Command                    | Purpose                                                                              |
+| -------------------------- | ------------------------------------------------------------------------------------ |
+| `npm run dev`              | Local development with automatic reload.                                             |
+| `npm run build`            | Production build.                                                                    |
+| `npm start`                | Serve the production build.                                                          |
+| `npm run lint`             | Next.js/TypeScript lint checks.                                                      |
+| `npm run typecheck`        | Generate route types and check TypeScript.                                           |
+| `npm test`                 | Deterministic career, content and save tests with Node's test runner.                |
+| `npm run validate:content` | Focused content shape/reference checks.                                              |
+| `npm run test:e2e`         | Desktop/mobile Chromium flows against a production build. Run `npm run build` first. |
+| `npm run format`           | Format app/config files and root docs. Earlier docs retain their formatting.         |
+| `npm run check`            | Format check, lint, typecheck, unit tests and production build.                      |
 
-There is no automated behavior-test suite yet because there is no game behavior. Add appropriate tests with the first functional features. CI runs `npm ci` and `npm run check` on pull requests and pushes to `main`, without credentials.
+For browser tests, install the test browser once:
 
-## Project layout
-
-```text
-src/app/                 Root layout, placeholder page, and global CSS
-.github/workflows/ci.yml Automated app checks
-CONTRIBUTING.md          Branch, review, and integration workflow
-docs/                    Earlier game proposals and implementation notes
+```sh
+npx playwright install chromium
+npm run check
+npm run test:e2e
 ```
 
-Use npm and commit `package-lock.json` when dependencies change. Dependencies are pinned; update them deliberately with the relevant checks.
+CI also installs Linux browser dependencies and runs browser checks. `npm ci` can print the existing ESLint-plugin peer-range warnings; see [Next.js's ESLint guidance](https://nextjs.org/docs/app/api-reference/config/eslint). Don't add a legacy-peer-dependency flag to hide them.
 
-`npm ci` currently prints peer-dependency warnings from some lint plugins. Next.js [documents support for ESLint 10 and these warnings](https://nextjs.org/docs/app/api-reference/config/eslint#setup-eslint); installation and the app checks still pass. No legacy-peer-dependency flag is needed.
+## Where to work
+
+| Path                               | Responsibility                                         |
+| ---------------------------------- | ------------------------------------------------------ |
+| `src/contracts/first-promotion.ts` | Runtime schemas and slice types.                       |
+| `src/core/career.ts`               | Pure state machine, scoring, offers and choice order.  |
+| `src/content/junior.ts`            | Thirteen written questions and twelve phrase cards.    |
+| `src/persistence/save.ts`          | Validated browser save boundary.                       |
+| `src/ui/first-promotion/`          | Playable UI, browser store and pixel-art office scene. |
+| `src/app/`                         | Routes, layout and global styling.                     |
+| `tests/unit/`, `tests/e2e/`        | Rules/recovery tests and visible browser journeys.     |
+
+Read [implementation status](docs/IMPLEMENTATION_STATUS.md) for Joyce's push review, concrete contracts, integration seams and differences from the broader proposals. The [current handoff](docs/handoffs/FIRST_PROMOTION.md) has exact continuation steps. [Verification](docs/verification/FIRST_PROMOTION.md) separates completed checks from human review still needed.
+
+Sprite exports: `npm run assets:sprites` rebuilds the coarse, 16-color game atlases from the preserved masters. Future movement, NPC triggers and optional office props are scoped in [world interactions](docs/FUTURE_WORLD_INTERACTIONS.md).
 
 ## Build together
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md), branch from current `main`, and open small pull requests back into `main`. Agree on ownership before changing shared files. Everyone can build features independently once the necessary shared interfaces are agreed.
+Preserve the pinned stack, use npm and commit lockfile changes when dependencies change. Read [CONTRIBUTING.md](CONTRIBUTING.md), branch from current `main`, coordinate shared-file changes and open a reviewed PR. Game rules used in the first chapter remain adjustable through an explicit contract/test change. Don't implement every earlier proposal automatically.
 
-The initial scaffold does not select a game-state library, game engine, AI SDK, hosting service, or data model. Introduce them when an agreed feature needs them.
+## Broader proposals
 
-## Earlier planning proposals
+The full-game documents are design proposals. Their original README-only baseline is historical; it doesn't describe the current source. They don't establish that an AI agent, eight-rank career, provider access or playtest results already exist.
 
-These documents provide context, not a requirement to implement all proposed features. Their original README-only baseline and setup/status statements describe the planning stage; this README describes the runnable scaffold. Names, ranks, team size, competition assumptions, visual style, and provider choices remain subject to team agreement.
-
-- [Product proposal](docs/PRD.md)
-- [Feature inventory](docs/FEATURES.md)
+- [Product proposal](docs/PRD.md) and [feature inventory](docs/FEATURES.md)
 - [Team/workstream proposals](docs/TEAM_PLAN.md)
-- [Game-design proposal](docs/GAME_DESIGN.md)
-- [Proposed shared contracts](docs/CONTRACTS.md)
+- [Game design](docs/GAME_DESIGN.md) and [full-game contract proposal](docs/CONTRACTS.md)
 - [AI director proposal](docs/AGENT_SPEC.md)
-- [Visual design proposal](docs/DESIGN_BRIEF.md)
-- [QA/demo proposal](docs/QA_AND_DEMO.md)
-- [Research ledger](docs/RESEARCH.md)
+- [Visual direction](docs/DESIGN_BRIEF.md), [QA/demo](docs/QA_AND_DEMO.md) and [research](docs/RESEARCH.md)
 
-The repository owner has not selected a project license. Record provenance and licensing when adding art, audio, fonts, or other third-party assets.
+The repository owner still needs to choose a project license. Artwork and the locally bundled Pixelify Sans font are documented in [Credits](CREDITS.md). No remote art or font requests are made at runtime. Independent content review and club playtesting are still needed before making claims about fairness or fun.

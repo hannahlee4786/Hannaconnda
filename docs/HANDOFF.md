@@ -1,5 +1,7 @@
 # Handoff: Corporate Ladder planning package
 
+> Implementation note: this document describes the planning-stage proposal and its historical baseline. See [current implementation status](IMPLEMENTATION_STATUS.md) for the playable first chapter and its concrete contracts. The full-game/AI proposal is not completion evidence.
+
 > Read the canonical documents before implementing. This is a public continuation brief for the Hannaconnda team; it contains no account credentials or private team context. Verify mutable repository state before starting.
 
 ## Continuation brief

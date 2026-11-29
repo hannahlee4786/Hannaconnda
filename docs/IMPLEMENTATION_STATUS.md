@@ -1,0 +1,60 @@
+# Implementation status and consolidation
+
+This file distinguishes implemented behavior from earlier proposals. The repository README is the setup entry point. Source and tests define the current build; the PRD and workstream documents describe the broader proposed product.
+
+## Joyce's foundation review
+
+Reviewed `483e30f` (`chore: bootstrap minimal Next.js app and team workflow`, J0yceNg). It adds a pinned Next.js/React/TypeScript app, Node 24/npm 11 setup, formatting/lint/type/build checks, CI and a contribution workflow. The clean baseline passed `npm ci` and `npm run check`. npm emitted the documented ESLint plugin peer-range warnings; the baseline had no audit vulnerabilities.
+
+There was no competing scoring, save, content, AI or UI implementation to merge. No dependency-stack replacement was needed. The main consolidation issue was authority/status: older documents describe their README-only inspection baseline, while Joyce's README describes the later app scaffold. Keep both as dated evidence. The new first-promotion work builds directly on her scaffold and follows the feature-branch/PR workflow.
+
+## First playable promotion
+
+The current implementation adds an authored first chapter: title/continue, two coworker offers, three-choice dialogue and feedback, a three-message Inbox Triage mini-game, two-question promotion review, promotion to engineer, firing/restart, a discovered phrasebook, local save/recovery, reduced-motion/readable settings and a refined illustrated pixel office and user-approved cast.
+
+The first chapter uses the proposed junior rules: three regular outcomes, four readiness required, a two-question review needing three of four points, and two warnings causing firing. The inbox commits one career outcome; its individual replies update learning without separate readiness/warnings. A failed review adds one warning. Retries preserve warnings; a fresh career clears warnings and retains discovered phrases and skill estimates.
+
+This ends at the first promotion. It isn't the complete M1 milestone from the old PRD because no live AI encounter is connected. It isn't a complete eight-rank game. Upper-rank rules, Meeting Rescue, live generation, model/provider, public hosting and additional art remain separate work.
+
+## Concrete source map
+
+| Area | Current home |
+| --- | --- |
+| Slice runtime schema | `src/contracts/first-promotion.ts` |
+| Pure transitions, selection, stable choice order | `src/core/career.ts` |
+| Six ordinary scenes, three inbox messages, four review items, twelve phrase cards | `src/content/junior.ts` |
+| Validated save and corruption/version handling | `src/persistence/save.ts` |
+| Browser store, persistence side effects and cross-tab pause | `src/ui/first-promotion/store.ts` |
+| Playable screens, modal settings and phrasebook | `src/ui/first-promotion/game.tsx` |
+| Original pixel scene and portraits | `src/ui/first-promotion/office-art.tsx` |
+| Root and play routes | `src/app/page.tsx`, `src/app/play/page.tsx` |
+| Tests | `tests/unit/`, `tests/e2e/` |
+
+## Contract boundary for the next contributor
+
+The old `docs/CONTRACTS.md` describes a proposed full-game schema. This slice deliberately uses the isolated runtime name `GameState` from `first-promotion.ts` and browser key `corporate-ladder:first-promotion:v1`. It doesn't write a partial object under the proposed full-game save key. This avoids claiming that every future field/phase has already been agreed and implemented.
+
+Actions use career ID, expected revision, and session/question/choice IDs. The reducer rejects stale/invalid input without mutation; UI components never award their own scores. Side effects live in the browser store. Schemas validate loaded data, and relationship checks reject impossible active sessions. A settings-only save can have a null game. No player text, key, prompt or real workplace data is sent anywhere; the slice has no network game service.
+
+The office offer selection is deterministic local practice logic using observed skill estimates. It is not an AI agent and must not be presented as one. This supplies a real interaction/profile seam for the later director. Add provider authority, cancellation and budget controls before live inference rather than introducing a simulated live label.
+
+A later full-game contract migration needs review and an explicit versioned adapter. Don't silently repurpose the slice save or treat its terminal engineer state as an eight-rank career state. Until then, expand via typed interfaces and keep the first chapter passing.
+
+## Design and content status
+
+The first chapter follows the supplied pixel references, with readable DOM text, a locally bundled OFL pixel display font, a quieter illustrated office background, user-approved generated idle character master and separate action atlas. The interface uses a compact old-desktop simulation layout with beveled controls and side-by-side office/conversation windows on desktop. Credits and asset hashes are recorded in CREDITS.md and public/art/provenance.json. No external art/font requests are made at runtime. The simplified code-drawn office was rejected for insufficient detail; the final asset refines the previously preferred illustrated room. The approved idle master is byte-for-byte unchanged. Runtime uses coarser native exports: 150×50 idle atlas and 160×250 action atlas (40×50 cells), each limited to 16 palette colors with hard transparency. Run `npm run assets:sprites` to reproduce them. This last sprite-only pass leaves the office and UI unchanged. Character-specific atlas rows and timing drive finite movement into conversations, speech gestures, reply reactions and occasional waiting gestures. These are cosmetic, never delay grading, and are disabled by reduced-motion settings or the OS preference. The game does not yet offer free-roaming movement or pathfinding. Number keys 1–3 select replies, with held-key, input-field and modal guards. Art remains replaceable through the scene component. No sound control is displayed because this chapter has no audio. None of the new dialogue has received independent team content review yet; automated checks establish structure, not fairness or humor. Club playtesting remains required before claiming the game is fun.
+
+## Integration queue
+
+1. Review/merge the first-promotion slice through the normal team workflow.
+2. Have a second teammate review the thirteen questions for a clearly strongest answer, and playtest pacing without coaching.
+3. Confirm competition rules and the intended full-game contract. Decide the live provider/budget with the team.
+4. Connect a bounded director to the ordinary encounter seam while preserving deterministic scoring and an explicit authored/live source.
+5. Expand upper-rank content and Meeting Rescue after the first loop remains stable.
+
+See [verification](verification/FIRST_PROMOTION.md) for checks actually run and remaining limits. Historical planning files are not completion evidence.
+
+
+## Open findings from the latest player test
+
+The user reported a clipped zero in the ending recap, characters that feel fixed in place, a remaining background/character style mismatch, and shadows that look smooth rather than pixelated. These remain open. Limited gesture/approach animations do not satisfy the requested walkable office. The next authorized implementation is [office exploration and interactions](handoffs/NEXT_WORLD_IMPLEMENTATION.md), combining player-initiated NPC encounters with scheduled major scenes.
