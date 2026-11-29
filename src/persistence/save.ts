@@ -1,10 +1,13 @@
+import { SaveSchema as EngineerSaveSchema } from "../contracts/engineer-v4.ts";
+import { validEngineerGame } from "./engineer-v4.ts";
+import { meetingFor } from "../content/later-career.ts";
 import {
   LegacySaveSchema,
   LegacyV1SaveSchema,
   LegacyV2SaveSchema,
 } from "../contracts/legacy-first-promotion.ts";
 import { validLegacyGame } from "./legacy.ts";
-import { normalizeInbox, rankRules } from "../core/career.ts";
+import { normalizeInbox, normalizeMeeting, rankRules } from "../core/career.ts";
 import { INITIAL_WORLD, initialCast, walkable } from "../core/world.ts";
 import {
   SaveSchema,
@@ -59,10 +62,13 @@ export function validGame(game: GameState): boolean {
       game.readiness === 0 &&
       game.warnings === 0 &&
       game.outcomeGrade === null &&
-      (game.reviewPoints ?? 0) >= 3
+      (game.reviewPoints ?? 0) >= rankRules(game.rank - 1).reviewPoints &&
+      game.world.review === "waiting" &&
+      game.world.reviewRank === game.rank &&
+      game.world.reviewAttempt === game.attempt
     );
   if (
-    game.rank === 3 &&
+    game.rank === 8 &&
     !(game.phase === "feedback" && game.result === "promoted")
   )
     return false;
@@ -72,7 +78,7 @@ export function validGame(game: GameState): boolean {
       game.result === null &&
       game.outcomeGrade === null &&
       game.reviewPoints === null &&
-      game.rank <= 2 &&
+      game.rank < 8 &&
       game.completed <= rankRules(game.rank).outcomes &&
       game.world.review ===
         (game.completed === rankRules(game.rank).outcomes
@@ -98,8 +104,8 @@ export function validGame(game: GameState): boolean {
   if (!transition && game.rank !== sourceRank) return false;
   if (
     game.result === "demoted" &&
-    (sourceRank !== 2 ||
-      game.rank !== 1 ||
+    (sourceRank <= 1 ||
+      game.rank !== sourceRank - 1 ||
       game.readiness !== 0 ||
       game.completed !== 0 ||
       game.warnings !== 0)
@@ -108,7 +114,7 @@ export function validGame(game: GameState): boolean {
   if (game.result === "demoted") {
     if (
       game.world.review !== "waiting" ||
-      game.world.reviewRank !== 1 ||
+      game.world.reviewRank !== game.rank ||
       game.world.reviewAttempt !== game.attempt
     )
       return false;
@@ -133,12 +139,20 @@ export function validGame(game: GameState): boolean {
       ? pool.ordinary
       : s.kind === "inbox"
         ? pool.inbox
-        : pool.reviews;
+        : s.kind === "meeting" && "meeting" in pool
+          ? [pool.meeting.opening, ...Object.values(pool.meeting.followups)]
+          : pool.reviews;
   if (s.questionIds.some((id) => !allowed.some((q) => q.id === id)))
     return false;
   if (
     s.questionIds.length !==
-    (s.kind === "ordinary" ? 1 : s.kind === "inbox" ? 3 : 2)
+    (s.kind === "ordinary"
+      ? 1
+      : s.kind === "inbox"
+        ? 3
+        : s.kind === "meeting"
+          ? 2
+          : rules.reviewQuestions)
   )
     return false;
   if (
@@ -146,6 +160,17 @@ export function validGame(game: GameState): boolean {
     s.questionIds.join() !== pool.inbox.map((q) => q.id).join()
   )
     return false;
+  if (s.kind === "meeting") {
+    const packet = meetingFor(s.questionIds[0]);
+    if (!packet || sourceRank < 3) return false;
+    const openingAnswer = s.answers[0];
+    const grade = openingAnswer
+      ? packet.opening.choices.find((c) => c.id === openingAnswer.choiceId)
+          ?.grade
+      : 2;
+    if (grade === undefined || s.questionIds[1] !== packet.followups[grade].id)
+      return false;
+  }
   if (s.answers.some((a, index) => a.questionId !== s.questionIds[index]))
     return false;
   const answered = game.phase !== "question";
@@ -163,7 +188,7 @@ export function validGame(game: GameState): boolean {
     game.result === "promoted" &&
     (game.rank !== sourceRank + 1 ||
       s.kind !== "review" ||
-      (game.reviewPoints ?? 0) < 3)
+      (game.reviewPoints ?? 0) < rules.reviewPoints)
   )
     return false;
   if (
@@ -216,7 +241,12 @@ export function validGame(game: GameState): boolean {
     if (game.result === "retry" && game.warnings !== 1) return false;
   } else {
     if (game.reviewPoints !== null) return false;
-    const grade = s.kind === "inbox" ? normalizeInbox(grades) : grades[0];
+    const grade =
+      s.kind === "inbox"
+        ? normalizeInbox(grades)
+        : s.kind === "meeting"
+          ? normalizeMeeting(grades)
+          : grades[0];
     if (game.outcomeGrade !== (finished ? grade : null)) return false;
     if (game.result === "demoted" || game.result === "fired") {
       if (grade !== 0) return false;
@@ -225,7 +255,10 @@ export function validGame(game: GameState): boolean {
       if (
         before < 0 ||
         before >= rules.outcomes ||
-        (s.kind === "inbox") !== (before === 1)
+        ["inbox", "meeting"].includes(s.kind) !== (before === 1) ||
+        (before === 1 &&
+          s.kind !==
+            (sourceRank >= 3 && game.attempt % 2 === 1 ? "meeting" : "inbox"))
       )
         return false;
       if (finished) {
@@ -264,9 +297,9 @@ export function readSave(storage: SaveStorage): ReadResult {
       value &&
       typeof value === "object" &&
       "schemaVersion" in value &&
-      (![1, 2, 3, 4].includes(value.schemaVersion as number) ||
+      (![1, 2, 3, 4, 5].includes(value.schemaVersion as number) ||
         !("contentVersion" in value) ||
-        ![CONTENT_VERSION, "first-promotion-1"].includes(
+        ![CONTENT_VERSION, "engineer-2", "first-promotion-1"].includes(
           value.contentVersion as string,
         ))
     )
@@ -282,7 +315,7 @@ export function readSave(storage: SaveStorage): ReadResult {
       if (schema && !schema.safeParse(value).success)
         return { kind: "invalid" };
     }
-    // Keep the storage slot. Migrations are read-only until a later successful v4 save.
+    // Keep the storage slot. Migrations are read-only until a later successful v5 save.
     if (
       value &&
       typeof value === "object" &&
@@ -374,7 +407,7 @@ export function readSave(storage: SaveStorage): ReadResult {
       const game = old
         ? {
             ...old,
-            contentVersion: CONTENT_VERSION,
+            contentVersion: "engineer-2",
             world: {
               ...old.world,
               // The published flag was once per career and could stay delivered
@@ -403,6 +436,38 @@ export function readSave(storage: SaveStorage): ReadResult {
       value = {
         ...legacy.data,
         schemaVersion: 4,
+        contentVersion: "engineer-2",
+        game,
+      };
+    }
+    if (
+      value &&
+      typeof value === "object" &&
+      "schemaVersion" in value &&
+      value.schemaVersion === 4
+    ) {
+      const legacy = EngineerSaveSchema.safeParse(value);
+      if (
+        !legacy.success ||
+        (legacy.data.game && !validEngineerGame(legacy.data.game))
+      )
+        return { kind: "invalid" };
+      const old = legacy.data.game;
+      const game: GameState | null = old
+        ? { ...old, contentVersion: CONTENT_VERSION }
+        : null;
+      if (game?.phase === "promoted") {
+        game.attempt = 1;
+        game.world = {
+          ...game.world,
+          reviewRank: game.rank,
+          reviewAttempt: 1,
+          review: "waiting",
+        };
+      }
+      value = {
+        ...legacy.data,
+        schemaVersion: 5,
         contentVersion: CONTENT_VERSION,
         game,
       };
@@ -423,7 +488,7 @@ export function writeSave(
 ): boolean {
   try {
     const save = SaveSchema.parse({
-      schemaVersion: 4,
+      schemaVersion: 5,
       contentVersion: CONTENT_VERSION,
       savedAt: new Date().toISOString(),
       game,

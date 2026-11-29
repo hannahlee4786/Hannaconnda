@@ -13,7 +13,7 @@ export const INITIAL_WORLD = {
   facing: "down" as Facing,
   watered: false,
   review: "waiting" as "waiting" | "queued" | "delivered",
-  reviewRank: 1 as 1 | 2,
+  reviewRank: 1 as 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8,
   reviewAttempt: 1,
   cast: [] as Actor[],
 };
@@ -32,7 +32,16 @@ export const WorldSchema = z.strictObject({
   facing: FacingSchema,
   watered: z.boolean(),
   review: z.enum(["waiting", "queued", "delivered"]),
-  reviewRank: z.union([z.literal(1), z.literal(2)]),
+  reviewRank: z.union([
+    z.literal(1),
+    z.literal(2),
+    z.literal(3),
+    z.literal(4),
+    z.literal(5),
+    z.literal(6),
+    z.literal(7),
+    z.literal(8),
+  ]),
   reviewAttempt: z.number().int().min(1),
   cast: z.array(ActorSchema).max(2),
 });
@@ -145,11 +154,17 @@ export function interactions(game: GameState) {
       questionId: q.id,
       point: LOCATIONS[q.npc],
     }));
-  if (nextKind(game) === "inbox")
+  if (
+    nextKind(game) === "inbox" ||
+    (nextKind(game) === "meeting" && present(game, "dev"))
+  )
     options.push({
       id: "prop:inbox",
       person: "dev",
-      label: "Open Inbox Triage",
+      label:
+        nextKind(game) === "meeting"
+          ? "Enter Meeting Rescue"
+          : "Open Inbox Triage",
       questionId: "",
       point: LOCATIONS["prop:inbox"],
     });
@@ -180,9 +195,11 @@ export const DOOR: Point = { x: 296, y: 88 };
 export function desiredPerson(game: GameState): Actor["person"] | null {
   return nextKind(game) === "review"
     ? "mara"
-    : nextKind(game) === "inbox"
-      ? null
-      : (offers({ ...game, phase: "office" })[0]?.npc ?? "dev");
+    : nextKind(game) === "meeting"
+      ? "dev"
+      : nextKind(game) === "inbox"
+        ? null
+        : (offers({ ...game, phase: "office" })[0]?.npc ?? "dev");
 }
 export function present(game: GameState, person: string) {
   return game.world.cast.some(
@@ -213,6 +230,7 @@ export function availableOffers(game: GameState) {
 }
 export function canStart(game: GameState, questionId?: string) {
   if (nextKind(game) === "inbox") return true;
+  if (nextKind(game) === "meeting") return present(game, "dev");
   const person =
     nextKind(game) === "review"
       ? "mara"

@@ -1,3 +1,5 @@
+import { rankInfo, type PlayableRank } from "../content/ranks.ts";
+import { meetingFor } from "../content/later-career.ts";
 import { INITIAL_WORLD, initialCast, face, LOCATIONS } from "./world.ts";
 import {
   CONTENT_VERSION,
@@ -26,10 +28,10 @@ export const ENGINEER = {
   reviewPoints: 3,
 } as const;
 export function rankRules(rank: number) {
-  return rank === 1 ? FIRST_PROMOTION : ENGINEER;
+  return rankInfo(rank);
 }
 export function chapter(game: GameState) {
-  return CHAPTERS[game.rank === 1 ? 1 : 2];
+  return CHAPTERS[Math.min(game.rank, 7) as PlayableRank];
 }
 function resetAttempt(game: GameState, preserveWarnings = false) {
   game.attempt++;
@@ -37,7 +39,7 @@ function resetAttempt(game: GameState, preserveWarnings = false) {
   game.completed = 0;
   if (!preserveWarnings) game.warnings = 0;
   game.world.review = "waiting";
-  game.world.reviewRank = game.rank === 1 ? 1 : 2;
+  game.world.reviewRank = game.rank;
   game.world.reviewAttempt = game.attempt;
 }
 function secondWarning(game: GameState) {
@@ -45,13 +47,15 @@ function secondWarning(game: GameState) {
     game.warnings = 0;
     game.result = "fired";
   } else {
-    game.rank = 1;
+    game.rank = (game.rank - 1) as GameState["rank"];
+    game.attempt = 0;
     resetAttempt(game);
     game.result = "demoted";
   }
 }
 export type Action = { careerId: string; expectedRevision: number } & (
   | { type: "enter-engineer" }
+  | { type: "enter-chapter" }
   | { type: "start"; questionId?: string }
   | { type: "reply"; sessionId: string; questionId: string; choiceId: string }
   | { type: "continue"; sessionId: string }
@@ -115,7 +119,11 @@ export function orderedChoices(question: Question, seed: string): Choice[] {
 }
 export function nextKind(game: GameState): Session["kind"] {
   if (game.completed >= rankRules(game.rank).outcomes) return "review";
-  return game.completed === 1 ? "inbox" : "ordinary";
+  return game.completed === 1
+    ? game.rank >= 3 && game.attempt % 2 === 1
+      ? "meeting"
+      : "inbox"
+    : "ordinary";
 }
 export function offers(game: GameState): Question[] {
   if (game.phase !== "office" || nextKind(game) !== "ordinary") return [];
@@ -143,6 +151,10 @@ export function normalizeInbox(grades: Grade[]): Grade {
   const sum = grades.reduce<number>((a, b) => a + b, 0);
   return sum >= 5 ? 2 : sum >= 3 ? 1 : 0;
 }
+export function normalizeMeeting(grades: Grade[]): Grade {
+  const sum = grades.reduce<number>((a, b) => a + b, 0);
+  return sum === 4 ? 2 : sum >= 2 ? 1 : 0;
+}
 function finishRegular(game: GameState, grade: Grade) {
   game.readiness += grade;
   game.completed += 1;
@@ -166,10 +178,14 @@ export function reduceCareer(state: GameState, action: Action): Transition {
   )
     return { ok: false, error: "STALE_REVISION" };
   const next = structuredClone(state);
-  if (action.type === "enter-engineer") {
-    if (state.phase !== "promoted" || state.rank !== 2)
+  if (action.type === "enter-engineer" || action.type === "enter-chapter") {
+    if (
+      state.phase !== "promoted" ||
+      state.rank >= 8 ||
+      (action.type === "enter-engineer" && state.rank !== 2)
+    )
       return { ok: false, error: "WRONG_PHASE" };
-    next.world.reviewRank = 2;
+    next.world.reviewRank = next.rank;
     next.world.reviewAttempt = next.attempt;
     next.phase = "office";
     next.active = null;
@@ -177,7 +193,7 @@ export function reduceCareer(state: GameState, action: Action): Transition {
     next.outcomeGrade = null;
     next.reviewPoints = null;
   } else if (action.type === "start") {
-    if (state.phase !== "office" || state.rank > 2)
+    if (state.phase !== "office" || state.rank >= 8)
       return { ok: false, error: "WRONG_PHASE" };
     const kind = nextKind(state);
     let questionIds: string[];
@@ -187,7 +203,10 @@ export function reduceCareer(state: GameState, action: Action): Transition {
       questionIds = [action.questionId!];
     } else if (kind === "inbox")
       questionIds = chapter(state).inbox.map((q) => q.id);
-    else
+    else if (kind === "meeting") {
+      const packet = CHAPTERS[state.rank as 3 | 4 | 5 | 6 | 7].meeting;
+      questionIds = [packet.opening.id, packet.followups[2].id];
+    } else
       questionIds = [...chapter(state).reviews]
         .sort(
           (a, b) =>
@@ -196,7 +215,7 @@ export function reduceCareer(state: GameState, action: Action): Transition {
             hash(`${state.seed}:${state.attempt}:${a.id}`) -
               hash(`${state.seed}:${state.attempt}:${b.id}`),
         )
-        .slice(0, 2)
+        .slice(0, rankRules(state.rank).reviewQuestions)
         .map((q) => q.id);
     if (kind === "review") next.world.review = "delivered";
     next.active = {
@@ -214,7 +233,12 @@ export function reduceCareer(state: GameState, action: Action): Transition {
     next.outcomeGrade = null;
     next.reviewPoints = null;
     next.phase = "question";
-    next.seen = [...new Set([...state.seen, ...questionIds])];
+    next.seen = [
+      ...new Set([
+        ...state.seen,
+        ...(kind === "meeting" ? questionIds.slice(0, 1) : questionIds),
+      ]),
+    ];
   } else if (action.type === "reply") {
     const session = state.active;
     const question = currentQuestion(state);
@@ -225,6 +249,11 @@ export function reduceCareer(state: GameState, action: Action): Transition {
     const choice = question.choices.find((c) => c.id === action.choiceId);
     if (!choice) return { ok: false, error: "INVALID_ID" };
     next.active!.answers.push({ questionId: question.id, choiceId: choice.id });
+    if (session.kind === "meeting" && session.step === 0) {
+      const packet = meetingFor(question.id)!;
+      next.active!.questionIds[1] = packet.followups[choice.grade].id;
+      next.seen = [...new Set([...next.seen, next.active!.questionIds[1]])];
+    }
     const estimate = next.learning.skills[question.skill];
     estimate.alpha += choice.grade / 2;
     estimate.beta += 1 - choice.grade / 2;
@@ -249,13 +278,18 @@ export function reduceCareer(state: GameState, action: Action): Transition {
           QUESTION_BY_ID[a.questionId].choices.find((c) => c.id === a.choiceId)!
             .grade,
       );
-      if (session.kind === "inbox") {
-        next.totals.inboxes++;
-        finishRegular(next, normalizeInbox(grades));
+      if (session.kind === "inbox" || session.kind === "meeting") {
+        if (session.kind === "inbox") next.totals.inboxes++;
+        finishRegular(
+          next,
+          session.kind === "inbox"
+            ? normalizeInbox(grades)
+            : normalizeMeeting(grades),
+        );
       } else {
         next.reviewPoints = grades.reduce<number>((a, b) => a + b, 0);
-        if (next.reviewPoints >= 3) {
-          next.rank = state.rank === 1 ? 2 : 3;
+        if (next.reviewPoints >= rankRules(state.rank).reviewPoints) {
+          next.rank = (state.rank + 1) as GameState["rank"];
           next.warnings = 0;
           next.result = "promoted";
         } else if (next.warnings === 1) {
@@ -281,6 +315,7 @@ export function reduceCareer(state: GameState, action: Action): Transition {
     } else if (state.result === "promoted" || state.result === "fired") {
       next.phase = state.result;
       if (state.result === "promoted") {
+        next.attempt = 0;
         resetAttempt(next);
         next.active = null;
       }
@@ -294,7 +329,7 @@ export function reduceCareer(state: GameState, action: Action): Transition {
     }
   }
   if (
-    next.rank <= 2 &&
+    next.rank < 8 &&
     next.result !== "promoted" &&
     next.completed === rankRules(next.rank).outcomes &&
     next.readiness >= rankRules(next.rank).readiness &&

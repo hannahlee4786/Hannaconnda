@@ -7,7 +7,7 @@ import {
   type CSSProperties,
 } from "react";
 import type { GameState } from "../../contracts/first-promotion.ts";
-import { currentQuestion } from "../../core/career.ts";
+import { currentQuestion, nextKind } from "../../core/career.ts";
 import { officeForGame } from "../../content/offices.ts";
 import { PEOPLE } from "../../content/catalog.ts";
 import {
@@ -103,7 +103,7 @@ export function OfficeWorld({
     } else if (close) {
       gameStore.world({ type: "face", facing: face(game.world, close.point) });
       start(close.questionId || undefined);
-    } else setMessage("Walk closer to a coworker, the inbox, or the plant.");
+    } else setMessage("Move closer to a coworker, the desk or the plant.");
   };
   const interactFromKeyboard = useEffectEvent(interact);
   useEffect(() => {
@@ -383,11 +383,11 @@ export function OfficeWorld({
             disabled={stopped}
             onClick={() => go(LOCATIONS["prop:inbox"])}
           >
-            Inbox
+            {nextKind(game) === "meeting" ? "Meeting" : "Inbox"}
           </button>
         )}
         <div className="office-location">
-          <span>Engineering</span>
+          <span>Floor {String(office.rank).padStart(2, "0")}</span>
           <span>
             {game.phase === "promoted" || game.phase === "fired"
               ? "Shift complete"
@@ -438,7 +438,9 @@ export function OfficeWorld({
                     : "Water plant"
                   : close
                     ? close.id === "prop:inbox"
-                      ? "Read inbox"
+                      ? nextKind(game) === "meeting"
+                        ? "Enter Meeting Rescue"
+                        : "Read inbox"
                       : `Talk to ${PEOPLE[close.person].name}`
                     : neighbor
                       ? `${PEOPLE[neighbor].name}’s busy right now`

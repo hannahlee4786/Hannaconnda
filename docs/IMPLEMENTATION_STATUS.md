@@ -2,6 +2,12 @@
 
 This file distinguishes implemented behavior from earlier proposals. The repository README is the setup entry point. Source and tests define the current build; the PRD and workstream documents describe the broader proposed product.
 
+## Current local continuation: full authored career
+
+Main publication of the approved offices and Engineer build is `8a549a53fb619ff7953cc11e578ef3f3694a1130`. Subsequent work on `codex/remaining-career-levels` adds Senior Engineer, Team Lead, Manager, Director and VP, plus the terminal CEO suite. Rank thresholds are data-driven; later attempts alternate two-decision Meeting Rescue packets with Inbox. One-rank demotion, local attempt reset, explicit continuation and frozen v4-to-v5 save migration are implemented. There are 85 new authored reply items and seven new phrase cards (nineteen total). See [current verification](verification/LATER_CAREER.md).
+
+This is the authored progression, with four existing cast sprites. Live generation, phrase-specific adaptive practice, an evolving agent, a fifth NPC, the historical full content-volume targets and independent content/playtest review remain open. The dated sections below describe earlier slices and retain their original evidence boundaries.
+
 ## Joyce's foundation review
 
 Reviewed `483e30f` (`chore: bootstrap minimal Next.js app and team workflow`, J0yceNg). It adds a pinned Next.js/React/TypeScript app, Node 24/npm 11 setup, formatting/lint/type/build checks, CI and a contribution workflow. The clean baseline passed `npm ci` and `npm run check`. npm emitted the documented ESLint plugin peer-range warnings; the baseline had no audit vulnerabilities.

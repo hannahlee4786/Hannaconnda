@@ -106,7 +106,7 @@ test("earned Junior → Engineer → Senior journey survives pending/reply reloa
   await expect(page.locator(".id-role")).toHaveText("Senior Engineer");
   expect(errors).toEqual([]);
   await page.screenshot({
-    path: `docs/verification/images/offices/engineer-senior-${info.project.name}.png`,
+    path: `docs/verification/images/later-career/engineer-regression/engineer-senior-${info.project.name}.png`,
     fullPage: true,
   });
 });
@@ -129,7 +129,7 @@ test("published promotion continues without replay; Engineer retry retains warni
   expect(g.completed).toBe(0);
   await expect(page.locator(".id-role")).toHaveText("Junior Engineer");
   await page.screenshot({
-    path: `docs/verification/images/offices/engineer-demotion-${info.project.name}.png`,
+    path: `docs/verification/images/later-career/engineer-regression/engineer-demotion-${info.project.name}.png`,
     fullPage: true,
   });
 });
@@ -192,7 +192,7 @@ test("Engineer actor transit, menu-safe review, rank-local deduplication and red
     ),
   ).toBe(true);
   await page.screenshot({
-    path: `docs/verification/images/offices/engineer-review-${info.project.name}.png`,
+    path: `docs/verification/images/later-career/engineer-regression/engineer-review-${info.project.name}.png`,
     fullPage: true,
   });
 });
@@ -259,7 +259,7 @@ test("Engineer office image renders, reloads and keeps the full E watering cycle
     "water",
   );
   await page.screenshot({
-    path: `docs/verification/images/offices/engineer-watering-${info.project.name}.png`,
+    path: `docs/verification/images/later-career/engineer-regression/engineer-watering-${info.project.name}.png`,
     fullPage: true,
   });
   await expect(page.locator(".world-player")).toHaveAttribute(
@@ -290,7 +290,7 @@ test("a failed rank background request still shows the approved room instead of 
   expect(stats.channels[0].stdev).toBeGreaterThan(20);
   expect(stats.channels[1].stdev).toBeGreaterThan(20);
   await page.screenshot({
-    path: `docs/verification/images/offices/background-fallback-${info.project.name}.png`,
+    path: `docs/verification/images/later-career/engineer-regression/background-fallback-${info.project.name}.png`,
     fullPage: true,
   });
 });

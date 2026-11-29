@@ -90,7 +90,7 @@ test("explicit continuation retains recap and learning; duplicate/stale continua
     false,
   );
 });
-test("Engineer earns Senior milestone after four outcomes and a 3/4 review; terminal play is guarded", () => {
+test("Engineer earns Senior after four outcomes and a 3/4 review; explicit continuation is required", () => {
   let g = engineer();
   for (const grades of [[2], [2, 2, 1], [1], [1]] as Grade[][]) {
     g = session(g, grades);
@@ -332,7 +332,7 @@ test("rank-local invalid sessions, fake aggregates and future/unknown legacy con
   review = reply(review, 2);
   assert.equal(validGame({ ...review, reviewPoints: 3 }), false);
   for (const [schemaVersion, contentVersion] of [
-    [5, "engineer-2"],
+    [6, "engineer-2"],
     [3, "future-content"],
   ] as const) {
     const raw = JSON.stringify({ schemaVersion, contentVersion });

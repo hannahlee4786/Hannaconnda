@@ -72,7 +72,7 @@ export function OfficeArt({
     <div
       className="office-art"
       role="img"
-      aria-label="A charming pixel office with two workstations, a noticeboard, leafy plant, photocopier and coworkers. Character gestures accompany conversations."
+      aria-label="A pixel office with two desks, a noticeboard, a plant and a photocopier. Coworkers gesture during conversations."
     >
       <div className="office-background" />
       <div className="room-label">

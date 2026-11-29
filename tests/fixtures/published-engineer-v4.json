@@ -1,0 +1,4041 @@
+{
+  "source": "8a549a53fb619ff7953cc11e578ef3f3694a1130",
+  "saves": [
+    {
+      "schemaVersion": 4,
+      "contentVersion": "engineer-2",
+      "savedAt": "2026-11-29T18:00:00.000Z",
+      "settings": {
+        "readable": false,
+        "reducedMotion": false
+      },
+      "game": {
+        "schemaVersion": 1,
+        "contentVersion": "engineer-2",
+        "id": "frozen-main-v4",
+        "seed": "frozen-main-v4",
+        "world": {
+          "room": "engineering",
+          "x": 144,
+          "y": 152,
+          "facing": "down",
+          "watered": false,
+          "review": "waiting",
+          "reviewRank": 1,
+          "reviewAttempt": 1,
+          "cast": [
+            {
+              "person": "robin",
+              "x": 112,
+              "y": 132,
+              "facing": "down",
+              "state": "present"
+            }
+          ]
+        },
+        "revision": 0,
+        "phase": "office",
+        "rank": 1,
+        "attempt": 1,
+        "readiness": 0,
+        "completed": 0,
+        "warnings": 0,
+        "active": null,
+        "result": null,
+        "outcomeGrade": null,
+        "reviewPoints": null,
+        "seen": [],
+        "learning": {
+          "discovered": [],
+          "skills": {
+            "meaning": {
+              "alpha": 1,
+              "beta": 1,
+              "observations": 0
+            },
+            "timing": {
+              "alpha": 1,
+              "beta": 1,
+              "observations": 0
+            },
+            "audience": {
+              "alpha": 1,
+              "beta": 1,
+              "observations": 0
+            },
+            "accountability": {
+              "alpha": 1,
+              "beta": 1,
+              "observations": 0
+            }
+          }
+        },
+        "totals": {
+          "fits": 0,
+          "awkward": 0,
+          "misfires": 0,
+          "inboxes": 0
+        }
+      }
+    },
+    {
+      "schemaVersion": 4,
+      "contentVersion": "engineer-2",
+      "savedAt": "2026-11-29T18:00:00.000Z",
+      "settings": {
+        "readable": false,
+        "reducedMotion": false
+      },
+      "game": {
+        "schemaVersion": 1,
+        "contentVersion": "engineer-2",
+        "id": "frozen-main-v4",
+        "seed": "frozen-main-v4",
+        "world": {
+          "room": "engineering",
+          "x": 144,
+          "y": 152,
+          "facing": "left",
+          "watered": false,
+          "review": "waiting",
+          "reviewRank": 1,
+          "reviewAttempt": 1,
+          "cast": [
+            {
+              "person": "robin",
+              "x": 112,
+              "y": 132,
+              "facing": "down",
+              "state": "present"
+            }
+          ]
+        },
+        "revision": 1,
+        "phase": "question",
+        "rank": 1,
+        "attempt": 1,
+        "readiness": 0,
+        "completed": 0,
+        "warnings": 0,
+        "active": {
+          "id": "frozen-main-v4:0",
+          "kind": "ordinary",
+          "questionIds": ["handoff"],
+          "step": 0,
+          "answers": []
+        },
+        "result": null,
+        "outcomeGrade": null,
+        "reviewPoints": null,
+        "seen": ["handoff"],
+        "learning": {
+          "discovered": [],
+          "skills": {
+            "meaning": {
+              "alpha": 1,
+              "beta": 1,
+              "observations": 0
+            },
+            "timing": {
+              "alpha": 1,
+              "beta": 1,
+              "observations": 0
+            },
+            "audience": {
+              "alpha": 1,
+              "beta": 1,
+              "observations": 0
+            },
+            "accountability": {
+              "alpha": 1,
+              "beta": 1,
+              "observations": 0
+            }
+          }
+        },
+        "totals": {
+          "fits": 0,
+          "awkward": 0,
+          "misfires": 0,
+          "inboxes": 0
+        }
+      }
+    },
+    {
+      "schemaVersion": 4,
+      "contentVersion": "engineer-2",
+      "savedAt": "2026-11-29T18:00:00.000Z",
+      "settings": {
+        "readable": false,
+        "reducedMotion": false
+      },
+      "game": {
+        "schemaVersion": 1,
+        "contentVersion": "engineer-2",
+        "id": "frozen-main-v4",
+        "seed": "frozen-main-v4",
+        "world": {
+          "room": "engineering",
+          "x": 144,
+          "y": 152,
+          "facing": "left",
+          "watered": false,
+          "review": "waiting",
+          "reviewRank": 1,
+          "reviewAttempt": 1,
+          "cast": [
+            {
+              "person": "robin",
+              "x": 112,
+              "y": 132,
+              "facing": "down",
+              "state": "present"
+            }
+          ]
+        },
+        "revision": 2,
+        "phase": "feedback",
+        "rank": 1,
+        "attempt": 1,
+        "readiness": 2,
+        "completed": 1,
+        "warnings": 0,
+        "active": {
+          "id": "frozen-main-v4:0",
+          "kind": "ordinary",
+          "questionIds": ["handoff"],
+          "step": 0,
+          "answers": [
+            {
+              "questionId": "handoff",
+              "choiceId": "handoff_0"
+            }
+          ]
+        },
+        "result": "continue",
+        "outcomeGrade": 2,
+        "reviewPoints": null,
+        "seen": ["handoff"],
+        "learning": {
+          "discovered": ["drop_ball"],
+          "skills": {
+            "meaning": {
+              "alpha": 1,
+              "beta": 1,
+              "observations": 0
+            },
+            "timing": {
+              "alpha": 1,
+              "beta": 1,
+              "observations": 0
+            },
+            "audience": {
+              "alpha": 1,
+              "beta": 1,
+              "observations": 0
+            },
+            "accountability": {
+              "alpha": 2,
+              "beta": 1,
+              "observations": 1
+            }
+          }
+        },
+        "totals": {
+          "fits": 1,
+          "awkward": 0,
+          "misfires": 0,
+          "inboxes": 0
+        }
+      }
+    },
+    {
+      "schemaVersion": 4,
+      "contentVersion": "engineer-2",
+      "savedAt": "2026-11-29T18:00:00.000Z",
+      "settings": {
+        "readable": false,
+        "reducedMotion": false
+      },
+      "game": {
+        "schemaVersion": 1,
+        "contentVersion": "engineer-2",
+        "id": "frozen-main-v4",
+        "seed": "frozen-main-v4",
+        "world": {
+          "room": "engineering",
+          "x": 144,
+          "y": 152,
+          "facing": "left",
+          "watered": false,
+          "review": "waiting",
+          "reviewRank": 1,
+          "reviewAttempt": 1,
+          "cast": [
+            {
+              "person": "robin",
+              "x": 112,
+              "y": 132,
+              "facing": "down",
+              "state": "present"
+            }
+          ]
+        },
+        "revision": 3,
+        "phase": "office",
+        "rank": 1,
+        "attempt": 1,
+        "readiness": 2,
+        "completed": 1,
+        "warnings": 0,
+        "active": null,
+        "result": null,
+        "outcomeGrade": null,
+        "reviewPoints": null,
+        "seen": ["handoff"],
+        "learning": {
+          "discovered": ["drop_ball"],
+          "skills": {
+            "meaning": {
+              "alpha": 1,
+              "beta": 1,
+              "observations": 0
+            },
+            "timing": {
+              "alpha": 1,
+              "beta": 1,
+              "observations": 0
+            },
+            "audience": {
+              "alpha": 1,
+              "beta": 1,
+              "observations": 0
+            },
+            "accountability": {
+              "alpha": 2,
+              "beta": 1,
+              "observations": 1
+            }
+          }
+        },
+        "totals": {
+          "fits": 1,
+          "awkward": 0,
+          "misfires": 0,
+          "inboxes": 0
+        }
+      }
+    },
+    {
+      "schemaVersion": 4,
+      "contentVersion": "engineer-2",
+      "savedAt": "2026-11-29T18:00:00.000Z",
+      "settings": {
+        "readable": false,
+        "reducedMotion": false
+      },
+      "game": {
+        "schemaVersion": 1,
+        "contentVersion": "engineer-2",
+        "id": "frozen-main-v4",
+        "seed": "frozen-main-v4",
+        "world": {
+          "room": "engineering",
+          "x": 144,
+          "y": 152,
+          "facing": "right",
+          "watered": false,
+          "review": "waiting",
+          "reviewRank": 1,
+          "reviewAttempt": 1,
+          "cast": [
+            {
+              "person": "robin",
+              "x": 112,
+              "y": 132,
+              "facing": "down",
+              "state": "present"
+            }
+          ]
+        },
+        "revision": 4,
+        "phase": "question",
+        "rank": 1,
+        "attempt": 1,
+        "readiness": 2,
+        "completed": 1,
+        "warnings": 0,
+        "active": {
+          "id": "frozen-main-v4:3",
+          "kind": "inbox",
+          "questionIds": ["mail_start", "mail_file", "mail_wait"],
+          "step": 0,
+          "answers": []
+        },
+        "result": null,
+        "outcomeGrade": null,
+        "reviewPoints": null,
+        "seen": ["handoff", "mail_start", "mail_file", "mail_wait"],
+        "learning": {
+          "discovered": ["drop_ball"],
+          "skills": {
+            "meaning": {
+              "alpha": 1,
+              "beta": 1,
+              "observations": 0
+            },
+            "timing": {
+              "alpha": 1,
+              "beta": 1,
+              "observations": 0
+            },
+            "audience": {
+              "alpha": 1,
+              "beta": 1,
+              "observations": 0
+            },
+            "accountability": {
+              "alpha": 2,
+              "beta": 1,
+              "observations": 1
+            }
+          }
+        },
+        "totals": {
+          "fits": 1,
+          "awkward": 0,
+          "misfires": 0,
+          "inboxes": 0
+        }
+      }
+    },
+    {
+      "schemaVersion": 4,
+      "contentVersion": "engineer-2",
+      "savedAt": "2026-11-29T18:00:00.000Z",
+      "settings": {
+        "readable": false,
+        "reducedMotion": false
+      },
+      "game": {
+        "schemaVersion": 1,
+        "contentVersion": "engineer-2",
+        "id": "frozen-main-v4",
+        "seed": "frozen-main-v4",
+        "world": {
+          "room": "engineering",
+          "x": 144,
+          "y": 152,
+          "facing": "right",
+          "watered": false,
+          "review": "waiting",
+          "reviewRank": 1,
+          "reviewAttempt": 1,
+          "cast": [
+            {
+              "person": "robin",
+              "x": 112,
+              "y": 132,
+              "facing": "down",
+              "state": "present"
+            }
+          ]
+        },
+        "revision": 5,
+        "phase": "feedback",
+        "rank": 1,
+        "attempt": 1,
+        "readiness": 2,
+        "completed": 1,
+        "warnings": 0,
+        "active": {
+          "id": "frozen-main-v4:3",
+          "kind": "inbox",
+          "questionIds": ["mail_start", "mail_file", "mail_wait"],
+          "step": 0,
+          "answers": [
+            {
+              "questionId": "mail_start",
+              "choiceId": "mail_start_0"
+            }
+          ]
+        },
+        "result": null,
+        "outcomeGrade": null,
+        "reviewPoints": null,
+        "seen": ["handoff", "mail_start", "mail_file", "mail_wait"],
+        "learning": {
+          "discovered": ["drop_ball", "ball_rolling"],
+          "skills": {
+            "meaning": {
+              "alpha": 2,
+              "beta": 1,
+              "observations": 1
+            },
+            "timing": {
+              "alpha": 1,
+              "beta": 1,
+              "observations": 0
+            },
+            "audience": {
+              "alpha": 1,
+              "beta": 1,
+              "observations": 0
+            },
+            "accountability": {
+              "alpha": 2,
+              "beta": 1,
+              "observations": 1
+            }
+          }
+        },
+        "totals": {
+          "fits": 2,
+          "awkward": 0,
+          "misfires": 0,
+          "inboxes": 0
+        }
+      }
+    },
+    {
+      "schemaVersion": 4,
+      "contentVersion": "engineer-2",
+      "savedAt": "2026-11-29T18:00:00.000Z",
+      "settings": {
+        "readable": false,
+        "reducedMotion": false
+      },
+      "game": {
+        "schemaVersion": 1,
+        "contentVersion": "engineer-2",
+        "id": "frozen-main-v4",
+        "seed": "frozen-main-v4",
+        "world": {
+          "room": "engineering",
+          "x": 144,
+          "y": 152,
+          "facing": "left",
+          "watered": false,
+          "review": "waiting",
+          "reviewRank": 1,
+          "reviewAttempt": 1,
+          "cast": [
+            {
+              "person": "robin",
+              "x": 112,
+              "y": 132,
+              "facing": "down",
+              "state": "present"
+            }
+          ]
+        },
+        "revision": 6,
+        "phase": "question",
+        "rank": 1,
+        "attempt": 1,
+        "readiness": 2,
+        "completed": 1,
+        "warnings": 0,
+        "active": {
+          "id": "frozen-main-v4:3",
+          "kind": "inbox",
+          "questionIds": ["mail_start", "mail_file", "mail_wait"],
+          "step": 1,
+          "answers": [
+            {
+              "questionId": "mail_start",
+              "choiceId": "mail_start_0"
+            }
+          ]
+        },
+        "result": null,
+        "outcomeGrade": null,
+        "reviewPoints": null,
+        "seen": ["handoff", "mail_start", "mail_file", "mail_wait"],
+        "learning": {
+          "discovered": ["drop_ball", "ball_rolling"],
+          "skills": {
+            "meaning": {
+              "alpha": 2,
+              "beta": 1,
+              "observations": 1
+            },
+            "timing": {
+              "alpha": 1,
+              "beta": 1,
+              "observations": 0
+            },
+            "audience": {
+              "alpha": 1,
+              "beta": 1,
+              "observations": 0
+            },
+            "accountability": {
+              "alpha": 2,
+              "beta": 1,
+              "observations": 1
+            }
+          }
+        },
+        "totals": {
+          "fits": 2,
+          "awkward": 0,
+          "misfires": 0,
+          "inboxes": 0
+        }
+      }
+    },
+    {
+      "schemaVersion": 4,
+      "contentVersion": "engineer-2",
+      "savedAt": "2026-11-29T18:00:00.000Z",
+      "settings": {
+        "readable": false,
+        "reducedMotion": false
+      },
+      "game": {
+        "schemaVersion": 1,
+        "contentVersion": "engineer-2",
+        "id": "frozen-main-v4",
+        "seed": "frozen-main-v4",
+        "world": {
+          "room": "engineering",
+          "x": 144,
+          "y": 152,
+          "facing": "left",
+          "watered": false,
+          "review": "waiting",
+          "reviewRank": 1,
+          "reviewAttempt": 1,
+          "cast": [
+            {
+              "person": "robin",
+              "x": 112,
+              "y": 132,
+              "facing": "down",
+              "state": "present"
+            }
+          ]
+        },
+        "revision": 7,
+        "phase": "feedback",
+        "rank": 1,
+        "attempt": 1,
+        "readiness": 2,
+        "completed": 1,
+        "warnings": 0,
+        "active": {
+          "id": "frozen-main-v4:3",
+          "kind": "inbox",
+          "questionIds": ["mail_start", "mail_file", "mail_wait"],
+          "step": 1,
+          "answers": [
+            {
+              "questionId": "mail_start",
+              "choiceId": "mail_start_0"
+            },
+            {
+              "questionId": "mail_file",
+              "choiceId": "mail_file_0"
+            }
+          ]
+        },
+        "result": null,
+        "outcomeGrade": null,
+        "reviewPoints": null,
+        "seen": ["handoff", "mail_start", "mail_file", "mail_wait"],
+        "learning": {
+          "discovered": ["drop_ball", "ball_rolling"],
+          "skills": {
+            "meaning": {
+              "alpha": 2,
+              "beta": 1,
+              "observations": 1
+            },
+            "timing": {
+              "alpha": 1,
+              "beta": 1,
+              "observations": 0
+            },
+            "audience": {
+              "alpha": 1,
+              "beta": 1,
+              "observations": 0
+            },
+            "accountability": {
+              "alpha": 3,
+              "beta": 1,
+              "observations": 2
+            }
+          }
+        },
+        "totals": {
+          "fits": 3,
+          "awkward": 0,
+          "misfires": 0,
+          "inboxes": 0
+        }
+      }
+    },
+    {
+      "schemaVersion": 4,
+      "contentVersion": "engineer-2",
+      "savedAt": "2026-11-29T18:00:00.000Z",
+      "settings": {
+        "readable": false,
+        "reducedMotion": false
+      },
+      "game": {
+        "schemaVersion": 1,
+        "contentVersion": "engineer-2",
+        "id": "frozen-main-v4",
+        "seed": "frozen-main-v4",
+        "world": {
+          "room": "engineering",
+          "x": 144,
+          "y": 152,
+          "facing": "right",
+          "watered": false,
+          "review": "waiting",
+          "reviewRank": 1,
+          "reviewAttempt": 1,
+          "cast": [
+            {
+              "person": "robin",
+              "x": 112,
+              "y": 132,
+              "facing": "down",
+              "state": "present"
+            }
+          ]
+        },
+        "revision": 8,
+        "phase": "question",
+        "rank": 1,
+        "attempt": 1,
+        "readiness": 2,
+        "completed": 1,
+        "warnings": 0,
+        "active": {
+          "id": "frozen-main-v4:3",
+          "kind": "inbox",
+          "questionIds": ["mail_start", "mail_file", "mail_wait"],
+          "step": 2,
+          "answers": [
+            {
+              "questionId": "mail_start",
+              "choiceId": "mail_start_0"
+            },
+            {
+              "questionId": "mail_file",
+              "choiceId": "mail_file_0"
+            }
+          ]
+        },
+        "result": null,
+        "outcomeGrade": null,
+        "reviewPoints": null,
+        "seen": ["handoff", "mail_start", "mail_file", "mail_wait"],
+        "learning": {
+          "discovered": ["drop_ball", "ball_rolling"],
+          "skills": {
+            "meaning": {
+              "alpha": 2,
+              "beta": 1,
+              "observations": 1
+            },
+            "timing": {
+              "alpha": 1,
+              "beta": 1,
+              "observations": 0
+            },
+            "audience": {
+              "alpha": 1,
+              "beta": 1,
+              "observations": 0
+            },
+            "accountability": {
+              "alpha": 3,
+              "beta": 1,
+              "observations": 2
+            }
+          }
+        },
+        "totals": {
+          "fits": 3,
+          "awkward": 0,
+          "misfires": 0,
+          "inboxes": 0
+        }
+      }
+    },
+    {
+      "schemaVersion": 4,
+      "contentVersion": "engineer-2",
+      "savedAt": "2026-11-29T18:00:00.000Z",
+      "settings": {
+        "readable": false,
+        "reducedMotion": false
+      },
+      "game": {
+        "schemaVersion": 1,
+        "contentVersion": "engineer-2",
+        "id": "frozen-main-v4",
+        "seed": "frozen-main-v4",
+        "world": {
+          "room": "engineering",
+          "x": 144,
+          "y": 152,
+          "facing": "right",
+          "watered": false,
+          "review": "waiting",
+          "reviewRank": 1,
+          "reviewAttempt": 1,
+          "cast": [
+            {
+              "person": "robin",
+              "x": 112,
+              "y": 132,
+              "facing": "down",
+              "state": "present"
+            }
+          ]
+        },
+        "revision": 9,
+        "phase": "feedback",
+        "rank": 1,
+        "attempt": 1,
+        "readiness": 4,
+        "completed": 2,
+        "warnings": 0,
+        "active": {
+          "id": "frozen-main-v4:3",
+          "kind": "inbox",
+          "questionIds": ["mail_start", "mail_file", "mail_wait"],
+          "step": 2,
+          "answers": [
+            {
+              "questionId": "mail_start",
+              "choiceId": "mail_start_0"
+            },
+            {
+              "questionId": "mail_file",
+              "choiceId": "mail_file_0"
+            },
+            {
+              "questionId": "mail_wait",
+              "choiceId": "mail_wait_0"
+            }
+          ]
+        },
+        "result": "continue",
+        "outcomeGrade": 2,
+        "reviewPoints": null,
+        "seen": ["handoff", "mail_start", "mail_file", "mail_wait"],
+        "learning": {
+          "discovered": ["drop_ball", "ball_rolling", "circle_back"],
+          "skills": {
+            "meaning": {
+              "alpha": 2,
+              "beta": 1,
+              "observations": 1
+            },
+            "timing": {
+              "alpha": 2,
+              "beta": 1,
+              "observations": 1
+            },
+            "audience": {
+              "alpha": 1,
+              "beta": 1,
+              "observations": 0
+            },
+            "accountability": {
+              "alpha": 3,
+              "beta": 1,
+              "observations": 2
+            }
+          }
+        },
+        "totals": {
+          "fits": 4,
+          "awkward": 0,
+          "misfires": 0,
+          "inboxes": 1
+        }
+      }
+    },
+    {
+      "schemaVersion": 4,
+      "contentVersion": "engineer-2",
+      "savedAt": "2026-11-29T18:00:00.000Z",
+      "settings": {
+        "readable": false,
+        "reducedMotion": false
+      },
+      "game": {
+        "schemaVersion": 1,
+        "contentVersion": "engineer-2",
+        "id": "frozen-main-v4",
+        "seed": "frozen-main-v4",
+        "world": {
+          "room": "engineering",
+          "x": 144,
+          "y": 152,
+          "facing": "right",
+          "watered": false,
+          "review": "waiting",
+          "reviewRank": 1,
+          "reviewAttempt": 1,
+          "cast": [
+            {
+              "person": "robin",
+              "x": 112,
+              "y": 132,
+              "facing": "down",
+              "state": "present"
+            }
+          ]
+        },
+        "revision": 10,
+        "phase": "office",
+        "rank": 1,
+        "attempt": 1,
+        "readiness": 4,
+        "completed": 2,
+        "warnings": 0,
+        "active": null,
+        "result": null,
+        "outcomeGrade": null,
+        "reviewPoints": null,
+        "seen": ["handoff", "mail_start", "mail_file", "mail_wait"],
+        "learning": {
+          "discovered": ["drop_ball", "ball_rolling", "circle_back"],
+          "skills": {
+            "meaning": {
+              "alpha": 2,
+              "beta": 1,
+              "observations": 1
+            },
+            "timing": {
+              "alpha": 2,
+              "beta": 1,
+              "observations": 1
+            },
+            "audience": {
+              "alpha": 1,
+              "beta": 1,
+              "observations": 0
+            },
+            "accountability": {
+              "alpha": 3,
+              "beta": 1,
+              "observations": 2
+            }
+          }
+        },
+        "totals": {
+          "fits": 4,
+          "awkward": 0,
+          "misfires": 0,
+          "inboxes": 1
+        }
+      }
+    },
+    {
+      "schemaVersion": 4,
+      "contentVersion": "engineer-2",
+      "savedAt": "2026-11-29T18:00:00.000Z",
+      "settings": {
+        "readable": false,
+        "reducedMotion": false
+      },
+      "game": {
+        "schemaVersion": 1,
+        "contentVersion": "engineer-2",
+        "id": "frozen-main-v4",
+        "seed": "frozen-main-v4",
+        "world": {
+          "room": "engineering",
+          "x": 144,
+          "y": 152,
+          "facing": "left",
+          "watered": false,
+          "review": "waiting",
+          "reviewRank": 1,
+          "reviewAttempt": 1,
+          "cast": [
+            {
+              "person": "robin",
+              "x": 112,
+              "y": 132,
+              "facing": "down",
+              "state": "present"
+            }
+          ]
+        },
+        "revision": 11,
+        "phase": "question",
+        "rank": 1,
+        "attempt": 1,
+        "readiness": 4,
+        "completed": 2,
+        "warnings": 0,
+        "active": {
+          "id": "frozen-main-v4:10",
+          "kind": "ordinary",
+          "questionIds": ["capacity"],
+          "step": 0,
+          "answers": []
+        },
+        "result": null,
+        "outcomeGrade": null,
+        "reviewPoints": null,
+        "seen": ["handoff", "mail_start", "mail_file", "mail_wait", "capacity"],
+        "learning": {
+          "discovered": ["drop_ball", "ball_rolling", "circle_back"],
+          "skills": {
+            "meaning": {
+              "alpha": 2,
+              "beta": 1,
+              "observations": 1
+            },
+            "timing": {
+              "alpha": 2,
+              "beta": 1,
+              "observations": 1
+            },
+            "audience": {
+              "alpha": 1,
+              "beta": 1,
+              "observations": 0
+            },
+            "accountability": {
+              "alpha": 3,
+              "beta": 1,
+              "observations": 2
+            }
+          }
+        },
+        "totals": {
+          "fits": 4,
+          "awkward": 0,
+          "misfires": 0,
+          "inboxes": 1
+        }
+      }
+    },
+    {
+      "schemaVersion": 4,
+      "contentVersion": "engineer-2",
+      "savedAt": "2026-11-29T18:00:00.000Z",
+      "settings": {
+        "readable": false,
+        "reducedMotion": false
+      },
+      "game": {
+        "schemaVersion": 1,
+        "contentVersion": "engineer-2",
+        "id": "frozen-main-v4",
+        "seed": "frozen-main-v4",
+        "world": {
+          "room": "engineering",
+          "x": 144,
+          "y": 152,
+          "facing": "left",
+          "watered": false,
+          "review": "queued",
+          "reviewRank": 1,
+          "reviewAttempt": 1,
+          "cast": [
+            {
+              "person": "robin",
+              "x": 112,
+              "y": 132,
+              "facing": "down",
+              "state": "present"
+            }
+          ]
+        },
+        "revision": 12,
+        "phase": "feedback",
+        "rank": 1,
+        "attempt": 1,
+        "readiness": 6,
+        "completed": 3,
+        "warnings": 0,
+        "active": {
+          "id": "frozen-main-v4:10",
+          "kind": "ordinary",
+          "questionIds": ["capacity"],
+          "step": 0,
+          "answers": [
+            {
+              "questionId": "capacity",
+              "choiceId": "capacity_0"
+            }
+          ]
+        },
+        "result": "review-ready",
+        "outcomeGrade": 2,
+        "reviewPoints": null,
+        "seen": ["handoff", "mail_start", "mail_file", "mail_wait", "capacity"],
+        "learning": {
+          "discovered": [
+            "drop_ball",
+            "ball_rolling",
+            "circle_back",
+            "bandwidth"
+          ],
+          "skills": {
+            "meaning": {
+              "alpha": 2,
+              "beta": 1,
+              "observations": 1
+            },
+            "timing": {
+              "alpha": 2,
+              "beta": 1,
+              "observations": 1
+            },
+            "audience": {
+              "alpha": 2,
+              "beta": 1,
+              "observations": 1
+            },
+            "accountability": {
+              "alpha": 3,
+              "beta": 1,
+              "observations": 2
+            }
+          }
+        },
+        "totals": {
+          "fits": 5,
+          "awkward": 0,
+          "misfires": 0,
+          "inboxes": 1
+        }
+      }
+    },
+    {
+      "schemaVersion": 4,
+      "contentVersion": "engineer-2",
+      "savedAt": "2026-11-29T18:00:00.000Z",
+      "settings": {
+        "readable": false,
+        "reducedMotion": false
+      },
+      "game": {
+        "schemaVersion": 1,
+        "contentVersion": "engineer-2",
+        "id": "frozen-main-v4",
+        "seed": "frozen-main-v4",
+        "world": {
+          "room": "engineering",
+          "x": 144,
+          "y": 152,
+          "facing": "left",
+          "watered": false,
+          "review": "queued",
+          "reviewRank": 1,
+          "reviewAttempt": 1,
+          "cast": [
+            {
+              "person": "robin",
+              "x": 112,
+              "y": 132,
+              "facing": "down",
+              "state": "present"
+            }
+          ]
+        },
+        "revision": 13,
+        "phase": "office",
+        "rank": 1,
+        "attempt": 1,
+        "readiness": 6,
+        "completed": 3,
+        "warnings": 0,
+        "active": null,
+        "result": null,
+        "outcomeGrade": null,
+        "reviewPoints": null,
+        "seen": ["handoff", "mail_start", "mail_file", "mail_wait", "capacity"],
+        "learning": {
+          "discovered": [
+            "drop_ball",
+            "ball_rolling",
+            "circle_back",
+            "bandwidth"
+          ],
+          "skills": {
+            "meaning": {
+              "alpha": 2,
+              "beta": 1,
+              "observations": 1
+            },
+            "timing": {
+              "alpha": 2,
+              "beta": 1,
+              "observations": 1
+            },
+            "audience": {
+              "alpha": 2,
+              "beta": 1,
+              "observations": 1
+            },
+            "accountability": {
+              "alpha": 3,
+              "beta": 1,
+              "observations": 2
+            }
+          }
+        },
+        "totals": {
+          "fits": 5,
+          "awkward": 0,
+          "misfires": 0,
+          "inboxes": 1
+        }
+      }
+    },
+    {
+      "schemaVersion": 4,
+      "contentVersion": "engineer-2",
+      "savedAt": "2026-11-29T18:00:00.000Z",
+      "settings": {
+        "readable": false,
+        "reducedMotion": false
+      },
+      "game": {
+        "schemaVersion": 1,
+        "contentVersion": "engineer-2",
+        "id": "frozen-main-v4",
+        "seed": "frozen-main-v4",
+        "world": {
+          "room": "engineering",
+          "x": 144,
+          "y": 152,
+          "facing": "right",
+          "watered": false,
+          "review": "delivered",
+          "reviewRank": 1,
+          "reviewAttempt": 1,
+          "cast": [
+            {
+              "person": "robin",
+              "x": 112,
+              "y": 132,
+              "facing": "down",
+              "state": "present"
+            }
+          ]
+        },
+        "revision": 14,
+        "phase": "question",
+        "rank": 1,
+        "attempt": 1,
+        "readiness": 6,
+        "completed": 3,
+        "warnings": 0,
+        "active": {
+          "id": "frozen-main-v4:13",
+          "kind": "review",
+          "questionIds": ["review_reuse", "review_plan"],
+          "step": 0,
+          "answers": []
+        },
+        "result": null,
+        "outcomeGrade": null,
+        "reviewPoints": null,
+        "seen": [
+          "handoff",
+          "mail_start",
+          "mail_file",
+          "mail_wait",
+          "capacity",
+          "review_reuse",
+          "review_plan"
+        ],
+        "learning": {
+          "discovered": [
+            "drop_ball",
+            "ball_rolling",
+            "circle_back",
+            "bandwidth"
+          ],
+          "skills": {
+            "meaning": {
+              "alpha": 2,
+              "beta": 1,
+              "observations": 1
+            },
+            "timing": {
+              "alpha": 2,
+              "beta": 1,
+              "observations": 1
+            },
+            "audience": {
+              "alpha": 2,
+              "beta": 1,
+              "observations": 1
+            },
+            "accountability": {
+              "alpha": 3,
+              "beta": 1,
+              "observations": 2
+            }
+          }
+        },
+        "totals": {
+          "fits": 5,
+          "awkward": 0,
+          "misfires": 0,
+          "inboxes": 1
+        }
+      }
+    },
+    {
+      "schemaVersion": 4,
+      "contentVersion": "engineer-2",
+      "savedAt": "2026-11-29T18:00:00.000Z",
+      "settings": {
+        "readable": false,
+        "reducedMotion": false
+      },
+      "game": {
+        "schemaVersion": 1,
+        "contentVersion": "engineer-2",
+        "id": "frozen-main-v4",
+        "seed": "frozen-main-v4",
+        "world": {
+          "room": "engineering",
+          "x": 144,
+          "y": 152,
+          "facing": "right",
+          "watered": false,
+          "review": "delivered",
+          "reviewRank": 1,
+          "reviewAttempt": 1,
+          "cast": [
+            {
+              "person": "robin",
+              "x": 112,
+              "y": 132,
+              "facing": "down",
+              "state": "present"
+            }
+          ]
+        },
+        "revision": 15,
+        "phase": "feedback",
+        "rank": 1,
+        "attempt": 1,
+        "readiness": 6,
+        "completed": 3,
+        "warnings": 0,
+        "active": {
+          "id": "frozen-main-v4:13",
+          "kind": "review",
+          "questionIds": ["review_reuse", "review_plan"],
+          "step": 0,
+          "answers": [
+            {
+              "questionId": "review_reuse",
+              "choiceId": "review_reuse_0"
+            }
+          ]
+        },
+        "result": null,
+        "outcomeGrade": null,
+        "reviewPoints": null,
+        "seen": [
+          "handoff",
+          "mail_start",
+          "mail_file",
+          "mail_wait",
+          "capacity",
+          "review_reuse",
+          "review_plan"
+        ],
+        "learning": {
+          "discovered": [
+            "drop_ball",
+            "ball_rolling",
+            "circle_back",
+            "bandwidth",
+            "wheel"
+          ],
+          "skills": {
+            "meaning": {
+              "alpha": 3,
+              "beta": 1,
+              "observations": 2
+            },
+            "timing": {
+              "alpha": 2,
+              "beta": 1,
+              "observations": 1
+            },
+            "audience": {
+              "alpha": 2,
+              "beta": 1,
+              "observations": 1
+            },
+            "accountability": {
+              "alpha": 3,
+              "beta": 1,
+              "observations": 2
+            }
+          }
+        },
+        "totals": {
+          "fits": 6,
+          "awkward": 0,
+          "misfires": 0,
+          "inboxes": 1
+        }
+      }
+    },
+    {
+      "schemaVersion": 4,
+      "contentVersion": "engineer-2",
+      "savedAt": "2026-11-29T18:00:00.000Z",
+      "settings": {
+        "readable": false,
+        "reducedMotion": false
+      },
+      "game": {
+        "schemaVersion": 1,
+        "contentVersion": "engineer-2",
+        "id": "frozen-main-v4",
+        "seed": "frozen-main-v4",
+        "world": {
+          "room": "engineering",
+          "x": 144,
+          "y": 152,
+          "facing": "right",
+          "watered": false,
+          "review": "delivered",
+          "reviewRank": 1,
+          "reviewAttempt": 1,
+          "cast": [
+            {
+              "person": "robin",
+              "x": 112,
+              "y": 132,
+              "facing": "down",
+              "state": "present"
+            }
+          ]
+        },
+        "revision": 16,
+        "phase": "question",
+        "rank": 1,
+        "attempt": 1,
+        "readiness": 6,
+        "completed": 3,
+        "warnings": 0,
+        "active": {
+          "id": "frozen-main-v4:13",
+          "kind": "review",
+          "questionIds": ["review_reuse", "review_plan"],
+          "step": 1,
+          "answers": [
+            {
+              "questionId": "review_reuse",
+              "choiceId": "review_reuse_0"
+            }
+          ]
+        },
+        "result": null,
+        "outcomeGrade": null,
+        "reviewPoints": null,
+        "seen": [
+          "handoff",
+          "mail_start",
+          "mail_file",
+          "mail_wait",
+          "capacity",
+          "review_reuse",
+          "review_plan"
+        ],
+        "learning": {
+          "discovered": [
+            "drop_ball",
+            "ball_rolling",
+            "circle_back",
+            "bandwidth",
+            "wheel"
+          ],
+          "skills": {
+            "meaning": {
+              "alpha": 3,
+              "beta": 1,
+              "observations": 2
+            },
+            "timing": {
+              "alpha": 2,
+              "beta": 1,
+              "observations": 1
+            },
+            "audience": {
+              "alpha": 2,
+              "beta": 1,
+              "observations": 1
+            },
+            "accountability": {
+              "alpha": 3,
+              "beta": 1,
+              "observations": 2
+            }
+          }
+        },
+        "totals": {
+          "fits": 6,
+          "awkward": 0,
+          "misfires": 0,
+          "inboxes": 1
+        }
+      }
+    },
+    {
+      "schemaVersion": 4,
+      "contentVersion": "engineer-2",
+      "savedAt": "2026-11-29T18:00:00.000Z",
+      "settings": {
+        "readable": false,
+        "reducedMotion": false
+      },
+      "game": {
+        "schemaVersion": 1,
+        "contentVersion": "engineer-2",
+        "id": "frozen-main-v4",
+        "seed": "frozen-main-v4",
+        "world": {
+          "room": "engineering",
+          "x": 144,
+          "y": 152,
+          "facing": "right",
+          "watered": false,
+          "review": "delivered",
+          "reviewRank": 1,
+          "reviewAttempt": 1,
+          "cast": [
+            {
+              "person": "robin",
+              "x": 112,
+              "y": 132,
+              "facing": "down",
+              "state": "present"
+            }
+          ]
+        },
+        "revision": 17,
+        "phase": "feedback",
+        "rank": 2,
+        "attempt": 1,
+        "readiness": 6,
+        "completed": 3,
+        "warnings": 0,
+        "active": {
+          "id": "frozen-main-v4:13",
+          "kind": "review",
+          "questionIds": ["review_reuse", "review_plan"],
+          "step": 1,
+          "answers": [
+            {
+              "questionId": "review_reuse",
+              "choiceId": "review_reuse_0"
+            },
+            {
+              "questionId": "review_plan",
+              "choiceId": "review_plan_0"
+            }
+          ]
+        },
+        "result": "promoted",
+        "outcomeGrade": null,
+        "reviewPoints": 4,
+        "seen": [
+          "handoff",
+          "mail_start",
+          "mail_file",
+          "mail_wait",
+          "capacity",
+          "review_reuse",
+          "review_plan"
+        ],
+        "learning": {
+          "discovered": [
+            "drop_ball",
+            "ball_rolling",
+            "circle_back",
+            "bandwidth",
+            "wheel",
+            "ducks"
+          ],
+          "skills": {
+            "meaning": {
+              "alpha": 3,
+              "beta": 1,
+              "observations": 2
+            },
+            "timing": {
+              "alpha": 3,
+              "beta": 1,
+              "observations": 2
+            },
+            "audience": {
+              "alpha": 2,
+              "beta": 1,
+              "observations": 1
+            },
+            "accountability": {
+              "alpha": 3,
+              "beta": 1,
+              "observations": 2
+            }
+          }
+        },
+        "totals": {
+          "fits": 7,
+          "awkward": 0,
+          "misfires": 0,
+          "inboxes": 1
+        }
+      }
+    },
+    {
+      "schemaVersion": 4,
+      "contentVersion": "engineer-2",
+      "savedAt": "2026-11-29T18:00:00.000Z",
+      "settings": {
+        "readable": false,
+        "reducedMotion": false
+      },
+      "game": {
+        "schemaVersion": 1,
+        "contentVersion": "engineer-2",
+        "id": "frozen-main-v4",
+        "seed": "frozen-main-v4",
+        "world": {
+          "room": "engineering",
+          "x": 144,
+          "y": 152,
+          "facing": "right",
+          "watered": false,
+          "review": "waiting",
+          "reviewRank": 2,
+          "reviewAttempt": 2,
+          "cast": [
+            {
+              "person": "robin",
+              "x": 112,
+              "y": 132,
+              "facing": "down",
+              "state": "present"
+            }
+          ]
+        },
+        "revision": 18,
+        "phase": "promoted",
+        "rank": 2,
+        "attempt": 2,
+        "readiness": 0,
+        "completed": 0,
+        "warnings": 0,
+        "active": null,
+        "result": "promoted",
+        "outcomeGrade": null,
+        "reviewPoints": 4,
+        "seen": [
+          "handoff",
+          "mail_start",
+          "mail_file",
+          "mail_wait",
+          "capacity",
+          "review_reuse",
+          "review_plan"
+        ],
+        "learning": {
+          "discovered": [
+            "drop_ball",
+            "ball_rolling",
+            "circle_back",
+            "bandwidth",
+            "wheel",
+            "ducks"
+          ],
+          "skills": {
+            "meaning": {
+              "alpha": 3,
+              "beta": 1,
+              "observations": 2
+            },
+            "timing": {
+              "alpha": 3,
+              "beta": 1,
+              "observations": 2
+            },
+            "audience": {
+              "alpha": 2,
+              "beta": 1,
+              "observations": 1
+            },
+            "accountability": {
+              "alpha": 3,
+              "beta": 1,
+              "observations": 2
+            }
+          }
+        },
+        "totals": {
+          "fits": 7,
+          "awkward": 0,
+          "misfires": 0,
+          "inboxes": 1
+        }
+      }
+    },
+    {
+      "schemaVersion": 4,
+      "contentVersion": "engineer-2",
+      "savedAt": "2026-11-29T18:00:00.000Z",
+      "settings": {
+        "readable": false,
+        "reducedMotion": false
+      },
+      "game": {
+        "schemaVersion": 1,
+        "contentVersion": "engineer-2",
+        "id": "frozen-main-v4",
+        "seed": "frozen-main-v4",
+        "world": {
+          "room": "engineering",
+          "x": 144,
+          "y": 152,
+          "facing": "right",
+          "watered": false,
+          "review": "waiting",
+          "reviewRank": 2,
+          "reviewAttempt": 2,
+          "cast": [
+            {
+              "person": "robin",
+              "x": 112,
+              "y": 132,
+              "facing": "down",
+              "state": "present"
+            }
+          ]
+        },
+        "revision": 19,
+        "phase": "office",
+        "rank": 2,
+        "attempt": 2,
+        "readiness": 0,
+        "completed": 0,
+        "warnings": 0,
+        "active": null,
+        "result": null,
+        "outcomeGrade": null,
+        "reviewPoints": null,
+        "seen": [
+          "handoff",
+          "mail_start",
+          "mail_file",
+          "mail_wait",
+          "capacity",
+          "review_reuse",
+          "review_plan"
+        ],
+        "learning": {
+          "discovered": [
+            "drop_ball",
+            "ball_rolling",
+            "circle_back",
+            "bandwidth",
+            "wheel",
+            "ducks"
+          ],
+          "skills": {
+            "meaning": {
+              "alpha": 3,
+              "beta": 1,
+              "observations": 2
+            },
+            "timing": {
+              "alpha": 3,
+              "beta": 1,
+              "observations": 2
+            },
+            "audience": {
+              "alpha": 2,
+              "beta": 1,
+              "observations": 1
+            },
+            "accountability": {
+              "alpha": 3,
+              "beta": 1,
+              "observations": 2
+            }
+          }
+        },
+        "totals": {
+          "fits": 7,
+          "awkward": 0,
+          "misfires": 0,
+          "inboxes": 1
+        }
+      }
+    },
+    {
+      "schemaVersion": 4,
+      "contentVersion": "engineer-2",
+      "savedAt": "2026-11-29T18:00:00.000Z",
+      "settings": {
+        "readable": false,
+        "reducedMotion": false
+      },
+      "game": {
+        "schemaVersion": 1,
+        "contentVersion": "engineer-2",
+        "id": "frozen-main-v4",
+        "seed": "frozen-main-v4",
+        "world": {
+          "room": "engineering",
+          "x": 144,
+          "y": 152,
+          "facing": "right",
+          "watered": false,
+          "review": "waiting",
+          "reviewRank": 2,
+          "reviewAttempt": 2,
+          "cast": [
+            {
+              "person": "robin",
+              "x": 112,
+              "y": 132,
+              "facing": "down",
+              "state": "present"
+            }
+          ]
+        },
+        "revision": 20,
+        "phase": "question",
+        "rank": 2,
+        "attempt": 2,
+        "readiness": 0,
+        "completed": 0,
+        "warnings": 0,
+        "active": {
+          "id": "frozen-main-v4:19",
+          "kind": "ordinary",
+          "questionIds": ["eng_client"],
+          "step": 0,
+          "answers": []
+        },
+        "result": null,
+        "outcomeGrade": null,
+        "reviewPoints": null,
+        "seen": [
+          "handoff",
+          "mail_start",
+          "mail_file",
+          "mail_wait",
+          "capacity",
+          "review_reuse",
+          "review_plan",
+          "eng_client"
+        ],
+        "learning": {
+          "discovered": [
+            "drop_ball",
+            "ball_rolling",
+            "circle_back",
+            "bandwidth",
+            "wheel",
+            "ducks"
+          ],
+          "skills": {
+            "meaning": {
+              "alpha": 3,
+              "beta": 1,
+              "observations": 2
+            },
+            "timing": {
+              "alpha": 3,
+              "beta": 1,
+              "observations": 2
+            },
+            "audience": {
+              "alpha": 2,
+              "beta": 1,
+              "observations": 1
+            },
+            "accountability": {
+              "alpha": 3,
+              "beta": 1,
+              "observations": 2
+            }
+          }
+        },
+        "totals": {
+          "fits": 7,
+          "awkward": 0,
+          "misfires": 0,
+          "inboxes": 1
+        }
+      }
+    },
+    {
+      "schemaVersion": 4,
+      "contentVersion": "engineer-2",
+      "savedAt": "2026-11-29T18:00:00.000Z",
+      "settings": {
+        "readable": false,
+        "reducedMotion": false
+      },
+      "game": {
+        "schemaVersion": 1,
+        "contentVersion": "engineer-2",
+        "id": "frozen-main-v4",
+        "seed": "frozen-main-v4",
+        "world": {
+          "room": "engineering",
+          "x": 144,
+          "y": 152,
+          "facing": "right",
+          "watered": false,
+          "review": "waiting",
+          "reviewRank": 2,
+          "reviewAttempt": 2,
+          "cast": [
+            {
+              "person": "robin",
+              "x": 112,
+              "y": 132,
+              "facing": "down",
+              "state": "present"
+            }
+          ]
+        },
+        "revision": 21,
+        "phase": "feedback",
+        "rank": 2,
+        "attempt": 2,
+        "readiness": 2,
+        "completed": 1,
+        "warnings": 0,
+        "active": {
+          "id": "frozen-main-v4:19",
+          "kind": "ordinary",
+          "questionIds": ["eng_client"],
+          "step": 0,
+          "answers": [
+            {
+              "questionId": "eng_client",
+              "choiceId": "eng_client_0"
+            }
+          ]
+        },
+        "result": "continue",
+        "outcomeGrade": 2,
+        "reviewPoints": null,
+        "seen": [
+          "handoff",
+          "mail_start",
+          "mail_file",
+          "mail_wait",
+          "capacity",
+          "review_reuse",
+          "review_plan",
+          "eng_client"
+        ],
+        "learning": {
+          "discovered": [
+            "drop_ball",
+            "ball_rolling",
+            "circle_back",
+            "bandwidth",
+            "wheel",
+            "ducks"
+          ],
+          "skills": {
+            "meaning": {
+              "alpha": 3,
+              "beta": 1,
+              "observations": 2
+            },
+            "timing": {
+              "alpha": 3,
+              "beta": 1,
+              "observations": 2
+            },
+            "audience": {
+              "alpha": 3,
+              "beta": 1,
+              "observations": 2
+            },
+            "accountability": {
+              "alpha": 3,
+              "beta": 1,
+              "observations": 2
+            }
+          }
+        },
+        "totals": {
+          "fits": 8,
+          "awkward": 0,
+          "misfires": 0,
+          "inboxes": 1
+        }
+      }
+    },
+    {
+      "schemaVersion": 4,
+      "contentVersion": "engineer-2",
+      "savedAt": "2026-11-29T18:00:00.000Z",
+      "settings": {
+        "readable": false,
+        "reducedMotion": false
+      },
+      "game": {
+        "schemaVersion": 1,
+        "contentVersion": "engineer-2",
+        "id": "frozen-main-v4",
+        "seed": "frozen-main-v4",
+        "world": {
+          "room": "engineering",
+          "x": 144,
+          "y": 152,
+          "facing": "right",
+          "watered": false,
+          "review": "waiting",
+          "reviewRank": 2,
+          "reviewAttempt": 2,
+          "cast": [
+            {
+              "person": "robin",
+              "x": 112,
+              "y": 132,
+              "facing": "down",
+              "state": "present"
+            }
+          ]
+        },
+        "revision": 22,
+        "phase": "office",
+        "rank": 2,
+        "attempt": 2,
+        "readiness": 2,
+        "completed": 1,
+        "warnings": 0,
+        "active": null,
+        "result": null,
+        "outcomeGrade": null,
+        "reviewPoints": null,
+        "seen": [
+          "handoff",
+          "mail_start",
+          "mail_file",
+          "mail_wait",
+          "capacity",
+          "review_reuse",
+          "review_plan",
+          "eng_client"
+        ],
+        "learning": {
+          "discovered": [
+            "drop_ball",
+            "ball_rolling",
+            "circle_back",
+            "bandwidth",
+            "wheel",
+            "ducks"
+          ],
+          "skills": {
+            "meaning": {
+              "alpha": 3,
+              "beta": 1,
+              "observations": 2
+            },
+            "timing": {
+              "alpha": 3,
+              "beta": 1,
+              "observations": 2
+            },
+            "audience": {
+              "alpha": 3,
+              "beta": 1,
+              "observations": 2
+            },
+            "accountability": {
+              "alpha": 3,
+              "beta": 1,
+              "observations": 2
+            }
+          }
+        },
+        "totals": {
+          "fits": 8,
+          "awkward": 0,
+          "misfires": 0,
+          "inboxes": 1
+        }
+      }
+    },
+    {
+      "schemaVersion": 4,
+      "contentVersion": "engineer-2",
+      "savedAt": "2026-11-29T18:00:00.000Z",
+      "settings": {
+        "readable": false,
+        "reducedMotion": false
+      },
+      "game": {
+        "schemaVersion": 1,
+        "contentVersion": "engineer-2",
+        "id": "frozen-main-v4",
+        "seed": "frozen-main-v4",
+        "world": {
+          "room": "engineering",
+          "x": 144,
+          "y": 152,
+          "facing": "right",
+          "watered": false,
+          "review": "waiting",
+          "reviewRank": 2,
+          "reviewAttempt": 2,
+          "cast": [
+            {
+              "person": "robin",
+              "x": 112,
+              "y": 132,
+              "facing": "down",
+              "state": "present"
+            }
+          ]
+        },
+        "revision": 23,
+        "phase": "question",
+        "rank": 2,
+        "attempt": 2,
+        "readiness": 2,
+        "completed": 1,
+        "warnings": 0,
+        "active": {
+          "id": "frozen-main-v4:22",
+          "kind": "inbox",
+          "questionIds": [
+            "eng_mail_capacity",
+            "eng_mail_status",
+            "eng_mail_repair"
+          ],
+          "step": 0,
+          "answers": []
+        },
+        "result": null,
+        "outcomeGrade": null,
+        "reviewPoints": null,
+        "seen": [
+          "handoff",
+          "mail_start",
+          "mail_file",
+          "mail_wait",
+          "capacity",
+          "review_reuse",
+          "review_plan",
+          "eng_client",
+          "eng_mail_capacity",
+          "eng_mail_status",
+          "eng_mail_repair"
+        ],
+        "learning": {
+          "discovered": [
+            "drop_ball",
+            "ball_rolling",
+            "circle_back",
+            "bandwidth",
+            "wheel",
+            "ducks"
+          ],
+          "skills": {
+            "meaning": {
+              "alpha": 3,
+              "beta": 1,
+              "observations": 2
+            },
+            "timing": {
+              "alpha": 3,
+              "beta": 1,
+              "observations": 2
+            },
+            "audience": {
+              "alpha": 3,
+              "beta": 1,
+              "observations": 2
+            },
+            "accountability": {
+              "alpha": 3,
+              "beta": 1,
+              "observations": 2
+            }
+          }
+        },
+        "totals": {
+          "fits": 8,
+          "awkward": 0,
+          "misfires": 0,
+          "inboxes": 1
+        }
+      }
+    },
+    {
+      "schemaVersion": 4,
+      "contentVersion": "engineer-2",
+      "savedAt": "2026-11-29T18:00:00.000Z",
+      "settings": {
+        "readable": false,
+        "reducedMotion": false
+      },
+      "game": {
+        "schemaVersion": 1,
+        "contentVersion": "engineer-2",
+        "id": "frozen-main-v4",
+        "seed": "frozen-main-v4",
+        "world": {
+          "room": "engineering",
+          "x": 144,
+          "y": 152,
+          "facing": "right",
+          "watered": false,
+          "review": "waiting",
+          "reviewRank": 2,
+          "reviewAttempt": 2,
+          "cast": [
+            {
+              "person": "robin",
+              "x": 112,
+              "y": 132,
+              "facing": "down",
+              "state": "present"
+            }
+          ]
+        },
+        "revision": 24,
+        "phase": "feedback",
+        "rank": 2,
+        "attempt": 2,
+        "readiness": 2,
+        "completed": 1,
+        "warnings": 0,
+        "active": {
+          "id": "frozen-main-v4:22",
+          "kind": "inbox",
+          "questionIds": [
+            "eng_mail_capacity",
+            "eng_mail_status",
+            "eng_mail_repair"
+          ],
+          "step": 0,
+          "answers": [
+            {
+              "questionId": "eng_mail_capacity",
+              "choiceId": "eng_mail_capacity_0"
+            }
+          ]
+        },
+        "result": null,
+        "outcomeGrade": null,
+        "reviewPoints": null,
+        "seen": [
+          "handoff",
+          "mail_start",
+          "mail_file",
+          "mail_wait",
+          "capacity",
+          "review_reuse",
+          "review_plan",
+          "eng_client",
+          "eng_mail_capacity",
+          "eng_mail_status",
+          "eng_mail_repair"
+        ],
+        "learning": {
+          "discovered": [
+            "drop_ball",
+            "ball_rolling",
+            "circle_back",
+            "bandwidth",
+            "wheel",
+            "ducks"
+          ],
+          "skills": {
+            "meaning": {
+              "alpha": 3,
+              "beta": 1,
+              "observations": 2
+            },
+            "timing": {
+              "alpha": 3,
+              "beta": 1,
+              "observations": 2
+            },
+            "audience": {
+              "alpha": 3,
+              "beta": 1,
+              "observations": 2
+            },
+            "accountability": {
+              "alpha": 4,
+              "beta": 1,
+              "observations": 3
+            }
+          }
+        },
+        "totals": {
+          "fits": 9,
+          "awkward": 0,
+          "misfires": 0,
+          "inboxes": 1
+        }
+      }
+    },
+    {
+      "schemaVersion": 4,
+      "contentVersion": "engineer-2",
+      "savedAt": "2026-11-29T18:00:00.000Z",
+      "settings": {
+        "readable": false,
+        "reducedMotion": false
+      },
+      "game": {
+        "schemaVersion": 1,
+        "contentVersion": "engineer-2",
+        "id": "frozen-main-v4",
+        "seed": "frozen-main-v4",
+        "world": {
+          "room": "engineering",
+          "x": 144,
+          "y": 152,
+          "facing": "right",
+          "watered": false,
+          "review": "waiting",
+          "reviewRank": 2,
+          "reviewAttempt": 2,
+          "cast": [
+            {
+              "person": "robin",
+              "x": 112,
+              "y": 132,
+              "facing": "down",
+              "state": "present"
+            }
+          ]
+        },
+        "revision": 25,
+        "phase": "question",
+        "rank": 2,
+        "attempt": 2,
+        "readiness": 2,
+        "completed": 1,
+        "warnings": 0,
+        "active": {
+          "id": "frozen-main-v4:22",
+          "kind": "inbox",
+          "questionIds": [
+            "eng_mail_capacity",
+            "eng_mail_status",
+            "eng_mail_repair"
+          ],
+          "step": 1,
+          "answers": [
+            {
+              "questionId": "eng_mail_capacity",
+              "choiceId": "eng_mail_capacity_0"
+            }
+          ]
+        },
+        "result": null,
+        "outcomeGrade": null,
+        "reviewPoints": null,
+        "seen": [
+          "handoff",
+          "mail_start",
+          "mail_file",
+          "mail_wait",
+          "capacity",
+          "review_reuse",
+          "review_plan",
+          "eng_client",
+          "eng_mail_capacity",
+          "eng_mail_status",
+          "eng_mail_repair"
+        ],
+        "learning": {
+          "discovered": [
+            "drop_ball",
+            "ball_rolling",
+            "circle_back",
+            "bandwidth",
+            "wheel",
+            "ducks"
+          ],
+          "skills": {
+            "meaning": {
+              "alpha": 3,
+              "beta": 1,
+              "observations": 2
+            },
+            "timing": {
+              "alpha": 3,
+              "beta": 1,
+              "observations": 2
+            },
+            "audience": {
+              "alpha": 3,
+              "beta": 1,
+              "observations": 2
+            },
+            "accountability": {
+              "alpha": 4,
+              "beta": 1,
+              "observations": 3
+            }
+          }
+        },
+        "totals": {
+          "fits": 9,
+          "awkward": 0,
+          "misfires": 0,
+          "inboxes": 1
+        }
+      }
+    },
+    {
+      "schemaVersion": 4,
+      "contentVersion": "engineer-2",
+      "savedAt": "2026-11-29T18:00:00.000Z",
+      "settings": {
+        "readable": false,
+        "reducedMotion": false
+      },
+      "game": {
+        "schemaVersion": 1,
+        "contentVersion": "engineer-2",
+        "id": "frozen-main-v4",
+        "seed": "frozen-main-v4",
+        "world": {
+          "room": "engineering",
+          "x": 144,
+          "y": 152,
+          "facing": "right",
+          "watered": false,
+          "review": "waiting",
+          "reviewRank": 2,
+          "reviewAttempt": 2,
+          "cast": [
+            {
+              "person": "robin",
+              "x": 112,
+              "y": 132,
+              "facing": "down",
+              "state": "present"
+            }
+          ]
+        },
+        "revision": 26,
+        "phase": "feedback",
+        "rank": 2,
+        "attempt": 2,
+        "readiness": 2,
+        "completed": 1,
+        "warnings": 0,
+        "active": {
+          "id": "frozen-main-v4:22",
+          "kind": "inbox",
+          "questionIds": [
+            "eng_mail_capacity",
+            "eng_mail_status",
+            "eng_mail_repair"
+          ],
+          "step": 1,
+          "answers": [
+            {
+              "questionId": "eng_mail_capacity",
+              "choiceId": "eng_mail_capacity_0"
+            },
+            {
+              "questionId": "eng_mail_status",
+              "choiceId": "eng_mail_status_0"
+            }
+          ]
+        },
+        "result": null,
+        "outcomeGrade": null,
+        "reviewPoints": null,
+        "seen": [
+          "handoff",
+          "mail_start",
+          "mail_file",
+          "mail_wait",
+          "capacity",
+          "review_reuse",
+          "review_plan",
+          "eng_client",
+          "eng_mail_capacity",
+          "eng_mail_status",
+          "eng_mail_repair"
+        ],
+        "learning": {
+          "discovered": [
+            "drop_ball",
+            "ball_rolling",
+            "circle_back",
+            "bandwidth",
+            "wheel",
+            "ducks",
+            "chickens"
+          ],
+          "skills": {
+            "meaning": {
+              "alpha": 3,
+              "beta": 1,
+              "observations": 2
+            },
+            "timing": {
+              "alpha": 3,
+              "beta": 1,
+              "observations": 2
+            },
+            "audience": {
+              "alpha": 4,
+              "beta": 1,
+              "observations": 3
+            },
+            "accountability": {
+              "alpha": 4,
+              "beta": 1,
+              "observations": 3
+            }
+          }
+        },
+        "totals": {
+          "fits": 10,
+          "awkward": 0,
+          "misfires": 0,
+          "inboxes": 1
+        }
+      }
+    },
+    {
+      "schemaVersion": 4,
+      "contentVersion": "engineer-2",
+      "savedAt": "2026-11-29T18:00:00.000Z",
+      "settings": {
+        "readable": false,
+        "reducedMotion": false
+      },
+      "game": {
+        "schemaVersion": 1,
+        "contentVersion": "engineer-2",
+        "id": "frozen-main-v4",
+        "seed": "frozen-main-v4",
+        "world": {
+          "room": "engineering",
+          "x": 144,
+          "y": 152,
+          "facing": "right",
+          "watered": false,
+          "review": "waiting",
+          "reviewRank": 2,
+          "reviewAttempt": 2,
+          "cast": [
+            {
+              "person": "robin",
+              "x": 112,
+              "y": 132,
+              "facing": "down",
+              "state": "present"
+            }
+          ]
+        },
+        "revision": 27,
+        "phase": "question",
+        "rank": 2,
+        "attempt": 2,
+        "readiness": 2,
+        "completed": 1,
+        "warnings": 0,
+        "active": {
+          "id": "frozen-main-v4:22",
+          "kind": "inbox",
+          "questionIds": [
+            "eng_mail_capacity",
+            "eng_mail_status",
+            "eng_mail_repair"
+          ],
+          "step": 2,
+          "answers": [
+            {
+              "questionId": "eng_mail_capacity",
+              "choiceId": "eng_mail_capacity_0"
+            },
+            {
+              "questionId": "eng_mail_status",
+              "choiceId": "eng_mail_status_0"
+            }
+          ]
+        },
+        "result": null,
+        "outcomeGrade": null,
+        "reviewPoints": null,
+        "seen": [
+          "handoff",
+          "mail_start",
+          "mail_file",
+          "mail_wait",
+          "capacity",
+          "review_reuse",
+          "review_plan",
+          "eng_client",
+          "eng_mail_capacity",
+          "eng_mail_status",
+          "eng_mail_repair"
+        ],
+        "learning": {
+          "discovered": [
+            "drop_ball",
+            "ball_rolling",
+            "circle_back",
+            "bandwidth",
+            "wheel",
+            "ducks",
+            "chickens"
+          ],
+          "skills": {
+            "meaning": {
+              "alpha": 3,
+              "beta": 1,
+              "observations": 2
+            },
+            "timing": {
+              "alpha": 3,
+              "beta": 1,
+              "observations": 2
+            },
+            "audience": {
+              "alpha": 4,
+              "beta": 1,
+              "observations": 3
+            },
+            "accountability": {
+              "alpha": 4,
+              "beta": 1,
+              "observations": 3
+            }
+          }
+        },
+        "totals": {
+          "fits": 10,
+          "awkward": 0,
+          "misfires": 0,
+          "inboxes": 1
+        }
+      }
+    },
+    {
+      "schemaVersion": 4,
+      "contentVersion": "engineer-2",
+      "savedAt": "2026-11-29T18:00:00.000Z",
+      "settings": {
+        "readable": false,
+        "reducedMotion": false
+      },
+      "game": {
+        "schemaVersion": 1,
+        "contentVersion": "engineer-2",
+        "id": "frozen-main-v4",
+        "seed": "frozen-main-v4",
+        "world": {
+          "room": "engineering",
+          "x": 144,
+          "y": 152,
+          "facing": "right",
+          "watered": false,
+          "review": "waiting",
+          "reviewRank": 2,
+          "reviewAttempt": 2,
+          "cast": [
+            {
+              "person": "robin",
+              "x": 112,
+              "y": 132,
+              "facing": "down",
+              "state": "present"
+            }
+          ]
+        },
+        "revision": 28,
+        "phase": "feedback",
+        "rank": 2,
+        "attempt": 2,
+        "readiness": 4,
+        "completed": 2,
+        "warnings": 0,
+        "active": {
+          "id": "frozen-main-v4:22",
+          "kind": "inbox",
+          "questionIds": [
+            "eng_mail_capacity",
+            "eng_mail_status",
+            "eng_mail_repair"
+          ],
+          "step": 2,
+          "answers": [
+            {
+              "questionId": "eng_mail_capacity",
+              "choiceId": "eng_mail_capacity_0"
+            },
+            {
+              "questionId": "eng_mail_status",
+              "choiceId": "eng_mail_status_0"
+            },
+            {
+              "questionId": "eng_mail_repair",
+              "choiceId": "eng_mail_repair_0"
+            }
+          ]
+        },
+        "result": "continue",
+        "outcomeGrade": 2,
+        "reviewPoints": null,
+        "seen": [
+          "handoff",
+          "mail_start",
+          "mail_file",
+          "mail_wait",
+          "capacity",
+          "review_reuse",
+          "review_plan",
+          "eng_client",
+          "eng_mail_capacity",
+          "eng_mail_status",
+          "eng_mail_repair"
+        ],
+        "learning": {
+          "discovered": [
+            "drop_ball",
+            "ball_rolling",
+            "circle_back",
+            "bandwidth",
+            "wheel",
+            "ducks",
+            "chickens"
+          ],
+          "skills": {
+            "meaning": {
+              "alpha": 3,
+              "beta": 1,
+              "observations": 2
+            },
+            "timing": {
+              "alpha": 3,
+              "beta": 1,
+              "observations": 2
+            },
+            "audience": {
+              "alpha": 4,
+              "beta": 1,
+              "observations": 3
+            },
+            "accountability": {
+              "alpha": 5,
+              "beta": 1,
+              "observations": 4
+            }
+          }
+        },
+        "totals": {
+          "fits": 11,
+          "awkward": 0,
+          "misfires": 0,
+          "inboxes": 2
+        }
+      }
+    },
+    {
+      "schemaVersion": 4,
+      "contentVersion": "engineer-2",
+      "savedAt": "2026-11-29T18:00:00.000Z",
+      "settings": {
+        "readable": false,
+        "reducedMotion": false
+      },
+      "game": {
+        "schemaVersion": 1,
+        "contentVersion": "engineer-2",
+        "id": "frozen-main-v4",
+        "seed": "frozen-main-v4",
+        "world": {
+          "room": "engineering",
+          "x": 144,
+          "y": 152,
+          "facing": "right",
+          "watered": false,
+          "review": "waiting",
+          "reviewRank": 2,
+          "reviewAttempt": 2,
+          "cast": [
+            {
+              "person": "robin",
+              "x": 112,
+              "y": 132,
+              "facing": "down",
+              "state": "present"
+            }
+          ]
+        },
+        "revision": 29,
+        "phase": "office",
+        "rank": 2,
+        "attempt": 2,
+        "readiness": 4,
+        "completed": 2,
+        "warnings": 0,
+        "active": null,
+        "result": null,
+        "outcomeGrade": null,
+        "reviewPoints": null,
+        "seen": [
+          "handoff",
+          "mail_start",
+          "mail_file",
+          "mail_wait",
+          "capacity",
+          "review_reuse",
+          "review_plan",
+          "eng_client",
+          "eng_mail_capacity",
+          "eng_mail_status",
+          "eng_mail_repair"
+        ],
+        "learning": {
+          "discovered": [
+            "drop_ball",
+            "ball_rolling",
+            "circle_back",
+            "bandwidth",
+            "wheel",
+            "ducks",
+            "chickens"
+          ],
+          "skills": {
+            "meaning": {
+              "alpha": 3,
+              "beta": 1,
+              "observations": 2
+            },
+            "timing": {
+              "alpha": 3,
+              "beta": 1,
+              "observations": 2
+            },
+            "audience": {
+              "alpha": 4,
+              "beta": 1,
+              "observations": 3
+            },
+            "accountability": {
+              "alpha": 5,
+              "beta": 1,
+              "observations": 4
+            }
+          }
+        },
+        "totals": {
+          "fits": 11,
+          "awkward": 0,
+          "misfires": 0,
+          "inboxes": 2
+        }
+      }
+    },
+    {
+      "schemaVersion": 4,
+      "contentVersion": "engineer-2",
+      "savedAt": "2026-11-29T18:00:00.000Z",
+      "settings": {
+        "readable": false,
+        "reducedMotion": false
+      },
+      "game": {
+        "schemaVersion": 1,
+        "contentVersion": "engineer-2",
+        "id": "frozen-main-v4",
+        "seed": "frozen-main-v4",
+        "world": {
+          "room": "engineering",
+          "x": 144,
+          "y": 152,
+          "facing": "right",
+          "watered": false,
+          "review": "waiting",
+          "reviewRank": 2,
+          "reviewAttempt": 2,
+          "cast": [
+            {
+              "person": "robin",
+              "x": 112,
+              "y": 132,
+              "facing": "down",
+              "state": "present"
+            }
+          ]
+        },
+        "revision": 30,
+        "phase": "question",
+        "rank": 2,
+        "attempt": 2,
+        "readiness": 4,
+        "completed": 2,
+        "warnings": 0,
+        "active": {
+          "id": "frozen-main-v4:29",
+          "kind": "ordinary",
+          "questionIds": ["eng_reuse"],
+          "step": 0,
+          "answers": []
+        },
+        "result": null,
+        "outcomeGrade": null,
+        "reviewPoints": null,
+        "seen": [
+          "handoff",
+          "mail_start",
+          "mail_file",
+          "mail_wait",
+          "capacity",
+          "review_reuse",
+          "review_plan",
+          "eng_client",
+          "eng_mail_capacity",
+          "eng_mail_status",
+          "eng_mail_repair",
+          "eng_reuse"
+        ],
+        "learning": {
+          "discovered": [
+            "drop_ball",
+            "ball_rolling",
+            "circle_back",
+            "bandwidth",
+            "wheel",
+            "ducks",
+            "chickens"
+          ],
+          "skills": {
+            "meaning": {
+              "alpha": 3,
+              "beta": 1,
+              "observations": 2
+            },
+            "timing": {
+              "alpha": 3,
+              "beta": 1,
+              "observations": 2
+            },
+            "audience": {
+              "alpha": 4,
+              "beta": 1,
+              "observations": 3
+            },
+            "accountability": {
+              "alpha": 5,
+              "beta": 1,
+              "observations": 4
+            }
+          }
+        },
+        "totals": {
+          "fits": 11,
+          "awkward": 0,
+          "misfires": 0,
+          "inboxes": 2
+        }
+      }
+    },
+    {
+      "schemaVersion": 4,
+      "contentVersion": "engineer-2",
+      "savedAt": "2026-11-29T18:00:00.000Z",
+      "settings": {
+        "readable": false,
+        "reducedMotion": false
+      },
+      "game": {
+        "schemaVersion": 1,
+        "contentVersion": "engineer-2",
+        "id": "frozen-main-v4",
+        "seed": "frozen-main-v4",
+        "world": {
+          "room": "engineering",
+          "x": 144,
+          "y": 152,
+          "facing": "right",
+          "watered": false,
+          "review": "waiting",
+          "reviewRank": 2,
+          "reviewAttempt": 2,
+          "cast": [
+            {
+              "person": "robin",
+              "x": 112,
+              "y": 132,
+              "facing": "down",
+              "state": "present"
+            }
+          ]
+        },
+        "revision": 31,
+        "phase": "feedback",
+        "rank": 2,
+        "attempt": 2,
+        "readiness": 6,
+        "completed": 3,
+        "warnings": 0,
+        "active": {
+          "id": "frozen-main-v4:29",
+          "kind": "ordinary",
+          "questionIds": ["eng_reuse"],
+          "step": 0,
+          "answers": [
+            {
+              "questionId": "eng_reuse",
+              "choiceId": "eng_reuse_0"
+            }
+          ]
+        },
+        "result": "continue",
+        "outcomeGrade": 2,
+        "reviewPoints": null,
+        "seen": [
+          "handoff",
+          "mail_start",
+          "mail_file",
+          "mail_wait",
+          "capacity",
+          "review_reuse",
+          "review_plan",
+          "eng_client",
+          "eng_mail_capacity",
+          "eng_mail_status",
+          "eng_mail_repair",
+          "eng_reuse"
+        ],
+        "learning": {
+          "discovered": [
+            "drop_ball",
+            "ball_rolling",
+            "circle_back",
+            "bandwidth",
+            "wheel",
+            "ducks",
+            "chickens"
+          ],
+          "skills": {
+            "meaning": {
+              "alpha": 4,
+              "beta": 1,
+              "observations": 3
+            },
+            "timing": {
+              "alpha": 3,
+              "beta": 1,
+              "observations": 2
+            },
+            "audience": {
+              "alpha": 4,
+              "beta": 1,
+              "observations": 3
+            },
+            "accountability": {
+              "alpha": 5,
+              "beta": 1,
+              "observations": 4
+            }
+          }
+        },
+        "totals": {
+          "fits": 12,
+          "awkward": 0,
+          "misfires": 0,
+          "inboxes": 2
+        }
+      }
+    },
+    {
+      "schemaVersion": 4,
+      "contentVersion": "engineer-2",
+      "savedAt": "2026-11-29T18:00:00.000Z",
+      "settings": {
+        "readable": false,
+        "reducedMotion": false
+      },
+      "game": {
+        "schemaVersion": 1,
+        "contentVersion": "engineer-2",
+        "id": "frozen-main-v4",
+        "seed": "frozen-main-v4",
+        "world": {
+          "room": "engineering",
+          "x": 144,
+          "y": 152,
+          "facing": "right",
+          "watered": false,
+          "review": "waiting",
+          "reviewRank": 2,
+          "reviewAttempt": 2,
+          "cast": [
+            {
+              "person": "robin",
+              "x": 112,
+              "y": 132,
+              "facing": "down",
+              "state": "present"
+            }
+          ]
+        },
+        "revision": 32,
+        "phase": "office",
+        "rank": 2,
+        "attempt": 2,
+        "readiness": 6,
+        "completed": 3,
+        "warnings": 0,
+        "active": null,
+        "result": null,
+        "outcomeGrade": null,
+        "reviewPoints": null,
+        "seen": [
+          "handoff",
+          "mail_start",
+          "mail_file",
+          "mail_wait",
+          "capacity",
+          "review_reuse",
+          "review_plan",
+          "eng_client",
+          "eng_mail_capacity",
+          "eng_mail_status",
+          "eng_mail_repair",
+          "eng_reuse"
+        ],
+        "learning": {
+          "discovered": [
+            "drop_ball",
+            "ball_rolling",
+            "circle_back",
+            "bandwidth",
+            "wheel",
+            "ducks",
+            "chickens"
+          ],
+          "skills": {
+            "meaning": {
+              "alpha": 4,
+              "beta": 1,
+              "observations": 3
+            },
+            "timing": {
+              "alpha": 3,
+              "beta": 1,
+              "observations": 2
+            },
+            "audience": {
+              "alpha": 4,
+              "beta": 1,
+              "observations": 3
+            },
+            "accountability": {
+              "alpha": 5,
+              "beta": 1,
+              "observations": 4
+            }
+          }
+        },
+        "totals": {
+          "fits": 12,
+          "awkward": 0,
+          "misfires": 0,
+          "inboxes": 2
+        }
+      }
+    },
+    {
+      "schemaVersion": 4,
+      "contentVersion": "engineer-2",
+      "savedAt": "2026-11-29T18:00:00.000Z",
+      "settings": {
+        "readable": false,
+        "reducedMotion": false
+      },
+      "game": {
+        "schemaVersion": 1,
+        "contentVersion": "engineer-2",
+        "id": "frozen-main-v4",
+        "seed": "frozen-main-v4",
+        "world": {
+          "room": "engineering",
+          "x": 144,
+          "y": 152,
+          "facing": "right",
+          "watered": false,
+          "review": "waiting",
+          "reviewRank": 2,
+          "reviewAttempt": 2,
+          "cast": [
+            {
+              "person": "robin",
+              "x": 112,
+              "y": 132,
+              "facing": "down",
+              "state": "present"
+            }
+          ]
+        },
+        "revision": 33,
+        "phase": "question",
+        "rank": 2,
+        "attempt": 2,
+        "readiness": 6,
+        "completed": 3,
+        "warnings": 0,
+        "active": {
+          "id": "frozen-main-v4:32",
+          "kind": "ordinary",
+          "questionIds": ["eng_dependency"],
+          "step": 0,
+          "answers": []
+        },
+        "result": null,
+        "outcomeGrade": null,
+        "reviewPoints": null,
+        "seen": [
+          "handoff",
+          "mail_start",
+          "mail_file",
+          "mail_wait",
+          "capacity",
+          "review_reuse",
+          "review_plan",
+          "eng_client",
+          "eng_mail_capacity",
+          "eng_mail_status",
+          "eng_mail_repair",
+          "eng_reuse",
+          "eng_dependency"
+        ],
+        "learning": {
+          "discovered": [
+            "drop_ball",
+            "ball_rolling",
+            "circle_back",
+            "bandwidth",
+            "wheel",
+            "ducks",
+            "chickens"
+          ],
+          "skills": {
+            "meaning": {
+              "alpha": 4,
+              "beta": 1,
+              "observations": 3
+            },
+            "timing": {
+              "alpha": 3,
+              "beta": 1,
+              "observations": 2
+            },
+            "audience": {
+              "alpha": 4,
+              "beta": 1,
+              "observations": 3
+            },
+            "accountability": {
+              "alpha": 5,
+              "beta": 1,
+              "observations": 4
+            }
+          }
+        },
+        "totals": {
+          "fits": 12,
+          "awkward": 0,
+          "misfires": 0,
+          "inboxes": 2
+        }
+      }
+    },
+    {
+      "schemaVersion": 4,
+      "contentVersion": "engineer-2",
+      "savedAt": "2026-11-29T18:00:00.000Z",
+      "settings": {
+        "readable": false,
+        "reducedMotion": false
+      },
+      "game": {
+        "schemaVersion": 1,
+        "contentVersion": "engineer-2",
+        "id": "frozen-main-v4",
+        "seed": "frozen-main-v4",
+        "world": {
+          "room": "engineering",
+          "x": 144,
+          "y": 152,
+          "facing": "right",
+          "watered": false,
+          "review": "queued",
+          "reviewRank": 2,
+          "reviewAttempt": 2,
+          "cast": [
+            {
+              "person": "robin",
+              "x": 112,
+              "y": 132,
+              "facing": "down",
+              "state": "present"
+            }
+          ]
+        },
+        "revision": 34,
+        "phase": "feedback",
+        "rank": 2,
+        "attempt": 2,
+        "readiness": 8,
+        "completed": 4,
+        "warnings": 0,
+        "active": {
+          "id": "frozen-main-v4:32",
+          "kind": "ordinary",
+          "questionIds": ["eng_dependency"],
+          "step": 0,
+          "answers": [
+            {
+              "questionId": "eng_dependency",
+              "choiceId": "eng_dependency_0"
+            }
+          ]
+        },
+        "result": "review-ready",
+        "outcomeGrade": 2,
+        "reviewPoints": null,
+        "seen": [
+          "handoff",
+          "mail_start",
+          "mail_file",
+          "mail_wait",
+          "capacity",
+          "review_reuse",
+          "review_plan",
+          "eng_client",
+          "eng_mail_capacity",
+          "eng_mail_status",
+          "eng_mail_repair",
+          "eng_reuse",
+          "eng_dependency"
+        ],
+        "learning": {
+          "discovered": [
+            "drop_ball",
+            "ball_rolling",
+            "circle_back",
+            "bandwidth",
+            "wheel",
+            "ducks",
+            "chickens"
+          ],
+          "skills": {
+            "meaning": {
+              "alpha": 4,
+              "beta": 1,
+              "observations": 3
+            },
+            "timing": {
+              "alpha": 4,
+              "beta": 1,
+              "observations": 3
+            },
+            "audience": {
+              "alpha": 4,
+              "beta": 1,
+              "observations": 3
+            },
+            "accountability": {
+              "alpha": 5,
+              "beta": 1,
+              "observations": 4
+            }
+          }
+        },
+        "totals": {
+          "fits": 13,
+          "awkward": 0,
+          "misfires": 0,
+          "inboxes": 2
+        }
+      }
+    },
+    {
+      "schemaVersion": 4,
+      "contentVersion": "engineer-2",
+      "savedAt": "2026-11-29T18:00:00.000Z",
+      "settings": {
+        "readable": false,
+        "reducedMotion": false
+      },
+      "game": {
+        "schemaVersion": 1,
+        "contentVersion": "engineer-2",
+        "id": "frozen-main-v4",
+        "seed": "frozen-main-v4",
+        "world": {
+          "room": "engineering",
+          "x": 144,
+          "y": 152,
+          "facing": "right",
+          "watered": false,
+          "review": "queued",
+          "reviewRank": 2,
+          "reviewAttempt": 2,
+          "cast": [
+            {
+              "person": "robin",
+              "x": 112,
+              "y": 132,
+              "facing": "down",
+              "state": "present"
+            }
+          ]
+        },
+        "revision": 35,
+        "phase": "office",
+        "rank": 2,
+        "attempt": 2,
+        "readiness": 8,
+        "completed": 4,
+        "warnings": 0,
+        "active": null,
+        "result": null,
+        "outcomeGrade": null,
+        "reviewPoints": null,
+        "seen": [
+          "handoff",
+          "mail_start",
+          "mail_file",
+          "mail_wait",
+          "capacity",
+          "review_reuse",
+          "review_plan",
+          "eng_client",
+          "eng_mail_capacity",
+          "eng_mail_status",
+          "eng_mail_repair",
+          "eng_reuse",
+          "eng_dependency"
+        ],
+        "learning": {
+          "discovered": [
+            "drop_ball",
+            "ball_rolling",
+            "circle_back",
+            "bandwidth",
+            "wheel",
+            "ducks",
+            "chickens"
+          ],
+          "skills": {
+            "meaning": {
+              "alpha": 4,
+              "beta": 1,
+              "observations": 3
+            },
+            "timing": {
+              "alpha": 4,
+              "beta": 1,
+              "observations": 3
+            },
+            "audience": {
+              "alpha": 4,
+              "beta": 1,
+              "observations": 3
+            },
+            "accountability": {
+              "alpha": 5,
+              "beta": 1,
+              "observations": 4
+            }
+          }
+        },
+        "totals": {
+          "fits": 13,
+          "awkward": 0,
+          "misfires": 0,
+          "inboxes": 2
+        }
+      }
+    },
+    {
+      "schemaVersion": 4,
+      "contentVersion": "engineer-2",
+      "savedAt": "2026-11-29T18:00:00.000Z",
+      "settings": {
+        "readable": false,
+        "reducedMotion": false
+      },
+      "game": {
+        "schemaVersion": 1,
+        "contentVersion": "engineer-2",
+        "id": "frozen-main-v4",
+        "seed": "frozen-main-v4",
+        "world": {
+          "room": "engineering",
+          "x": 144,
+          "y": 152,
+          "facing": "right",
+          "watered": false,
+          "review": "delivered",
+          "reviewRank": 2,
+          "reviewAttempt": 2,
+          "cast": [
+            {
+              "person": "robin",
+              "x": 112,
+              "y": 132,
+              "facing": "down",
+              "state": "present"
+            }
+          ]
+        },
+        "revision": 36,
+        "phase": "question",
+        "rank": 2,
+        "attempt": 2,
+        "readiness": 8,
+        "completed": 4,
+        "warnings": 0,
+        "active": {
+          "id": "frozen-main-v4:35",
+          "kind": "review",
+          "questionIds": ["eng_review_scope", "eng_review_handoff"],
+          "step": 0,
+          "answers": []
+        },
+        "result": null,
+        "outcomeGrade": null,
+        "reviewPoints": null,
+        "seen": [
+          "handoff",
+          "mail_start",
+          "mail_file",
+          "mail_wait",
+          "capacity",
+          "review_reuse",
+          "review_plan",
+          "eng_client",
+          "eng_mail_capacity",
+          "eng_mail_status",
+          "eng_mail_repair",
+          "eng_reuse",
+          "eng_dependency",
+          "eng_review_scope",
+          "eng_review_handoff"
+        ],
+        "learning": {
+          "discovered": [
+            "drop_ball",
+            "ball_rolling",
+            "circle_back",
+            "bandwidth",
+            "wheel",
+            "ducks",
+            "chickens"
+          ],
+          "skills": {
+            "meaning": {
+              "alpha": 4,
+              "beta": 1,
+              "observations": 3
+            },
+            "timing": {
+              "alpha": 4,
+              "beta": 1,
+              "observations": 3
+            },
+            "audience": {
+              "alpha": 4,
+              "beta": 1,
+              "observations": 3
+            },
+            "accountability": {
+              "alpha": 5,
+              "beta": 1,
+              "observations": 4
+            }
+          }
+        },
+        "totals": {
+          "fits": 13,
+          "awkward": 0,
+          "misfires": 0,
+          "inboxes": 2
+        }
+      }
+    },
+    {
+      "schemaVersion": 4,
+      "contentVersion": "engineer-2",
+      "savedAt": "2026-11-29T18:00:00.000Z",
+      "settings": {
+        "readable": false,
+        "reducedMotion": false
+      },
+      "game": {
+        "schemaVersion": 1,
+        "contentVersion": "engineer-2",
+        "id": "frozen-main-v4",
+        "seed": "frozen-main-v4",
+        "world": {
+          "room": "engineering",
+          "x": 144,
+          "y": 152,
+          "facing": "right",
+          "watered": false,
+          "review": "delivered",
+          "reviewRank": 2,
+          "reviewAttempt": 2,
+          "cast": [
+            {
+              "person": "robin",
+              "x": 112,
+              "y": 132,
+              "facing": "down",
+              "state": "present"
+            }
+          ]
+        },
+        "revision": 37,
+        "phase": "feedback",
+        "rank": 2,
+        "attempt": 2,
+        "readiness": 8,
+        "completed": 4,
+        "warnings": 0,
+        "active": {
+          "id": "frozen-main-v4:35",
+          "kind": "review",
+          "questionIds": ["eng_review_scope", "eng_review_handoff"],
+          "step": 0,
+          "answers": [
+            {
+              "questionId": "eng_review_scope",
+              "choiceId": "eng_review_scope_0"
+            }
+          ]
+        },
+        "result": null,
+        "outcomeGrade": null,
+        "reviewPoints": null,
+        "seen": [
+          "handoff",
+          "mail_start",
+          "mail_file",
+          "mail_wait",
+          "capacity",
+          "review_reuse",
+          "review_plan",
+          "eng_client",
+          "eng_mail_capacity",
+          "eng_mail_status",
+          "eng_mail_repair",
+          "eng_reuse",
+          "eng_dependency",
+          "eng_review_scope",
+          "eng_review_handoff"
+        ],
+        "learning": {
+          "discovered": [
+            "drop_ball",
+            "ball_rolling",
+            "circle_back",
+            "bandwidth",
+            "wheel",
+            "ducks",
+            "chickens"
+          ],
+          "skills": {
+            "meaning": {
+              "alpha": 4,
+              "beta": 1,
+              "observations": 3
+            },
+            "timing": {
+              "alpha": 4,
+              "beta": 1,
+              "observations": 3
+            },
+            "audience": {
+              "alpha": 4,
+              "beta": 1,
+              "observations": 3
+            },
+            "accountability": {
+              "alpha": 6,
+              "beta": 1,
+              "observations": 5
+            }
+          }
+        },
+        "totals": {
+          "fits": 14,
+          "awkward": 0,
+          "misfires": 0,
+          "inboxes": 2
+        }
+      }
+    },
+    {
+      "schemaVersion": 4,
+      "contentVersion": "engineer-2",
+      "savedAt": "2026-11-29T18:00:00.000Z",
+      "settings": {
+        "readable": false,
+        "reducedMotion": false
+      },
+      "game": {
+        "schemaVersion": 1,
+        "contentVersion": "engineer-2",
+        "id": "frozen-main-v4",
+        "seed": "frozen-main-v4",
+        "world": {
+          "room": "engineering",
+          "x": 144,
+          "y": 152,
+          "facing": "right",
+          "watered": false,
+          "review": "delivered",
+          "reviewRank": 2,
+          "reviewAttempt": 2,
+          "cast": [
+            {
+              "person": "robin",
+              "x": 112,
+              "y": 132,
+              "facing": "down",
+              "state": "present"
+            }
+          ]
+        },
+        "revision": 38,
+        "phase": "question",
+        "rank": 2,
+        "attempt": 2,
+        "readiness": 8,
+        "completed": 4,
+        "warnings": 0,
+        "active": {
+          "id": "frozen-main-v4:35",
+          "kind": "review",
+          "questionIds": ["eng_review_scope", "eng_review_handoff"],
+          "step": 1,
+          "answers": [
+            {
+              "questionId": "eng_review_scope",
+              "choiceId": "eng_review_scope_0"
+            }
+          ]
+        },
+        "result": null,
+        "outcomeGrade": null,
+        "reviewPoints": null,
+        "seen": [
+          "handoff",
+          "mail_start",
+          "mail_file",
+          "mail_wait",
+          "capacity",
+          "review_reuse",
+          "review_plan",
+          "eng_client",
+          "eng_mail_capacity",
+          "eng_mail_status",
+          "eng_mail_repair",
+          "eng_reuse",
+          "eng_dependency",
+          "eng_review_scope",
+          "eng_review_handoff"
+        ],
+        "learning": {
+          "discovered": [
+            "drop_ball",
+            "ball_rolling",
+            "circle_back",
+            "bandwidth",
+            "wheel",
+            "ducks",
+            "chickens"
+          ],
+          "skills": {
+            "meaning": {
+              "alpha": 4,
+              "beta": 1,
+              "observations": 3
+            },
+            "timing": {
+              "alpha": 4,
+              "beta": 1,
+              "observations": 3
+            },
+            "audience": {
+              "alpha": 4,
+              "beta": 1,
+              "observations": 3
+            },
+            "accountability": {
+              "alpha": 6,
+              "beta": 1,
+              "observations": 5
+            }
+          }
+        },
+        "totals": {
+          "fits": 14,
+          "awkward": 0,
+          "misfires": 0,
+          "inboxes": 2
+        }
+      }
+    },
+    {
+      "schemaVersion": 4,
+      "contentVersion": "engineer-2",
+      "savedAt": "2026-11-29T18:00:00.000Z",
+      "settings": {
+        "readable": false,
+        "reducedMotion": false
+      },
+      "game": {
+        "schemaVersion": 1,
+        "contentVersion": "engineer-2",
+        "id": "frozen-main-v4",
+        "seed": "frozen-main-v4",
+        "world": {
+          "room": "engineering",
+          "x": 144,
+          "y": 152,
+          "facing": "right",
+          "watered": false,
+          "review": "delivered",
+          "reviewRank": 2,
+          "reviewAttempt": 2,
+          "cast": [
+            {
+              "person": "robin",
+              "x": 112,
+              "y": 132,
+              "facing": "down",
+              "state": "present"
+            }
+          ]
+        },
+        "revision": 39,
+        "phase": "feedback",
+        "rank": 3,
+        "attempt": 2,
+        "readiness": 8,
+        "completed": 4,
+        "warnings": 0,
+        "active": {
+          "id": "frozen-main-v4:35",
+          "kind": "review",
+          "questionIds": ["eng_review_scope", "eng_review_handoff"],
+          "step": 1,
+          "answers": [
+            {
+              "questionId": "eng_review_scope",
+              "choiceId": "eng_review_scope_0"
+            },
+            {
+              "questionId": "eng_review_handoff",
+              "choiceId": "eng_review_handoff_0"
+            }
+          ]
+        },
+        "result": "promoted",
+        "outcomeGrade": null,
+        "reviewPoints": 4,
+        "seen": [
+          "handoff",
+          "mail_start",
+          "mail_file",
+          "mail_wait",
+          "capacity",
+          "review_reuse",
+          "review_plan",
+          "eng_client",
+          "eng_mail_capacity",
+          "eng_mail_status",
+          "eng_mail_repair",
+          "eng_reuse",
+          "eng_dependency",
+          "eng_review_scope",
+          "eng_review_handoff"
+        ],
+        "learning": {
+          "discovered": [
+            "drop_ball",
+            "ball_rolling",
+            "circle_back",
+            "bandwidth",
+            "wheel",
+            "ducks",
+            "chickens"
+          ],
+          "skills": {
+            "meaning": {
+              "alpha": 4,
+              "beta": 1,
+              "observations": 3
+            },
+            "timing": {
+              "alpha": 5,
+              "beta": 1,
+              "observations": 4
+            },
+            "audience": {
+              "alpha": 4,
+              "beta": 1,
+              "observations": 3
+            },
+            "accountability": {
+              "alpha": 6,
+              "beta": 1,
+              "observations": 5
+            }
+          }
+        },
+        "totals": {
+          "fits": 15,
+          "awkward": 0,
+          "misfires": 0,
+          "inboxes": 2
+        }
+      }
+    },
+    {
+      "schemaVersion": 4,
+      "contentVersion": "engineer-2",
+      "savedAt": "2026-11-29T18:00:00.000Z",
+      "settings": {
+        "readable": false,
+        "reducedMotion": false
+      },
+      "game": {
+        "schemaVersion": 1,
+        "contentVersion": "engineer-2",
+        "id": "frozen-main-v4",
+        "seed": "frozen-main-v4",
+        "world": {
+          "room": "engineering",
+          "x": 144,
+          "y": 152,
+          "facing": "right",
+          "watered": false,
+          "review": "waiting",
+          "reviewRank": 2,
+          "reviewAttempt": 3,
+          "cast": [
+            {
+              "person": "robin",
+              "x": 112,
+              "y": 132,
+              "facing": "down",
+              "state": "present"
+            }
+          ]
+        },
+        "revision": 40,
+        "phase": "promoted",
+        "rank": 3,
+        "attempt": 3,
+        "readiness": 0,
+        "completed": 0,
+        "warnings": 0,
+        "active": null,
+        "result": "promoted",
+        "outcomeGrade": null,
+        "reviewPoints": 4,
+        "seen": [
+          "handoff",
+          "mail_start",
+          "mail_file",
+          "mail_wait",
+          "capacity",
+          "review_reuse",
+          "review_plan",
+          "eng_client",
+          "eng_mail_capacity",
+          "eng_mail_status",
+          "eng_mail_repair",
+          "eng_reuse",
+          "eng_dependency",
+          "eng_review_scope",
+          "eng_review_handoff"
+        ],
+        "learning": {
+          "discovered": [
+            "drop_ball",
+            "ball_rolling",
+            "circle_back",
+            "bandwidth",
+            "wheel",
+            "ducks",
+            "chickens"
+          ],
+          "skills": {
+            "meaning": {
+              "alpha": 4,
+              "beta": 1,
+              "observations": 3
+            },
+            "timing": {
+              "alpha": 5,
+              "beta": 1,
+              "observations": 4
+            },
+            "audience": {
+              "alpha": 4,
+              "beta": 1,
+              "observations": 3
+            },
+            "accountability": {
+              "alpha": 6,
+              "beta": 1,
+              "observations": 5
+            }
+          }
+        },
+        "totals": {
+          "fits": 15,
+          "awkward": 0,
+          "misfires": 0,
+          "inboxes": 2
+        }
+      }
+    }
+  ]
+}

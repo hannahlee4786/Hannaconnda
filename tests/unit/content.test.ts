@@ -26,3 +26,27 @@ test("every choice has useful bounded text, a reaction, a cue and a reason", () 
     }
   }
 });
+
+test("edited player-facing copy preserves published clues, reply IDs and grading", async () => {
+  const { QUESTIONS: published } =
+    await import("../../src/content/catalog-v4.ts");
+  for (const original of published) {
+    const current = QUESTIONS.find((q) => q.id === original.id)!;
+    assert.equal(current.scene, original.scene);
+    assert.equal(current.cue, original.cue);
+    assert.deepEqual(
+      current.choices.map(({ id, text, grade, phraseId }) => ({
+        id,
+        text,
+        grade,
+        phraseId,
+      })),
+      original.choices.map(({ id, text, grade, phraseId }) => ({
+        id,
+        text,
+        grade,
+        phraseId,
+      })),
+    );
+  }
+});

@@ -5,7 +5,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Corporate Ladder | Hannaconnda",
   description:
-    "Your first day in a very unserious office. Read the room, survive your inbox, and earn your first promotion.",
+    "Read the room, survive the inbox and work your way from Junior Engineer to CEO.",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

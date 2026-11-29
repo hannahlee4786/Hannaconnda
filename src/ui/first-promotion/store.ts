@@ -67,15 +67,16 @@ function read(): Snapshot {
         result.kind === "missing"
           ? null
           : unavailable
-            ? "Browser storage isn't available. You can play, but this session won't be saved."
-            : "This save can't be opened by this build. It hasn't been changed. You can replace it or play a temporary career.",
+            ? "This browser can't save right now. You can still play, but your progress won't be saved."
+            : "This save can't be opened in this version of the game. It hasn't been changed. Start a new career or play a temporary one.",
     };
   } catch {
     return {
       ...server,
       loaded: true,
       temporary: true,
-      notice: "Browser storage isn't available. This session won't be saved.",
+      notice:
+        "This browser can't save right now. Your progress in this session won't be saved.",
     };
   }
 }
@@ -197,7 +198,8 @@ export const gameStore = {
       ...getSnapshot(),
       blocked: false,
       temporary: true,
-      notice: "Temporary session. This tab won't write to the browser save.",
+      notice:
+        "You're playing temporarily. Progress in this tab won't replace your saved career.",
     });
   },
   retrySave() {

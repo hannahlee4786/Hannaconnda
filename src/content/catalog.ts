@@ -1,8 +1,8 @@
+import { editedFeedback, FEEDBACK_COPY } from "./feedback-copy.ts";
 import {
   ORDINARY,
   INBOX,
   REVIEWS,
-  PHRASE_BY_ID,
   validateContent as validateJunior,
 } from "./junior.ts";
 import {
@@ -11,17 +11,20 @@ import {
   ENGINEER_REVIEWS,
   ENGINEER_BANDS,
 } from "./engineer.ts";
-export {
-  CONTENT_VERSION,
-  PEOPLE,
-  PHRASES,
-  PHRASE_BY_ID,
-  type Question,
-  type Choice,
-  type Grade,
-} from "./junior.ts";
+export { PEOPLE, type Question, type Choice, type Grade } from "./junior.ts";
+import { PHRASES as JUNIOR_PHRASES } from "./junior.ts";
+import {
+  LATER_CHAPTERS,
+  LATER_PHRASES,
+  LATER_QUESTIONS,
+} from "./later-career.ts";
+import type { PlayableRank } from "./ranks.ts";
+export const CONTENT_VERSION = "career-3";
+export const PHRASES = [...JUNIOR_PHRASES, ...LATER_PHRASES];
+export const PHRASE_BY_ID = Object.fromEntries(PHRASES.map((p) => [p.id, p]));
 export { ORDINARY, INBOX, REVIEWS };
 export const CHAPTERS = {
+  ...LATER_CHAPTERS,
   1: { ordinary: ORDINARY, inbox: INBOX, reviews: REVIEWS },
   2: {
     ordinary: ENGINEER_ORDINARY,
@@ -36,16 +39,23 @@ export const QUESTIONS = [
   ...ENGINEER_ORDINARY,
   ...ENGINEER_INBOX,
   ...ENGINEER_REVIEWS,
-];
+  ...LATER_QUESTIONS,
+].map(editedFeedback);
 export const QUESTION_BY_ID = Object.fromEntries(
   QUESTIONS.map((q) => [q.id, q]),
 );
-export function questionRank(id: string): 1 | 2 {
-  return id.startsWith("eng_") ? 2 : 1;
+export function questionRank(id: string): PlayableRank {
+  return id.startsWith("eng_")
+    ? 2
+    : /^r[3-7]_/.test(id)
+      ? (Number(id[1]) as PlayableRank)
+      : 1;
 }
 export function validateContent(): string[] {
   const errors = validateJunior();
   const ids = new Set<string>();
+  for (const id of Object.keys(FEEDBACK_COPY))
+    if (!QUESTION_BY_ID[id]) errors.push(`Unknown feedback edit ${id}`);
   for (const q of QUESTIONS) {
     if (ids.has(q.id)) errors.push(`Duplicate question ${q.id}`);
     ids.add(q.id);

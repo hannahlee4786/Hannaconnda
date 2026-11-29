@@ -1,8 +1,7 @@
 import type { GameState } from "../contracts/first-promotion.ts";
 import { questionRank } from "./catalog.ts";
 
-// All eight art identities are ready for the career ladder. Only ranks 1–2
-// have playable chapters; rank 3 is the current milestone ending.
+// Seven playable rank settings and the terminal CEO suite.
 export const OFFICES = [
   {
     rank: 1,

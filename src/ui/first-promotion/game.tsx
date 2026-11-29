@@ -19,6 +19,7 @@ import {
 } from "../../core/career.ts";
 import { gameStore, useGameStore } from "./store.ts";
 import { availableOffers, canStart } from "../../core/world.ts";
+import { rankInfo } from "../../content/ranks.ts";
 import { OfficeWorld } from "./office-world.tsx";
 import { OfficeArt, PixelPerson } from "./office-art.tsx";
 
@@ -158,10 +159,19 @@ export default function Game({ play = false }: { play?: boolean }) {
   const promoted = game?.phase === "promoted";
   const engineer = (game?.rank ?? 1) >= 2;
   const rules = rankRules(game?.rank ?? 1);
+  const info = rankInfo(game?.rank ?? 1);
+  const nextInfo = rankInfo(Math.min((game?.rank ?? 1) + 1, 8));
+  const finished = game?.rank === 8;
+  const miniKind =
+    (game?.rank ?? 1) >= 3 && (game?.attempt ?? 1) % 2 === 1
+      ? "meeting"
+      : "inbox";
   const title = !inPlay
     ? "Your first day at Synergia."
     : promoted
-      ? "New title. Same coffee."
+      ? finished
+        ? "The top floor. Same Jules."
+        : "New title. Same coffee."
       : game.phase === "fired"
         ? "A brief career. A strong exit."
         : game.phase === "office"
@@ -210,9 +220,7 @@ export default function Game({ play = false }: { play?: boolean }) {
       <header className="chapter-bar">
         <span>Synergia Systems</span>
         <span>
-          {engineer
-            ? "Chapter 02 / More than a title"
-            : "Chapter 01 / The first floor"}
+          {`Chapter ${String(game?.rank ?? 1).padStart(2, "0")} / ${info.chapter}`}
         </span>
       </header>
       <div className="toolbar">
@@ -266,13 +274,7 @@ export default function Game({ play = false }: { play?: boolean }) {
               <PixelPerson person="jules" />
             </div>
             <p className="id-name">Jules</p>
-            <p className="id-role">
-              {game?.rank === 3
-                ? "Senior Engineer"
-                : game?.rank === 2
-                  ? "Engineer"
-                  : "Junior Engineer"}
-            </p>
+            <p className="id-role">{info.title}</p>
             <div className="badge-line" />
             <dl>
               <div>
@@ -285,24 +287,32 @@ export default function Game({ play = false }: { play?: boolean }) {
               </div>
             </dl>
             <div className="career-progress">
-              <span>Ready for review</span>
-              <strong>{game?.readiness ?? 0} pts</strong>
+              <span>{finished ? "Career complete" : "Ready for review"}</span>
+              <strong>
+                {finished ? "CEO" : `${game?.readiness ?? 0} pts`}
+              </strong>
               <progress
-                value={Math.min(game?.readiness ?? 0, rules.readiness)}
-                max={rules.readiness}
-                aria-label="Ready for review"
+                value={
+                  finished ? 1 : Math.min(game?.readiness ?? 0, rules.readiness)
+                }
+                max={Math.max(1, rules.readiness)}
+                aria-label={finished ? "Career complete" : "Ready for review"}
               />
               <p>
-                {game?.completed ?? 0} of {rules.outcomes} activities complete
+                {finished
+                  ? "You reached the top floor."
+                  : `${game?.completed ?? 0} of ${rules.outcomes} activities complete`}
               </p>
             </div>
             <div className="warning-status">
               <span>Warnings</span>
               <strong>{game?.warnings ?? 0} / 2</strong>
               <p>
-                {engineer
-                  ? "Two warnings return you to Junior."
-                  : "Two warnings end this junior career."}
+                {finished
+                  ? "No further promotion reviews."
+                  : engineer
+                    ? `Two warnings return you to ${rankInfo((game?.rank ?? 2) - 1).title}.`
+                    : "Two warnings end this junior career."}
               </p>
             </div>
             <p className="sticky-note">
@@ -334,70 +344,95 @@ export default function Game({ play = false }: { play?: boolean }) {
                 <span>
                   {!inPlay
                     ? "MONDAY / 9:01 AM"
-                    : session?.kind === "inbox"
-                      ? "INBOX TRIAGE"
-                      : session?.kind === "review"
-                        ? "PROMOTION REVIEW"
-                        : promoted
-                          ? "PERSONNEL UPDATE"
-                          : engineer
-                            ? "ENGINEERING"
-                            : "THE FIRST FLOOR"}
+                    : session?.kind === "meeting"
+                      ? "MEETING RESCUE"
+                      : session?.kind === "inbox"
+                        ? "INBOX TRIAGE"
+                        : session?.kind === "review"
+                          ? "PROMOTION REVIEW"
+                          : promoted
+                            ? "PERSONNEL UPDATE"
+                            : engineer
+                              ? "ENGINEERING"
+                              : "THE FIRST FLOOR"}
                 </span>
                 <span>
                   {session &&
                   (game.phase === "question" || game.phase === "feedback")
                     ? `${session.step + 1} of ${session.questionIds.length}`
                     : engineer
-                      ? "Goal: Senior Engineer"
+                      ? finished
+                        ? "Career complete"
+                        : `Goal: ${nextInfo.title}`
                       : "Goal: earn your first promotion"}
                 </span>
               </div>
               <aside className="assignment">
                 <div className="assignment-title">
-                  {engineer ? "Engineer.txt" : "Orientation.txt"}
+                  {engineer ? `${info.title}.txt` : "Orientation.txt"}
                 </div>
-                <h2>Today’s to-do</h2>
-                <ol>
-                  <li
-                    className={(game?.completed ?? 0) >= 1 ? "task-done" : ""}
-                  >
-                    {engineer ? "Handle a team decision" : "Meet the team"}
-                  </li>
-                  <li
-                    className={(game?.completed ?? 0) >= 2 ? "task-done" : ""}
-                  >
-                    Clear your inbox
-                  </li>
-                  <li
-                    className={
-                      (game?.completed ?? 0) >= rules.outcomes &&
-                      (game?.readiness ?? 0) >= rules.readiness
-                        ? "task-done"
-                        : ""
-                    }
-                  >
-                    Earn a promotion review
-                  </li>
-                </ol>
-                <p>
-                  {rules.readiness} readiness points open your review after{" "}
-                  {rules.outcomes} activities.{" "}
-                  {engineer
-                    ? "Two warnings mean a return to Junior."
-                    : "Two warnings mean an awkward exit."}
-                </p>
+                {finished ? (
+                  <>
+                    <h2>The top floor</h2>
+                    <p>
+                      You reached CEO. Robin still knows where the spare mugs
+                      are. Dev has requested one final meeting about having
+                      fewer meetings.
+                    </p>
+                  </>
+                ) : (
+                  <>
+                    <h2>Today’s to-do</h2>
+                    <ol>
+                      <li
+                        className={
+                          (game?.completed ?? 0) >= 1 ? "task-done" : ""
+                        }
+                      >
+                        {engineer ? "Handle a team decision" : "Meet the team"}
+                      </li>
+                      <li
+                        className={
+                          (game?.completed ?? 0) >= 2 ? "task-done" : ""
+                        }
+                      >
+                        {miniKind === "meeting"
+                          ? "Rescue a meeting"
+                          : "Clear your inbox"}
+                      </li>
+                      <li
+                        className={
+                          (game?.completed ?? 0) >= rules.outcomes &&
+                          (game?.readiness ?? 0) >= rules.readiness
+                            ? "task-done"
+                            : ""
+                        }
+                      >
+                        Earn a promotion review
+                      </li>
+                    </ol>
+                    <p>
+                      {rules.readiness} readiness points open your review after{" "}
+                      {rules.outcomes} activities.{" "}
+                      {engineer
+                        ? `Two warnings mean a return to ${rankInfo((game?.rank ?? 2) - 1).title}.`
+                        : "Two warnings mean an awkward exit."}
+                    </p>
+                  </>
+                )}
               </aside>
             </div>
             <div className="story-panel">
               <div className="dialogue-title">
-                {session?.kind === "inbox"
-                  ? "Inbox / Reply required"
-                  : session?.kind === "review"
-                    ? "Performance review"
-                    : promoted
-                      ? "Personnel update"
-                      : "Office conversations"}
+                {session?.kind === "meeting"
+                  ? "Meeting Rescue / Two decisions"
+                  : session?.kind === "inbox"
+                    ? "Inbox / Reply required"
+                    : session?.kind === "review"
+                      ? "Performance review"
+                      : promoted
+                        ? "Personnel update"
+                        : "Office conversations"}
               </div>
               <h1 ref={heading} tabIndex={-1}>
                 {title}
@@ -432,8 +467,8 @@ export default function Game({ play = false }: { play?: boolean }) {
                     )}
                   </div>
                   <p className="footnote">
-                    Written encounters, saved in this browser. Live AI and the
-                    upper floors are still to come.
+                    Seven written chapters, two mini-games and a CEO ending,
+                    saved in this browser. Live AI encounters are still to come.
                   </p>
                 </>
               ) : game.phase === "office" ? (
@@ -441,13 +476,14 @@ export default function Game({ play = false }: { play?: boolean }) {
                   {nextKind(game) === "review" ? (
                     <>
                       <p className="lead">
-                        Mara has noticed your progress. She has two questions, a
-                        clipboard, and somewhere else to be.
+                        Mara has noticed your progress. She has{" "}
+                        {rules.reviewQuestions} questions, a clipboard, and
+                        somewhere else to be.
                       </p>
                       <p>
-                        Score at least 3 out of 4 in the review to become
-                        {engineer ? " a Senior Engineer" : " an Engineer"}. A
-                        failed review adds one warning.
+                        Score at least {rules.reviewPoints} out of{" "}
+                        {rules.reviewQuestions * 2} in the review to become{" "}
+                        {nextInfo.title}. A failed review adds one warning.
                       </p>
                       <button
                         className="primary"
@@ -455,6 +491,32 @@ export default function Game({ play = false }: { play?: boolean }) {
                         onClick={() => dispatch({ type: "start" })}
                       >
                         Enter promotion review →
+                      </button>
+                    </>
+                  ) : nextKind(game) === "meeting" ? (
+                    <>
+                      <p className="lead">
+                        The meeting has lost its way. Dev has added a slide
+                        instead of a decision.
+                      </p>
+                      {!canStart(game) && (
+                        <p>
+                          Dev is on the way. The meeting starts when Dev
+                          arrives.
+                        </p>
+                      )}
+                      <p>
+                        Make your first reply, then handle what happens next.
+                        The two replies count as one activity: 4 points earns a
+                        Fit, 2–3 is Awkward, and 0–1 is a Misfire. A poor
+                        opening doesn’t stop you from fixing the plan.
+                      </p>
+                      <button
+                        className="primary"
+                        disabled={blocked || !canStart(game)}
+                        onClick={() => dispatch({ type: "start" })}
+                      >
+                        Enter Meeting Rescue →
                       </button>
                     </>
                   ) : nextKind(game) === "inbox" ? (
@@ -483,7 +545,7 @@ export default function Game({ play = false }: { play?: boolean }) {
                           ? "A fresh attempt. Same desk, a little more experience."
                           : game.completed === 0
                             ? "The printer is jammed. The coffee is questionable. Someone already wants to touch base."
-                            : "Inbox handled. Keep going; your review comes after the remaining conversations."}
+                            : "Keep going; your review comes after the remaining conversations."}
                       </p>
                       <p className="section-label">
                         {game.world.cast.some(
@@ -520,8 +582,8 @@ export default function Game({ play = false }: { play?: boolean }) {
                         ))}
                       </div>
                       <p className="footnote">
-                        A good Fit earns 2 readiness. Awkward earns 1. A Misfire
-                        earns a warning.
+                        A Fit earns 2 readiness points. Awkward earns 1. A
+                        Misfire earns a warning.
                       </p>
                     </>
                   )}
@@ -530,6 +592,15 @@ export default function Game({ play = false }: { play?: boolean }) {
                 question &&
                 session ? (
                 <>
+                  {session.kind === "meeting" && (
+                    <p className="section-label">
+                      Meeting Rescue:{" "}
+                      {session.step === 0
+                        ? "Make the opening decision"
+                        : "Handle the consequence"}{" "}
+                      ({session.step + 1} of 2)
+                    </p>
+                  )}
                   {session.kind === "inbox" && (
                     <ol className="inbox-queue" aria-label="Inbox messages">
                       {session.questionIds.map((id, index) => (
@@ -613,10 +684,12 @@ export default function Game({ play = false }: { play?: boolean }) {
                         <p className="said">You: “{selected.text}”</p>
                         <blockquote>“{selected.reaction}”</blockquote>
                         <p>{selected.explanation}</p>
-                        {session.kind === "inbox" &&
+                        {["inbox", "meeting"].includes(session.kind) &&
                           game.outcomeGrade !== null && (
                             <p className="result-note">
-                              Inbox cleared:{" "}
+                              {session.kind === "meeting"
+                                ? "Meeting complete:"
+                                : "Inbox cleared:"}{" "}
                               {session.answers.reduce(
                                 (sum, answer) =>
                                   sum +
@@ -627,7 +700,8 @@ export default function Game({ play = false }: { play?: boolean }) {
                                   )?.grade ?? 0),
                                 0,
                               )}{" "}
-                              / 6 reply points. One activity result:{" "}
+                              / {session.kind === "meeting" ? 4 : 6} reply
+                              points. One activity result:{" "}
                               {["Misfire", "Awkward", "Fit"][game.outcomeGrade]}
                               .
                             </p>
@@ -647,9 +721,9 @@ export default function Game({ play = false }: { play?: boolean }) {
                         )}
                         {game.result === "demoted" && (
                           <p className="result-note">
-                            That’s the second warning. You’re back at Junior
-                            with a fresh attempt and no warnings. Your
-                            phrasebook and experience stay with you.
+                            That’s the second warning. You’re back at{" "}
+                            {info.title} with a fresh attempt and no warnings.
+                            Your phrasebook and experience stay with you.
                           </p>
                         )}
                         {game.result === "fired" && (
@@ -660,7 +734,8 @@ export default function Game({ play = false }: { play?: boolean }) {
                         )}
                         {game.result === "promoted" && (
                           <p className="result-note">
-                            Review passed: {game.reviewPoints} / 4. Your new
+                            Review passed: {game.reviewPoints} /{" "}
+                            {game.active!.questionIds.length * 2}. Your new
                             badge is ready.
                           </p>
                         )}
@@ -689,14 +764,24 @@ export default function Game({ play = false }: { play?: boolean }) {
                 <>
                   <span className="promotion-stamp">PROMOTED</span>
                   <p className="lead">
-                    {game.rank === 3
-                      ? "Senior Engineer. Your decisions now come with a larger distribution list."
-                      : "Engineer, officially. Mara even spelled your name right."}
+                    {game.rank === 2
+                      ? "Engineer, officially. Mara even spelled your name right."
+                      : finished
+                        ? "CEO. The view is better. The questions still need answers."
+                        : (
+                            {
+                              3: "Senior Engineer. You're the person people ask when the checklist stops helping.",
+                              4: "Team Lead. You've got a team. Now they need a plan.",
+                              5: "Manager. Your calendar has expanded to fill the promotion.",
+                              6: "Director. More windows, and fewer questions you can pass to someone else.",
+                              7: "Vice President. The next update is leaving your department.",
+                            } as Record<number, string>
+                          )[game.rank]}
                   </p>
                   <p>
-                    {game.rank === 3
-                      ? "You made the tradeoffs, owned the repairs, and gave people answers they could use. Mara has approved the title. The printer is withholding comment."
-                      : "You read the room, survived the inbox, and earned your first promotion. The printer remains unimpressed."}
+                    {finished
+                      ? "Robin brings your first-day mug upstairs. Jo asks for the next plan. Dev has made a spreadsheet for the celebration. Mara would like everyone back at work by eleven."
+                      : "The promotion's official. Your new office is ready."}
                   </p>
                   <div className="recap">
                     <span>
@@ -711,18 +796,25 @@ export default function Game({ play = false }: { play?: boolean }) {
                     </span>
                   </div>
                   <p>
-                    {game.rank === 2
-                      ? "Your first promotion is earned. Ready for a fuller inbox and decisions that leave the team chat?"
-                      : "You’ve reached the end of the Engineer chapter. Senior Engineer work and the live director are still to come."}
+                    {finished
+                      ? "Career complete. You can revisit your phrasebook or start a fresh career with what you've learned."
+                      : `Continue as ${info.title}: ${rules.outcomes} activities, ${rules.readiness} readiness points and a ${rules.reviewQuestions}-question review.`}
                   </p>
                   <div className="actions">
-                    {game.rank === 2 && (
+                    {!finished && (
                       <button
                         className="primary"
                         disabled={blocked}
-                        onClick={() => dispatch({ type: "enter-engineer" })}
+                        onClick={() =>
+                          dispatch({
+                            type:
+                              game.rank === 2
+                                ? "enter-engineer"
+                                : "enter-chapter",
+                          })
+                        }
                       >
-                        Begin Engineer chapter →
+                        Begin {info.title} chapter →
                       </button>
                     )}
                     <button onClick={() => setPanel("journal")}>
@@ -834,7 +926,7 @@ export default function Game({ play = false }: { play?: boolean }) {
                 </span>
               </label>
               <p className="footnote">
-                This chapter has no sound and no timers. Progress stays in this
+                There’s no sound and no timed questions. Progress stays in this
                 browser.
               </p>
               <button className="danger" onClick={() => setPanel("clear")}>
