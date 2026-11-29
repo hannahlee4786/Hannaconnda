@@ -9,7 +9,7 @@ import {
   CONTENT_VERSION,
 } from "../src/content/catalog.ts";
 import { directEncounter } from "../src/server/director.ts";
-import { openAIProvider } from "../src/server/provider.ts";
+import { configuredProvider } from "../src/server/provider.ts";
 import {
   directorConfig,
   reserve,
@@ -101,7 +101,7 @@ for (const c of selectedCases)
         game = createPreview(questionRank(b.id), `eval-${c.id}-${repeat}`),
         requestId = crypto.randomUUID();
       const provider = live
-        ? openAIProvider(config)
+        ? configuredProvider(config)
         : {
             name: "injected",
             model: "offline-fixtures-only",

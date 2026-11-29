@@ -10,6 +10,7 @@ import {
 export const STRATEGY_VERSION = "office-context-v1";
 export const CodeSchema = z.enum([
   "bad_schema",
+  "answer_leak",
   "missing_cue",
   "contradiction",
   "ambiguous_best",
@@ -40,7 +41,13 @@ export const ReviewSchema = z.strictObject({
   requiredFactsPreserved: z.boolean(),
   reasons: z
     .array(
-      z.enum(["missing_cue", "contradiction", "ambiguous_best", "bad_tone"]),
+      z.enum([
+        "missing_cue",
+        "contradiction",
+        "ambiguous_best",
+        "bad_tone",
+        "answer_leak",
+      ]),
     )
     .max(4),
 });
@@ -57,7 +64,7 @@ export const EncounterSchema = z.strictObject({
   blueprintId: z.string().refine((id) => !!QUESTION_BY_ID[id]),
   contentVersion: z.literal(CONTENT_VERSION),
   strategyVersion: z.enum([INCUMBENT, CANDIDATE]),
-  provider: z.enum(["openai", "injected"]),
+  provider: z.enum(["openai", "groq", "injected"]),
   model: plain(100),
   question: z.strictObject({
     id: plain(100),
@@ -77,6 +84,7 @@ export const TraceSchema = z.strictObject({
   status: z.enum(["accepted", "unavailable"]),
   codes: z.array(CodeSchema).max(8),
   calls: z.number().int().min(0).max(4),
+  retryAfterMs: z.number().int().min(1000).max(86400000).optional(),
   elapsedMs: z.number().int().min(0).max(86400000),
   inputTokens: z.number().int().nonnegative().max(96000),
   outputTokens: z.number().int().nonnegative().max(6000),

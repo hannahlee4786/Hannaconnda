@@ -708,7 +708,7 @@ export default function Game({
                   {session.kind === "ordinary" && (
                     <p className="section-label">
                       {session.encounter
-                        ? session.encounter.provider === "openai"
+                        ? session.encounter.provider !== "injected"
                           ? "Live AI situation / reviewed replies"
                           : "Injected-provider test situation / reviewed replies"
                         : "Authored situation"}

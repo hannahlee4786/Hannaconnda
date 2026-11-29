@@ -20,7 +20,8 @@
     "validate:content": "node --test tests/unit/content.test.ts",
     "assets:sprites": "node scripts/export-sprites.mjs && node scripts/export-world-sprites.mjs",
     "eval:agent": "node scripts/eval-agent.mjs",
-    "eval:agent:review": "node scripts/review-agent.mjs"
+    "eval:agent:review": "node scripts/review-agent.mjs",
+    "smoke:groq": "node --env-file-if-exists=.env.local scripts/smoke-groq.mjs"
   },
   "dependencies": {
     "next": "16.4.6",

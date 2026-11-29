@@ -16,19 +16,19 @@ If AI is unavailable or a candidate is rejected, the office stays open without c
 2. Browser commits a request reservation count and sends the legal game snapshot, selected blueprint and fresh request UUID. The Node route checks exact origin against an incoming loopback Host, validates the full snapshot and legal/present coworker, then checks configuration.
 3. A local durable ledger reserves the worst-case transaction allowance **before** any provider call. Reusing a request ID with identical input returns its cached completed result without more calls. A pending, conflicting or exhausted reservation fails closed.
 4. Server retrieves the target and all phrase cards referenced by fixed replies. It supplies reviewed context, the literal cue, fixed choices, NPC voice, rank, finite critique instructions, career-specific variation seed and an optional verified practice callback to the generator.
-5. Strict schema/plain-text checks reject unexpected fields, missing literal cues, obvious injection/links and lexical near duplicates. A separate reviewer call sees scene, cue, reviewed facts, phrase cards, allowed callback and ungraded fixed replies. It sees no intended grades, explanations or reactions. The app compares its selected best reply with the catalog grade-2 ID. A rejection allows one bounded repair, then another review if time remains.
+5. Strict schema/plain-text checks reject unexpected fields, missing literal cues, scripted player answers or copied fixed replies, obvious injection/links and lexical near duplicates. A separate reviewer call sees scene, cue, reviewed facts, phrase cards, allowed callback and ungraded fixed replies. It sees no intended grades, explanations or reactions. The app compares its selected best reply with the catalog grade-2 ID. A rejection allows one bounded repair, then another review if time remains.
 6. Accepted context is assembled with the complete reviewed question/choices/reactions/explanations/phrase IDs/grades, request/catalog/strategy/provider/model provenance and a recomputable fingerprint. The reducer revalidates it and stores it in `active.encounter`. Catalog question IDs remain the scoring references.
 7. A committed reply alone updates readiness/warnings under the existing rules, the skill estimate and phrase/context observations. Continue/reload/duplicate/stale actions do not add observations.
 
 At most two generations and two reviews, five seconds per call, twenty seconds overall. Abort signals and a racing deadline bound even an injected provider that ignores cancellation. Browser preparation has a twenty-one-second bound. No automatic transport retries. Refusal, malformed/incomplete JSON, unknown IDs, review disagreement, 429, timeout, cancellation and exhausted budgets never become player outcomes.
 
-The provider integration uses OpenAI's Responses endpoint and strict JSON Schema with `store: false`, per [official structured-output guidance](https://developers.openai.com/api/docs/guides/structured-outputs). No SDK dependency, browser API key, arbitrary provider URL, model tools, web access or code execution is exposed. Schema adherence and reviewer agreement do not establish semantic fairness.
+The current default configuration uses Groq Free with strict Chat Completions JSON Schema; see [Groq setup and live verification](GROQ.md). The optional paid OpenAI integration uses OpenAI's Responses endpoint and strict JSON Schema with `store: false`, per [official structured-output guidance](https://developers.openai.com/api/docs/guides/structured-outputs). No SDK dependency, browser API key, arbitrary provider URL, model tools, web access or code execution is exposed. Schema adherence and reviewer agreement do not establish semantic fairness.
 
 ## Configuration and budget
 
 Use `.env.example` as a variable-name reference. Put secrets only in the server environment or ignored `.env.local`. **Bind the server to loopback**, for example `npm run dev -- --hostname 127.0.0.1 --port 3200`. Host/origin checks are browser request guards, not authentication for a publicly reachable deployment. This branch is a local review integration; public deployment needs authenticated sessions, a deployment review and a shared durable budget service.
 
-All of these must be configured deliberately:
+For the verified Groq Free configuration, follow [GROQ.md](GROQ.md) and `.env.example`. The following table describes the optional **paid OpenAI** path, which also requires `DIRECTOR_PROVIDER=openai` and `DIRECTOR_BILLING_MODE=paid`:
 
 | Variable | Meaning |
 | --- | --- |
@@ -42,7 +42,7 @@ All of these must be configured deliberately:
 | `DIRECTOR_INPUT_USD_PER_MILLION` | Conservative ceiling for uncached input token price of the configured model. |
 | `DIRECTOR_OUTPUT_USD_PER_MILLION` | Conservative ceiling for output token price, including billed reasoning if applicable. |
 
-No credentials, model or spending permission were configured during implementation, and no live paid calls were attempted.
+The initial director checkpoint had no credentials or live calls. The subsequent [Groq verification](verification/GROQ_LIVE.md) records real Free-plan calls. No paid OpenAI calls were attempted.
 
 The ledger reserves `4 × (24,000 × input ceiling + 1,500 × output ceiling) / 1,000,000` USD per transaction. Each request's UTF-8 serialized body is limited to 22,000 bytes to conservatively bound input tokens with framing headroom; `max_output_tokens` is 1,500. This intentionally over-reserves. Prices must be verified for the exact model/account and kept conservative. The cap bounds configured allowance, not an independently verified provider invoice.
 

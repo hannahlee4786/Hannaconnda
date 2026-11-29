@@ -1,0 +1,26 @@
+{
+  "date": "2026-11-29T19:52:57.423Z",
+  "source": "live",
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "accepted": true,
+  "scene": "The morning buzz in the open-plan office is already humming when Robin leans over the partition, tapping her pen against the desk. \"You promised the draft of the market analysis yesterday,\" she says, eyebrows raised. You glance at your own screen and see the file sitting on your desktop, right next to a folder ominously labeled FINAL_final_2. The coffee machine hisses in the background, and the team’s Slack channel is pinging with updates about the upcoming client presentation. You know Robin needs that file now to meet the deadline, but you haven't yet hit send. \n\nYou realize the missed handoff could stall the whole project, and the clock is ticking louder than the office chatter. \n\nYou missed the handoff. Robin needs the file now, and it's ready to send.",
+  "blueprintId": "handoff",
+  "trace": {
+    "requestId": "1aacc7c4-59e1-4c61-bc3d-ade7bd85aacc",
+    "blueprintId": "handoff",
+    "status": "accepted",
+    "codes": [],
+    "calls": 2,
+    "elapsedMs": 1523,
+    "inputTokens": 1592,
+    "outputTokens": 329,
+    "strategyVersion": "office-context-v1"
+  },
+  "reloadStable": true,
+  "feedbackReloadStable": true,
+  "learningEventsAdded": 1,
+  "readinessAdded": 2,
+  "browserErrors": [],
+  "isolatedBrowserContext": true
+}

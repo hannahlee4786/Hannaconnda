@@ -5,7 +5,7 @@ import { offers, nextKind } from "../../../core/career.ts";
 import { canStart } from "../../../core/world.ts";
 import { STRATEGY_VERSION } from "../../../director/contracts.ts";
 import { directEncounter } from "../../../server/director.ts";
-import { openAIProvider, limitedText } from "../../../server/provider.ts";
+import { configuredProvider, limitedText } from "../../../server/provider.ts";
 import {
   directorConfig,
   reserve,
@@ -87,7 +87,7 @@ export async function POST(request: Request) {
       game,
       blueprintId,
       requestId,
-      openAIProvider(config),
+      configuredProvider(config),
       request.signal,
     );
     await complete(config, requestId, result);

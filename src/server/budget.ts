@@ -4,6 +4,9 @@ import { createHash } from "node:crypto";
 import { z } from "zod";
 import { ResultSchema, type DirectorResult } from "../director/contracts.ts";
 export type DirectorConfig = {
+  provider: "openai" | "groq";
+  billingMode: "free" | "paid";
+  maxDailyRequests: number | null;
   key: string;
   model: string;
   stateDir: string;
@@ -15,42 +18,76 @@ export function directorConfig(
   env: Readonly<Record<string, string | undefined>> = process.env,
 ): DirectorConfig | null {
   const number = (key: string) => Number(env[key]);
+  const provider = env.DIRECTOR_PROVIDER ?? "openai";
+  const maxTransactions = number("DIRECTOR_MAX_TRANSACTIONS");
   if (
     env.DIRECTOR_ENABLED !== "true" ||
-    env.DIRECTOR_SPEND_AUTHORIZED !== "true" ||
-    !env.OPENAI_API_KEY ||
-    !env.DIRECTOR_MODEL ||
     !env.DIRECTOR_STATE_DIR ||
-    !isAbsolute(env.DIRECTOR_STATE_DIR)
+    !isAbsolute(env.DIRECTOR_STATE_DIR) ||
+    !env.DIRECTOR_MODEL ||
+    !Number.isInteger(maxTransactions) ||
+    maxTransactions < 1 ||
+    maxTransactions > 10000
+  )
+    return null;
+  if (provider === "groq") {
+    const maxDailyRequests = number("DIRECTOR_MAX_DAILY_REQUESTS");
+    if (
+      env.DIRECTOR_BILLING_MODE !== "free" ||
+      env.DIRECTOR_GROQ_FREE_PLAN_CONFIRMED !== "true" ||
+      !env.GROQ_API_KEY?.trim() ||
+      env.DIRECTOR_MODEL !== "openai/gpt-oss-120b" ||
+      number("DIRECTOR_MAX_USD") !== 0 ||
+      !Number.isInteger(maxDailyRequests) ||
+      maxDailyRequests < 4 ||
+      maxDailyRequests > 1000
+    )
+      return null;
+    return {
+      provider,
+      billingMode: "free",
+      key: env.GROQ_API_KEY.trim(),
+      model: env.DIRECTOR_MODEL,
+      stateDir: env.DIRECTOR_STATE_DIR,
+      maxUSD: 0,
+      reservationUSD: 0,
+      maxTransactions,
+      maxDailyRequests,
+    };
+  }
+  if (
+    provider !== "openai" ||
+    (env.DIRECTOR_BILLING_MODE && env.DIRECTOR_BILLING_MODE !== "paid") ||
+    env.DIRECTOR_SPEND_AUTHORIZED !== "true" ||
+    !env.OPENAI_API_KEY?.trim()
   )
     return null;
   const maxUSD = number("DIRECTOR_MAX_USD"),
     input = number("DIRECTOR_INPUT_USD_PER_MILLION"),
-    output = number("DIRECTOR_OUTPUT_USD_PER_MILLION"),
-    maxTransactions = number("DIRECTOR_MAX_TRANSACTIONS");
-  if (
-    ![maxUSD, input, output, maxTransactions].every(
-      (n) => Number.isFinite(n) && n > 0,
-    ) ||
-    !Number.isInteger(maxTransactions) ||
-    maxTransactions > 10000
-  )
+    output = number("DIRECTOR_OUTPUT_USD_PER_MILLION");
+  if (![maxUSD, input, output].every((n) => Number.isFinite(n) && n > 0))
     return null;
   return {
-    key: env.OPENAI_API_KEY,
+    provider,
+    billingMode: "paid",
+    key: env.OPENAI_API_KEY.trim(),
     model: env.DIRECTOR_MODEL,
     stateDir: env.DIRECTOR_STATE_DIR,
     maxUSD,
     reservationUSD: (4 * (24000 * input + 1500 * output)) / 1e6,
     maxTransactions,
+    maxDailyRequests: null,
   };
 }
+
 const Entry = z.strictObject({
   hash: z.string(),
+  reservedAt: z.number().int().nonnegative().default(0),
   result: ResultSchema.nullable(),
 });
 const Ledger = z.strictObject({
   reservedUSD: z.number().finite().nonnegative(),
+  blockedUntil: z.number().int().nonnegative().default(0),
   entries: z.record(z.string().uuid(), Entry),
 });
 export function requestHash(value: unknown): string {
@@ -71,7 +108,7 @@ async function locked<T>(
       ledger = Ledger.parse(JSON.parse(await readFile(file, "utf8")));
     } catch (e) {
       if ((e as NodeJS.ErrnoException).code !== "ENOENT") throw e;
-      ledger = { reservedUSD: 0, entries: {} };
+      ledger = { reservedUSD: 0, blockedUntil: 0, entries: {} };
     }
     const result = fn(ledger);
     const tmp = resolve(config.stateDir, "ledger.next.json");
@@ -86,6 +123,7 @@ export async function reserve(
   config: DirectorConfig,
   id: string,
   hash: string,
+  now = Date.now(),
 ): Promise<
   | { kind: "reserved" }
   | { kind: "cached"; result: DirectorResult }
@@ -98,12 +136,19 @@ export async function reserve(
         ? { kind: "cached", result: entry.result }
         : { kind: "denied" };
     if (
+      l.blockedUntil > now ||
+      (config.billingMode === "free" &&
+        Object.values(l.entries).filter((e) => e.reservedAt > now - 86400000)
+          .length *
+          4 +
+          4 >
+          (config.maxDailyRequests ?? 0)) ||
       Object.keys(l.entries).length >= config.maxTransactions ||
       l.reservedUSD + config.reservationUSD > config.maxUSD
     )
       return { kind: "denied" };
     l.reservedUSD += config.reservationUSD;
-    l.entries[id] = { hash, result: null };
+    l.entries[id] = { hash, reservedAt: now, result: null };
     return { kind: "reserved" };
   });
 }
@@ -115,5 +160,10 @@ export async function complete(
   await locked(config, (l) => {
     if (!l.entries[id]) throw Error("missing reservation");
     l.entries[id].result = ResultSchema.parse(result);
+    if (result.trace.codes.includes("rate_limited"))
+      l.blockedUntil = Math.max(
+        l.blockedUntil,
+        Date.now() + (result.trace.retryAfterMs ?? 60000),
+      );
   });
 }

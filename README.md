@@ -4,7 +4,7 @@ A single-player corporate comedy. You're Jules, a junior engineer at Synergia Sy
 
 **Seven authored ranks are playable, from Junior Engineer through Vice President, ending at CEO.** Walk to coworkers, choose replies that fit the situation, clear an inbox or rescue a meeting, and pass increasingly demanding promotion reviews. Two warnings demote you one rank; at Junior, they end the career. Your phrasebook and experience survive.
 
-Each promotion changes the office while retaining the same pixel style. Explicit chapter continuation, directional full-body characters, saved plant watering, local save/resume, readable-text and reduced-motion settings remain. Meeting Rescue has two connected decisions; your first reply determines the second scene. CEO is a terminal ending. These are written encounters: live AI, unique generated scenarios and evaluated agent self-improvement are planned next. No API key or database is needed, and no gameplay is sent to a service.
+Each promotion changes the office while retaining the same pixel style. Explicit chapter continuation, directional full-body characters, saved plant watering, local save/resume, readable-text and reduced-motion settings remain. Meeting Rescue has two connected decisions; your first reply determines the second scene. CEO is a terminal ending. Authored play requires no API key or database. Optional AI situations now use a bounded director: Groq generates and reviews fictional setup text while the game preserves authored replies and scoring. Opting in sends a limited game snapshot to the configured provider. See [Groq setup](docs/GROQ.md) and [live verification](docs/verification/GROQ_LIVE.md). Evaluated self-improvement and educational effectiveness remain unproven.
 
 ## Run locally
 
@@ -82,14 +82,14 @@ The full-game documents are design proposals. Their original README-only baselin
 
 The repository owner still needs to choose a project license. Artwork and the locally bundled Pixelify Sans font are documented in [Credits](CREDITS.md). No remote art or font requests are made at runtime. Independent content review and club playtesting are still needed before making claims about fairness or fun.
 
-Engineer implementation and evidence: [verification](docs/verification/ENGINEER.md), [design contract](docs/verification/ENGINEER_DESIGN.md). Saves stay in the same browser slot; validated published v1–v4 saves migrate read-only to envelope v5 with catalog `career-3`. Earlier Engineer verification records the historical two-chapter build.
+Engineer implementation and evidence: [verification](docs/verification/ENGINEER.md), [design contract](docs/verification/ENGINEER_DESIGN.md). Saves stay in the same browser slot; validated published v1–v5 saves migrate read-only to envelope v6 with catalog `career-3`. Earlier Engineer verification records the historical two-chapter build.
 
 ## Office progression and next AI phase
 
-Eight coordinated office designs progress from the shared floor to a glass executive suite. All seven working ranks now use their offices, and CEO concludes in the glass suite. Selected-image failures retain the original furnished room. Watering now plays its full 2.6-second cycle. See [office verification](docs/verification/OFFICE_PROGRESSION.md) and [evolving agent ideas](docs/art-direction/AI_EVOLUTION_IDEAS.md); live AI remains proposed work.
+Eight coordinated office designs progress from the shared floor to a glass executive suite. All seven working ranks now use their offices, and CEO concludes in the glass suite. Selected-image failures retain the original furnished room. Watering now plays its full 2.6-second cycle. See [office verification](docs/verification/OFFICE_PROGRESSION.md) and [evolving agent ideas](docs/art-direction/AI_EVOLUTION_IDEAS.md); optional live AI is implemented on this branch; see [director behavior](docs/AI_DIRECTOR.md).
 
 Remaining career implementation: [rules, save migration and verification](docs/verification/LATER_CAREER.md). Authored content still needs independent team review for ambiguity and pacing.
 
 ## Test a specific level
 
-Open `/test` for the level selector, or `/test/1` through `/test/8` for a direct start. These are clearly marked temporary careers: they never replace your saved progress. Reload restarts the test level; returning to `/play` restores your saved career. `/test/8` previews the CEO ending.
+Open `/test` for the level selector, or `/test/1` through `/test/8` for a direct start. These are clearly marked temporary careers: they never replace your saved progress. Authored previews restart on reload; an accepted AI encounter and its feedback remain stable within that temporary career. Returning to `/play` restores your saved career. `/test/8` previews the CEO ending.

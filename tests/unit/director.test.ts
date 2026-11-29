@@ -361,6 +361,9 @@ test("synthetic histories cause different legal target distributions, with explo
 test("durable reservations survive restart, cap calls/spend, cache results and fail closed on corruption", async () => {
   const dir = await mkdtemp(join(tmpdir(), "director-budget-"));
   const config: DirectorConfig = {
+    provider: "openai",
+    billingMode: "paid",
+    maxDailyRequests: null,
     key: "test",
     model: "test",
     stateDir: dir,
@@ -517,6 +520,9 @@ test("corrupt budget files and lock contention cannot reset or increase the rema
   const { writeFile, mkdir } = await import("node:fs/promises");
   const dir = await mkdtemp(join(tmpdir(), "director-corrupt-"));
   const config: DirectorConfig = {
+    provider: "openai",
+    billingMode: "paid",
+    maxDailyRequests: null,
     key: "test",
     model: "test",
     stateDir: dir,

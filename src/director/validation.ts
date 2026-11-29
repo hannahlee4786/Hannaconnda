@@ -21,6 +21,23 @@ export function validateCandidate(
     )
   )
     return { candidate: null, code: "bad_tone" };
+  const unresolved = c.scene.split(b.cue).join(" ");
+  const fold = (s: string) =>
+    s
+      .normalize("NFKC")
+      .replace(/[‘’]/g, "'")
+      .replace(/[“”]/g, '"')
+      .replace(/\s+/g, " ")
+      .trim()
+      .toLowerCase();
+  if (
+    b.choices.some((choice) => fold(unresolved).includes(fold(choice.text))) ||
+    /^\s*(?:you|jules)\s*:/im.test(unresolved) ||
+    /\b(?:you|jules)\s+(?:clicks?|sends?|repl(?:y|ies)|answers?|agrees?|promises?|confirms?|decides?|apologi[sz]es?|says?)\b/i.test(
+      unresolved,
+    )
+  )
+    return { candidate: null, code: "answer_leak" };
   const context = fingerprint(c.scene, b.cue);
   if (
     context.length < 60 ||

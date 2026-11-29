@@ -27,7 +27,9 @@ export default defineConfig({
   webServer: {
     command: "npm run start -- --hostname 127.0.0.1 --port 3100",
     url: "http://127.0.0.1:3100",
-    reuseExistingServer: !process.env.CI,
+    // Regression tests must never consume live provider quota or paid tokens.
+    env: { DIRECTOR_ENABLED: "false" },
+    reuseExistingServer: false,
     timeout: 60000,
   },
 });

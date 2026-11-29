@@ -1,5 +1,7 @@
 # Adaptive AI director verification
 
+Historical initial-checkpoint record. This work was subsequently pushed as `776f57c`; current provider evidence is in [Groq live verification](GROQ_LIVE.md).
+
 November 29, 2026, America/Los_Angeles. Local feature branch `codex/adaptive-ai-director`, released base `f9743ef701d6813eb1c318879fe692716c76360a`. Changes are uncommitted; this is not published/live-provider evidence.
 
 ## Passed checks
