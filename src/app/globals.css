@@ -366,9 +366,16 @@ main {
 .office-background {
   position: absolute;
   inset: 0;
-  background: url("/art/office-room-refined.png") center/100% 100% no-repeat;
+  /* The approved room stays behind each rank image while it loads, and if it fails. */
+  background-image:
+    var(--office-background, url("/art/office-room-refined.png")),
+    url("/art/office-room-refined.png");
+  background-position: center;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
   image-rendering: pixelated;
 }
+
 .room-label {
   position: absolute;
   left: 11px;

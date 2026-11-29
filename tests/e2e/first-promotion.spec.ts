@@ -286,7 +286,7 @@ test("walking, NPC round trip, plant persistence and menu pause", async ({
     "50%",
   );
   await page.screenshot({
-    path: `docs/verification/images/engineer-regression/plant-watered-${testInfo.project.name}.png`,
+    path: `docs/verification/images/offices/regression/plant-watered-${testInfo.project.name}.png`,
     fullPage: true,
   });
   const before = await state(page);
@@ -314,7 +314,7 @@ test("walking, NPC round trip, plant persistence and menu pause", async ({
   await expect(speaker).toHaveAttribute("data-speaking", "true");
   expect(atDialogue.facing).toBe(face(atDialogue, LOCATIONS[person]));
   await page.screenshot({
-    path: `docs/verification/images/engineer-regression/world-conversation-${testInfo.project.name}.png`,
+    path: `docs/verification/images/offices/regression/world-conversation-${testInfo.project.name}.png`,
     fullPage: true,
   });
   await room.focus();
@@ -334,7 +334,7 @@ test("walking, NPC round trip, plant persistence and menu pause", async ({
   await page.getByRole("button", { name: "Walk down", exact: true }).click();
   expect((await state(page)).world.facing).toBe("down");
   await page.screenshot({
-    path: `docs/verification/images/engineer-regression/world-${testInfo.project.name}.png`,
+    path: `docs/verification/images/offices/regression/world-${testInfo.project.name}.png`,
     fullPage: true,
   });
 });
@@ -369,7 +369,7 @@ test("scheduled review waits for a menu, starts once, and reload cannot repeat s
   }
   expect((await state(page)).rank).toBe(2);
   await page.screenshot({
-    path: `docs/verification/images/engineer-regression/world-promotion-${testInfo.project.name}.png`,
+    path: `docs/verification/images/offices/regression/world-promotion-${testInfo.project.name}.png`,
     fullPage: true,
   });
 });
@@ -403,7 +403,7 @@ test("zero Fits recap has a complete visible numeral", async ({
   expect(metrics.height).toBeGreaterThan(metrics.line);
   expect(metrics.overflow).toBe("visible");
   await page.screenshot({
-    path: `docs/verification/images/engineer-regression/zero-fits-${testInfo.project.name}.png`,
+    path: `docs/verification/images/offices/regression/zero-fits-${testInfo.project.name}.png`,
     fullPage: true,
   });
 });
@@ -514,7 +514,7 @@ test("coworkers leave and arrive with chapter flow, including a reload in transi
     page.getByText("Synergia Systems is fictional.", { exact: false }),
   ).not.toBeVisible();
   await page.screenshot({
-    path: `docs/verification/images/engineer-regression/world-quiet-${testInfo.project.name}.png`,
+    path: `docs/verification/images/offices/regression/world-quiet-${testInfo.project.name}.png`,
     fullPage: true,
   });
   await beginActivity(page);

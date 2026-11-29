@@ -4,7 +4,7 @@ A single-player corporate comedy. You're Jules, a junior engineer at Synergia Sy
 
 **Junior and Engineer are playable.** Walk to coworkers, reply with the right corporate lingo, clear a three-message inbox, and face a two-question promotion review. Junior’s second warning ends the career. Engineer’s second warning returns you to Junior; your phrasebook and experience stay with you.
 
-Both chapters share a walkable pixel office, directional full-body characters, chapter-based coworker arrivals/departures, a saved plant interaction, local save/resume, readable-text and reduced-motion settings, and tests for progression and recovery. An explicit continuation after the first promotion opens Engineer: four activities, six readiness points, then a two-question review requiring three of four points. The slice ends at the Senior Engineer milestone. Live AI, Meeting Rescue and playable higher ranks are still proposed work. No API key or database is needed, and no gameplay is sent to a service.
+Both chapters use rank-specific backgrounds in a walkable pixel office, directional full-body characters, chapter-based coworker arrivals/departures, a saved plant interaction, local save/resume, readable-text and reduced-motion settings, and tests for progression and recovery. An explicit continuation after the first promotion opens Engineer: four activities, six readiness points, then a two-question review requiring three of four points. The slice ends at the Senior Engineer milestone. Live AI, Meeting Rescue and playable higher ranks are still proposed work. No API key or database is needed, and no gameplay is sent to a service.
 
 ## Run locally
 
@@ -83,3 +83,7 @@ The full-game documents are design proposals. Their original README-only baselin
 The repository owner still needs to choose a project license. Artwork and the locally bundled Pixelify Sans font are documented in [Credits](CREDITS.md). No remote art or font requests are made at runtime. Independent content review and club playtesting are still needed before making claims about fairness or fun.
 
 Engineer implementation and evidence: [verification](docs/verification/ENGINEER.md), [design contract](docs/verification/ENGINEER_DESIGN.md). Saves stay in the same browser slot; validated published v1/v2/v3 saves migrate read-only to envelope v4 with catalog `engineer-2`.
+
+## Office progression and next AI phase
+
+Eight coordinated office designs progress from the shared floor to a glass executive suite. Junior and Engineer remain the playable chapters, Senior the ending, and higher ranks prepared art. Selected-image failures retain the original furnished room. Watering now plays its full 2.6-second cycle. See [office verification](docs/verification/OFFICE_PROGRESSION.md) and [evolving agent ideas](docs/art-direction/AI_EVOLUTION_IDEAS.md); live AI remains proposed work.

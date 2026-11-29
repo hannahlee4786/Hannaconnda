@@ -8,6 +8,7 @@ import {
 } from "react";
 import type { GameState } from "../../contracts/first-promotion.ts";
 import { currentQuestion } from "../../core/career.ts";
+import { officeForGame } from "../../content/offices.ts";
 import { PEOPLE } from "../../content/catalog.ts";
 import {
   face,
@@ -209,7 +210,7 @@ export function OfficeWorld({
   }, [game, stopped, moving]);
   useEffect(() => {
     if (!watering) return;
-    const timer = window.setTimeout(() => setWatering(false), 1000);
+    const timer = window.setTimeout(() => setWatering(false), 2600);
     return () => clearTimeout(timer);
   }, [watering]);
   function go(point: Point) {
@@ -220,6 +221,7 @@ export function OfficeWorld({
     setMoving(path.current.length > 0);
     room.current?.focus();
   }
+  const office = officeForGame(game);
   const people = game.world.cast;
   const question = currentQuestion(game);
   const grade = question?.choices.find(
@@ -234,6 +236,10 @@ export function OfficeWorld({
         aria-label="Walkable office"
         aria-describedby="office-help"
         tabIndex={0}
+        data-office-rank={office.rank}
+        style={
+          { "--office-background": `url("${office.image}")` } as CSSProperties
+        }
         data-paused={stopped}
         data-moving={moving && !stopped}
         data-reduced-motion={reducedMotion}
@@ -286,7 +292,7 @@ export function OfficeWorld({
       >
         <div className="office-background" />
         <div className="room-label">
-          Synergia Systems <span>Floor 01</span>
+          Synergia Systems <span>{office.name}</span>
         </div>
         <div
           className="scene-person scene-jules world-player"

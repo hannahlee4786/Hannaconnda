@@ -114,6 +114,91 @@
       "path": "public/art/jules-watering-master-v3.png",
       "bytes": 640337,
       "sha256": "df2cc5821e77189eddb189e5b9660fad4c38629ac7a2f8bd57bdb7f8542b9eda"
+    },
+    {
+      "path": "public/art/offices/masters/ceo-before-details.png",
+      "bytes": 1398683,
+      "sha256": "e3ced044583840b013859f0d6aac1018323e09fc5dc4202d94e18dceee476b57"
+    },
+    {
+      "path": "public/art/offices/masters/ceo-interior-entry-candidate.png",
+      "bytes": 1527684,
+      "sha256": "87159a39f8515b81ab57d23a86a66d58e1a67e738ce632bda626c0f93eb91791"
+    },
+    {
+      "path": "public/art/offices/masters/director-before-table.png",
+      "bytes": 1515685,
+      "sha256": "3e93a7eed54656162dc99892e2ffcd774d3a99adfc876fb470328b9df759e043"
+    },
+    {
+      "path": "public/art/offices/masters/director-table-candidate.png",
+      "bytes": 1543700,
+      "sha256": "a8ffeffd843d06116ccb1921a8cc0b6c06df55055135453bd8b93da6f68bd2a8"
+    },
+    {
+      "path": "public/art/offices/masters/vp-backing-candidate.png",
+      "bytes": 1521491,
+      "sha256": "3b7ab46ad17b0769c47debfc11fd6bba3c6278e31bdbad78d58a796f4bf14dc4"
+    },
+    {
+      "path": "public/art/offices/masters/vp-before-backing.png",
+      "bytes": 1986597,
+      "sha256": "5249515318537bb7b4788958cfcdb56b9685ef0c4864bf01ecc05bb83163db61"
+    },
+    {
+      "path": "public/art/offices/masters/vp-before-decanter.png",
+      "bytes": 1488056,
+      "sha256": "6003ae4f4903c7d4a7150982ec7cca3ea513c491cf63d1fa498d2b6bf37d114e"
+    },
+    {
+      "path": "public/art/offices/masters/vp-before-mullion.png",
+      "bytes": 1984456,
+      "sha256": "9072fb0f46abd4d6b9d798e38f4fe672231424da0a17f39dd6fac5855b7643f0"
+    },
+    {
+      "path": "public/art/offices/masters/vp-decanter-candidate.png",
+      "bytes": 1530663,
+      "sha256": "c8caa83740961554009ca76a1ee5e386f18f8759fcc0676534ef647f4eb3c330"
+    },
+    {
+      "path": "public/art/offices/masters/vp-mullion-candidate.png",
+      "bytes": 1517704,
+      "sha256": "250789cfba6f885a7e1b2d1a814b7df8c9c21ddfdaa470ccb18b407ed8c7c248"
+    },
+    {
+      "path": "public/art/offices/rank-2-engineer.png",
+      "bytes": 1511360,
+      "sha256": "6961d3c06f0ad0aea73bc03acaf2eff5fe5a63501cbbf8a1e2a83760aab6c120"
+    },
+    {
+      "path": "public/art/offices/rank-3-senior.png",
+      "bytes": 1390732,
+      "sha256": "1ac01331b1950b1aeccbfdbc304c8609a0c9a40e486beb8f48ea3f86b8f2ad8e"
+    },
+    {
+      "path": "public/art/offices/rank-4-lead.png",
+      "bytes": 1414533,
+      "sha256": "dc73521cb3f18e328e94fcbd7091f98b4cc103b3449fee2ef285aee9c7b74802"
+    },
+    {
+      "path": "public/art/offices/rank-5-manager.png",
+      "bytes": 1492444,
+      "sha256": "1d876ffda9113d03d11a7ba7019849c52b73a77d055b4c11e7a0a8d09845a86d"
+    },
+    {
+      "path": "public/art/offices/rank-6-director.png",
+      "bytes": 2066916,
+      "sha256": "c7e0b5eadf91b9dd04184f81c68d997167ade91b6511bd4ae524ee457f279c53"
+    },
+    {
+      "path": "public/art/offices/rank-7-vp.png",
+      "bytes": 1983835,
+      "sha256": "c43bfea57e096e5f374a20690abb2138aa15b5e97ff122dbee895e9b6f7caa74"
+    },
+    {
+      "path": "public/art/offices/rank-8-ceo.png",
+      "bytes": 1907349,
+      "sha256": "c87ba8cab4d2e4871b800a4b1fbeb8f71b8bd25145e761ebcd1e9de7781fdcc6"
     }
   ],
   "spriteOrigin": "Built-in image generation; user-approved master preserved unchanged. Original fictional cast based on supplied pixel-art style references.",
@@ -127,5 +212,8 @@
   "fullBodyWalkingOrigin": "Four separate AI-assisted full-body movement masters, one per coworker, generated from the approved cast and directional reference. Opposite arm/leg swing, with idle passing poses between two strides. Export assembles Dev/Robin/Mara/Jo groups of three rows and four down/up/left/right columns into 160x600. Direction normalization flips incorrectly facing Dev profiles. No room/master replacement. Native binary alpha and 16 colors, foot baseline row 47 in each 40x50 frame.",
   "wateringOrigin": "AI-assisted back-facing reach/pour/lower extension of approved Jules. Three generated poses in an untouched master. The exporter measures central hair-to-sole body height and foot center so a raised can does not change character scale, then exports three 64x80 cells at fixed foot row 76, 16 colors and binary alpha. Runtime aligns Jules to a legal watering stance and plays a 2.6 second reach/pour/lower cycle; no floating plant label.",
   "wateringHandsRevision": "AI-assisted correction of the preparation pose only: one right hand grips the arched handle and the free left arm rests at the hip. jules-watering-master-v2.png preserves both original pouring master cells pixel-for-pixel. The native export uses the archived v1 palette and preserves the two runtime pouring frames exactly; feet stay at native row 76. The original master and v1 runtime reference remain intact.",
-  "wateringGripRevision": "Built-in image-generation local edit: compact closed right hand wrapped around the top handle with neutral wrist, replacing splayed fingers. Only raised arm and can region composited into v3 master; other regions and both pouring cells preserved from v2. Native export preserves original pouring pixels and palette."
+  "wateringGripRevision": "Built-in image-generation local edit: compact closed right hand wrapped around the top handle with neutral wrist, replacing splayed fingers. Only raised arm and can region composited into v3 master; other regions and both pouring cells preserved from v2. Native export preserves original pouring pixels and palette.",
+  "rankOfficeOrigin": "Seven AI-assisted sibling office backgrounds generated from the unchanged approved Junior room. Progressively modern furniture, glazing and views retain game style. CEO interior entry/phone and VP decanter localized with scripts/finalize-office-details.mjs; zero changed pixels outside declared rectangles. Generated candidates and prior accepted bases preserved in offices/masters. Full prompts and preservation ledger in docs/art-direction.",
+  "rankOfficeDetailRevision": "Localized CEO interior door/phone, VP decanter, Director sofa-side cabinet and VP shelf backing corrections. Generated candidates and accepted bases retained. Deterministic compositing preserves all pixels outside declared repair regions. Backing uses original blue-sky segmentation within shelf gaps, preserving foreground furniture.",
+  "vpMullionRepair": "All eight shelves visually audited. VP only had residual mullion. Built-in generated candidate retained stripe; native compositing of adjacent generated brown backing removes full interior stripe footprint and cool fringe only. Zero changes outside declared shelf repair regions; base/candidate retained."
 }

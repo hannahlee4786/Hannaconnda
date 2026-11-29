@@ -106,7 +106,7 @@ test("earned Junior → Engineer → Senior journey survives pending/reply reloa
   await expect(page.locator(".id-role")).toHaveText("Senior Engineer");
   expect(errors).toEqual([]);
   await page.screenshot({
-    path: `docs/verification/images/engineer-senior-${info.project.name}.png`,
+    path: `docs/verification/images/offices/engineer-senior-${info.project.name}.png`,
     fullPage: true,
   });
 });
@@ -129,7 +129,7 @@ test("published promotion continues without replay; Engineer retry retains warni
   expect(g.completed).toBe(0);
   await expect(page.locator(".id-role")).toHaveText("Junior Engineer");
   await page.screenshot({
-    path: `docs/verification/images/engineer-demotion-${info.project.name}.png`,
+    path: `docs/verification/images/offices/engineer-demotion-${info.project.name}.png`,
     fullPage: true,
   });
 });
@@ -192,7 +192,7 @@ test("Engineer actor transit, menu-safe review, rank-local deduplication and red
     ),
   ).toBe(true);
   await page.screenshot({
-    path: `docs/verification/images/engineer-review-${info.project.name}.png`,
+    path: `docs/verification/images/offices/engineer-review-${info.project.name}.png`,
     fullPage: true,
   });
 });
@@ -221,4 +221,76 @@ test("Engineer keeps the label-free E plant interaction after step controls and 
   await expect(page.locator(".world-plant .world-label")).toHaveCount(0);
   await page.reload();
   expect((await state(page)).world.watered).toBe(true);
+});
+
+test("Engineer office image renders, reloads and keeps the full E watering cycle", async ({
+  page,
+}, info) => {
+  await restorePromotion(page);
+  const room = page.getByRole("region", { name: "Walkable office" });
+  await expect(room).toHaveAttribute("data-office-rank", "2");
+  await expect(page.locator(".office-background")).toHaveCSS(
+    "background-image",
+    /rank-2-engineer/,
+  );
+  expect(
+    await page.evaluate(async () => {
+      const img = new Image();
+      img.src = "/art/offices/rank-2-engineer.png";
+      await img.decode();
+      return img.naturalWidth;
+    }),
+  ).toBeGreaterThan(1000);
+  const box = (await room.boundingBox())!;
+  await room.click({ position: { x: box.width * 0.45, y: box.height * 0.54 } });
+  await expect(
+    page.getByRole("button", { name: "Water plant", exact: true }),
+  ).toBeEnabled({ timeout: 10000 });
+  const before = await state(page);
+  await page.keyboard.press("e");
+  await expect(page.locator(".world-player")).toHaveAttribute(
+    "data-action",
+    "water",
+  );
+  // The React interaction lock must last for the complete 2.6-second CSS cycle.
+  await page.waitForTimeout(1500);
+  await expect(page.locator(".world-player")).toHaveAttribute(
+    "data-action",
+    "water",
+  );
+  await page.screenshot({
+    path: `docs/verification/images/offices/engineer-watering-${info.project.name}.png`,
+    fullPage: true,
+  });
+  await expect(page.locator(".world-player")).toHaveAttribute(
+    "data-action",
+    "idle",
+    { timeout: 3000 },
+  );
+  expect((await state(page)).revision).toBe(before.revision);
+  expect((await state(page)).totals).toEqual(before.totals);
+  await page.reload();
+  await expect(room).toHaveAttribute("data-office-rank", "2");
+  await expect(
+    page.getByRole("button", { name: "Check plant", exact: true }),
+  ).toBeEnabled();
+});
+
+test("a failed rank background request still shows the approved room instead of an empty floor", async ({
+  page,
+}, info) => {
+  const { default: sharp } = await import("sharp");
+  await page.route("**/art/offices/rank-2-engineer.png", (route) =>
+    route.abort(),
+  );
+  await restorePromotion(page);
+  const background = page.locator(".office-background");
+  const stats = await sharp(await background.screenshot()).stats();
+  // A solid fallback color has zero variance; the approved furnished room must remain visible.
+  expect(stats.channels[0].stdev).toBeGreaterThan(20);
+  expect(stats.channels[1].stdev).toBeGreaterThan(20);
+  await page.screenshot({
+    path: `docs/verification/images/offices/background-fallback-${info.project.name}.png`,
+    fullPage: true,
+  });
 });

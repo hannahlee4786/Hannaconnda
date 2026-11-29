@@ -25,3 +25,9 @@ The walkable-office follow-up adds separate `dev-walk-master.png`, `robin-walk-m
 The watering preparation pose received a separate hand-anatomy correction in `jules-watering-master-v2.png`: one hand grips the handle and the free arm rests at the hip. Both original pouring poses are retained unchanged. The exporter keeps their native pixels and palette through `jules-watering-game-v1.png`; the published original master remains preserved.
 
 A further localized grip correction in `jules-watering-master-v3.png` replaces the splayed holding fingers with a compact closed hand around the handle and a neutral wrist. Generated with the built-in image tool, then composited only into the raised-arm and can region. The remaining character and pouring poses are preserved.
+
+## Promotion office series
+
+Seven original AI-assisted sibling backgrounds in `public/art/offices/` progressively improve furnishings, technology, windows and skyline views while retaining the approved Junior room style. Junior remains unchanged. Only the first three rank settings are currently reached; higher offices are prepared art for future chapters. The CEO interior entry and telephone and VP decanter use localized generated edits with deterministic compositing. Accepted bases and generated detail candidates are preserved in `offices/masters/`. Prompts, hashes and a zero-outside-region pixel preservation ledger document the process. See `docs/art-direction/OFFICE_PROGRESSION.md`.
+
+Further localized office repairs correct the Director sofa-side cabinet and add closed walnut backing behind the VP bookshelves. Generated edit candidates and accepted prior bases are retained; deterministic compositing and the regional preservation ledger document the changes.
