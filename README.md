@@ -8,9 +8,9 @@ Each promotion changes the office while retaining the same pixel style. Explicit
 
 Public game: [Play Corporate Ladder](https://corporate-ladder-scope.vercel.app). See [deployment operations](docs/PUBLIC_DEPLOYMENT.md) and [public launch verification](docs/verification/PUBLIC_LAUNCH.md).
 
-## Next major feature
+## Latest release
 
-[AI intern and managed team](docs/AI_INTERN_TEAM.md) is implemented on the feature branch: give Pip a job, inspect the AI’s work, and teach a habit that must pass a live comparison before it is saved. Production still follows `main`.
+[AI intern and managed team](docs/AI_INTERN_TEAM.md) is live in the public game: give Pip a job, inspect the AI’s work, and teach a habit that must pass a live comparison before it is saved. Production deploys automatically from `main`.
 
 ## Run locally
 

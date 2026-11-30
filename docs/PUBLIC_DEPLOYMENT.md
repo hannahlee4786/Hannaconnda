@@ -57,3 +57,14 @@ On November 29, 2026, the transferred repository `mihirduvedi/Hannaconnda` was c
 - Check unauthenticated generation, foreign-origin requests and bot requests fail before provider access. Do not disable protection just to make automated production tests pass.
 
 Primary references: [BotID setup](https://vercel.com/docs/botid/get-started), [Upstash REST](https://upstash.com/docs/redis/features/restapi), [Vercel request headers](https://vercel.com/docs/headers/request-headers), [environment variables](https://vercel.com/docs/environment-variables).
+
+## November 30 intern release
+
+The approved intern feature was fast-forwarded into `main` at `cf6b0ee` and
+automatically deployed to Production. Vercel deployment
+`dpl_AThFFwR4tpM9h7q8vTK4GeQfRxsh` reached READY and owns the public
+[corporate-ladder-scope.vercel.app](https://corporate-ladder-scope.vercel.app) alias.
+Native public-browser verification completed a real AI assignment, a live lesson
+comparison, habit retention and one scored handoff. Access protection, production
+credentials and the existing shared quota namespace were retained. Full evidence:
+[`verification/PUBLIC_INTERN_RELEASE.md`](verification/PUBLIC_INTERN_RELEASE.md).
