@@ -6,6 +6,8 @@ A single-player corporate comedy. You're Jules, a junior engineer at Synergia Sy
 
 Each promotion changes the office while retaining the same pixel style. Explicit chapter continuation, directional full-body characters, saved plant watering, local save/resume, readable-text and reduced-motion settings remain. Meeting Rescue has two connected decisions; your first reply determines the second scene. CEO is a terminal ending. Authored play requires no API key or database. Optional AI situations now use a bounded director: Groq generates and reviews fictional setup text while the game preserves authored replies and scoring. Opting in sends a limited game snapshot to the configured provider. See [Groq setup](docs/GROQ.md) and [live verification](docs/verification/GROQ_LIVE.md). Evaluated self-improvement and educational effectiveness remain unproven.
 
+Public game: [Play Corporate Ladder](https://corporate-ladder-scope.vercel.app). See [deployment operations](docs/PUBLIC_DEPLOYMENT.md) and [public launch verification](docs/verification/PUBLIC_LAUNCH.md).
+
 ## Run locally
 
 Use **Node.js 24 LTS and npm 11**, matching Joyce's foundation. With nvm, run `nvm install` and `nvm use` in the repository.

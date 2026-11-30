@@ -1,0 +1,23 @@
+{
+  "url": "https://corporate-ladder-scope.vercel.app",
+  "deploymentId": "dpl_CNGVfhuczYGEwzXjj9ypFYzChsYG",
+  "sourceCommit": "03ea0d6",
+  "verification": "Normal Chrome UI on generated production deployment and canonical public origin; reply Fit +2; reload preserved exactly one completed activity.",
+  "sharedReservations": 2,
+  "completedResults": [
+    {
+      "status": "accepted",
+      "calls": 2,
+      "elapsedMs": 1320,
+      "inputTokens": 1549,
+      "outputTokens": 269
+    },
+    {
+      "status": "accepted",
+      "calls": 2,
+      "elapsedMs": 1182,
+      "inputTokens": 1551,
+      "outputTokens": 299
+    }
+  ]
+}

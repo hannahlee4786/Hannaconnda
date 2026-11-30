@@ -1,7 +1,7 @@
 # Public launch execution plan
 
-Active: implement shared reservations, signed guest sessions and bot-protected same-origin AI routes.
+Completed: shared atomic reservations, signed guest sessions, bot verification, privacy disclosure, Vercel Hobby production configuration, dedicated Upstash Free database and separate Groq Free production key.
 
-Then: verify atomic limits on the actual dedicated Upstash Free database; run unit/browser/build checks; configure Vercel Hobby and production-only secrets; deploy a preview for real browser AI verification; publish the complete game; verify public entry, AI, fallback, saved progress and minigames; record evidence and handoff.
+Launched: https://corporate-ladder-scope.vercel.app. Runtime source `03ea0d6`; deployment `dpl_CNGVfhuczYGEwzXjj9ypFYzChsYG`. Full release checks and real hosted AI/scoring/reload verification passed. See [verification](verification/PUBLIC_LAUNCH.md) and [operations](PUBLIC_DEPLOYMENT.md).
 
-Public launch is explicitly authorized by the maintainer. Do not purchase or upgrade plans. Preserve browser-local progress, existing grades and all minigames. Never expose server credentials. Local mode remains loopback-only with its existing filesystem ledger. Public mode requires exact HTTPS origin, Groq Free, shared Redis, a session secret, bot verification and bounded per-session/IP/global usage. No local or paid fallback on configuration failure.
+Follow-up: renew the Groq production key before December 29, 2026. The repository owner can grant the Vercel GitHub app repository access to enable automatic deployments; CLI deployment works now. Keep the existing quota namespace and consumed reservations. Never reset budgets to bypass limits. No paid plans were enabled.

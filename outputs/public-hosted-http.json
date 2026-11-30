@@ -1,0 +1,36 @@
+[
+  {
+    "path": "/",
+    "status": 200
+  },
+  {
+    "path": "/play",
+    "status": 200
+  },
+  {
+    "path": "/privacy",
+    "status": 200
+  },
+  {
+    "path": "/test/7",
+    "status": 200
+  },
+  {
+    "path": "/api/director",
+    "origin": "https://example.com",
+    "status": 403,
+    "body": "{\"error\":\"origin_denied\"}"
+  },
+  {
+    "path": "/api/director",
+    "origin": "https://corporate-ladder-scope.vercel.app",
+    "status": 401,
+    "body": "{\"error\":\"session_required\"}"
+  },
+  {
+    "path": "/api/director/session",
+    "origin": "https://corporate-ladder-scope.vercel.app",
+    "status": 403,
+    "body": "{\"error\":\"verification_required\"}"
+  }
+]
