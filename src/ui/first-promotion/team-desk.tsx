@@ -124,8 +124,8 @@ export function TeamDesk() {
           <ul>
             {e.cases.map((c, i) => (
               <li key={c.id}>
-                {["Original job", "Different job", "Check for old mistakes"][i]}
-                : {c.before} → {c.after} of {c.total} checks.
+                {["Same job (rerun)", "New job", "Another test job"][i]}:{" "}
+                {c.before} → {c.after} of {c.total} checks.
               </li>
             ))}
           </ul>
@@ -490,20 +490,28 @@ export function TeamDesk() {
                     ? "This was a scripted demonstration. A live comparison is needed to save a habit."
                     : "The test needs a gain on different work with no lower scores elsewhere. The saved habits stay as they were."}
               </p>
+              <p>
+                Your first handoff:{" "}
+                <strong>
+                  {run.score}/{run.total} checks passed.
+                </strong>{" "}
+                The test below uses fresh attempts, so its scores can differ
+                from that first handoff.
+              </p>
               <table>
-                <caption>Checks passed before and after coaching</caption>
+                <caption>Fresh attempts with and without the lesson</caption>
                 <thead>
                   <tr>
                     <th scope="col">Job</th>
-                    <th scope="col">Before</th>
-                    <th scope="col">After</th>
+                    <th scope="col">Without lesson</th>
+                    <th scope="col">With lesson</th>
                   </tr>
                 </thead>
                 <tbody>
                   {evaluation.cases.map((c, i) => (
                     <tr key={c.id}>
                       <th scope="row">
-                        {["Original", "Different", "Old mistakes"][i]}
+                        {["Same job (rerun)", "New job", "Another test job"][i]}
                       </th>
                       <td>
                         {c.before}/{c.total}

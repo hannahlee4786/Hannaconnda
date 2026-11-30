@@ -129,3 +129,12 @@ finish control and sticky Close action. Static UI heuristic: zero errors/warning
 - Delivery remains on `codex/ai-intern-team`. Production follows `main`; this
   revision does not merge or release the feature to production. The final response
   records the automatic preview result after the feature push.
+
+## Rerun score clarification
+
+The comparison now says **Same job (rerun)**, **New job**, and **Another test job**.
+Columns read **Without lesson** and **With lesson**. The first handoff’s actual
+score is shown separately, with an explanation that fresh model attempts may
+score differently. Notebook case labels use the same terms. No evaluation or
+score logic changed. Production build and 22 focused browser checks passed;
+final desktop/mobile comparison screenshots were refreshed and inspected.

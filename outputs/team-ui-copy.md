@@ -61,3 +61,17 @@ Jules corrects the remaining mistakes and files the job.
 Handoff filed
 
 Close this desk to return to the office.
+
+Your first handoff: 10/12 checks passed. The test below uses fresh attempts, so its scores can differ from that first handoff.
+
+Fresh attempts with and without the lesson
+
+Same job (rerun)
+
+New job
+
+Another test job
+
+Without lesson
+
+With lesson
