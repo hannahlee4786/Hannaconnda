@@ -976,6 +976,8 @@ export default function Game({
       </main>
       <footer>
         <Link href="/">Back to reception</Link>
+        {" / "}
+        <Link href="/privacy">Privacy</Link>
       </footer>
       {panel && (
         <Modal

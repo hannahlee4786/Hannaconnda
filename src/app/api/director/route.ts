@@ -1,3 +1,11 @@
+import {
+  accessMode,
+  sameOrigin,
+  publicAccess,
+  readSession,
+  privateVisitor,
+} from "../../../server/public-access.ts";
+import { humanBrowser } from "../../../server/bot-check.ts";
 import { z } from "zod";
 import { GameSchema } from "../../../contracts/first-promotion.ts";
 import { validGame } from "../../../persistence/save.ts";
@@ -13,27 +21,32 @@ import {
   complete,
 } from "../../../server/budget.ts";
 export const runtime = "nodejs";
+export const maxDuration = 40;
 const Input = z.strictObject({
   requestId: z.string().uuid(),
   blueprintId: z.string().max(100),
   game: GameSchema,
 });
 export async function POST(request: Request) {
-  const url = new URL(request.url),
-    origin = request.headers.get("origin"),
-    host = request.headers.get("host");
-  let incoming: URL;
-  try {
-    incoming = new URL(`${url.protocol}//${host}`);
-  } catch {
-    return Response.json({ error: "local_only" }, { status: 403 });
+  if (!sameOrigin(request))
+    return Response.json(
+      { error: "origin_denied" },
+      { status: 403, headers: { "Cache-Control": "no-store" } },
+    );
+  let visitor;
+  if (accessMode() === "public") {
+    const access = publicAccess();
+    if (!access)
+      return Response.json({ error: "unavailable" }, { status: 503 });
+    const session = readSession(request, access.secret);
+    if (
+      !session ||
+      !(visitor = privateVisitor(request, access.secret, session))
+    )
+      return Response.json({ error: "session_required" }, { status: 401 });
+    if (!(await humanBrowser()))
+      return Response.json({ error: "verification_required" }, { status: 403 });
   }
-  // Local review build only. Public hosting needs authenticated server-side sessions and a shared budget store.
-  if (
-    !["localhost", "127.0.0.1", "[::1]"].includes(incoming.hostname) ||
-    origin !== incoming.origin
-  )
-    return Response.json({ error: "local_only" }, { status: 403 });
   let body: unknown;
   try {
     body = JSON.parse(await limitedText(new Response(request.body), 64000));
@@ -76,6 +89,8 @@ export async function POST(request: Request) {
       config,
       requestId,
       requestHash({ game, blueprintId }),
+      Date.now(),
+      visitor,
     );
     if (reservation.kind === "cached")
       return Response.json(reservation.result, {
@@ -90,7 +105,7 @@ export async function POST(request: Request) {
       configuredProvider(config),
       request.signal,
     );
-    await complete(config, requestId, result);
+    await complete(config, requestId, result, visitor);
     return Response.json(result, { headers: { "Cache-Control": "no-store" } });
   } catch {
     return Response.json(unavailable("budget"), {

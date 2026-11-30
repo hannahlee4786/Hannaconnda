@@ -167,11 +167,24 @@ async function generate(questionId: string) {
   const game = reserved.state,
     requestId = crypto.randomUUID();
   try {
+    const requestSignal = AbortSignal.any([
+      controller.signal,
+      AbortSignal.timeout(35000),
+    ]);
+    const sessionResponse = await fetch("/api/director/session", {
+      method: "POST",
+      credentials: "same-origin",
+      headers: { "Content-Type": "application/json" },
+      body: "{}",
+      signal: requestSignal,
+    });
+    if (!sessionResponse.ok) throw Error("unavailable");
     const response = await fetch("/api/director", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ game, blueprintId: questionId, requestId }),
-      signal: AbortSignal.any([controller.signal, AbortSignal.timeout(21000)]),
+      credentials: "same-origin",
+      signal: requestSignal,
     });
     if (!response.ok) throw Error("unavailable");
     const raw = await response.text();

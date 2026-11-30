@@ -2162,3 +2162,9 @@ footer {
     padding: 12px;
   }
 }
+
+.privacy-page {
+  max-width: 800px;
+  margin: 32px auto;
+  padding: 0 16px;
+}

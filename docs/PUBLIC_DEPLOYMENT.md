@@ -1,0 +1,59 @@
+# Public deployment
+
+Corporate Ladder is prepared for Vercel with an account-free browser save and optional Groq scenes. Public AI requests require bot verification, an HTTP-only signed guest session, exact allowed origins and shared atomic reservations in Upstash Redis. Local review mode remains loopback-only and uses its private filesystem ledger.
+
+## Public environment
+
+Configure server-only Production variables in the Vercel project. Never prefix secrets with `NEXT_PUBLIC_` or commit environment files.
+
+| Variable | Production value / purpose |
+| --- | --- |
+| `DIRECTOR_ENABLED` | `true` |
+| `DIRECTOR_PROVIDER` | `groq` |
+| `DIRECTOR_BILLING_MODE` | `free` |
+| `DIRECTOR_MODEL` | `openai/gpt-oss-120b` |
+| `DIRECTOR_GROQ_FREE_PLAN_CONFIRMED` | `true`, only while the organization is verified Free |
+| `GROQ_API_KEY` | Dedicated production key |
+| `DIRECTOR_STORE` | `upstash` |
+| `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | Dedicated Free database REST connection |
+| `DIRECTOR_QUOTA_NAMESPACE` | Stable versioned launch namespace; never reset it to bypass usage |
+| `DIRECTOR_SESSION_SECRET` | Cryptographically random server secret, at least32 characters |
+| `DIRECTOR_PUBLIC_ORIGIN` | Exact canonical HTTPS origin, without a path |
+| `DIRECTOR_MAX_TRANSACTIONS` | `1000` total reserved transactions for this namespace |
+| `DIRECTOR_MAX_DAILY_REQUESTS` | `400` potential calls reserved in a rolling24 hours |
+| `DIRECTOR_MAX_USD` | `0` |
+| `DIRECTOR_SPEND_AUTHORIZED` | `false` |
+| `DIRECTOR_INPUT_USD_PER_MILLION`, `DIRECTOR_OUTPUT_USD_PER_MILLION` | `0` |
+
+Vercel supplies `VERCEL=1` and its exact `VERCEL_URL`. That deployment's own HTTPS URL is also accepted so the prepared deployment can be verified before assigning the canonical domain. Arbitrary subdomains and arbitrary preview URLs are not allowed. Preview environments without configured secrets fail closed to authored continuation. Do not expose production secrets to untrusted preview code.
+
+The public application refuses the filesystem ledger, another provider or paid fallback. Keep the Groq organization on Free; zero-dollar application configuration cannot enforce an external account's billing plan. Provider rate limits may still return unavailable; the authored path remains playable.
+
+## Shared limits
+
+`src/server/redis.ts` sends one Lua `EVAL` for atomic admission and reservation, using Redis server time. Every transaction reserves four potential calls, with no refunds. Checks include lifetime count, rolling-day allowance, **six transactions per guest/day**, **twelve per IP/day**, and **two transactions globally per minute**. A provider429 stores a global cooldown. Pending/conflicting requests are denied; identical completed requests are cached for the signed guest without new provider calls.
+
+Guest cookies expire after one day, use the `__Host-` prefix, Secure, HttpOnly, SameSite=Strict and Path=/. Session creation is bot-checked and capped at ten new sessions per IP/hour. AI generation independently rechecks bot status and the signed cookie. There is no bot-check bypass on the public server. Localhost builds omit the client challenge because they use the separately guarded local route.
+
+Raw IPs and raw guest IDs are not stored in Redis: identifiers are keyed HMAC digests. Recent reservations and result caches have two-day expiry; mint counters expire after one hour. The lifetime total remains. Cached results preserve their original serialized JSON to retain explicit null fields. Do not enable eviction on the quota database or delete/reset production quota keys. If shared storage, bot verification, signing configuration or result persistence fails, return authored continuation without scoring a generated encounter.
+
+## Build and launch
+
+Use Node24 and npm11. `vercel.json` selects Next.js, `npm ci`, `npm run build`, and `iad1`, matching the database's N. Virginia region. `.vercelignore` excludes credentials, private local state, historical work, docs, tests, outputs and local builds from the deployment upload. These files remain in Git where appropriate.
+
+Run `npm run check` and `npm run test:e2e -- --workers=4` before release. The browser suite forces local mode and director-off configuration so it cannot consume production quota. Never rebuild `.next` while a production server or suite is using it.
+
+After linking the authorized project and configuring environment variables, use `vercel deploy --prod --skip-domain` to prepare the full production deployment before launch. Verify the prepared URL with a normal browser, including live AI. Assign the production alias only after the deployed checks pass. Retain the previous deployment for rollback; do not reset the shared quota namespace during rollback.
+
+The initial project link could not connect the repository through the current Vercel GitHub app permissions. CLI deployment remains available. Automatic main-branch deployment requires the repository owner to grant the Vercel GitHub app access and connect the project. Do not claim automatic deployments are enabled until that connection is verified. Future CLI releases must use the authorized project, current tested main and the same production quota namespace.
+
+## Operations and verification
+
+- Authored play, Inbox Triage, Meeting Rescue and Priority Board continue without AI requests.
+- Opt-in AI shares a limited fictional snapshot with Groq. `/privacy` explains browser progress, signed guests, quota records and providers.
+- A production Groq key must be renewed before its expiry; rotate the server variable and redeploy without changing quota state.
+- `scripts/verify-shared-store.mjs --live` uses disposable unique `verify-*` namespaces to exercise the real store without provider calls, then removes only those test keys. Supply REST credentials through the server environment or an ignored credential file.
+- Real public browser smoke is distinct from injected unit/browser fixtures. An accepted scene must show Live AI, preserve scoring and reload, and leave normal authored and minigame paths usable.
+- Check unauthenticated generation, foreign-origin requests and bot requests fail before provider access. Do not disable protection just to make automated production tests pass.
+
+Primary references: [BotID setup](https://vercel.com/docs/botid/get-started), [Upstash REST](https://upstash.com/docs/redis/features/restapi), [Vercel request headers](https://vercel.com/docs/headers/request-headers), [environment variables](https://vercel.com/docs/environment-variables).

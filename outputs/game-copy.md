@@ -3227,6 +3227,7 @@ Finish the summary before the packet closes.
 - Try another company →
 - Review your phrasebook
 - Back to reception
+- Privacy
 - Your phrasebook
 - Make yourself comfortable
 - Clear this browser save?
@@ -3278,6 +3279,7 @@ Finish the summary before the packet closes.
 - Try AI situations
 - Your next conversation will ask for a new fictional situation. Replies and points stay tied to reviewed game content.
 - You're playing the authored situations. Practice choices still adapt to your replies.
+- AI situations share a limited fictional game snapshot with Groq. Your saved progress stays in this browser.
 - Preparing and checking your situation…
 - Cancel preparation
 - Use authored scene
@@ -3344,6 +3346,20 @@ Finish the summary before the packet closes.
 
 - Corporate Ladder | Hannaconnda
 - Read the room, survive the inbox and work your way from Junior Engineer to CEO.
+
+### src/app/privacy/page.tsx
+
+- Privacy | Corporate Ladder
+- Privacy and saved progress
+- Your career, phrasebook and settings stay in this browser. There’s no account or cloud save. Clearing browser storage removes that progress.
+- Optional AI situations
+- When you turn on AI situations, the game sends a limited snapshot of your fictional career and recent phrase practice to our server and Groq to prepare and review a new scene. Authored play and minigames work without AI requests.
+- AI requests use a signed guest cookie that expires after one day. We keep hashed guest and IP identifiers to limit usage. Recent quota records and generated-result caches expire after two days; session-creation counters expire after one hour. An aggregate usage count remains until the launch quota is retired. These records live in Upstash.
+- Vercel hosts the game and provides bot protection. Hosting and AI providers may process request metadata under their own policies.
+- Vercel privacy policy
+- Groq privacy policy
+- Upstash privacy policy
+- Back to reception
 
 ### src/app/test/page.tsx
 

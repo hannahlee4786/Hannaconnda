@@ -1,0 +1,35 @@
+{
+  "date": "2026-11-30T01:37:17.805Z",
+  "source": "live-upstash-synthetic-reservations",
+  "providerCalls": 0,
+  "checks": [
+    {
+      "check": "parallel global reservations admit exactly one at cap1",
+      "passed": true
+    },
+    {
+      "check": "four reserved calls consume the daily call allowance",
+      "passed": true
+    },
+    {
+      "check": "session allowance holds independently of IP and total caps",
+      "passed": true
+    },
+    {
+      "check": "IP allowance survives a different signed guest",
+      "passed": true
+    },
+    {
+      "check": "two transactions per minute cap holds",
+      "passed": true
+    },
+    {
+      "check": "provider cooldown is shared across guests",
+      "passed": true
+    },
+    {
+      "check": "parallel session issuance caps at ten per IP per hour",
+      "passed": true
+    }
+  ]
+}

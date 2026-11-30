@@ -28,7 +28,12 @@ export default defineConfig({
     command: "npm run start -- --hostname 127.0.0.1 --port 3100",
     url: "http://127.0.0.1:3100",
     // Regression tests must never consume live provider quota or paid tokens.
-    env: { DIRECTOR_ENABLED: "false" },
+    env: {
+      DIRECTOR_ENABLED: "false",
+      DIRECTOR_PUBLIC_ORIGIN: "",
+      VERCEL: "0",
+      DIRECTOR_STORE: "local",
+    },
     reuseExistingServer: false,
     timeout: 60000,
   },

@@ -34,6 +34,10 @@ export function DirectorControls() {
           ? "Your next conversation will ask for a new fictional situation. Replies and points stay tied to reviewed game content."
           : "You're playing the authored situations. Practice choices still adapt to your replies."}
       </p>
+      <p className="footnote">
+        AI situations share a limited fictional game snapshot with Groq. Your
+        saved progress stays in this browser.
+      </p>
       {directing && (
         <div role="status">
           <p>Preparing and checking your situation…</p>

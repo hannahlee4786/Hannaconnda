@@ -1,9 +1,16 @@
+import {
+  reserveShared,
+  completeShared,
+  type RedisConfig,
+  type Visitor,
+} from "./redis.ts";
 import { mkdir, readFile, writeFile, rename, rm } from "node:fs/promises";
 import { resolve, isAbsolute } from "node:path";
 import { createHash } from "node:crypto";
 import { z } from "zod";
 import { ResultSchema, type DirectorResult } from "../director/contracts.ts";
 export type DirectorConfig = {
+  store?: RedisConfig;
   provider: "openai" | "groq";
   billingMode: "free" | "paid";
   maxDailyRequests: number | null;
@@ -20,10 +27,42 @@ export function directorConfig(
   const number = (key: string) => Number(env[key]);
   const provider = env.DIRECTOR_PROVIDER ?? "openai";
   const maxTransactions = number("DIRECTOR_MAX_TRANSACTIONS");
+  let store: RedisConfig | undefined;
+  if (env.DIRECTOR_STORE === "upstash") {
+    try {
+      const url = new URL(env.UPSTASH_REDIS_REST_URL ?? "");
+      if (
+        url.protocol !== "https:" ||
+        !/^[a-z0-9-]+\.upstash\.io$/.test(url.hostname) ||
+        url.port ||
+        url.username ||
+        url.password ||
+        url.search ||
+        url.hash ||
+        url.pathname !== "/" ||
+        !env.UPSTASH_REDIS_REST_TOKEN ||
+        !/^[a-z0-9-]{1,60}$/.test(env.DIRECTOR_QUOTA_NAMESPACE ?? "")
+      )
+        return null;
+      store = {
+        url: url.origin,
+        token: env.UPSTASH_REDIS_REST_TOKEN,
+        namespace: env.DIRECTOR_QUOTA_NAMESPACE!,
+      };
+    } catch {
+      return null;
+    }
+  } else if (env.DIRECTOR_STORE && env.DIRECTOR_STORE !== "local") return null;
+  if (store && provider !== "groq") return null;
+  if (
+    (env.VERCEL === "1" || env.DIRECTOR_PUBLIC_ORIGIN) &&
+    (!store || provider !== "groq")
+  )
+    return null;
   if (
     env.DIRECTOR_ENABLED !== "true" ||
-    !env.DIRECTOR_STATE_DIR ||
-    !isAbsolute(env.DIRECTOR_STATE_DIR) ||
+    (!store &&
+      (!env.DIRECTOR_STATE_DIR || !isAbsolute(env.DIRECTOR_STATE_DIR))) ||
     !env.DIRECTOR_MODEL ||
     !Number.isInteger(maxTransactions) ||
     maxTransactions < 1 ||
@@ -44,11 +83,12 @@ export function directorConfig(
     )
       return null;
     return {
+      store,
       provider,
       billingMode: "free",
       key: env.GROQ_API_KEY.trim(),
       model: env.DIRECTOR_MODEL,
-      stateDir: env.DIRECTOR_STATE_DIR,
+      stateDir: env.DIRECTOR_STATE_DIR ?? "",
       maxUSD: 0,
       reservationUSD: 0,
       maxTransactions,
@@ -72,7 +112,7 @@ export function directorConfig(
     billingMode: "paid",
     key: env.OPENAI_API_KEY.trim(),
     model: env.DIRECTOR_MODEL,
-    stateDir: env.DIRECTOR_STATE_DIR,
+    stateDir: env.DIRECTOR_STATE_DIR ?? "",
     maxUSD,
     reservationUSD: (4 * (24000 * input + 1500 * output)) / 1e6,
     maxTransactions,
@@ -124,11 +164,21 @@ export async function reserve(
   id: string,
   hash: string,
   now = Date.now(),
+  visitor?: Visitor,
 ): Promise<
   | { kind: "reserved" }
   | { kind: "cached"; result: DirectorResult }
   | { kind: "denied" }
 > {
+  if (config.store) {
+    if (!visitor) throw Error("missing_visitor");
+    return reserveShared(config.store, id, hash, visitor, {
+      total: config.maxTransactions,
+      dailyCalls: config.maxDailyRequests ?? 0,
+      session: 6,
+      ip: 12,
+    });
+  }
   return locked(config, (l) => {
     const entry = l.entries[id];
     if (entry)
@@ -156,7 +206,12 @@ export async function complete(
   config: DirectorConfig,
   id: string,
   result: DirectorResult,
+  visitor?: Visitor,
 ) {
+  if (config.store) {
+    if (!visitor) throw Error("missing_visitor");
+    return completeShared(config.store, id, result, visitor);
+  }
   await locked(config, (l) => {
     if (!l.entries[id]) throw Error("missing reservation");
     l.entries[id].result = ResultSchema.parse(result);

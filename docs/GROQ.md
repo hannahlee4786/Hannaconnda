@@ -19,7 +19,7 @@ A 429 stops the transaction, stores a bounded Retry-After cooldown, and never au
 
 Groq Free requires an explicit verified-Free attestation; it refuses paid mode, another model or automatic provider fallback. **The application cannot enforce the organization's external billing plan.** Keep the account on Free: changing its billing externally invalidates the attestation. A zero-dollar local ledger is not independent proof of a provider invoice. The OpenAI path remains separately gated by explicit paid authorization and nonzero conservative price ceilings.
 
-This is a loopback review integration. Public deployment still requires authentication, a deployment review and shared durable limits; local filesystem locks are unsuitable for independent replicas.
+The local review mode remains loopback-only. The [public deployment path](PUBLIC_DEPLOYMENT.md) adds signed guest sessions, bot verification and shared atomic Redis limits; filesystem locks are not used on Vercel.
 
 ## Verification commands
 
