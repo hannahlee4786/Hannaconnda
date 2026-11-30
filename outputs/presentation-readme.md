@@ -8,6 +8,8 @@ You're Jules, the new engineer at Synergia Systems. Read the room, survive the i
 
 **[Jump to a level](https://corporate-ladder-scope.vercel.app/test)**
 
+[How it works: design, architecture and tech stack](docs/ARCHITECTURE.md)
+
 No account or download needed. Your career saves in your browser. Feature demos and level previews use temporary careers, so you can try the later game without changing your progress.
 
 ![Jules in the office, choosing a reply in a new phrase scenario](docs/presentation/images/desktop-office.png)
