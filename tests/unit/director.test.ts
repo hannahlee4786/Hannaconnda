@@ -678,3 +678,29 @@ test("new scenes stay concise through bounded repair while previously saved long
       longScene,
     );
 });
+
+test("unseen phrases beat a recent success that is not due, while missed phrases still return", () => {
+  const target = CHAPTERS[1].ordinary[0];
+  let repeatedSuccess = 0,
+    repeatedMiss = 0;
+  for (let i = 0; i < 200; i++)
+    for (const grade of [0, 2] as const) {
+      const g = createCareer("repeat-check-" + i);
+      observeReply(
+        g.learning,
+        target,
+        target.choices.find((c) => c.grade === grade)!,
+      );
+      g.learning.clock = 4;
+      g.seen = [target.id];
+      if (offers(g)[0].id === target.id) {
+        if (grade === 2) repeatedSuccess++;
+        else repeatedMiss++;
+      }
+    }
+  assert.equal(repeatedSuccess, 0);
+  assert.ok(
+    repeatedMiss > 100,
+    `Only ${repeatedMiss}/200 missed targets were revisited`,
+  );
+});

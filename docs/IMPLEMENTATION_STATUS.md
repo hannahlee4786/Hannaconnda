@@ -33,7 +33,10 @@ habit retention and one scored handoff. See
 [public intern verification](verification/PUBLIC_INTERN_RELEASE.md). Broader checks
 cover all ranks, career recovery, save migration, desktop/mobile controls and
 provider failures. The presentation/content update has its own
-[verification record](verification/PRESENTATION_UPDATE.md).
+[verification record](verification/PRESENTATION_UPDATE.md). The subsequent
+[full-project playthrough](verification/PROJECT_PLAYTHROUGH.md) passed 318 browser
+tests, including all 822 authored reply branches and fresh desktop/mobile careers
+to CEO. It also fixed unnecessary repetition of recently successful phrases.
 
 One accepted comparison is evidence about those cases. It does not establish
 broad agent improvement or educational effectiveness. Current scenes are authored

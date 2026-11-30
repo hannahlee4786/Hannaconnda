@@ -17,10 +17,14 @@ printed in the terminal. The existing local review server may use port 3200.
 npm run check
 npx playwright install chromium
 npm run test:e2e
+npm run test:project -- --workers=4
 npm run validate:content
 ```
 
 `check` runs formatting, ESLint, TypeScript, unit tests and a production build.
+The extended `test:project` suite checks every authored reply branch, all board
+packets and two fresh Junior-to-CEO careers. See the
+[playthrough record](verification/PROJECT_PLAYTHROUGH.md) for coverage.
 Browser tests use port 3100 and force live AI off. Don't build `.next` while the
 production browser suite is using it. Live provider checks are separate, explicit
 operations; they don't belong in routine tests.

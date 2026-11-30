@@ -22,7 +22,9 @@ export function practicePriority(learning: Learning, q: Question): number {
     rows = learning.phrases.filter((p) => p.phraseId === id);
   const exact = rows.find((p) => p.skill === q.skill),
     row = exact ?? rows.sort((a, b) => b.last - a.last)[0];
-  if (!row) return 2.5;
+  // Let unseen phrases beat a recent success until its review is due.
+  // A missed or overdue phrase still scores above this exploration baseline.
+  if (!row) return 5.5;
   const age = learning.clock - Math.max(...rows.map((p) => p.last));
   if (age < 3) return -100 + age; // At least two intervening graded items, when the catalog permits.
   const weakness = row.beta / (row.alpha + row.beta);

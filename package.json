@@ -23,7 +23,8 @@
     "eval:agent:review": "node scripts/review-agent.mjs",
     "smoke:groq": "node --env-file-if-exists=.env.local scripts/smoke-groq.mjs",
     "eval:team": "node scripts/eval-team.mjs",
-    "smoke:team": "node scripts/smoke-team.mjs"
+    "smoke:team": "node scripts/smoke-team.mjs",
+    "test:project": "playwright test --config=playwright.project-qa.config.ts"
   },
   "dependencies": {
     "botid": "1.5.13",
