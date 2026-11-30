@@ -21,7 +21,9 @@
     "assets:sprites": "node scripts/export-sprites.mjs && node scripts/export-world-sprites.mjs",
     "eval:agent": "node scripts/eval-agent.mjs",
     "eval:agent:review": "node scripts/review-agent.mjs",
-    "smoke:groq": "node --env-file-if-exists=.env.local scripts/smoke-groq.mjs"
+    "smoke:groq": "node --env-file-if-exists=.env.local scripts/smoke-groq.mjs",
+    "eval:team": "node scripts/eval-team.mjs",
+    "smoke:team": "node scripts/smoke-team.mjs"
   },
   "dependencies": {
     "botid": "1.5.13",

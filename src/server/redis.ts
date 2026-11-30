@@ -1,4 +1,8 @@
-import { ResultSchema, type DirectorResult } from "../director/contracts.ts";
+import {
+  TransactionResultSchema as ResultSchema,
+  type TransactionResult as DirectorResult,
+  retryDelay,
+} from "./transaction-result.ts";
 export type RedisConfig = { url: string; token: string; namespace: string };
 export type Visitor = { session: string; ip: string };
 export async function redisCommand(
@@ -145,9 +149,7 @@ export async function completeShared(
 ) {
   const valid = ResultSchema.parse(result),
     prefix = base(config);
-  const retry = valid.trace.codes.includes("rate_limited")
-    ? (valid.trace.retryAfterMs ?? 60000)
-    : 0;
+  const retry = retryDelay(valid);
   const done = await redisCommand(
     config,
     [

@@ -1,3 +1,6 @@
+import { SaveSchema as CareerV7SaveSchema } from "../contracts/career-v7.ts";
+import { initialTeam } from "../team/contracts.ts";
+import { validTeam } from "../team/simulation.ts";
 import { SaveSchema as CareerV6SaveSchema } from "../contracts/career-v6.ts";
 import { boardFor, evaluatePlan } from "../core/priority-board.ts";
 import { BOARD_BY_ID } from "../content/priority-board.ts";
@@ -45,6 +48,16 @@ export const DEFAULT_SETTINGS: Settings = {
 
 // Validate relationships as well as shapes before a restored session reaches UI.
 export function validGame(game: GameState, oldFootprint = false): boolean {
+  if (
+    !validTeam(game.team, game.rank) ||
+    (game.team.active &&
+      (game.phase !== "office" ||
+        game.board ||
+        game.active ||
+        game.completed === 1 ||
+        game.completed >= rankRules(game.rank).outcomes))
+  )
+    return false;
   const allowedFooting = oldFootprint ? legacyWalkable : walkable;
   if (!allowedFooting(game.world, game.world.cast)) return false;
   if (
@@ -398,7 +411,7 @@ export function readSave(storage: SaveStorage): ReadResult {
       value &&
       typeof value === "object" &&
       "schemaVersion" in value &&
-      (![1, 2, 3, 4, 5, 6, 7].includes(value.schemaVersion as number) ||
+      (![1, 2, 3, 4, 5, 6, 7, 8].includes(value.schemaVersion as number) ||
         !("contentVersion" in value) ||
         ![CONTENT_VERSION, "engineer-2", "first-promotion-1"].includes(
           value.contentVersion as string,
@@ -483,6 +496,7 @@ export function readSave(storage: SaveStorage): ReadResult {
       if (shape.data.game)
         shape.data.game.world.cast = initialCast({
           ...shape.data.game,
+          team: initialTeam(),
           board: null,
           director: initialDirector(),
           learning: {
@@ -634,6 +648,20 @@ export function readSave(storage: SaveStorage): ReadResult {
         game: old.data.game ? { ...old.data.game, board: null } : null,
       };
     }
+    if (
+      value &&
+      typeof value === "object" &&
+      "schemaVersion" in value &&
+      value.schemaVersion === 7
+    ) {
+      const old = CareerV7SaveSchema.safeParse(value);
+      if (!old.success) return { kind: "invalid" };
+      value = {
+        ...old.data,
+        schemaVersion: 8,
+        game: old.data.game ? { ...old.data.game, team: initialTeam() } : null,
+      };
+    }
     const parsed = SaveSchema.safeParse(value);
     if (!parsed.success) return { kind: "invalid" };
     if (parsed.data.game) {
@@ -655,7 +683,7 @@ export function writeSave(
 ): boolean {
   try {
     const save = SaveSchema.parse({
-      schemaVersion: 7,
+      schemaVersion: 8,
       contentVersion: CONTENT_VERSION,
       savedAt: new Date().toISOString(),
       game,

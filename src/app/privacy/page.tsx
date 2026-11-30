@@ -9,6 +9,15 @@ export default function Privacy() {
           Your career, phrasebook and settings stay in this browser. There’s no
           account or cloud save. Clearing browser storage removes that progress.
         </p>
+        <h2>Optional live team work</h2>
+        <p>
+          When you run a live team assignment or test a lesson, Groq receives
+          the fictional task facts, your delegation choices and selected
+          coaching instructions. We do not send your phrasebook or personal text
+          to this feature. Team history and lessons stay in your browser; short
+          completed AI results share the same two-day cache and usage limits as
+          situations. Authored practice makes no AI request.
+        </p>
         <h2>Optional AI situations</h2>
         <p>
           When you turn on AI situations, the game sends a limited snapshot of

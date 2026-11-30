@@ -2168,3 +2168,104 @@ footer {
   margin: 32px auto;
   padding: 0 16px;
 }
+
+/* The Extra Desk uses the office's existing paper, ink and native controls. */
+.team-desk {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.team-desk h2 {
+  margin-top: 0.4rem;
+}
+.team-desk fieldset {
+  border: 2px solid currentColor;
+  padding: 14px;
+  margin: 18px 0;
+  min-width: 0;
+}
+.team-desk legend {
+  font-weight: 700;
+  padding: 0 6px;
+}
+.team-desk label {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin: 10px 0;
+}
+.team-desk select {
+  font: inherit;
+  max-width: 100%;
+  min-height: 44px;
+  background: #fff8e8;
+  color: #2b2926;
+  border: 2px solid #3d3830;
+  padding: 6px;
+}
+.team-desk input {
+  min-width: 20px;
+  min-height: 20px;
+  accent-color: #9b471f;
+}
+.team-job {
+  border-bottom: 1px solid #887d6b;
+  padding: 10px 0;
+}
+.team-job p {
+  margin: 5px 0;
+}
+.team-roster {
+  padding-left: 20px;
+}
+.team-roster span {
+  display: block;
+}
+.team-roster li {
+  margin: 10px 0;
+}
+.team-desk details {
+  margin: 16px 0;
+}
+.team-desk summary {
+  min-height: 44px;
+  cursor: pointer;
+  font-weight: 700;
+}
+.team-desk button {
+  min-height: 44px;
+}
+.team-checks {
+  padding-left: 22px;
+}
+.team-checks li {
+  margin: 6px 0;
+}
+.team-notebook {
+  border-top: 2px dashed #887d6b;
+  padding-top: 14px;
+}
+.team-notebook article {
+  border-bottom: 1px solid #887d6b;
+}
+@media (max-width: 540px) {
+  .team-desk label {
+    flex-wrap: wrap;
+  }
+  .team-desk select {
+    width: 100%;
+  }
+  .team-desk .team-review {
+    flex-wrap: nowrap;
+  }
+}
+.team-desk .source-label {
+  display: inline-block;
+}
+dialog:has(.team-desk) .modal-head {
+  position: sticky;
+  top: -22px;
+  z-index: 3;
+}
+dialog:has(.team-desk) .modal-head button {
+  min-height: 44px;
+}

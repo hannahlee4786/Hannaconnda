@@ -1,5 +1,6 @@
 "use client";
 
+import { TeamDesk } from "./team-desk.tsx";
 import { PriorityBoardPanel } from "./priority-board.tsx";
 import { BOARD_BY_ID } from "../../content/priority-board.ts";
 import { DirectorControls } from "./director-controls.tsx";
@@ -70,7 +71,7 @@ function RecapNumber({ value }: { value: number }) {
     </strong>
   );
 }
-type Panel = "journal" | "settings" | "replace" | "clear" | null;
+type Panel = "journal" | "settings" | "replace" | "clear" | "team" | null;
 function Modal({
   title,
   close,
@@ -97,6 +98,28 @@ function Modal({
     <dialog
       ref={ref}
       aria-labelledby="modal-title"
+      onKeyDown={(event) => {
+        if (event.key !== "Tab") return;
+        const controls = [
+          ...event.currentTarget.querySelectorAll<HTMLElement>(
+            "button, input, select, textarea, a[href], summary, [tabindex]",
+          ),
+        ].filter(
+          (el) =>
+            !el.matches(":disabled") &&
+            el.tabIndex >= 0 &&
+            el.getClientRects().length,
+        );
+        const first = controls[0],
+          last = controls.at(-1);
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last?.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first?.focus();
+        }
+      }}
       onCancel={(event) => {
         event.preventDefault();
         close();
@@ -260,6 +283,13 @@ export default function Game({
         </Link>
         <span className="source-label">Story mode</span>
         <div className="tools">
+          {inPlay &&
+            (finished ||
+              (game.phase === "office" && nextKind(game) === "ordinary")) && (
+              <button className="quiet" onClick={() => setPanel("team")}>
+                Team desk{game.team.active ? " (in progress)" : ""}
+              </button>
+            )}
           <button className="quiet" onClick={() => setPanel("journal")}>
             Phrasebook{game ? ` (${game.learning.discovered.length})` : ""}
           </button>
@@ -393,7 +423,7 @@ export default function Game({
               {inPlay ? (
                 <OfficeWorld
                   game={game}
-                  paused={!!panel || blocked}
+                  paused={!!panel || blocked || !!game.team.active}
                   reducedMotion={settings.reducedMotion}
                   start={(questionId) =>
                     dispatch({ type: "start", questionId })
@@ -445,6 +475,9 @@ export default function Game({
                 {finished ? (
                   <>
                     <h2>The top floor</h2>
+                    <button onClick={() => setPanel("team")}>
+                      Look back with the team
+                    </button>
                     <p>
                       You reached CEO. Robin still knows where the spare mugs
                       are. Dev has requested one final meeting about having
@@ -548,6 +581,16 @@ export default function Game({
                     office conversations.
                   </p>
                 </>
+              ) : game.team.active ? (
+                <>
+                  <p className="lead">
+                    The team has your brief. Review their work before starting
+                    another activity.
+                  </p>
+                  <button className="primary" onClick={() => setPanel("team")}>
+                    Review team assignment
+                  </button>
+                </>
               ) : game.phase === "office" ? (
                 <>
                   {nextKind(game) === "review" ? (
@@ -617,6 +660,26 @@ export default function Game({
                     </>
                   ) : (
                     <>
+                      <div className="board-entry">
+                        <div>
+                          <p className="section-label">Your extra desk</p>
+                          <h2>
+                            {game.rank >= 4
+                              ? "Put the crew to work."
+                              : "Meet Pip, your intern."}
+                          </h2>
+                          <p>
+                            Delegate a task, review the handoff, and test what
+                            your coaching changed.
+                          </p>
+                        </div>
+                        <button
+                          disabled={blocked || snapshot.directing}
+                          onClick={() => setPanel("team")}
+                        >
+                          Open Team desk →
+                        </button>
+                      </div>
                       <div className="board-entry">
                         <div>
                           <p className="section-label">
@@ -982,17 +1045,21 @@ export default function Game({
       {panel && (
         <Modal
           title={
-            panel === "journal"
-              ? "Your phrasebook"
-              : panel === "settings"
-                ? "Make yourself comfortable"
-                : panel === "clear"
-                  ? "Clear this browser save?"
-                  : "Start a new career?"
+            panel === "team"
+              ? "Team desk"
+              : panel === "journal"
+                ? "Your phrasebook"
+                : panel === "settings"
+                  ? "Make yourself comfortable"
+                  : panel === "clear"
+                    ? "Clear this browser save?"
+                    : "Start a new career?"
           }
           close={() => setPanel(null)}
         >
-          {panel === "journal" ? (
+          {panel === "team" ? (
+            <TeamDesk />
+          ) : panel === "journal" ? (
             <>
               {!game?.learning.discovered.length ? (
                 <p>

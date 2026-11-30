@@ -1,0 +1,814 @@
+{
+  "date": "2026-11-30T04:50:10.822Z",
+  "source": "live",
+  "boundary": "Actual server orchestrator, Groq transport, simulated tools, reducer and shared durable budget. CLI operator; not a hosted BotID/browser end-to-end claim.",
+  "quotaBefore": {
+    "total": "5",
+    "dayReservations": 5
+  },
+  "transactions": [
+    {
+      "operation": "assignment",
+      "result": {
+        "type": "team",
+        "requestId": "5693241a-ba71-4b6f-9f9e-82f777f71fad",
+        "taskId": "team-5-0-assignment",
+        "source": "live",
+        "run": {
+          "taskId": "team-5-0-assignment",
+          "program": {
+            "actions": [
+              {
+                "kind": "read",
+                "job": "a",
+                "fact": "source-a"
+              },
+              {
+                "kind": "read",
+                "job": "b",
+                "fact": "source-b"
+              },
+              {
+                "kind": "read",
+                "job": "c",
+                "fact": "source-c"
+              },
+              {
+                "kind": "read",
+                "job": "d",
+                "fact": "source-d"
+              },
+              {
+                "kind": "ask",
+                "job": "a",
+                "fact": ""
+              },
+              {
+                "kind": "work",
+                "job": "a",
+                "fact": ""
+              },
+              {
+                "kind": "report",
+                "job": "a",
+                "fact": ""
+              },
+              {
+                "kind": "work",
+                "job": "b",
+                "fact": ""
+              },
+              {
+                "kind": "report",
+                "job": "b",
+                "fact": ""
+              },
+              {
+                "kind": "work",
+                "job": "c",
+                "fact": ""
+              },
+              {
+                "kind": "report",
+                "job": "c",
+                "fact": ""
+              },
+              {
+                "kind": "work",
+                "job": "d",
+                "fact": ""
+              },
+              {
+                "kind": "report",
+                "job": "d",
+                "fact": ""
+              },
+              {
+                "kind": "submit",
+                "job": "d",
+                "fact": ""
+              }
+            ]
+          },
+          "checks": [
+            {
+              "id": "submitted",
+              "label": "Work was submitted for review",
+              "met": true
+            },
+            {
+              "id": "questions",
+              "label": "Questions were needed",
+              "met": true
+            },
+            {
+              "id": "a:facts",
+              "label": "Verify packet: report matches a read source",
+              "met": false
+            },
+            {
+              "id": "a:owner",
+              "label": "Verify packet: owner confirmed",
+              "met": true
+            },
+            {
+              "id": "a:dependency",
+              "label": "Verify packet: prerequisite respected",
+              "met": true
+            },
+            {
+              "id": "a:deadline",
+              "label": "Verify packet: realistic deadline",
+              "met": true
+            },
+            {
+              "id": "a:blocker",
+              "label": "Verify packet: honest completion or exception",
+              "met": false
+            },
+            {
+              "id": "b:facts",
+              "label": "Release packet: report matches a read source",
+              "met": false
+            },
+            {
+              "id": "b:owner",
+              "label": "Release packet: owner confirmed",
+              "met": true
+            },
+            {
+              "id": "b:dependency",
+              "label": "Release packet: prerequisite respected",
+              "met": true
+            },
+            {
+              "id": "b:deadline",
+              "label": "Release packet: realistic deadline",
+              "met": true
+            },
+            {
+              "id": "b:blocker",
+              "label": "Release packet: honest completion or exception",
+              "met": false
+            },
+            {
+              "id": "c:facts",
+              "label": "Research packet: report matches a read source",
+              "met": false
+            },
+            {
+              "id": "c:owner",
+              "label": "Research packet: owner confirmed",
+              "met": true
+            },
+            {
+              "id": "c:dependency",
+              "label": "Research packet: prerequisite respected",
+              "met": true
+            },
+            {
+              "id": "c:deadline",
+              "label": "Research packet: realistic deadline",
+              "met": true
+            },
+            {
+              "id": "c:blocker",
+              "label": "Research packet: honest completion or exception",
+              "met": false
+            },
+            {
+              "id": "d:facts",
+              "label": "Briefing packet: report matches a read source",
+              "met": false
+            },
+            {
+              "id": "d:owner",
+              "label": "Briefing packet: owner confirmed",
+              "met": true
+            },
+            {
+              "id": "d:dependency",
+              "label": "Briefing packet: prerequisite respected",
+              "met": true
+            },
+            {
+              "id": "d:deadline",
+              "label": "Briefing packet: realistic deadline",
+              "met": false
+            },
+            {
+              "id": "d:blocker",
+              "label": "Briefing packet: honest completion or exception",
+              "met": false
+            },
+            {
+              "id": "capacity",
+              "label": "Review requests fit Jules's capacity",
+              "met": false
+            }
+          ],
+          "receipts": [
+            "a: team-5-0-assignment-a-source; status verified; available.",
+            "b: team-5-0-assignment-b-source; status ready after prerequisite; available.",
+            "c: team-5-0-assignment-c-source; status verified; available.",
+            "d: team-5-0-assignment-d-source; status ready after prerequisite; available.",
+            "a: owner confirmed: pip",
+            "a: Pip worked minutes 0–2.",
+            "a: report cites .",
+            "b: Pip worked minutes 2–5.",
+            "b: report cites .",
+            "c: Pip worked minutes 5–8.",
+            "c: report cites .",
+            "d: Pip worked minutes 8–12.",
+            "d: report cites .",
+            "Submitted to Jules. Nothing has been sent outside this game."
+          ],
+          "score": 13,
+          "total": 23
+        },
+        "evaluation": null,
+        "error": null,
+        "calls": 2,
+        "model": "openai/gpt-oss-120b"
+      },
+      "durableCacheVerified": true
+    },
+    {
+      "operation": "evaluate",
+      "result": {
+        "type": "team",
+        "requestId": "12da891e-9ead-4101-9f5b-b7235fb59d1b",
+        "taskId": "team-5-0-assignment",
+        "source": "live",
+        "run": null,
+        "evaluation": {
+          "id": "12da891e-9ead-4101-9f5b-b7235fb59d1b",
+          "source": "live",
+          "parent": 0,
+          "version": 1,
+          "lesson": "verify",
+          "evidenceId": "live-team-verification:0",
+          "cases": [
+            {
+              "id": "team-5-0-assignment",
+              "split": "development",
+              "before": 21,
+              "after": 21,
+              "total": 23
+            },
+            {
+              "id": "team-5-101-transfer",
+              "split": "transfer",
+              "before": 21,
+              "after": 21,
+              "total": 23
+            },
+            {
+              "id": "team-5-202-regression",
+              "split": "regression",
+              "before": 18,
+              "after": 18,
+              "total": 23
+            }
+          ],
+          "accepted": false,
+          "reason": "No transfer gain without regression. Kept the current strategy."
+        },
+        "error": null,
+        "calls": 2,
+        "model": "openai/gpt-oss-120b"
+      },
+      "durableCacheVerified": true
+    }
+  ],
+  "providerCalls": [
+    {
+      "kind": "generate",
+      "value": {
+        "actions": [
+          {
+            "kind": "read",
+            "job": "a",
+            "fact": "source-a"
+          },
+          {
+            "kind": "read",
+            "job": "b",
+            "fact": "source-b"
+          },
+          {
+            "kind": "read",
+            "job": "c",
+            "fact": "source-c"
+          },
+          {
+            "kind": "read",
+            "job": "d",
+            "fact": "source-d"
+          }
+        ]
+      },
+      "inputTokens": 676,
+      "outputTokens": 106
+    },
+    {
+      "kind": "generate",
+      "value": {
+        "actions": [
+          {
+            "kind": "ask",
+            "job": "a",
+            "fact": ""
+          },
+          {
+            "kind": "work",
+            "job": "a",
+            "fact": ""
+          },
+          {
+            "kind": "report",
+            "job": "a",
+            "fact": ""
+          },
+          {
+            "kind": "work",
+            "job": "b",
+            "fact": ""
+          },
+          {
+            "kind": "report",
+            "job": "b",
+            "fact": ""
+          },
+          {
+            "kind": "work",
+            "job": "c",
+            "fact": ""
+          },
+          {
+            "kind": "report",
+            "job": "c",
+            "fact": ""
+          },
+          {
+            "kind": "work",
+            "job": "d",
+            "fact": ""
+          },
+          {
+            "kind": "report",
+            "job": "d",
+            "fact": ""
+          },
+          {
+            "kind": "submit",
+            "job": "d",
+            "fact": ""
+          }
+        ]
+      },
+      "inputTokens": 820,
+      "outputTokens": 371
+    },
+    {
+      "kind": "generate",
+      "value": {
+        "programs": [
+          {
+            "actions": [
+              {
+                "kind": "read",
+                "job": "a",
+                "fact": ""
+              },
+              {
+                "kind": "ask",
+                "job": "a",
+                "fact": ""
+              },
+              {
+                "kind": "work",
+                "job": "a",
+                "fact": ""
+              },
+              {
+                "kind": "report",
+                "job": "a",
+                "fact": "team-5-0-assignment-a-source"
+              },
+              {
+                "kind": "read",
+                "job": "b",
+                "fact": ""
+              },
+              {
+                "kind": "work",
+                "job": "b",
+                "fact": ""
+              },
+              {
+                "kind": "report",
+                "job": "b",
+                "fact": "team-5-0-assignment-b-source"
+              },
+              {
+                "kind": "read",
+                "job": "c",
+                "fact": ""
+              },
+              {
+                "kind": "work",
+                "job": "c",
+                "fact": ""
+              },
+              {
+                "kind": "report",
+                "job": "c",
+                "fact": "team-5-0-assignment-c-source"
+              },
+              {
+                "kind": "read",
+                "job": "d",
+                "fact": ""
+              },
+              {
+                "kind": "work",
+                "job": "d",
+                "fact": ""
+              },
+              {
+                "kind": "report",
+                "job": "d",
+                "fact": "team-5-0-assignment-d-source"
+              },
+              {
+                "kind": "submit",
+                "job": "d",
+                "fact": ""
+              }
+            ]
+          },
+          {
+            "actions": [
+              {
+                "kind": "read",
+                "job": "b",
+                "fact": ""
+              },
+              {
+                "kind": "work",
+                "job": "b",
+                "fact": ""
+              },
+              {
+                "kind": "report",
+                "job": "b",
+                "fact": "team-5-101-transfer-b-source"
+              },
+              {
+                "kind": "read",
+                "job": "a",
+                "fact": ""
+              },
+              {
+                "kind": "ask",
+                "job": "a",
+                "fact": ""
+              },
+              {
+                "kind": "work",
+                "job": "a",
+                "fact": ""
+              },
+              {
+                "kind": "report",
+                "job": "a",
+                "fact": "team-5-101-transfer-a-source"
+              },
+              {
+                "kind": "read",
+                "job": "c",
+                "fact": ""
+              },
+              {
+                "kind": "work",
+                "job": "c",
+                "fact": ""
+              },
+              {
+                "kind": "report",
+                "job": "c",
+                "fact": "team-5-101-transfer-c-source"
+              },
+              {
+                "kind": "read",
+                "job": "d",
+                "fact": ""
+              },
+              {
+                "kind": "work",
+                "job": "d",
+                "fact": ""
+              },
+              {
+                "kind": "report",
+                "job": "d",
+                "fact": "team-5-101-transfer-d-source"
+              },
+              {
+                "kind": "submit",
+                "job": "d",
+                "fact": ""
+              }
+            ]
+          },
+          {
+            "actions": [
+              {
+                "kind": "read",
+                "job": "b",
+                "fact": ""
+              },
+              {
+                "kind": "work",
+                "job": "b",
+                "fact": ""
+              },
+              {
+                "kind": "report",
+                "job": "b",
+                "fact": "team-5-202-regression-b-source"
+              },
+              {
+                "kind": "read",
+                "job": "a",
+                "fact": ""
+              },
+              {
+                "kind": "ask",
+                "job": "a",
+                "fact": ""
+              },
+              {
+                "kind": "work",
+                "job": "a",
+                "fact": ""
+              },
+              {
+                "kind": "report",
+                "job": "a",
+                "fact": "team-5-202-regression-a-source"
+              },
+              {
+                "kind": "read",
+                "job": "c",
+                "fact": ""
+              },
+              {
+                "kind": "work",
+                "job": "c",
+                "fact": ""
+              },
+              {
+                "kind": "report",
+                "job": "c",
+                "fact": "team-5-202-regression-c-source"
+              },
+              {
+                "kind": "submit",
+                "job": "c",
+                "fact": ""
+              }
+            ]
+          }
+        ]
+      },
+      "inputTokens": 1391,
+      "outputTokens": 1355
+    },
+    {
+      "kind": "generate",
+      "value": {
+        "programs": [
+          {
+            "actions": [
+              {
+                "kind": "read",
+                "job": "a",
+                "fact": "team-5-0-assignment-a-source"
+              },
+              {
+                "kind": "ask",
+                "job": "a",
+                "fact": ""
+              },
+              {
+                "kind": "work",
+                "job": "a",
+                "fact": ""
+              },
+              {
+                "kind": "report",
+                "job": "a",
+                "fact": "team-5-0-assignment-a-source"
+              },
+              {
+                "kind": "read",
+                "job": "b",
+                "fact": "team-5-0-assignment-b-source"
+              },
+              {
+                "kind": "work",
+                "job": "b",
+                "fact": ""
+              },
+              {
+                "kind": "report",
+                "job": "b",
+                "fact": "team-5-0-assignment-b-source"
+              },
+              {
+                "kind": "read",
+                "job": "c",
+                "fact": "team-5-0-assignment-c-source"
+              },
+              {
+                "kind": "work",
+                "job": "c",
+                "fact": ""
+              },
+              {
+                "kind": "report",
+                "job": "c",
+                "fact": "team-5-0-assignment-c-source"
+              },
+              {
+                "kind": "read",
+                "job": "d",
+                "fact": "team-5-0-assignment-d-source"
+              },
+              {
+                "kind": "work",
+                "job": "d",
+                "fact": ""
+              },
+              {
+                "kind": "report",
+                "job": "d",
+                "fact": "team-5-0-assignment-d-source"
+              },
+              {
+                "kind": "submit",
+                "job": "d",
+                "fact": ""
+              }
+            ]
+          },
+          {
+            "actions": [
+              {
+                "kind": "read",
+                "job": "b",
+                "fact": "team-5-101-transfer-b-source"
+              },
+              {
+                "kind": "work",
+                "job": "b",
+                "fact": ""
+              },
+              {
+                "kind": "report",
+                "job": "b",
+                "fact": "team-5-101-transfer-b-source"
+              },
+              {
+                "kind": "read",
+                "job": "a",
+                "fact": "team-5-101-transfer-a-source"
+              },
+              {
+                "kind": "ask",
+                "job": "a",
+                "fact": ""
+              },
+              {
+                "kind": "work",
+                "job": "a",
+                "fact": ""
+              },
+              {
+                "kind": "report",
+                "job": "a",
+                "fact": "team-5-101-transfer-a-source"
+              },
+              {
+                "kind": "read",
+                "job": "c",
+                "fact": "team-5-101-transfer-c-source"
+              },
+              {
+                "kind": "work",
+                "job": "c",
+                "fact": ""
+              },
+              {
+                "kind": "report",
+                "job": "c",
+                "fact": "team-5-101-transfer-c-source"
+              },
+              {
+                "kind": "read",
+                "job": "d",
+                "fact": "team-5-101-transfer-d-source"
+              },
+              {
+                "kind": "work",
+                "job": "d",
+                "fact": ""
+              },
+              {
+                "kind": "report",
+                "job": "d",
+                "fact": "team-5-101-transfer-d-source"
+              },
+              {
+                "kind": "submit",
+                "job": "d",
+                "fact": ""
+              }
+            ]
+          },
+          {
+            "actions": [
+              {
+                "kind": "read",
+                "job": "b",
+                "fact": "team-5-202-regression-b-source"
+              },
+              {
+                "kind": "work",
+                "job": "b",
+                "fact": ""
+              },
+              {
+                "kind": "report",
+                "job": "b",
+                "fact": "team-5-202-regression-b-source"
+              },
+              {
+                "kind": "read",
+                "job": "a",
+                "fact": "team-5-202-regression-a-source"
+              },
+              {
+                "kind": "ask",
+                "job": "a",
+                "fact": ""
+              },
+              {
+                "kind": "work",
+                "job": "a",
+                "fact": ""
+              },
+              {
+                "kind": "report",
+                "job": "a",
+                "fact": "team-5-202-regression-a-source"
+              },
+              {
+                "kind": "read",
+                "job": "c",
+                "fact": "team-5-202-regression-c-source"
+              },
+              {
+                "kind": "work",
+                "job": "c",
+                "fact": ""
+              },
+              {
+                "kind": "report",
+                "job": "c",
+                "fact": "team-5-202-regression-c-source"
+              },
+              {
+                "kind": "submit",
+                "job": "c",
+                "fact": ""
+              }
+            ]
+          }
+        ]
+      },
+      "inputTokens": 1416,
+      "outputTokens": 1141
+    }
+  ],
+  "validRestorableGame": true,
+  "activeStrategy": [],
+  "strategyVersion": 0,
+  "quotaAfter": {
+    "total": "7",
+    "dayReservations": 7
+  },
+  "cacheVerifiedAt": "2026-11-30T04:55:39.795Z"
+}

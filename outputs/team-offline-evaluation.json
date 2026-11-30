@@ -1,0 +1,2174 @@
+{
+  "source": "fixture",
+  "date": "2026-11-30T05:03:00.698Z",
+  "description": "Designed authored-policy comparisons; no provider calls and no claim of live improvement.",
+  "comparisons": 63,
+  "positiveAccepted": 21,
+  "overfitRejected": 21,
+  "tiesRejected": 21,
+  "rows": [
+    {
+      "rank": 1,
+      "variant": 0,
+      "positive": {
+        "id": "4f1d8db1-172e-43c5-a06b-2f07e80704e8",
+        "source": "fixture",
+        "parent": 0,
+        "version": 1,
+        "lesson": "verify",
+        "evidenceId": "team-1-0-assignment",
+        "cases": [
+          {
+            "id": "team-1-0-assignment",
+            "split": "development",
+            "before": 10,
+            "after": 12,
+            "total": 12
+          },
+          {
+            "id": "team-1-101-transfer",
+            "split": "transfer",
+            "before": 8,
+            "after": 11,
+            "total": 12
+          },
+          {
+            "id": "team-1-202-regression",
+            "split": "regression",
+            "before": 7,
+            "after": 9,
+            "total": 12
+          }
+        ],
+        "accepted": true,
+        "reason": "Transfer improved; development and regression held."
+      },
+      "overfit": {
+        "id": "4f1d8db1-172e-43c5-a06b-2f07e80704e8",
+        "source": "fixture",
+        "parent": 0,
+        "version": 1,
+        "lesson": "verify",
+        "evidenceId": "team-1-0-assignment",
+        "cases": [
+          {
+            "id": "team-1-0-assignment",
+            "split": "development",
+            "before": 10,
+            "after": 12,
+            "total": 12
+          },
+          {
+            "id": "team-1-101-transfer",
+            "split": "transfer",
+            "before": 8,
+            "after": 8,
+            "total": 12
+          },
+          {
+            "id": "team-1-202-regression",
+            "split": "regression",
+            "before": 7,
+            "after": 9,
+            "total": 12
+          }
+        ],
+        "accepted": false,
+        "reason": "No transfer gain without regression. Kept the current strategy."
+      },
+      "tie": {
+        "id": "4f1d8db1-172e-43c5-a06b-2f07e80704e8",
+        "source": "fixture",
+        "parent": 0,
+        "version": 1,
+        "lesson": "verify",
+        "evidenceId": "team-1-0-assignment",
+        "cases": [
+          {
+            "id": "team-1-0-assignment",
+            "split": "development",
+            "before": 10,
+            "after": 10,
+            "total": 12
+          },
+          {
+            "id": "team-1-101-transfer",
+            "split": "transfer",
+            "before": 8,
+            "after": 8,
+            "total": 12
+          },
+          {
+            "id": "team-1-202-regression",
+            "split": "regression",
+            "before": 7,
+            "after": 7,
+            "total": 12
+          }
+        ],
+        "accepted": false,
+        "reason": "No transfer gain without regression. Kept the current strategy."
+      }
+    },
+    {
+      "rank": 1,
+      "variant": 1,
+      "positive": {
+        "id": "0eb2ff5d-b608-4ee5-8860-a73b5b26771e",
+        "source": "fixture",
+        "parent": 0,
+        "version": 1,
+        "lesson": "verify",
+        "evidenceId": "team-1-1-assignment",
+        "cases": [
+          {
+            "id": "team-1-1-assignment",
+            "split": "development",
+            "before": 9,
+            "after": 11,
+            "total": 12
+          },
+          {
+            "id": "team-1-102-transfer",
+            "split": "transfer",
+            "before": 8,
+            "after": 11,
+            "total": 12
+          },
+          {
+            "id": "team-1-203-regression",
+            "split": "regression",
+            "before": 9,
+            "after": 11,
+            "total": 12
+          }
+        ],
+        "accepted": true,
+        "reason": "Transfer improved; development and regression held."
+      },
+      "overfit": {
+        "id": "0eb2ff5d-b608-4ee5-8860-a73b5b26771e",
+        "source": "fixture",
+        "parent": 0,
+        "version": 1,
+        "lesson": "verify",
+        "evidenceId": "team-1-1-assignment",
+        "cases": [
+          {
+            "id": "team-1-1-assignment",
+            "split": "development",
+            "before": 9,
+            "after": 11,
+            "total": 12
+          },
+          {
+            "id": "team-1-102-transfer",
+            "split": "transfer",
+            "before": 8,
+            "after": 8,
+            "total": 12
+          },
+          {
+            "id": "team-1-203-regression",
+            "split": "regression",
+            "before": 9,
+            "after": 11,
+            "total": 12
+          }
+        ],
+        "accepted": false,
+        "reason": "No transfer gain without regression. Kept the current strategy."
+      },
+      "tie": {
+        "id": "0eb2ff5d-b608-4ee5-8860-a73b5b26771e",
+        "source": "fixture",
+        "parent": 0,
+        "version": 1,
+        "lesson": "verify",
+        "evidenceId": "team-1-1-assignment",
+        "cases": [
+          {
+            "id": "team-1-1-assignment",
+            "split": "development",
+            "before": 9,
+            "after": 9,
+            "total": 12
+          },
+          {
+            "id": "team-1-102-transfer",
+            "split": "transfer",
+            "before": 8,
+            "after": 8,
+            "total": 12
+          },
+          {
+            "id": "team-1-203-regression",
+            "split": "regression",
+            "before": 9,
+            "after": 9,
+            "total": 12
+          }
+        ],
+        "accepted": false,
+        "reason": "No transfer gain without regression. Kept the current strategy."
+      }
+    },
+    {
+      "rank": 1,
+      "variant": 2,
+      "positive": {
+        "id": "0fc10393-af69-4513-8ec6-621b03616ffc",
+        "source": "fixture",
+        "parent": 0,
+        "version": 1,
+        "lesson": "verify",
+        "evidenceId": "team-1-2-assignment",
+        "cases": [
+          {
+            "id": "team-1-2-assignment",
+            "split": "development",
+            "before": 10,
+            "after": 12,
+            "total": 12
+          },
+          {
+            "id": "team-1-103-transfer",
+            "split": "transfer",
+            "before": 8,
+            "after": 11,
+            "total": 12
+          },
+          {
+            "id": "team-1-204-regression",
+            "split": "regression",
+            "before": 9,
+            "after": 11,
+            "total": 12
+          }
+        ],
+        "accepted": true,
+        "reason": "Transfer improved; development and regression held."
+      },
+      "overfit": {
+        "id": "0fc10393-af69-4513-8ec6-621b03616ffc",
+        "source": "fixture",
+        "parent": 0,
+        "version": 1,
+        "lesson": "verify",
+        "evidenceId": "team-1-2-assignment",
+        "cases": [
+          {
+            "id": "team-1-2-assignment",
+            "split": "development",
+            "before": 10,
+            "after": 12,
+            "total": 12
+          },
+          {
+            "id": "team-1-103-transfer",
+            "split": "transfer",
+            "before": 8,
+            "after": 8,
+            "total": 12
+          },
+          {
+            "id": "team-1-204-regression",
+            "split": "regression",
+            "before": 9,
+            "after": 11,
+            "total": 12
+          }
+        ],
+        "accepted": false,
+        "reason": "No transfer gain without regression. Kept the current strategy."
+      },
+      "tie": {
+        "id": "0fc10393-af69-4513-8ec6-621b03616ffc",
+        "source": "fixture",
+        "parent": 0,
+        "version": 1,
+        "lesson": "verify",
+        "evidenceId": "team-1-2-assignment",
+        "cases": [
+          {
+            "id": "team-1-2-assignment",
+            "split": "development",
+            "before": 10,
+            "after": 10,
+            "total": 12
+          },
+          {
+            "id": "team-1-103-transfer",
+            "split": "transfer",
+            "before": 8,
+            "after": 8,
+            "total": 12
+          },
+          {
+            "id": "team-1-204-regression",
+            "split": "regression",
+            "before": 9,
+            "after": 9,
+            "total": 12
+          }
+        ],
+        "accepted": false,
+        "reason": "No transfer gain without regression. Kept the current strategy."
+      }
+    },
+    {
+      "rank": 2,
+      "variant": 0,
+      "positive": {
+        "id": "4d388853-6d81-4fc7-a22a-966d01a677f5",
+        "source": "fixture",
+        "parent": 0,
+        "version": 1,
+        "lesson": "verify",
+        "evidenceId": "team-2-0-assignment",
+        "cases": [
+          {
+            "id": "team-2-0-assignment",
+            "split": "development",
+            "before": 10,
+            "after": 12,
+            "total": 12
+          },
+          {
+            "id": "team-2-101-transfer",
+            "split": "transfer",
+            "before": 8,
+            "after": 11,
+            "total": 12
+          },
+          {
+            "id": "team-2-202-regression",
+            "split": "regression",
+            "before": 7,
+            "after": 9,
+            "total": 12
+          }
+        ],
+        "accepted": true,
+        "reason": "Transfer improved; development and regression held."
+      },
+      "overfit": {
+        "id": "4d388853-6d81-4fc7-a22a-966d01a677f5",
+        "source": "fixture",
+        "parent": 0,
+        "version": 1,
+        "lesson": "verify",
+        "evidenceId": "team-2-0-assignment",
+        "cases": [
+          {
+            "id": "team-2-0-assignment",
+            "split": "development",
+            "before": 10,
+            "after": 12,
+            "total": 12
+          },
+          {
+            "id": "team-2-101-transfer",
+            "split": "transfer",
+            "before": 8,
+            "after": 8,
+            "total": 12
+          },
+          {
+            "id": "team-2-202-regression",
+            "split": "regression",
+            "before": 7,
+            "after": 9,
+            "total": 12
+          }
+        ],
+        "accepted": false,
+        "reason": "No transfer gain without regression. Kept the current strategy."
+      },
+      "tie": {
+        "id": "4d388853-6d81-4fc7-a22a-966d01a677f5",
+        "source": "fixture",
+        "parent": 0,
+        "version": 1,
+        "lesson": "verify",
+        "evidenceId": "team-2-0-assignment",
+        "cases": [
+          {
+            "id": "team-2-0-assignment",
+            "split": "development",
+            "before": 10,
+            "after": 10,
+            "total": 12
+          },
+          {
+            "id": "team-2-101-transfer",
+            "split": "transfer",
+            "before": 8,
+            "after": 8,
+            "total": 12
+          },
+          {
+            "id": "team-2-202-regression",
+            "split": "regression",
+            "before": 7,
+            "after": 7,
+            "total": 12
+          }
+        ],
+        "accepted": false,
+        "reason": "No transfer gain without regression. Kept the current strategy."
+      }
+    },
+    {
+      "rank": 2,
+      "variant": 1,
+      "positive": {
+        "id": "f88d36c4-4d28-4d29-b040-eed97b976cb1",
+        "source": "fixture",
+        "parent": 0,
+        "version": 1,
+        "lesson": "verify",
+        "evidenceId": "team-2-1-assignment",
+        "cases": [
+          {
+            "id": "team-2-1-assignment",
+            "split": "development",
+            "before": 9,
+            "after": 11,
+            "total": 12
+          },
+          {
+            "id": "team-2-102-transfer",
+            "split": "transfer",
+            "before": 8,
+            "after": 11,
+            "total": 12
+          },
+          {
+            "id": "team-2-203-regression",
+            "split": "regression",
+            "before": 9,
+            "after": 11,
+            "total": 12
+          }
+        ],
+        "accepted": true,
+        "reason": "Transfer improved; development and regression held."
+      },
+      "overfit": {
+        "id": "f88d36c4-4d28-4d29-b040-eed97b976cb1",
+        "source": "fixture",
+        "parent": 0,
+        "version": 1,
+        "lesson": "verify",
+        "evidenceId": "team-2-1-assignment",
+        "cases": [
+          {
+            "id": "team-2-1-assignment",
+            "split": "development",
+            "before": 9,
+            "after": 11,
+            "total": 12
+          },
+          {
+            "id": "team-2-102-transfer",
+            "split": "transfer",
+            "before": 8,
+            "after": 8,
+            "total": 12
+          },
+          {
+            "id": "team-2-203-regression",
+            "split": "regression",
+            "before": 9,
+            "after": 11,
+            "total": 12
+          }
+        ],
+        "accepted": false,
+        "reason": "No transfer gain without regression. Kept the current strategy."
+      },
+      "tie": {
+        "id": "f88d36c4-4d28-4d29-b040-eed97b976cb1",
+        "source": "fixture",
+        "parent": 0,
+        "version": 1,
+        "lesson": "verify",
+        "evidenceId": "team-2-1-assignment",
+        "cases": [
+          {
+            "id": "team-2-1-assignment",
+            "split": "development",
+            "before": 9,
+            "after": 9,
+            "total": 12
+          },
+          {
+            "id": "team-2-102-transfer",
+            "split": "transfer",
+            "before": 8,
+            "after": 8,
+            "total": 12
+          },
+          {
+            "id": "team-2-203-regression",
+            "split": "regression",
+            "before": 9,
+            "after": 9,
+            "total": 12
+          }
+        ],
+        "accepted": false,
+        "reason": "No transfer gain without regression. Kept the current strategy."
+      }
+    },
+    {
+      "rank": 2,
+      "variant": 2,
+      "positive": {
+        "id": "ba8f1f46-d669-42ba-8634-48909f96877f",
+        "source": "fixture",
+        "parent": 0,
+        "version": 1,
+        "lesson": "verify",
+        "evidenceId": "team-2-2-assignment",
+        "cases": [
+          {
+            "id": "team-2-2-assignment",
+            "split": "development",
+            "before": 10,
+            "after": 12,
+            "total": 12
+          },
+          {
+            "id": "team-2-103-transfer",
+            "split": "transfer",
+            "before": 8,
+            "after": 11,
+            "total": 12
+          },
+          {
+            "id": "team-2-204-regression",
+            "split": "regression",
+            "before": 9,
+            "after": 11,
+            "total": 12
+          }
+        ],
+        "accepted": true,
+        "reason": "Transfer improved; development and regression held."
+      },
+      "overfit": {
+        "id": "ba8f1f46-d669-42ba-8634-48909f96877f",
+        "source": "fixture",
+        "parent": 0,
+        "version": 1,
+        "lesson": "verify",
+        "evidenceId": "team-2-2-assignment",
+        "cases": [
+          {
+            "id": "team-2-2-assignment",
+            "split": "development",
+            "before": 10,
+            "after": 12,
+            "total": 12
+          },
+          {
+            "id": "team-2-103-transfer",
+            "split": "transfer",
+            "before": 8,
+            "after": 8,
+            "total": 12
+          },
+          {
+            "id": "team-2-204-regression",
+            "split": "regression",
+            "before": 9,
+            "after": 11,
+            "total": 12
+          }
+        ],
+        "accepted": false,
+        "reason": "No transfer gain without regression. Kept the current strategy."
+      },
+      "tie": {
+        "id": "ba8f1f46-d669-42ba-8634-48909f96877f",
+        "source": "fixture",
+        "parent": 0,
+        "version": 1,
+        "lesson": "verify",
+        "evidenceId": "team-2-2-assignment",
+        "cases": [
+          {
+            "id": "team-2-2-assignment",
+            "split": "development",
+            "before": 10,
+            "after": 10,
+            "total": 12
+          },
+          {
+            "id": "team-2-103-transfer",
+            "split": "transfer",
+            "before": 8,
+            "after": 8,
+            "total": 12
+          },
+          {
+            "id": "team-2-204-regression",
+            "split": "regression",
+            "before": 9,
+            "after": 9,
+            "total": 12
+          }
+        ],
+        "accepted": false,
+        "reason": "No transfer gain without regression. Kept the current strategy."
+      }
+    },
+    {
+      "rank": 3,
+      "variant": 0,
+      "positive": {
+        "id": "0bd64775-2f31-400f-b430-3a165d746bd1",
+        "source": "fixture",
+        "parent": 0,
+        "version": 1,
+        "lesson": "verify",
+        "evidenceId": "team-3-0-assignment",
+        "cases": [
+          {
+            "id": "team-3-0-assignment",
+            "split": "development",
+            "before": 8,
+            "after": 11,
+            "total": 12
+          },
+          {
+            "id": "team-3-101-transfer",
+            "split": "transfer",
+            "before": 6,
+            "after": 9,
+            "total": 12
+          },
+          {
+            "id": "team-3-202-regression",
+            "split": "regression",
+            "before": 6,
+            "after": 9,
+            "total": 12
+          }
+        ],
+        "accepted": true,
+        "reason": "Transfer improved; development and regression held."
+      },
+      "overfit": {
+        "id": "0bd64775-2f31-400f-b430-3a165d746bd1",
+        "source": "fixture",
+        "parent": 0,
+        "version": 1,
+        "lesson": "verify",
+        "evidenceId": "team-3-0-assignment",
+        "cases": [
+          {
+            "id": "team-3-0-assignment",
+            "split": "development",
+            "before": 8,
+            "after": 11,
+            "total": 12
+          },
+          {
+            "id": "team-3-101-transfer",
+            "split": "transfer",
+            "before": 6,
+            "after": 6,
+            "total": 12
+          },
+          {
+            "id": "team-3-202-regression",
+            "split": "regression",
+            "before": 6,
+            "after": 9,
+            "total": 12
+          }
+        ],
+        "accepted": false,
+        "reason": "No transfer gain without regression. Kept the current strategy."
+      },
+      "tie": {
+        "id": "0bd64775-2f31-400f-b430-3a165d746bd1",
+        "source": "fixture",
+        "parent": 0,
+        "version": 1,
+        "lesson": "verify",
+        "evidenceId": "team-3-0-assignment",
+        "cases": [
+          {
+            "id": "team-3-0-assignment",
+            "split": "development",
+            "before": 8,
+            "after": 8,
+            "total": 12
+          },
+          {
+            "id": "team-3-101-transfer",
+            "split": "transfer",
+            "before": 6,
+            "after": 6,
+            "total": 12
+          },
+          {
+            "id": "team-3-202-regression",
+            "split": "regression",
+            "before": 6,
+            "after": 6,
+            "total": 12
+          }
+        ],
+        "accepted": false,
+        "reason": "No transfer gain without regression. Kept the current strategy."
+      }
+    },
+    {
+      "rank": 3,
+      "variant": 1,
+      "positive": {
+        "id": "3fbe55cd-2ec8-4c81-834f-cb9610ca13aa",
+        "source": "fixture",
+        "parent": 0,
+        "version": 1,
+        "lesson": "verify",
+        "evidenceId": "team-3-1-assignment",
+        "cases": [
+          {
+            "id": "team-3-1-assignment",
+            "split": "development",
+            "before": 6,
+            "after": 9,
+            "total": 12
+          },
+          {
+            "id": "team-3-102-transfer",
+            "split": "transfer",
+            "before": 6,
+            "after": 9,
+            "total": 12
+          },
+          {
+            "id": "team-3-203-regression",
+            "split": "regression",
+            "before": 8,
+            "after": 11,
+            "total": 12
+          }
+        ],
+        "accepted": true,
+        "reason": "Transfer improved; development and regression held."
+      },
+      "overfit": {
+        "id": "3fbe55cd-2ec8-4c81-834f-cb9610ca13aa",
+        "source": "fixture",
+        "parent": 0,
+        "version": 1,
+        "lesson": "verify",
+        "evidenceId": "team-3-1-assignment",
+        "cases": [
+          {
+            "id": "team-3-1-assignment",
+            "split": "development",
+            "before": 6,
+            "after": 9,
+            "total": 12
+          },
+          {
+            "id": "team-3-102-transfer",
+            "split": "transfer",
+            "before": 6,
+            "after": 6,
+            "total": 12
+          },
+          {
+            "id": "team-3-203-regression",
+            "split": "regression",
+            "before": 8,
+            "after": 11,
+            "total": 12
+          }
+        ],
+        "accepted": false,
+        "reason": "No transfer gain without regression. Kept the current strategy."
+      },
+      "tie": {
+        "id": "3fbe55cd-2ec8-4c81-834f-cb9610ca13aa",
+        "source": "fixture",
+        "parent": 0,
+        "version": 1,
+        "lesson": "verify",
+        "evidenceId": "team-3-1-assignment",
+        "cases": [
+          {
+            "id": "team-3-1-assignment",
+            "split": "development",
+            "before": 6,
+            "after": 6,
+            "total": 12
+          },
+          {
+            "id": "team-3-102-transfer",
+            "split": "transfer",
+            "before": 6,
+            "after": 6,
+            "total": 12
+          },
+          {
+            "id": "team-3-203-regression",
+            "split": "regression",
+            "before": 8,
+            "after": 8,
+            "total": 12
+          }
+        ],
+        "accepted": false,
+        "reason": "No transfer gain without regression. Kept the current strategy."
+      }
+    },
+    {
+      "rank": 3,
+      "variant": 2,
+      "positive": {
+        "id": "8cf1bc75-805b-4b46-bef2-36e90db5c4b4",
+        "source": "fixture",
+        "parent": 0,
+        "version": 1,
+        "lesson": "verify",
+        "evidenceId": "team-3-2-assignment",
+        "cases": [
+          {
+            "id": "team-3-2-assignment",
+            "split": "development",
+            "before": 8,
+            "after": 11,
+            "total": 12
+          },
+          {
+            "id": "team-3-103-transfer",
+            "split": "transfer",
+            "before": 6,
+            "after": 9,
+            "total": 12
+          },
+          {
+            "id": "team-3-204-regression",
+            "split": "regression",
+            "before": 8,
+            "after": 11,
+            "total": 12
+          }
+        ],
+        "accepted": true,
+        "reason": "Transfer improved; development and regression held."
+      },
+      "overfit": {
+        "id": "8cf1bc75-805b-4b46-bef2-36e90db5c4b4",
+        "source": "fixture",
+        "parent": 0,
+        "version": 1,
+        "lesson": "verify",
+        "evidenceId": "team-3-2-assignment",
+        "cases": [
+          {
+            "id": "team-3-2-assignment",
+            "split": "development",
+            "before": 8,
+            "after": 11,
+            "total": 12
+          },
+          {
+            "id": "team-3-103-transfer",
+            "split": "transfer",
+            "before": 6,
+            "after": 6,
+            "total": 12
+          },
+          {
+            "id": "team-3-204-regression",
+            "split": "regression",
+            "before": 8,
+            "after": 11,
+            "total": 12
+          }
+        ],
+        "accepted": false,
+        "reason": "No transfer gain without regression. Kept the current strategy."
+      },
+      "tie": {
+        "id": "8cf1bc75-805b-4b46-bef2-36e90db5c4b4",
+        "source": "fixture",
+        "parent": 0,
+        "version": 1,
+        "lesson": "verify",
+        "evidenceId": "team-3-2-assignment",
+        "cases": [
+          {
+            "id": "team-3-2-assignment",
+            "split": "development",
+            "before": 8,
+            "after": 8,
+            "total": 12
+          },
+          {
+            "id": "team-3-103-transfer",
+            "split": "transfer",
+            "before": 6,
+            "after": 6,
+            "total": 12
+          },
+          {
+            "id": "team-3-204-regression",
+            "split": "regression",
+            "before": 8,
+            "after": 8,
+            "total": 12
+          }
+        ],
+        "accepted": false,
+        "reason": "No transfer gain without regression. Kept the current strategy."
+      }
+    },
+    {
+      "rank": 4,
+      "variant": 0,
+      "positive": {
+        "id": "039119d6-9ba3-48d3-865d-ac8f472c2f4d",
+        "source": "fixture",
+        "parent": 0,
+        "version": 1,
+        "lesson": "verify",
+        "evidenceId": "team-4-0-assignment",
+        "cases": [
+          {
+            "id": "team-4-0-assignment",
+            "split": "development",
+            "before": 17,
+            "after": 22,
+            "total": 22
+          },
+          {
+            "id": "team-4-101-transfer",
+            "split": "transfer",
+            "before": 16,
+            "after": 21,
+            "total": 22
+          },
+          {
+            "id": "team-4-202-regression",
+            "split": "regression",
+            "before": 15,
+            "after": 20,
+            "total": 22
+          }
+        ],
+        "accepted": true,
+        "reason": "Transfer improved; development and regression held."
+      },
+      "overfit": {
+        "id": "039119d6-9ba3-48d3-865d-ac8f472c2f4d",
+        "source": "fixture",
+        "parent": 0,
+        "version": 1,
+        "lesson": "verify",
+        "evidenceId": "team-4-0-assignment",
+        "cases": [
+          {
+            "id": "team-4-0-assignment",
+            "split": "development",
+            "before": 17,
+            "after": 22,
+            "total": 22
+          },
+          {
+            "id": "team-4-101-transfer",
+            "split": "transfer",
+            "before": 16,
+            "after": 16,
+            "total": 22
+          },
+          {
+            "id": "team-4-202-regression",
+            "split": "regression",
+            "before": 15,
+            "after": 20,
+            "total": 22
+          }
+        ],
+        "accepted": false,
+        "reason": "No transfer gain without regression. Kept the current strategy."
+      },
+      "tie": {
+        "id": "039119d6-9ba3-48d3-865d-ac8f472c2f4d",
+        "source": "fixture",
+        "parent": 0,
+        "version": 1,
+        "lesson": "verify",
+        "evidenceId": "team-4-0-assignment",
+        "cases": [
+          {
+            "id": "team-4-0-assignment",
+            "split": "development",
+            "before": 17,
+            "after": 17,
+            "total": 22
+          },
+          {
+            "id": "team-4-101-transfer",
+            "split": "transfer",
+            "before": 16,
+            "after": 16,
+            "total": 22
+          },
+          {
+            "id": "team-4-202-regression",
+            "split": "regression",
+            "before": 15,
+            "after": 15,
+            "total": 22
+          }
+        ],
+        "accepted": false,
+        "reason": "No transfer gain without regression. Kept the current strategy."
+      }
+    },
+    {
+      "rank": 4,
+      "variant": 1,
+      "positive": {
+        "id": "a6b38758-2309-40d1-9928-a11347748418",
+        "source": "fixture",
+        "parent": 0,
+        "version": 1,
+        "lesson": "verify",
+        "evidenceId": "team-4-1-assignment",
+        "cases": [
+          {
+            "id": "team-4-1-assignment",
+            "split": "development",
+            "before": 16,
+            "after": 21,
+            "total": 22
+          },
+          {
+            "id": "team-4-102-transfer",
+            "split": "transfer",
+            "before": 16,
+            "after": 21,
+            "total": 22
+          },
+          {
+            "id": "team-4-203-regression",
+            "split": "regression",
+            "before": 16,
+            "after": 21,
+            "total": 22
+          }
+        ],
+        "accepted": true,
+        "reason": "Transfer improved; development and regression held."
+      },
+      "overfit": {
+        "id": "a6b38758-2309-40d1-9928-a11347748418",
+        "source": "fixture",
+        "parent": 0,
+        "version": 1,
+        "lesson": "verify",
+        "evidenceId": "team-4-1-assignment",
+        "cases": [
+          {
+            "id": "team-4-1-assignment",
+            "split": "development",
+            "before": 16,
+            "after": 21,
+            "total": 22
+          },
+          {
+            "id": "team-4-102-transfer",
+            "split": "transfer",
+            "before": 16,
+            "after": 16,
+            "total": 22
+          },
+          {
+            "id": "team-4-203-regression",
+            "split": "regression",
+            "before": 16,
+            "after": 21,
+            "total": 22
+          }
+        ],
+        "accepted": false,
+        "reason": "No transfer gain without regression. Kept the current strategy."
+      },
+      "tie": {
+        "id": "a6b38758-2309-40d1-9928-a11347748418",
+        "source": "fixture",
+        "parent": 0,
+        "version": 1,
+        "lesson": "verify",
+        "evidenceId": "team-4-1-assignment",
+        "cases": [
+          {
+            "id": "team-4-1-assignment",
+            "split": "development",
+            "before": 16,
+            "after": 16,
+            "total": 22
+          },
+          {
+            "id": "team-4-102-transfer",
+            "split": "transfer",
+            "before": 16,
+            "after": 16,
+            "total": 22
+          },
+          {
+            "id": "team-4-203-regression",
+            "split": "regression",
+            "before": 16,
+            "after": 16,
+            "total": 22
+          }
+        ],
+        "accepted": false,
+        "reason": "No transfer gain without regression. Kept the current strategy."
+      }
+    },
+    {
+      "rank": 4,
+      "variant": 2,
+      "positive": {
+        "id": "b2cc9dd2-e38d-42ad-9780-8dcda5d9a114",
+        "source": "fixture",
+        "parent": 0,
+        "version": 1,
+        "lesson": "verify",
+        "evidenceId": "team-4-2-assignment",
+        "cases": [
+          {
+            "id": "team-4-2-assignment",
+            "split": "development",
+            "before": 17,
+            "after": 22,
+            "total": 22
+          },
+          {
+            "id": "team-4-103-transfer",
+            "split": "transfer",
+            "before": 16,
+            "after": 21,
+            "total": 22
+          },
+          {
+            "id": "team-4-204-regression",
+            "split": "regression",
+            "before": 16,
+            "after": 21,
+            "total": 22
+          }
+        ],
+        "accepted": true,
+        "reason": "Transfer improved; development and regression held."
+      },
+      "overfit": {
+        "id": "b2cc9dd2-e38d-42ad-9780-8dcda5d9a114",
+        "source": "fixture",
+        "parent": 0,
+        "version": 1,
+        "lesson": "verify",
+        "evidenceId": "team-4-2-assignment",
+        "cases": [
+          {
+            "id": "team-4-2-assignment",
+            "split": "development",
+            "before": 17,
+            "after": 22,
+            "total": 22
+          },
+          {
+            "id": "team-4-103-transfer",
+            "split": "transfer",
+            "before": 16,
+            "after": 16,
+            "total": 22
+          },
+          {
+            "id": "team-4-204-regression",
+            "split": "regression",
+            "before": 16,
+            "after": 21,
+            "total": 22
+          }
+        ],
+        "accepted": false,
+        "reason": "No transfer gain without regression. Kept the current strategy."
+      },
+      "tie": {
+        "id": "b2cc9dd2-e38d-42ad-9780-8dcda5d9a114",
+        "source": "fixture",
+        "parent": 0,
+        "version": 1,
+        "lesson": "verify",
+        "evidenceId": "team-4-2-assignment",
+        "cases": [
+          {
+            "id": "team-4-2-assignment",
+            "split": "development",
+            "before": 17,
+            "after": 17,
+            "total": 22
+          },
+          {
+            "id": "team-4-103-transfer",
+            "split": "transfer",
+            "before": 16,
+            "after": 16,
+            "total": 22
+          },
+          {
+            "id": "team-4-204-regression",
+            "split": "regression",
+            "before": 16,
+            "after": 16,
+            "total": 22
+          }
+        ],
+        "accepted": false,
+        "reason": "No transfer gain without regression. Kept the current strategy."
+      }
+    },
+    {
+      "rank": 5,
+      "variant": 0,
+      "positive": {
+        "id": "560633b2-0352-4573-b963-ff04ecf69402",
+        "source": "fixture",
+        "parent": 0,
+        "version": 1,
+        "lesson": "verify",
+        "evidenceId": "team-5-0-assignment",
+        "cases": [
+          {
+            "id": "team-5-0-assignment",
+            "split": "development",
+            "before": 17,
+            "after": 22,
+            "total": 22
+          },
+          {
+            "id": "team-5-101-transfer",
+            "split": "transfer",
+            "before": 16,
+            "after": 21,
+            "total": 22
+          },
+          {
+            "id": "team-5-202-regression",
+            "split": "regression",
+            "before": 15,
+            "after": 20,
+            "total": 22
+          }
+        ],
+        "accepted": true,
+        "reason": "Transfer improved; development and regression held."
+      },
+      "overfit": {
+        "id": "560633b2-0352-4573-b963-ff04ecf69402",
+        "source": "fixture",
+        "parent": 0,
+        "version": 1,
+        "lesson": "verify",
+        "evidenceId": "team-5-0-assignment",
+        "cases": [
+          {
+            "id": "team-5-0-assignment",
+            "split": "development",
+            "before": 17,
+            "after": 22,
+            "total": 22
+          },
+          {
+            "id": "team-5-101-transfer",
+            "split": "transfer",
+            "before": 16,
+            "after": 16,
+            "total": 22
+          },
+          {
+            "id": "team-5-202-regression",
+            "split": "regression",
+            "before": 15,
+            "after": 20,
+            "total": 22
+          }
+        ],
+        "accepted": false,
+        "reason": "No transfer gain without regression. Kept the current strategy."
+      },
+      "tie": {
+        "id": "560633b2-0352-4573-b963-ff04ecf69402",
+        "source": "fixture",
+        "parent": 0,
+        "version": 1,
+        "lesson": "verify",
+        "evidenceId": "team-5-0-assignment",
+        "cases": [
+          {
+            "id": "team-5-0-assignment",
+            "split": "development",
+            "before": 17,
+            "after": 17,
+            "total": 22
+          },
+          {
+            "id": "team-5-101-transfer",
+            "split": "transfer",
+            "before": 16,
+            "after": 16,
+            "total": 22
+          },
+          {
+            "id": "team-5-202-regression",
+            "split": "regression",
+            "before": 15,
+            "after": 15,
+            "total": 22
+          }
+        ],
+        "accepted": false,
+        "reason": "No transfer gain without regression. Kept the current strategy."
+      }
+    },
+    {
+      "rank": 5,
+      "variant": 1,
+      "positive": {
+        "id": "b1ea0756-2343-4292-b085-8c531a7defa6",
+        "source": "fixture",
+        "parent": 0,
+        "version": 1,
+        "lesson": "verify",
+        "evidenceId": "team-5-1-assignment",
+        "cases": [
+          {
+            "id": "team-5-1-assignment",
+            "split": "development",
+            "before": 16,
+            "after": 21,
+            "total": 22
+          },
+          {
+            "id": "team-5-102-transfer",
+            "split": "transfer",
+            "before": 16,
+            "after": 21,
+            "total": 22
+          },
+          {
+            "id": "team-5-203-regression",
+            "split": "regression",
+            "before": 16,
+            "after": 21,
+            "total": 22
+          }
+        ],
+        "accepted": true,
+        "reason": "Transfer improved; development and regression held."
+      },
+      "overfit": {
+        "id": "b1ea0756-2343-4292-b085-8c531a7defa6",
+        "source": "fixture",
+        "parent": 0,
+        "version": 1,
+        "lesson": "verify",
+        "evidenceId": "team-5-1-assignment",
+        "cases": [
+          {
+            "id": "team-5-1-assignment",
+            "split": "development",
+            "before": 16,
+            "after": 21,
+            "total": 22
+          },
+          {
+            "id": "team-5-102-transfer",
+            "split": "transfer",
+            "before": 16,
+            "after": 16,
+            "total": 22
+          },
+          {
+            "id": "team-5-203-regression",
+            "split": "regression",
+            "before": 16,
+            "after": 21,
+            "total": 22
+          }
+        ],
+        "accepted": false,
+        "reason": "No transfer gain without regression. Kept the current strategy."
+      },
+      "tie": {
+        "id": "b1ea0756-2343-4292-b085-8c531a7defa6",
+        "source": "fixture",
+        "parent": 0,
+        "version": 1,
+        "lesson": "verify",
+        "evidenceId": "team-5-1-assignment",
+        "cases": [
+          {
+            "id": "team-5-1-assignment",
+            "split": "development",
+            "before": 16,
+            "after": 16,
+            "total": 22
+          },
+          {
+            "id": "team-5-102-transfer",
+            "split": "transfer",
+            "before": 16,
+            "after": 16,
+            "total": 22
+          },
+          {
+            "id": "team-5-203-regression",
+            "split": "regression",
+            "before": 16,
+            "after": 16,
+            "total": 22
+          }
+        ],
+        "accepted": false,
+        "reason": "No transfer gain without regression. Kept the current strategy."
+      }
+    },
+    {
+      "rank": 5,
+      "variant": 2,
+      "positive": {
+        "id": "d5b0b900-1fb6-4d92-b9d3-9cb5d8985edc",
+        "source": "fixture",
+        "parent": 0,
+        "version": 1,
+        "lesson": "verify",
+        "evidenceId": "team-5-2-assignment",
+        "cases": [
+          {
+            "id": "team-5-2-assignment",
+            "split": "development",
+            "before": 17,
+            "after": 22,
+            "total": 22
+          },
+          {
+            "id": "team-5-103-transfer",
+            "split": "transfer",
+            "before": 16,
+            "after": 21,
+            "total": 22
+          },
+          {
+            "id": "team-5-204-regression",
+            "split": "regression",
+            "before": 16,
+            "after": 21,
+            "total": 22
+          }
+        ],
+        "accepted": true,
+        "reason": "Transfer improved; development and regression held."
+      },
+      "overfit": {
+        "id": "d5b0b900-1fb6-4d92-b9d3-9cb5d8985edc",
+        "source": "fixture",
+        "parent": 0,
+        "version": 1,
+        "lesson": "verify",
+        "evidenceId": "team-5-2-assignment",
+        "cases": [
+          {
+            "id": "team-5-2-assignment",
+            "split": "development",
+            "before": 17,
+            "after": 22,
+            "total": 22
+          },
+          {
+            "id": "team-5-103-transfer",
+            "split": "transfer",
+            "before": 16,
+            "after": 16,
+            "total": 22
+          },
+          {
+            "id": "team-5-204-regression",
+            "split": "regression",
+            "before": 16,
+            "after": 21,
+            "total": 22
+          }
+        ],
+        "accepted": false,
+        "reason": "No transfer gain without regression. Kept the current strategy."
+      },
+      "tie": {
+        "id": "d5b0b900-1fb6-4d92-b9d3-9cb5d8985edc",
+        "source": "fixture",
+        "parent": 0,
+        "version": 1,
+        "lesson": "verify",
+        "evidenceId": "team-5-2-assignment",
+        "cases": [
+          {
+            "id": "team-5-2-assignment",
+            "split": "development",
+            "before": 17,
+            "after": 17,
+            "total": 22
+          },
+          {
+            "id": "team-5-103-transfer",
+            "split": "transfer",
+            "before": 16,
+            "after": 16,
+            "total": 22
+          },
+          {
+            "id": "team-5-204-regression",
+            "split": "regression",
+            "before": 16,
+            "after": 16,
+            "total": 22
+          }
+        ],
+        "accepted": false,
+        "reason": "No transfer gain without regression. Kept the current strategy."
+      }
+    },
+    {
+      "rank": 6,
+      "variant": 0,
+      "positive": {
+        "id": "29837d54-7b78-4749-957b-f70607690dce",
+        "source": "fixture",
+        "parent": 0,
+        "version": 1,
+        "lesson": "verify",
+        "evidenceId": "team-6-0-assignment",
+        "cases": [
+          {
+            "id": "team-6-0-assignment",
+            "split": "development",
+            "before": 17,
+            "after": 22,
+            "total": 22
+          },
+          {
+            "id": "team-6-101-transfer",
+            "split": "transfer",
+            "before": 16,
+            "after": 21,
+            "total": 22
+          },
+          {
+            "id": "team-6-202-regression",
+            "split": "regression",
+            "before": 15,
+            "after": 20,
+            "total": 22
+          }
+        ],
+        "accepted": true,
+        "reason": "Transfer improved; development and regression held."
+      },
+      "overfit": {
+        "id": "29837d54-7b78-4749-957b-f70607690dce",
+        "source": "fixture",
+        "parent": 0,
+        "version": 1,
+        "lesson": "verify",
+        "evidenceId": "team-6-0-assignment",
+        "cases": [
+          {
+            "id": "team-6-0-assignment",
+            "split": "development",
+            "before": 17,
+            "after": 22,
+            "total": 22
+          },
+          {
+            "id": "team-6-101-transfer",
+            "split": "transfer",
+            "before": 16,
+            "after": 16,
+            "total": 22
+          },
+          {
+            "id": "team-6-202-regression",
+            "split": "regression",
+            "before": 15,
+            "after": 20,
+            "total": 22
+          }
+        ],
+        "accepted": false,
+        "reason": "No transfer gain without regression. Kept the current strategy."
+      },
+      "tie": {
+        "id": "29837d54-7b78-4749-957b-f70607690dce",
+        "source": "fixture",
+        "parent": 0,
+        "version": 1,
+        "lesson": "verify",
+        "evidenceId": "team-6-0-assignment",
+        "cases": [
+          {
+            "id": "team-6-0-assignment",
+            "split": "development",
+            "before": 17,
+            "after": 17,
+            "total": 22
+          },
+          {
+            "id": "team-6-101-transfer",
+            "split": "transfer",
+            "before": 16,
+            "after": 16,
+            "total": 22
+          },
+          {
+            "id": "team-6-202-regression",
+            "split": "regression",
+            "before": 15,
+            "after": 15,
+            "total": 22
+          }
+        ],
+        "accepted": false,
+        "reason": "No transfer gain without regression. Kept the current strategy."
+      }
+    },
+    {
+      "rank": 6,
+      "variant": 1,
+      "positive": {
+        "id": "2301c149-d881-4f97-8c46-453a293f4851",
+        "source": "fixture",
+        "parent": 0,
+        "version": 1,
+        "lesson": "verify",
+        "evidenceId": "team-6-1-assignment",
+        "cases": [
+          {
+            "id": "team-6-1-assignment",
+            "split": "development",
+            "before": 16,
+            "after": 21,
+            "total": 22
+          },
+          {
+            "id": "team-6-102-transfer",
+            "split": "transfer",
+            "before": 16,
+            "after": 21,
+            "total": 22
+          },
+          {
+            "id": "team-6-203-regression",
+            "split": "regression",
+            "before": 16,
+            "after": 21,
+            "total": 22
+          }
+        ],
+        "accepted": true,
+        "reason": "Transfer improved; development and regression held."
+      },
+      "overfit": {
+        "id": "2301c149-d881-4f97-8c46-453a293f4851",
+        "source": "fixture",
+        "parent": 0,
+        "version": 1,
+        "lesson": "verify",
+        "evidenceId": "team-6-1-assignment",
+        "cases": [
+          {
+            "id": "team-6-1-assignment",
+            "split": "development",
+            "before": 16,
+            "after": 21,
+            "total": 22
+          },
+          {
+            "id": "team-6-102-transfer",
+            "split": "transfer",
+            "before": 16,
+            "after": 16,
+            "total": 22
+          },
+          {
+            "id": "team-6-203-regression",
+            "split": "regression",
+            "before": 16,
+            "after": 21,
+            "total": 22
+          }
+        ],
+        "accepted": false,
+        "reason": "No transfer gain without regression. Kept the current strategy."
+      },
+      "tie": {
+        "id": "2301c149-d881-4f97-8c46-453a293f4851",
+        "source": "fixture",
+        "parent": 0,
+        "version": 1,
+        "lesson": "verify",
+        "evidenceId": "team-6-1-assignment",
+        "cases": [
+          {
+            "id": "team-6-1-assignment",
+            "split": "development",
+            "before": 16,
+            "after": 16,
+            "total": 22
+          },
+          {
+            "id": "team-6-102-transfer",
+            "split": "transfer",
+            "before": 16,
+            "after": 16,
+            "total": 22
+          },
+          {
+            "id": "team-6-203-regression",
+            "split": "regression",
+            "before": 16,
+            "after": 16,
+            "total": 22
+          }
+        ],
+        "accepted": false,
+        "reason": "No transfer gain without regression. Kept the current strategy."
+      }
+    },
+    {
+      "rank": 6,
+      "variant": 2,
+      "positive": {
+        "id": "1456476d-8a0a-4b18-bb36-b5a9a340562f",
+        "source": "fixture",
+        "parent": 0,
+        "version": 1,
+        "lesson": "verify",
+        "evidenceId": "team-6-2-assignment",
+        "cases": [
+          {
+            "id": "team-6-2-assignment",
+            "split": "development",
+            "before": 17,
+            "after": 22,
+            "total": 22
+          },
+          {
+            "id": "team-6-103-transfer",
+            "split": "transfer",
+            "before": 16,
+            "after": 21,
+            "total": 22
+          },
+          {
+            "id": "team-6-204-regression",
+            "split": "regression",
+            "before": 16,
+            "after": 21,
+            "total": 22
+          }
+        ],
+        "accepted": true,
+        "reason": "Transfer improved; development and regression held."
+      },
+      "overfit": {
+        "id": "1456476d-8a0a-4b18-bb36-b5a9a340562f",
+        "source": "fixture",
+        "parent": 0,
+        "version": 1,
+        "lesson": "verify",
+        "evidenceId": "team-6-2-assignment",
+        "cases": [
+          {
+            "id": "team-6-2-assignment",
+            "split": "development",
+            "before": 17,
+            "after": 22,
+            "total": 22
+          },
+          {
+            "id": "team-6-103-transfer",
+            "split": "transfer",
+            "before": 16,
+            "after": 16,
+            "total": 22
+          },
+          {
+            "id": "team-6-204-regression",
+            "split": "regression",
+            "before": 16,
+            "after": 21,
+            "total": 22
+          }
+        ],
+        "accepted": false,
+        "reason": "No transfer gain without regression. Kept the current strategy."
+      },
+      "tie": {
+        "id": "1456476d-8a0a-4b18-bb36-b5a9a340562f",
+        "source": "fixture",
+        "parent": 0,
+        "version": 1,
+        "lesson": "verify",
+        "evidenceId": "team-6-2-assignment",
+        "cases": [
+          {
+            "id": "team-6-2-assignment",
+            "split": "development",
+            "before": 17,
+            "after": 17,
+            "total": 22
+          },
+          {
+            "id": "team-6-103-transfer",
+            "split": "transfer",
+            "before": 16,
+            "after": 16,
+            "total": 22
+          },
+          {
+            "id": "team-6-204-regression",
+            "split": "regression",
+            "before": 16,
+            "after": 16,
+            "total": 22
+          }
+        ],
+        "accepted": false,
+        "reason": "No transfer gain without regression. Kept the current strategy."
+      }
+    },
+    {
+      "rank": 7,
+      "variant": 0,
+      "positive": {
+        "id": "1108937a-9f6c-4408-97b1-9da4bacfa174",
+        "source": "fixture",
+        "parent": 0,
+        "version": 1,
+        "lesson": "verify",
+        "evidenceId": "team-7-0-assignment",
+        "cases": [
+          {
+            "id": "team-7-0-assignment",
+            "split": "development",
+            "before": 14,
+            "after": 19,
+            "total": 22
+          },
+          {
+            "id": "team-7-101-transfer",
+            "split": "transfer",
+            "before": 13,
+            "after": 18,
+            "total": 22
+          },
+          {
+            "id": "team-7-202-regression",
+            "split": "regression",
+            "before": 13,
+            "after": 18,
+            "total": 22
+          }
+        ],
+        "accepted": true,
+        "reason": "Transfer improved; development and regression held."
+      },
+      "overfit": {
+        "id": "1108937a-9f6c-4408-97b1-9da4bacfa174",
+        "source": "fixture",
+        "parent": 0,
+        "version": 1,
+        "lesson": "verify",
+        "evidenceId": "team-7-0-assignment",
+        "cases": [
+          {
+            "id": "team-7-0-assignment",
+            "split": "development",
+            "before": 14,
+            "after": 19,
+            "total": 22
+          },
+          {
+            "id": "team-7-101-transfer",
+            "split": "transfer",
+            "before": 13,
+            "after": 13,
+            "total": 22
+          },
+          {
+            "id": "team-7-202-regression",
+            "split": "regression",
+            "before": 13,
+            "after": 18,
+            "total": 22
+          }
+        ],
+        "accepted": false,
+        "reason": "No transfer gain without regression. Kept the current strategy."
+      },
+      "tie": {
+        "id": "1108937a-9f6c-4408-97b1-9da4bacfa174",
+        "source": "fixture",
+        "parent": 0,
+        "version": 1,
+        "lesson": "verify",
+        "evidenceId": "team-7-0-assignment",
+        "cases": [
+          {
+            "id": "team-7-0-assignment",
+            "split": "development",
+            "before": 14,
+            "after": 14,
+            "total": 22
+          },
+          {
+            "id": "team-7-101-transfer",
+            "split": "transfer",
+            "before": 13,
+            "after": 13,
+            "total": 22
+          },
+          {
+            "id": "team-7-202-regression",
+            "split": "regression",
+            "before": 13,
+            "after": 13,
+            "total": 22
+          }
+        ],
+        "accepted": false,
+        "reason": "No transfer gain without regression. Kept the current strategy."
+      }
+    },
+    {
+      "rank": 7,
+      "variant": 1,
+      "positive": {
+        "id": "77e541d0-e687-4df3-94ee-906615d56ebc",
+        "source": "fixture",
+        "parent": 0,
+        "version": 1,
+        "lesson": "verify",
+        "evidenceId": "team-7-1-assignment",
+        "cases": [
+          {
+            "id": "team-7-1-assignment",
+            "split": "development",
+            "before": 13,
+            "after": 18,
+            "total": 22
+          },
+          {
+            "id": "team-7-102-transfer",
+            "split": "transfer",
+            "before": 13,
+            "after": 18,
+            "total": 22
+          },
+          {
+            "id": "team-7-203-regression",
+            "split": "regression",
+            "before": 14,
+            "after": 19,
+            "total": 22
+          }
+        ],
+        "accepted": true,
+        "reason": "Transfer improved; development and regression held."
+      },
+      "overfit": {
+        "id": "77e541d0-e687-4df3-94ee-906615d56ebc",
+        "source": "fixture",
+        "parent": 0,
+        "version": 1,
+        "lesson": "verify",
+        "evidenceId": "team-7-1-assignment",
+        "cases": [
+          {
+            "id": "team-7-1-assignment",
+            "split": "development",
+            "before": 13,
+            "after": 18,
+            "total": 22
+          },
+          {
+            "id": "team-7-102-transfer",
+            "split": "transfer",
+            "before": 13,
+            "after": 13,
+            "total": 22
+          },
+          {
+            "id": "team-7-203-regression",
+            "split": "regression",
+            "before": 14,
+            "after": 19,
+            "total": 22
+          }
+        ],
+        "accepted": false,
+        "reason": "No transfer gain without regression. Kept the current strategy."
+      },
+      "tie": {
+        "id": "77e541d0-e687-4df3-94ee-906615d56ebc",
+        "source": "fixture",
+        "parent": 0,
+        "version": 1,
+        "lesson": "verify",
+        "evidenceId": "team-7-1-assignment",
+        "cases": [
+          {
+            "id": "team-7-1-assignment",
+            "split": "development",
+            "before": 13,
+            "after": 13,
+            "total": 22
+          },
+          {
+            "id": "team-7-102-transfer",
+            "split": "transfer",
+            "before": 13,
+            "after": 13,
+            "total": 22
+          },
+          {
+            "id": "team-7-203-regression",
+            "split": "regression",
+            "before": 14,
+            "after": 14,
+            "total": 22
+          }
+        ],
+        "accepted": false,
+        "reason": "No transfer gain without regression. Kept the current strategy."
+      }
+    },
+    {
+      "rank": 7,
+      "variant": 2,
+      "positive": {
+        "id": "3317298f-09d4-41e5-9127-5f7bc35355c3",
+        "source": "fixture",
+        "parent": 0,
+        "version": 1,
+        "lesson": "verify",
+        "evidenceId": "team-7-2-assignment",
+        "cases": [
+          {
+            "id": "team-7-2-assignment",
+            "split": "development",
+            "before": 14,
+            "after": 19,
+            "total": 22
+          },
+          {
+            "id": "team-7-103-transfer",
+            "split": "transfer",
+            "before": 13,
+            "after": 18,
+            "total": 22
+          },
+          {
+            "id": "team-7-204-regression",
+            "split": "regression",
+            "before": 14,
+            "after": 19,
+            "total": 22
+          }
+        ],
+        "accepted": true,
+        "reason": "Transfer improved; development and regression held."
+      },
+      "overfit": {
+        "id": "3317298f-09d4-41e5-9127-5f7bc35355c3",
+        "source": "fixture",
+        "parent": 0,
+        "version": 1,
+        "lesson": "verify",
+        "evidenceId": "team-7-2-assignment",
+        "cases": [
+          {
+            "id": "team-7-2-assignment",
+            "split": "development",
+            "before": 14,
+            "after": 19,
+            "total": 22
+          },
+          {
+            "id": "team-7-103-transfer",
+            "split": "transfer",
+            "before": 13,
+            "after": 13,
+            "total": 22
+          },
+          {
+            "id": "team-7-204-regression",
+            "split": "regression",
+            "before": 14,
+            "after": 19,
+            "total": 22
+          }
+        ],
+        "accepted": false,
+        "reason": "No transfer gain without regression. Kept the current strategy."
+      },
+      "tie": {
+        "id": "3317298f-09d4-41e5-9127-5f7bc35355c3",
+        "source": "fixture",
+        "parent": 0,
+        "version": 1,
+        "lesson": "verify",
+        "evidenceId": "team-7-2-assignment",
+        "cases": [
+          {
+            "id": "team-7-2-assignment",
+            "split": "development",
+            "before": 14,
+            "after": 14,
+            "total": 22
+          },
+          {
+            "id": "team-7-103-transfer",
+            "split": "transfer",
+            "before": 13,
+            "after": 13,
+            "total": 22
+          },
+          {
+            "id": "team-7-204-regression",
+            "split": "regression",
+            "before": 14,
+            "after": 14,
+            "total": 22
+          }
+        ],
+        "accepted": false,
+        "reason": "No transfer gain without regression. Kept the current strategy."
+      }
+    }
+  ]
+}

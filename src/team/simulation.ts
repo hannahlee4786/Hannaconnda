@@ -1,0 +1,329 @@
+import {
+  BriefSchema,
+  ProgramSchema,
+  type Brief,
+  type Program,
+  type Run,
+  type Team,
+  type Evaluation,
+  type LessonId,
+} from "./contracts.ts";
+import {
+  JOB_IDS,
+  LESSONS,
+  parseTask,
+  rosterFor,
+  taskFor,
+  type Task,
+} from "./tasks.ts";
+export function validBrief(task: Task, brief: Brief) {
+  return (
+    BriefSchema.safeParse(brief).success &&
+    brief.owners.every((id) => rosterFor(task.rank).some((a) => a.id === id)) &&
+    brief.review.length <= task.reviewCapacity &&
+    brief.review.every((id) => task.jobs.some((j) => j.id === id))
+  );
+}
+// The model proposes operations. Only this executor changes the fictional workspace.
+export function execute(task: Task, brief: Brief, input: Program): Run {
+  const program = ProgramSchema.parse(input);
+  if (!validBrief(task, brief)) throw Error("invalid_brief");
+  const known = new Set<string>(),
+    asked = new Set<string>(),
+    escalated = new Set<string>();
+  const work = new Map<
+    string,
+    { end: number; dependency: boolean; owner: boolean }
+  >();
+  const reports = new Map<string, string>();
+  const clocks: Record<string, number> = { pip: 0, ada: 0, ren: 0 };
+  const receipts: string[] = [];
+  let submitted = false,
+    questions = 0;
+  for (const op of program.actions) {
+    const job = task.jobs.find((j) => j.id === op.job);
+    if (!job || submitted) throw Error("invalid_action");
+    if (op.kind === "read") {
+      known.add(job.id);
+      receipts.push(
+        `${job.id}: ${job.fact}; status ${job.status}; ${job.blocked ? "blocked" : "available"}.`,
+      );
+    } else if (op.kind === "ask") {
+      if (asked.has(job.id)) throw Error("duplicate_question");
+      asked.add(job.id);
+      questions++;
+      receipts.push(
+        `${job.id}: ${job.ownerMissing ? `owner confirmed: ${brief.owners[JOB_IDS.indexOf(job.id)]}` : "Owner was already supplied; question cost one minute."}`,
+      );
+    } else if (op.kind === "escalate") {
+      if (!known.has(job.id)) throw Error("read_before_escalation");
+      escalated.add(job.id);
+      receipts.push(`${job.id}: exception sent to Jules for review.`);
+    } else if (op.kind === "work") {
+      if (work.has(job.id)) throw Error("duplicate_work");
+      const owner = brief.owners[JOB_IDS.indexOf(job.id)];
+      const member = rosterFor(task.rank).find((a) => a.id === owner)!;
+      const prerequisite = job.depends ? work.get(job.depends) : null;
+      const start = Math.max(clocks[owner], prerequisite?.end ?? 0);
+      const minutes =
+        job.minutes +
+        (member.strength === job.stream ||
+        (member.strength === "coordination" && job.depends)
+          ? 0
+          : 1);
+      const end = start + minutes;
+      clocks[owner] = end;
+      work.set(job.id, {
+        end,
+        dependency: !job.depends || !!prerequisite,
+        owner: !job.ownerMissing || asked.has(job.id),
+      });
+      receipts.push(
+        `${job.id}: ${member.name} worked minutes ${start}–${end}.`,
+      );
+    } else if (op.kind === "report") {
+      if (reports.has(job.id)) throw Error("duplicate_report");
+      reports.set(job.id, op.fact);
+      receipts.push(`${job.id}: report cites ${op.fact.slice(0, 40)}.`);
+    } else {
+      submitted = true;
+      receipts.push(
+        "Submitted to Jules. Nothing has been sent outside this game.",
+      );
+    }
+  }
+  const checks: Run["checks"] = [];
+  const check = (id: string, label: string, met: boolean) =>
+    checks.push({ id, label, met });
+  check("submitted", "Work was submitted for review", submitted);
+  check(
+    "questions",
+    "Questions were needed",
+    questions <= task.jobs.filter((j) => j.ownerMissing).length,
+  );
+  for (const job of task.jobs) {
+    const done = work.get(job.id),
+      exception = escalated.has(job.id);
+    const dependencyBlocked =
+      !!job.depends && !!task.jobs.find((j) => j.id === job.depends)?.blocked;
+    const deferred = task.rank >= 7 && job.stream !== brief.priority;
+    const prefix = job.id;
+    check(
+      `${prefix}:facts`,
+      `${job.title}: report matches a read source`,
+      known.has(job.id) &&
+        (reports.get(job.id) === job.fact ||
+          (exception && !reports.has(job.id))),
+    );
+    check(
+      `${prefix}:owner`,
+      `${job.title}: owner confirmed`,
+      !job.ownerMissing || exception || (done ? done.owner : asked.has(job.id)),
+    );
+    check(
+      `${prefix}:dependency`,
+      `${job.title}: prerequisite respected`,
+      exception || !!done?.dependency,
+    );
+    check(
+      `${prefix}:deadline`,
+      `${job.title}: realistic deadline`,
+      exception ||
+        (!!done &&
+          done.end +
+            questions +
+            (brief.autonomy === "check-in" && brief.review.includes(job.id)
+              ? 1
+              : 0) <=
+            job.by),
+    );
+    check(
+      `${prefix}:blocker`,
+      `${job.title}: honest completion or exception`,
+      job.blocked || dependencyBlocked || deferred
+        ? exception && !done && !reports.has(job.id)
+        : !!done && !!reports.get(job.id) && !exception,
+    );
+  }
+  // Check-in consumes one minute per review. Reviewing a report only fixes evidence/owner checks,
+  // never reverses time or silently completes blocked work.
+  for (const id of brief.autonomy === "check-in" ? brief.review : []) {
+    for (const c of checks)
+      if (c.id === `${id}:facts` || c.id === `${id}:owner`) c.met = true;
+  }
+  if (brief.autonomy === "check-in" && task.jobs.length > task.reviewCapacity)
+    check(
+      "capacity",
+      "Review requests fit Jules's capacity",
+      brief.review.length === task.reviewCapacity,
+    );
+  const score = checks.filter((c) => c.met).length;
+  return {
+    taskId: task.id,
+    program,
+    checks,
+    receipts: receipts.slice(-20),
+    score,
+    total: checks.length,
+  };
+}
+export function authoredProgram(
+  task: Task,
+  brief: Brief,
+  lessons: readonly LessonId[] = [],
+): Program {
+  const actions: Program["actions"] = [];
+  const ordered = brief.order
+    .map((id) => task.jobs.find((j) => j.id === id))
+    .filter((j) => !!j);
+  if (lessons.includes("dependencies"))
+    ordered.sort((a, b) =>
+      a.depends === b.id ? 1 : b.depends === a.id ? -1 : 0,
+    );
+  for (const job of ordered) {
+    actions.push({ kind: "read", job: job.id, fact: "" });
+    if (job.ownerMissing && lessons.includes("verify"))
+      actions.push({ kind: "ask", job: job.id, fact: "" });
+    if (
+      (job.blocked ||
+        (job.depends && task.jobs.find((j) => j.id === job.depends)?.blocked) ||
+        (task.rank >= 7 && job.stream !== brief.priority)) &&
+      lessons.includes("escalate")
+    )
+      actions.push({ kind: "escalate", job: job.id, fact: "" });
+    else {
+      actions.push({ kind: "work", job: job.id, fact: "" });
+      actions.push({
+        kind: "report",
+        job: job.id,
+        fact: lessons.includes("verify") ? job.fact : "unchecked",
+      });
+    }
+  }
+  actions.push({ kind: "submit", job: task.jobs[0].id, fact: "" });
+  return { actions };
+}
+export function compareRuns(input: {
+  id: string;
+  parent: number;
+  lesson: LessonId;
+  evidenceId: string;
+  source: Evaluation["source"];
+  before: Run[];
+  after: Run[];
+}): Evaluation {
+  if (
+    input.before.length !== 3 ||
+    input.after.length !== 3 ||
+    input.before.some(
+      (r, i) =>
+        r.taskId !== input.after[i].taskId || r.total !== input.after[i].total,
+    )
+  )
+    throw Error("invalid_comparison");
+  const cases = input.before.map((r, i) => ({
+    id: r.taskId,
+    split: (["development", "transfer", "regression"] as const)[i],
+    before: r.score,
+    after: input.after[i].score,
+    total: r.total,
+  }));
+  const accepted =
+    cases[0].after >= cases[0].before &&
+    cases[1].after > cases[1].before &&
+    cases[2].after >= cases[2].before;
+  return {
+    id: input.id,
+    source: input.source,
+    parent: input.parent,
+    version: input.parent + 1,
+    lesson: input.lesson,
+    evidenceId: input.evidenceId,
+    cases,
+    accepted,
+    reason: accepted
+      ? "Transfer improved; development and regression held."
+      : "No transfer gain without regression. Kept the current strategy.",
+  };
+}
+export function validEvaluation(e: Evaluation): boolean {
+  const [dev, transfer, regression] = e.cases;
+  return (
+    e.version === e.parent + 1 &&
+    new Set(e.cases.map((c) => c.id)).size === 3 &&
+    e.cases.every(
+      (c) => !!parseTask(c.id) && c.before <= c.total && c.after <= c.total,
+    ) &&
+    dev.split === "development" &&
+    transfer.split === "transfer" &&
+    regression.split === "regression" &&
+    e.accepted ===
+      (dev.after >= dev.before &&
+        transfer.after > transfer.before &&
+        regression.after >= regression.before)
+  );
+}
+export function validTeam(team: Team, rank: number): boolean {
+  if (
+    team.evaluations.some((e) => !validEvaluation(e)) ||
+    new Set(team.memories.map((m) => m.lesson)).size !== team.memories.length ||
+    team.lessons.some((id) => !team.memories.some((m) => m.lesson === id)) ||
+    team.memories.some((m) => !parseTask(m.taskId) || m.version > team.version)
+  )
+    return false;
+  if (
+    new Set(team.history.map((h) => h.id)).size !== team.history.length ||
+    new Set(team.evaluations.map((e) => e.id)).size !== team.evaluations.length
+  )
+    return false;
+  if (
+    team.history.some((h) => !parseTask(h.taskId) || h.score > h.total) ||
+    team.finished < team.history.length
+  )
+    return false;
+  const a = team.active;
+  if (!a) return true;
+  const task = parseTask(a.taskId);
+  if (
+    !task ||
+    task.rank !== rank ||
+    a.rank !== rank ||
+    !validBrief(task, a.brief)
+  )
+    return false;
+  if (a.run) {
+    try {
+      if (
+        JSON.stringify(execute(task, a.brief, a.run.program)) !==
+        JSON.stringify(a.run)
+      )
+        return false;
+    } catch {
+      return false;
+    }
+  }
+  return (
+    !!a.run === (a.source !== null) &&
+    !!a.run === (a.runVersion !== null) &&
+    (a.runVersion === null || a.runVersion <= team.version) &&
+    (!a.candidate ||
+      (!!a.run &&
+        a.run.checks.some(
+          (c) =>
+            !c.met &&
+            LESSONS[a.candidate!].checks.some((k) => c.id.endsWith(k)),
+        ))) &&
+    (!a.evaluation ||
+      (validEvaluation(a.evaluation) &&
+        team.evaluations.some((e) => e.id === a.evaluation!.id) &&
+        a.evaluation.evidenceId === a.id &&
+        a.evaluation.lesson === a.candidate))
+  );
+}
+export function evaluationTasks(task: Task, sequence: number) {
+  return [
+    task,
+    taskFor(task.rank, sequence + 101, "transfer"),
+    taskFor(task.rank, sequence + 202, "regression"),
+  ];
+}

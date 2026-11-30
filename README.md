@@ -105,3 +105,7 @@ Open `/test` for the level selector, or `/test/1` through `/test/8` for a direct
 At an ordinary conversation slot, choose **Open Priority Board**. Arrange four tasks around the stated deadlines and dependencies, then submit the plan. All three constraints earns a Fit and +2 readiness; two earns Awkward and +1; zero or one adds a warning. The board counts as one activity. It does not add phrasebook practice.
 
 There are two authored packets for each of the seven working ranks, alternating across ordinary slots and new attempts. Draft moves save in a normal career; you can cancel without scoring. Preview levels remain temporary and restart on reload. [Gameplay and implementation](docs/PRIORITY_BOARD.md), [verification](docs/verification/PRIORITY_BOARD.md).
+
+## AI intern and managed team
+
+Open Team desk during an ordinary activity to mentor Pip, then delegate across Ada and Ren as Jules advances. Review actual simulated work, coach a failure, and compare a lesson on unfamiliar tasks. Live work is optional and quota-limited; authored practice is labeled. See [runtime guide](docs/AI_INTERN_TEAM_RUNTIME.md), [PRD](docs/AI_INTERN_TEAM_PRD.md) and [verification](docs/verification/AI_INTERN_TEAM.md).

@@ -1,0 +1,160 @@
+# Team desk: implementation and operations
+
+November 29, 2026. Implemented locally; see `verification/AI_INTERN_TEAM.md`
+for verification and release state. The design specification is
+[`AI_INTERN_TEAM_PRD.md`](AI_INTERN_TEAM_PRD.md).
+
+## Play
+
+During an ordinary activity, open **Team desk** beside the office. Pip is an
+intern from rank 1; Ada joins at Team Lead (4), Ren at Manager (5). Senior work
+adds missing owners and blocked work. Director connects two workstreams. Vice
+President chooses which portfolio to protect; deferred work requires escalation.
+The CEO screen opens the actual recorded team notebook.
+
+Choose workers, first priority, autonomy and limited review slots. Save the brief,
+then explicitly run live or choose authored practice. The model first requests
+sources/owner clarification, then receives real simulated receipts and chooses
+work, source-backed reports, escalation and submission. Different workers can
+run in parallel; one worker cannot perform two jobs simultaneously. Specialty
+saves a minute, and Ren handles dependent coordination without the extra minute.
+Questions and selected check-in reviews consume simulated time. Independent work
+receives no automatic review corrections.
+
+No points change until review. The handoff displays failed checks, an optional
+full trace, and a suggested authored repair evaluated against the same brief.
+A repair cannot undo capacity or deadline constraints. Accepting a full result
+scores 2; sufficient partial work scores 1. A result below half the checks cannot
+be accepted directly. Discarding scores nothing. Changing delegation means
+starting a new brief. Existing scheduled Inbox/Meeting/Review slots keep their
+place, and promotion thresholds are unchanged. There is no warning before Jules
+has the opportunity to inspect the work; this activity never silently awards a
+Misfire for an agent's draft.
+
+## Coaching and evidence
+
+Select a preset lesson only if its category has a failed check. There is no free
+text instruction field. The candidate refers to that assignment; it is not an
+active memory yet. **Test lesson on unfamiliar work** makes a paired live
+comparison on the original development case and distinct transfer/regression
+cases. The incumbent and candidate receive identical supplied facts and different
+policy instructions, without the evaluator's checks, answer key or acceptance
+thresholds. The application executes both action programs and scores them.
+
+Acceptance requires strict transfer gain, with no decrease on development or
+regression. Ties and overfit candidates are rejected. Only a live accepted
+comparison changes the active policy. Authored practice and injected fixtures
+cannot activate lessons. Four bounded memory records preserve the observed
+failure IDs, task, source, evaluation and version independently of the rolling
+comparison log. The notebook shows provenance and paired scores; **Restore
+previous strategy** rolls back instructions and advances the strategy version.
+No model weights change. A three-case comparison is limited evidence, subject to
+model variability; it is not a population estimate or educational efficacy study.
+
+The first real smoke produced an assignment scoring 13/23. Its candidate was
+rejected: paired development 21→21/23, transfer 21→21/23, regression 18→18/23.
+The independent development replay scoring above the original assignment does
+not prove coaching worked: the candidate and incumbent tied. See
+`outputs/team-live-verification.json` for actual provider programs and results.
+
+## Components and contracts
+
+| Module | Authority |
+| --- | --- |
+| `src/team/contracts.ts` | Strict program, brief, result, evaluation and browser team state |
+| `src/team/tasks.ts` | Stable roster, rank unlocks, authored task facts, finite lessons |
+| `src/team/simulation.ts` | Tool execution, per-owner clocks, deterministic checks, comparison/restore validation |
+| `src/server/team.ts` | Two-step assignment and two-call paired comparison; minimal provider projection |
+| `src/app/api/team/route.ts` | Same-origin/session/BotID, legal saved state, reservation/cache/durable completion |
+| `src/server/transaction-result.ts` | Scene/team durable cache union and cooldown extraction |
+| `src/core/career.ts` | Revision/identity guards, review/score once, candidate activation and rollback |
+| `src/persistence/save.ts` | v8 writes, read-only v1–v7 migration, strict state admission |
+| `src/ui/first-promotion/team-desk.tsx` | Actual delegation, review, coaching, notebook and retrospective |
+| `src/ui/first-promotion/store.ts` | Cancellation, stale response protection, failure/retry, browser persistence |
+
+Each program has at most 16 typed operations and only catalog job IDs. The
+executor rejects duplicate work/questions/reports, operations after submission,
+escalation without a read, unsupported IDs and invalid tool arguments. Unsupported
+report citations remain visibly failed drafts; they cannot pass the source check.
+Scheduling prerequisites, confirmed owners, deadlines, honest completion/escalation,
+review capacity and unnecessary questions are scored independently of the model.
+A question after work cannot retroactively confirm its owner.
+
+The model is a single bounded team controller, not an unlimited swarm or a separate
+call per actor. Its actions execute through persistent fictional colleagues with
+fixed identities/specialties. The team's retained instructions are shared; there
+is no account-wide learning or cross-player memory. The game does not advertise
+invented trust scores or automatic confidence gains.
+
+## Budget and privacy
+
+`/api/team` uses the existing Groq Free configuration only. Assignment and comparison
+each use at most two calls, with no repair/retry loop. Each explicit request still
+reserves the existing four potential calls. The same Redis namespace, lifetime
+cap, global rate, guest/day and IP/day limits are used for both scenes and team
+work. There is no quota reset/refund and no paid fallback. A request hash includes
+the feature/operation; reusing a UUID cannot cross-load a scene into a team request.
+Results must be durably completed before a successful response. Rate-limit results
+apply the existing shared cooldown. The client BotID protection list includes
+`/api/team`; public server checks remain mandatory.
+
+Only fictional task facts, assigned roster, brief choices and finite selected
+instructions enter the acting prompts. Player phrase history, career/save IDs,
+cookies, IP digests and raw personal coaching text do not. Shared cache stores a
+bounded completed result; browser saves hold the team history. The existing cache
+TTL and aggregate usage policy are unchanged. Provider refusals, invalid output,
+network failures and timeouts produce recoverable finite errors, no score or
+learning. The privacy page describes this flow.
+
+## Persistence and recovery
+
+The browser key and 64,000-character limit remain. `career-v7.ts` freezes the released
+v7 contract. Old saves are validated before the migration adds an empty team; old
+questions, replies, feedback, board drafts, phrase history and settings survive.
+Migrations do not write until the normal successful current-version write.
+Malformed/future saves are not overwritten. Team run checks are recomputed on
+restore. Current policy requires retained memory provenance, and comparisons must
+agree with their paired scores.
+
+An active assignment prevents competing activities and pauses office movement.
+Saved pending request IDs survive reload without automatically issuing calls.
+A deliberate retry obtains a new request ID; previously consumed quota is retained.
+Abort/reset/reload/cross-tab conflict invalidate late responses. Another tab's
+change blocks writes until the existing recovery choice. Promotion/demotion can
+only occur after the team assignment is resolved, so higher-rank active work never
+leaks into a lower-rank roster. Career reset starts a new team while preserving the
+existing player phrase-learning behavior.
+
+## Commands and evidence boundaries
+
+```sh
+npm run check
+npm run test:e2e -- --workers=4
+npm run eval:agent
+npm run eval:team
+```
+
+`eval:agent` is the older scene evaluator. `eval:team` makes 63 deliberately designed
+fixture comparisons across seven ranks and three variants: positive, overfit and
+tie comparisons. It uses no provider and cannot establish live improvement.
+Unit tests include a complete team-assisted career, old saves, stale/duplicate
+transitions, aborts, overfitting, scope, time/capacity, portfolio and rollback.
+Browser tests use clearly labeled authored/injected work and cover actual controls,
+mobile provenance, reload, keyboard, cancellation, failures and cross-tab conflict.
+
+```sh
+npm run smoke:team -- --live
+```
+
+This operator-only script reads the existing ignored launch credentials, reserves
+the **existing production shared budget**, invokes the actual server orchestrator
+and Groq transport, durably completes results, and applies the real reducer.
+It makes at most two transactions/four calls. It reports actual live programs and
+comparison results, including rejection. It does not claim hosted BotID/browser
+verification. It never prints credentials or creates a replacement quota namespace.
+Do not put this command in CI or routine tests. No need to rerun it merely for a
+new timestamp. The existing dev server on port 3200 belongs to the user.
+
+A runtime deployment must include v8 readers before exposing v8 writers. Rolling
+back to a v7-only runtime protects rather than opens a new v8 save; roll forward
+with the v8-compatible code to resume. Back up a browser save before manual downgrade.

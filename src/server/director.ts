@@ -23,6 +23,7 @@ import { fingerprint, validateCandidate } from "../director/validation.ts";
 import { z } from "zod";
 export type ProviderInput = {
   kind: "generate" | "review";
+  maxOutputTokens?: number;
   instructions: string;
   data: unknown;
   schema: Record<string, unknown>;

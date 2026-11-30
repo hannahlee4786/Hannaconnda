@@ -1,3 +1,6 @@
+import { TeamResultSchema, type Brief } from "../../team/contracts.ts";
+import { parseTask } from "../../team/tasks.ts";
+import { authoredProgram, execute } from "../../team/simulation.ts";
 import { ResultSchema } from "../../director/contracts.ts";
 import { nextKind } from "../../core/career.ts";
 import { createPreview } from "../../core/preview.ts";
@@ -21,6 +24,8 @@ import {
 } from "../../persistence/save.ts";
 
 type Snapshot = {
+  teamBusy: boolean;
+  teamMessage: string | null;
   directing: boolean;
   directorOffer: string | null;
   directorMessage: string | null;
@@ -32,6 +37,8 @@ type Snapshot = {
   temporary: boolean;
 };
 const server: Snapshot = {
+  teamBusy: false,
+  teamMessage: null,
   directing: false,
   directorOffer: null,
   directorMessage: null,
@@ -119,6 +126,7 @@ function storageChanged(event: StorageEvent) {
     emit({
       ...getSnapshot(),
       blocked: true,
+      teamBusy: false,
       directing: false,
       directorOffer: null,
       directorMessage: null,
@@ -145,7 +153,7 @@ function cancelGeneration() {
 }
 async function generate(questionId: string) {
   const prev = getSnapshot();
-  if (!prev.game || prev.blocked || prev.directing) return;
+  if (!prev.game || prev.blocked || prev.directing || prev.teamBusy) return;
   const controller = new AbortController();
   generation = controller;
   const reserved = reduceCareer(prev.game, {
@@ -219,6 +227,7 @@ async function generate(questionId: string) {
       persist({
         ...current,
         game: accepted.state,
+        teamBusy: false,
         directing: false,
         directorOffer: null,
         directorMessage: null,
@@ -227,6 +236,7 @@ async function generate(questionId: string) {
       persist({
         ...current,
         game: recorded.state,
+        teamBusy: false,
         directing: false,
         directorMessage: result.trace.codes.includes("budget")
           ? "AI situations have reached the server's call or spending limit. You can keep playing with the authored scene."
@@ -239,6 +249,7 @@ async function generate(questionId: string) {
     if (current.game?.id === game.id && !current.blocked)
       emit({
         ...current,
+        teamBusy: false,
         directing: false,
         directorMessage:
           "That situation didn't come through. No points or warnings changed. You can use the authored scene.",
@@ -250,13 +261,148 @@ async function generate(questionId: string) {
     }
   }
 }
+async function runTeam(operation: "assignment" | "evaluate", authored = false) {
+  const prev = getSnapshot();
+  if (
+    !prev.game?.team.active ||
+    prev.blocked ||
+    prev.teamBusy ||
+    prev.directing
+  )
+    return;
+  const requestId = crypto.randomUUID();
+  const reserved = reduceCareer(prev.game, {
+    type: "team-request",
+    requestId,
+    careerId: prev.game.id,
+    expectedRevision: prev.game.revision,
+  });
+  if (!reserved.ok) return;
+  const game = reserved.state;
+  const controller = new AbortController();
+  generation = controller;
+  persist({ ...prev, game, teamBusy: true, teamMessage: null });
+  try {
+    let result;
+    if (authored) {
+      const a = game.team.active!,
+        task = parseTask(a.taskId)!;
+      result = TeamResultSchema.parse({
+        type: "team",
+        requestId,
+        taskId: task.id,
+        source: "authored",
+        run: execute(
+          task,
+          a.brief,
+          authoredProgram(task, a.brief, game.team.lessons),
+        ),
+        evaluation: null,
+        error: null,
+        calls: 0,
+        model: "Authored practice",
+      });
+    } else {
+      const signal = AbortSignal.any([
+        controller.signal,
+        AbortSignal.timeout(35000),
+      ]);
+      const session = await fetch("/api/director/session", {
+        method: "POST",
+        credentials: "same-origin",
+        headers: { "Content-Type": "application/json" },
+        body: "{}",
+        signal,
+      });
+      if (!session.ok) throw Error("unavailable");
+      const response = await fetch("/api/team", {
+        method: "POST",
+        credentials: "same-origin",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ game, requestId, operation }),
+        signal,
+      });
+      if (!response.ok) throw Error("unavailable");
+      const raw = await response.text();
+      if (raw.length > 22000) throw Error("unavailable");
+      result = TeamResultSchema.parse(JSON.parse(raw));
+    }
+    const current = getSnapshot();
+    if (
+      generation !== controller ||
+      current.blocked ||
+      current.game?.id !== game.id ||
+      current.game.revision !== game.revision
+    )
+      return;
+    if (result.error) throw Error(result.error);
+    const accepted = reduceCareer(current.game, {
+      type: "team-result",
+      result,
+      careerId: game.id,
+      expectedRevision: game.revision,
+    });
+    if (!accepted.ok) throw Error("invalid_action");
+    persist({
+      ...current,
+      game: accepted.state,
+      teamBusy: false,
+      teamMessage: result.evaluation ? result.evaluation.reason : null,
+    });
+  } catch (error) {
+    const current = getSnapshot();
+    if (
+      generation !== controller ||
+      current.blocked ||
+      current.game?.id !== game.id
+    )
+      return;
+    emit({
+      ...current,
+      teamBusy: false,
+      teamMessage:
+        error instanceof Error && error.message === "budget"
+          ? "The shared AI allowance is used up. Retry later or use authored practice. No points changed."
+          : "Live work didn't come through. Retry or use authored practice. Your current work and points are safe.",
+    });
+  } finally {
+    if (generation === controller) {
+      generation = null;
+      emit({ ...getSnapshot(), teamBusy: false });
+    }
+  }
+}
 export const gameStore = {
+  teamRun(operation: "assignment" | "evaluate", authored = false) {
+    void runTeam(operation, authored);
+  },
+  teamStart(brief: Brief) {
+    const g = getSnapshot().game;
+    if (g)
+      this.dispatch({
+        type: "team-start",
+        brief,
+        careerId: g.id,
+        expectedRevision: g.revision,
+      });
+  },
+  cancelTeam() {
+    cancelGeneration();
+    emit({
+      ...getSnapshot(),
+      teamBusy: false,
+      teamMessage: "Preparation cancelled. No points or lessons changed.",
+    });
+  },
+
   preview(rank: number) {
     cancelGeneration();
     const prev = getSnapshot();
     emit({
       ...prev,
       game: createPreview(rank, crypto.randomUUID()),
+      teamMessage: null,
+      teamBusy: false,
       directing: false,
       directorOffer: null,
       directorMessage: null,
@@ -273,6 +419,8 @@ export const gameStore = {
     persist({
       ...prev,
       game,
+      teamMessage: null,
+      teamBusy: false,
       directing: false,
       directorOffer: null,
       directorMessage: null,
@@ -287,6 +435,7 @@ export const gameStore = {
     cancelGeneration();
     emit({
       ...getSnapshot(),
+      teamBusy: false,
       directing: false,
       directorMessage:
         "AI preparation cancelled. No points or warnings changed.",
@@ -307,7 +456,7 @@ export const gameStore = {
   },
   dispatch(action: Action, authored = false) {
     const prev = getSnapshot();
-    if (!prev.game || prev.blocked || prev.directing) return;
+    if (!prev.game || prev.blocked || prev.directing || prev.teamBusy) return;
     if (action.type === "start" && !canStart(prev.game, action.questionId))
       return;
     if (
@@ -325,6 +474,7 @@ export const gameStore = {
       persist({
         ...prev,
         game: result.state,
+        teamMessage: null,
         directorOffer: null,
         directorMessage: null,
       });
@@ -336,7 +486,13 @@ export const gameStore = {
       | { type: "face"; facing: Facing },
   ) {
     const prev = getSnapshot();
-    if (!prev.game || prev.blocked || prev.game.phase !== "office") return;
+    if (
+      !prev.game ||
+      prev.blocked ||
+      prev.game.phase !== "office" ||
+      prev.game.team.active
+    )
+      return;
     const world = prev.game.world;
     if (
       action.type === "water" &&
@@ -357,14 +513,14 @@ export const gameStore = {
   },
   tickActors() {
     const prev = getSnapshot();
-    if (!prev.game || prev.blocked) return;
+    if (!prev.game || prev.blocked || prev.game.team.active) return;
     const world = tickActors(prev.game);
     if (world !== prev.game.world)
       persist({ ...prev, game: { ...prev.game, world } });
   },
   scheduledReview() {
     const game = getSnapshot().game;
-    if (game && reviewDue(game, !getSnapshot().blocked))
+    if (game && !game.team.active && reviewDue(game, !getSnapshot().blocked))
       this.dispatch({
         type: "start",
         careerId: game.id,

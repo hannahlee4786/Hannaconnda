@@ -40,7 +40,7 @@ export function openAIProvider(
         store: false,
         instructions: input.instructions,
         input: JSON.stringify(input.data),
-        max_output_tokens: 1500,
+        max_output_tokens: Math.min(input.maxOutputTokens ?? 1500, 4000),
         text: {
           format: {
             type: "json_schema",
@@ -107,7 +107,7 @@ export function groqProvider(
         ],
         reasoning_effort: "low",
         include_reasoning: false,
-        max_completion_tokens: 1500,
+        max_completion_tokens: Math.min(input.maxOutputTokens ?? 1500, 4000),
         stream: false,
         response_format: {
           type: "json_schema",

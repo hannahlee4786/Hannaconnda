@@ -8,7 +8,11 @@ import { mkdir, readFile, writeFile, rename, rm } from "node:fs/promises";
 import { resolve, isAbsolute } from "node:path";
 import { createHash } from "node:crypto";
 import { z } from "zod";
-import { ResultSchema, type DirectorResult } from "../director/contracts.ts";
+import {
+  TransactionResultSchema as ResultSchema,
+  type TransactionResult as DirectorResult,
+  retryDelay,
+} from "./transaction-result.ts";
 export type DirectorConfig = {
   store?: RedisConfig;
   provider: "openai" | "groq";
@@ -215,10 +219,10 @@ export async function complete(
   await locked(config, (l) => {
     if (!l.entries[id]) throw Error("missing reservation");
     l.entries[id].result = ResultSchema.parse(result);
-    if (result.trace.codes.includes("rate_limited"))
+    if (retryDelay(result))
       l.blockedUntil = Math.max(
         l.blockedUntil,
-        Date.now() + (result.trace.retryAfterMs ?? 60000),
+        Date.now() + retryDelay(result),
       );
   });
 }

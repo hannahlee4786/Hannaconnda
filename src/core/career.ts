@@ -1,3 +1,17 @@
+import {
+  initialTeam,
+  TeamResultSchema,
+  type Brief,
+  type TeamResult,
+  type LessonId,
+} from "../team/contracts.ts";
+import { taskFor, parseTask, LESSONS } from "../team/tasks.ts";
+import {
+  authoredProgram,
+  execute,
+  validBrief,
+  validEvaluation,
+} from "../team/simulation.ts";
 import { boardFor, evaluatePlan } from "./priority-board.ts";
 import { BOARD_BY_ID } from "../content/priority-board.ts";
 import { reflection } from "../director/strategy.ts";
@@ -76,6 +90,13 @@ function secondWarning(game: GameState) {
   }
 }
 export type Action = { careerId: string; expectedRevision: number } & (
+  | { type: "team-start"; brief: Brief }
+  | { type: "team-cancel" }
+  | { type: "team-result"; result: TeamResult }
+  | { type: "team-request"; requestId: string }
+  | { type: "team-coach"; lesson: LessonId }
+  | { type: "team-accept"; repair: boolean }
+  | { type: "team-rollback" }
   | { type: "board-start" }
   | {
       type: "board-move";
@@ -120,6 +141,7 @@ export function initialLearning(): Learning {
 }
 export function createCareer(seed: string, retained?: Learning): GameState {
   const game: GameState = {
+    team: initialTeam(),
     board: null,
     director: initialDirector(),
     schemaVersion: 1,
@@ -207,7 +229,167 @@ export function reduceCareer(state: GameState, action: Action): Transition {
   )
     return { ok: false, error: "STALE_REVISION" };
   const next = structuredClone(state);
-  if (action.type === "board-start") {
+  // A saved assignment owns the office until review or discard. Other activities
+  // cannot race it, and asynchronous responses still need the career revision.
+  if (state.team.active && !action.type.startsWith("team-"))
+    return { ok: false, error: "WRONG_PHASE" };
+  if (action.type.startsWith("team-")) {
+    if (
+      state.phase !== "office" ||
+      state.rank >= 8 ||
+      (nextKind(state) !== "ordinary" && action.type !== "team-rollback")
+    )
+      return { ok: false, error: "WRONG_PHASE" };
+    const a = state.team.active;
+    if (action.type === "team-start") {
+      const task = taskFor(state.rank, state.team.finished);
+      if (a || !validBrief(task, action.brief))
+        return { ok: false, error: "INVALID_ID" };
+      next.team.active = {
+        id: `${state.id}:${state.revision}`,
+        taskId: task.id,
+        rank: state.rank,
+        brief: action.brief,
+        run: null,
+        runVersion: null,
+        source: null,
+        candidate: null,
+        evaluation: null,
+        requestId: null,
+      };
+    } else if (action.type === "team-rollback") {
+      if (
+        a ||
+        !state.team.memories.length ||
+        state.team.lessons.join() === state.team.previous.join()
+      )
+        return { ok: false, error: "INVALID_ID" };
+      next.team.lessons = [...state.team.previous];
+      next.team.version++;
+    } else {
+      if (!a) return { ok: false, error: "INVALID_ID" };
+      if (action.type === "team-cancel") next.team.active = null;
+      else if (action.type === "team-request")
+        next.team.active!.requestId = action.requestId;
+      else if (action.type === "team-coach") {
+        if (
+          !a.run ||
+          a.evaluation ||
+          state.team.lessons.includes(action.lesson) ||
+          !a.run.checks.some(
+            (c) =>
+              !c.met &&
+              LESSONS[action.lesson].checks.some((k) => c.id.endsWith(k)),
+          )
+        )
+          return { ok: false, error: "INVALID_ID" };
+        next.team.active!.candidate = action.lesson;
+      } else if (action.type === "team-result") {
+        const r = TeamResultSchema.safeParse(action.result);
+        if (
+          !r.success ||
+          r.data.error ||
+          r.data.taskId !== a.taskId ||
+          r.data.requestId !== a.requestId
+        )
+          return { ok: false, error: "INVALID_ID" };
+        if (r.data.run) {
+          const task = parseTask(a.taskId)!;
+          try {
+            if (
+              JSON.stringify(execute(task, a.brief, r.data.run.program)) !==
+              JSON.stringify(r.data.run)
+            )
+              return { ok: false, error: "INVALID_ID" };
+          } catch {
+            return { ok: false, error: "INVALID_ID" };
+          }
+          next.team.active!.run = r.data.run;
+          next.team.active!.runVersion = state.team.version;
+          next.team.active!.source = r.data.source;
+          next.team.active!.candidate = null;
+          next.team.active!.evaluation = null;
+        } else if (r.data.evaluation) {
+          const e = r.data.evaluation;
+          if (
+            !a.candidate ||
+            !validEvaluation(e) ||
+            a.evaluation ||
+            e.evidenceId !== a.id ||
+            e.lesson !== a.candidate ||
+            e.parent !== state.team.version ||
+            e.source !== r.data.source
+          )
+            return { ok: false, error: "INVALID_ID" };
+          next.team.active!.evaluation = e;
+          next.team.evaluations = [...next.team.evaluations, e].slice(-4);
+          if (e.accepted && e.source === "live") {
+            next.team.memories = [
+              ...next.team.memories.filter((m) => m.lesson !== e.lesson),
+              {
+                lesson: e.lesson,
+                evidenceId: a.id,
+                taskId: a.taskId,
+                observedSource: a.source!,
+                failures: a
+                  .run!.checks.filter(
+                    (c) =>
+                      !c.met &&
+                      LESSONS[e.lesson].checks.some((k) => c.id.endsWith(k)),
+                  )
+                  .map((c) => c.id)
+                  .slice(0, 6),
+                evaluationId: e.id,
+                version: e.version,
+              },
+            ].slice(-4);
+            next.team.previous = [...state.team.lessons];
+            next.team.lessons = [
+              ...new Set([...state.team.lessons, e.lesson]),
+            ].slice(-4);
+            next.team.version = e.version;
+          }
+        } else return { ok: false, error: "INVALID_ID" };
+        next.team.active!.requestId = null;
+      } else if (action.type === "team-accept") {
+        if (!a.run || !a.source) return { ok: false, error: "INVALID_ID" };
+        if (!action.repair && a.run.score < Math.ceil(a.run.total / 2))
+          return { ok: false, error: "INVALID_ID" };
+        next.team.history = [
+          ...next.team.history,
+          {
+            id: a.id,
+            taskId: a.taskId,
+            source: a.source,
+            score: a.run.score,
+            total: a.run.total,
+            version: a.runVersion!,
+            repaired: action.repair,
+          },
+        ].slice(-8);
+        next.team.finished++;
+        next.team.active = null;
+        const reviewed = action.repair
+          ? execute(
+              parseTask(a.taskId)!,
+              a.brief,
+              authoredProgram(parseTask(a.taskId)!, a.brief, [
+                "verify",
+                "dependencies",
+                "capacity",
+                "escalate",
+              ]),
+            )
+          : a.run;
+        const grade = reviewed.score === reviewed.total ? 2 : 1;
+        finishRegular(next, grade);
+        next.totals[grade === 2 ? "fits" : "awkward"]++;
+        if (next.result === "retry") resetAttempt(next, true);
+        next.result = null;
+        next.outcomeGrade = null;
+      }
+    }
+  } else if (action.type === "board-start") {
     if (
       state.phase !== "office" ||
       state.rank >= 8 ||
@@ -473,7 +655,7 @@ export function reduceCareer(state: GameState, action: Action): Transition {
         }
       }
     }
-  } else {
+  } else if (action.type === "continue") {
     if (state.phase !== "feedback" || !state.active)
       return { ok: false, error: "WRONG_PHASE" };
     if (state.active.id !== action.sessionId)

@@ -1,3 +1,4 @@
+import { initialTeam } from "../../src/team/contracts.ts";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -309,7 +310,7 @@ test("restored boards reject duplicate tasks, wrong rank, forged grade, result, 
   }
 });
 
-test("published v6 saves migrate read-only to v7 without changing pending questions, feedback or learning", () => {
+test("published v6 saves migrate read-only to v8 without changing pending questions, feedback or learning", () => {
   const fixtures = JSON.parse(
     readFileSync(
       new URL("../fixtures/published-groq-v6.json", import.meta.url),
@@ -330,13 +331,19 @@ test("published v6 saves migrate read-only to v7 without changing pending questi
     });
     assert.equal(r.kind, "ok");
     if (r.kind === "ok") {
-      assert.equal(r.save.schemaVersion, 7);
-      assert.deepEqual(r.save.game, { ...old.game, board: null });
+      assert.equal(r.save.schemaVersion, 8);
+      assert.deepEqual(r.save.game, {
+        ...old.game,
+        board: null,
+        team: initialTeam(),
+      });
       durable(r.save.game!);
     }
     assert.equal(
-      FrozenV6.safeParse({ ...old, game: { ...old.game, board: null } })
-        .success,
+      FrozenV6.safeParse({
+        ...old,
+        game: { ...old.game, board: null, team: initialTeam() },
+      }).success,
       false,
     );
   }

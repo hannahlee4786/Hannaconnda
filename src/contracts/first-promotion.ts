@@ -1,3 +1,4 @@
+import { TeamSchema } from "../team/contracts.ts";
 import {
   DirectorMemorySchema,
   EncounterSchema,
@@ -73,6 +74,7 @@ const SessionSchema = z.strictObject({
   answers: z.array(AnswerSchema).max(3),
 });
 export const GameSchema = z.strictObject({
+  team: TeamSchema,
   board: BoardPlanSchema.nullable(),
   director: DirectorMemorySchema,
   schemaVersion: z.literal(1),
@@ -130,7 +132,7 @@ export const SettingsSchema = z.strictObject({
 });
 export type Settings = z.infer<typeof SettingsSchema>;
 export const SaveSchema = z.strictObject({
-  schemaVersion: z.literal(7),
+  schemaVersion: z.literal(8),
   contentVersion: z.literal(CONTENT_VERSION),
   savedAt: z.iso.datetime(),
   game: GameSchema.nullable(),
