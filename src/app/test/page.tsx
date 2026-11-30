@@ -6,6 +6,11 @@ export default function TestLevels() {
       <main>
         <h1>Choose a level to test</h1>
         <p>
+          <Link href="/demo">
+            Try minigames, the AI intern and other features directly →
+          </Link>
+        </p>
+        <p>
           Each link opens a temporary career. Your saved progress stays where
           you left it.
         </p>

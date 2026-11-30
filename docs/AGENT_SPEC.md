@@ -1,5 +1,7 @@
 # Adaptive narrative director
 
+This is the original director proposal. The shipped director is described in [AI_DIRECTOR.md](AI_DIRECTOR.md); the separate evolving intern is described in [AI_INTERN_TEAM_RUNTIME.md](AI_INTERN_TEAM_RUNTIME.md). See [current status](IMPLEMENTATION_STATUS.md) for release scope.
+
 Read [PRD](PRD.md), [Game Design](GAME_DESIGN.md), and [Contracts](CONTRACTS.md) first. W06 owns this behavior; W01 owns provider transport and cost controls. Everything here is proposed until M0/M1 produce evidence.
 
 ## 1. What the agent actually does

@@ -1,7 +1,7 @@
 import { test, expect, type Page } from "@playwright/test";
 import { createCareer } from "../../src/core/career";
 import { availableOffers, face, LOCATIONS } from "../../src/core/world";
-import { QUESTION_BY_ID } from "../../src/content/junior";
+import { QUESTION_BY_ID } from "../../src/content/catalog";
 const KEY = "corporate-ladder:first-promotion:v1";
 async function state(page: Page) {
   return page.evaluate(

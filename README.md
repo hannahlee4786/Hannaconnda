@@ -1,20 +1,105 @@
-# Hannaconnda
+# Corporate Ladder
 
-A single-player corporate comedy. You're Jules, a junior engineer at Synergia Systems, trying to read the room, survive the inbox, and earn a better title.
+You're Jules, the new engineer at Synergia Systems. Read the room, survive the inbox, and work your way to the office with the good view. Knowing when to say “circle back” matters more than knowing what it means.
 
-**Seven authored ranks are playable, from Junior Engineer through Vice President, ending at CEO.** Walk to coworkers, choose replies that fit the situation, clear an inbox, rescue a meeting or put a Priority Board in order, and pass increasingly demanding promotion reviews. Two warnings demote you one rank; at Junior, they end the career. Your phrasebook and experience survive.
+**[Play the live game](https://corporate-ladder-scope.vercel.app)**
 
-Each promotion changes the office while retaining the same pixel style. Explicit chapter continuation, directional full-body characters, saved plant watering, local save/resume, readable-text and reduced-motion settings remain. Meeting Rescue has two connected decisions; your first reply determines the second scene. CEO is a terminal ending. Authored play requires no API key or database. Optional AI situations now use a bounded director: Groq generates and reviews fictional setup text while the game preserves authored replies and scoring. Opting in sends a limited game snapshot to the configured provider. See [Groq setup](docs/GROQ.md) and [live verification](docs/verification/GROQ_LIVE.md). Evaluated self-improvement and educational effectiveness remain unproven.
+**[Try every feature](https://corporate-ladder-scope.vercel.app/demo)**
 
-Public game: [Play Corporate Ladder](https://corporate-ladder-scope.vercel.app). See [deployment operations](docs/PUBLIC_DEPLOYMENT.md) and [public launch verification](docs/verification/PUBLIC_LAUNCH.md).
+**[Jump to a level](https://corporate-ladder-scope.vercel.app/test)**
 
-## Latest release
+No account or download needed. Your career saves in your browser. Feature demos and level previews use temporary careers, so you can try the later game without changing your progress.
 
-[AI intern and managed team](docs/AI_INTERN_TEAM.md) is live in the public game: give Pip a job, inspect the AI’s work, and teach a habit that must pass a live comparison before it is saved. Production deploys automatically from `main`.
+![Jules in the office, choosing a reply in a new phrase scenario](docs/presentation/images/desktop-office.png)
 
-## Run locally
+## What you can play
 
-Use **Node.js 24 LTS and npm 11**, matching Joyce's foundation. With nvm, run `nvm install` and `nvm use` in the repository.
+Seven working ranks lead from Junior Engineer to Vice President, followed by a CEO ending. Each promotion changes your office and raises the stakes. A vague answer that was merely awkward on the first floor can become a promise your whole team has to keep.
+
+- **Office conversations:** choose among three replies, see the reaction, and learn why the answer fit or missed the point.
+- **32 phrase cards:** discover meanings, useful examples, and ways each phrase can backfire. The expanded deck adds 26 playable situations across all seven working ranks.
+- **Inbox Triage:** answer three messages without losing track of who needs what.
+- **Meeting Rescue:** make two connected decisions. Your first answer changes the next situation.
+- **Priority Board:** put four jobs in order while respecting deadlines and dependencies.
+- **An AI intern who can keep useful habits:** give Pip work, inspect the result, and test your coaching. Ada and Ren join as you advance.
+- **Optional AI situations:** request a fresh fictional setup for a conversation, while the game's written replies and scoring stay fixed.
+- **A walkable pixel office:** talk to coworkers, find your inbox, and water the plant. It has fewer opinions than the rest of the floor.
+
+Readable text, reduced motion, keyboard controls, save recovery, and a phrasebook are built in. The game has no timed questions or sound.
+
+## Try a feature directly
+
+These links open the actual activity. You don't have to earn a promotion or finish another minigame first. Reloading restarts the demo.
+
+| Try it                                                                             | What opens                                                    |
+| ---------------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| [Office conversation](https://corporate-ladder-scope.vercel.app/demo/conversation) | A new phrase scenario with three playable replies             |
+| [Inbox Triage](https://corporate-ladder-scope.vercel.app/demo/inbox)               | The first message in a three-message packet                   |
+| [Meeting Rescue](https://corporate-ladder-scope.vercel.app/demo/meeting)           | The opening decision of a branching meeting                   |
+| [Priority Board](https://corporate-ladder-scope.vercel.app/demo/priority-board)    | Four tasks ready to reorder                                   |
+| [AI intern](https://corporate-ladder-scope.vercel.app/demo/intern)                 | Pip's desk, with live AI and no-AI practice                   |
+| [AI crew](https://corporate-ladder-scope.vercel.app/demo/team)                     | A job for Pip, Ada and Ren                                    |
+| [VP portfolio decision](https://corporate-ladder-scope.vercel.app/demo/portfolio)  | A choice about which workstream the crew should protect       |
+| [All 32 phrase cards](https://corporate-ladder-scope.vercel.app/demo/phrasebook)   | A sample phrasebook with every card unlocked                  |
+| [AI situations](https://corporate-ladder-scope.vercel.app/demo/ai-situations)      | AI mode switched on; choose a conversation to request a scene |
+| [Final promotion review](https://corporate-ladder-scope.vercel.app/demo/review)    | A prepared VP career with the review ready to answer          |
+| [CEO ending](https://corporate-ladder-scope.vercel.app/demo/ceo)                   | The executive office and terminal ending                      |
+
+Opening a demo makes no AI request. Live AI is optional and shares a limited allowance. If it's unavailable, ordinary conversations and minigames still work, and the intern offers clearly labeled scripted practice.
+
+## Jump to any level
+
+| Level | Start here                                                          |
+| ----- | ------------------------------------------------------------------- |
+| 1     | [Junior Engineer](https://corporate-ladder-scope.vercel.app/test/1) |
+| 2     | [Engineer](https://corporate-ladder-scope.vercel.app/test/2)        |
+| 3     | [Senior Engineer](https://corporate-ladder-scope.vercel.app/test/3) |
+| 4     | [Team Lead](https://corporate-ladder-scope.vercel.app/test/4)       |
+| 5     | [Manager](https://corporate-ladder-scope.vercel.app/test/5)         |
+| 6     | [Director](https://corporate-ladder-scope.vercel.app/test/6)        |
+| 7     | [Vice President](https://corporate-ladder-scope.vercel.app/test/7)  |
+| 8     | [CEO ending](https://corporate-ladder-scope.vercel.app/test/8)      |
+
+A level link starts a temporary career at that rank. The CEO link opens the ending; there isn't another playable chapter above it. [Return to your saved career](https://corporate-ladder-scope.vercel.app/play) when you're done exploring.
+
+## How to play
+
+Click or tap the floor to walk. On a keyboard, focus the room and use **WASD** or the **arrow keys**, then press **E** to interact. You can also use the conversation list beside the room. Number keys **1–3** choose a reply.
+
+A **Fit** earns two readiness points. An **Awkward** answer earns one. A **Misfire** adds a warning. Two warnings demote you one rank; at Junior, they end that career. Your phrasebook and practice history survive a fresh start.
+
+Complete the required activities, then pass the promotion review. Inbox Triage and Meeting Rescue each count as one activity when their whole packet is finished. There's no time limit, so read the situation before picking the reply that sounds most impressive.
+
+![The AI intern's desk, ready for a job](docs/presentation/images/desktop-intern.png)
+
+## Where the AI fits
+
+Pip is the worker; you're the mentor. Press **Give Pip the job** and the AI chooses simulated actions: read a source, ask a question, do the work, write a report, or raise a blocker. The game checks those actions against the task's facts and constraints.
+
+If something goes wrong, a **Teach** button lets you test one habit. The agent tries three jobs with and without that instruction. It saves the habit only if a new job improves and the other scores don't fall. Future live jobs include the saved habit. A lesson can tie or fail, and the game shows that result too.
+
+That's the agent's evolution: a growing set of tested instructions, alongside your own climb through the company. The model's weights don't change. One bounded AI controller directs the fictional crew; this isn't a separate model call for every named colleague.
+
+**File handoff** finishes the activity. Jules can correct outstanding mistakes before filing, but a correction by Jules doesn't count as the AI learning. **Practice** uses scripted actions and comparisons, makes no AI requests, and doesn't add habits to the live agent.
+
+<details>
+<summary>A real result from the public game</summary>
+
+In a hosted test on November 30, 2026, “Check the source” improved a new-job result from 8/12 to 12/12 without lowering the other test scores, so the game retained the habit. The first handoff's 10/12 score stayed visible separately from the fresh test runs. This is one small comparison, not a claim that every lesson works.
+
+![A real public AI lesson comparison that retained a habit](docs/verification/images/production-intern/live-lesson.jpg)
+
+[Read the verification record](docs/verification/PUBLIC_INTERN_RELEASE.md).
+
+</details>
+
+## A short presentation route
+
+Start with [one conversation](https://corporate-ladder-scope.vercel.app/demo/conversation), show [Pip's desk](https://corporate-ladder-scope.vercel.app/demo/intern), and try [Priority Board](https://corporate-ladder-scope.vercel.app/demo/priority-board). Finish with [the VP decision](https://corporate-ladder-scope.vercel.app/demo/portfolio) or [the CEO office](https://corporate-ladder-scope.vercel.app/demo/ceo). The [demo hub](https://corporate-ladder-scope.vercel.app/demo) keeps all of those links together.
+
+## Run it locally
+
+Use **Node.js 24** and **npm 11**.
 
 ```sh
 git clone https://github.com/mihirduvedi/Hannaconnda.git
@@ -23,89 +108,10 @@ npm ci
 npm run dev
 ```
 
-Open [localhost:3000](http://localhost:3000). `/` is reception; `/play` opens the career. If the port is busy, use the URL Next.js prints. Keep private values in ignored local environment files if future features need them; never put a secret in `NEXT_PUBLIC_` variables.
+Open the local URL printed in your terminal. Written conversations, minigames and intern practice work without provider credentials. [Development instructions](docs/DEVELOPMENT.md) cover tests, the code layout, and optional live AI setup.
 
-Focus the room and use arrows/WASD to walk, or click/tap the floor to route around obstacles. E, Enter, Space or the nearby action button interacts; touch users also have step buttons. The conversation list is a nonspatial alternative. Coworkers come and go with chapter progress, and Mara’s review waits for a safe idle moment.
+## Project notes
 
-The browser saves after accepted actions. Invalid or incompatible saves aren't silently replaced. A temporary session leaves the existing browser save alone. Settings offers a confirmed **Clear save and phrasebook** action. There is no cloud sync.
+Built with Next.js, React and TypeScript, with Groq for optional AI requests, Upstash for shared public usage limits, and Vercel for hosting. Progress stays in browser storage; there's no account system or cloud save.
 
-## Commands
-
-| Command                    | Purpose                                                                              |
-| -------------------------- | ------------------------------------------------------------------------------------ |
-| `npm run dev`              | Local development with automatic reload.                                             |
-| `npm run build`            | Production build.                                                                    |
-| `npm start`                | Serve the production build.                                                          |
-| `npm run lint`             | Next.js/TypeScript lint checks.                                                      |
-| `npm run typecheck`        | Generate route types and check TypeScript.                                           |
-| `npm test`                 | Deterministic career, content and save tests with Node's test runner.                |
-| `npm run validate:content` | Focused content shape/reference checks.                                              |
-| `npm run test:e2e`         | Desktop/mobile Chromium flows against a production build. Run `npm run build` first. |
-| `npm run format`           | Format app/config files and root docs. Earlier docs retain their formatting.         |
-| `npm run check`            | Format check, lint, typecheck, unit tests and production build.                      |
-
-For browser tests, install the test browser once:
-
-```sh
-npx playwright install chromium
-npm run check
-npm run test:e2e
-```
-
-CI also installs Linux browser dependencies and runs browser checks. `npm ci` can print the existing ESLint-plugin peer-range warnings; see [Next.js's ESLint guidance](https://nextjs.org/docs/app/api-reference/config/eslint). Don't add a legacy-peer-dependency flag to hide them.
-
-## Where to work
-
-| Path                               | Responsibility                                         |
-| ---------------------------------- | ------------------------------------------------------ |
-| `src/contracts/first-promotion.ts` | Runtime schemas and slice types.                       |
-| `src/core/career.ts`               | Pure state machine, scoring, offers and choice order.  |
-| `src/content/catalog.ts`           | Rank-aware catalog and shared ID lookup.               |
-| `src/content/engineer.ts`          | Six Engineer scenes, Inbox and four curated reviews.   |
-| `src/content/junior.ts`            | Thirteen written questions and twelve phrase cards.    |
-| `src/persistence/save.ts`          | Validated browser save boundary.                       |
-| `src/ui/first-promotion/`          | Playable UI, browser store and pixel-art office scene. |
-| `src/app/`                         | Routes, layout and global styling.                     |
-| `tests/unit/`, `tests/e2e/`        | Rules/recovery tests and visible browser journeys.     |
-
-Read [implementation status](docs/IMPLEMENTATION_STATUS.md) for Joyce's push review, concrete contracts, integration seams and differences from the broader proposals. The [current handoff](docs/handoffs/ENGINEER_CHAPTER.md) has exact continuation steps. [Verification](docs/verification/ENGINEER.md) separates completed checks from human review still needed.
-
-Sprite exports: `npm run assets:sprites` rebuilds the coarse, 16-color game atlases from the preserved masters. The office supports movement, solid furniture/people/walls, eligible NPC interactions and a scheduled review. [World interactions](docs/FUTURE_WORLD_INTERACTIONS.md) separates this implemented slice from future props and autonomous routines.
-
-## Build together
-
-Preserve the pinned stack, use npm and commit lockfile changes when dependencies change. Read [CONTRIBUTING.md](CONTRIBUTING.md), branch from current `main`, coordinate shared-file changes and open a reviewed PR. Game rules used in the first chapter remain adjustable through an explicit contract/test change. Don't implement every earlier proposal automatically.
-
-## Broader proposals
-
-The full-game documents are design proposals. Their original README-only baseline is historical; it doesn't describe the current source. They don't establish that an AI agent, eight-rank career, provider access or playtest results already exist.
-
-- [Product proposal](docs/PRD.md) and [feature inventory](docs/FEATURES.md)
-- [Team/workstream proposals](docs/TEAM_PLAN.md)
-- [Game design](docs/GAME_DESIGN.md) and [full-game contract proposal](docs/CONTRACTS.md)
-- [AI director proposal](docs/AGENT_SPEC.md)
-- [Visual direction](docs/DESIGN_BRIEF.md), [QA/demo](docs/QA_AND_DEMO.md) and [research](docs/RESEARCH.md)
-
-The repository owner still needs to choose a project license. Artwork and the locally bundled Pixelify Sans font are documented in [Credits](CREDITS.md). No remote art or font requests are made at runtime. Independent content review and club playtesting are still needed before making claims about fairness or fun.
-
-Engineer implementation and evidence: [verification](docs/verification/ENGINEER.md), [design contract](docs/verification/ENGINEER_DESIGN.md). Saves stay in the same browser slot; validated published v1–v6 saves migrate read-only to envelope v7 with catalog `career-3`. Earlier Engineer verification records the historical two-chapter build.
-
-## Office progression and next AI phase
-
-Eight coordinated office designs progress from the shared floor to a glass executive suite. All seven working ranks now use their offices, and CEO concludes in the glass suite. Selected-image failures retain the original furnished room. Watering now plays its full 2.6-second cycle. See [office verification](docs/verification/OFFICE_PROGRESSION.md) and [evolving agent ideas](docs/art-direction/AI_EVOLUTION_IDEAS.md); optional live AI is implemented on this branch; see [director behavior](docs/AI_DIRECTOR.md).
-
-Remaining career implementation: [rules, save migration and verification](docs/verification/LATER_CAREER.md). Authored content still needs independent team review for ambiguity and pacing.
-
-## Test a specific level
-
-Open `/test` for the level selector, or `/test/1` through `/test/8` for a direct start. These are clearly marked temporary careers: they never replace your saved progress. Authored previews restart on reload; an accepted AI encounter and its feedback remain stable within that temporary career. Returning to `/play` restores your saved career. `/test/8` previews the CEO ending.
-
-## Priority Board
-
-At an ordinary conversation slot, choose **Open Priority Board**. Arrange four tasks around the stated deadlines and dependencies, then submit the plan. All three constraints earns a Fit and +2 readiness; two earns Awkward and +1; zero or one adds a warning. The board counts as one activity. It does not add phrasebook practice.
-
-There are two authored packets for each of the seven working ranks, alternating across ordinary slots and new attempts. Draft moves save in a normal career; you can cancel without scoring. Preview levels remain temporary and restart on reload. [Gameplay and implementation](docs/PRIORITY_BOARD.md), [verification](docs/verification/PRIORITY_BOARD.md).
-
-## AI intern and managed team
-
-Open Team desk and press **Give Pip the job**. Inspect the actual work, then use a **Teach** button to test one habit or **File handoff** to finish. Habits carry into later jobs only after a successful live comparison. Ada and Ren join as Jules advances; staffing is automatic. A labeled practice mode lets you play the full loop without AI requests. See [runtime guide](docs/AI_INTERN_TEAM_RUNTIME.md), [PRD](docs/AI_INTERN_TEAM_PRD.md) and [verification](docs/verification/TEAM_DESK_SIMPLIFIED.md).
+[Current implementation status](docs/IMPLEMENTATION_STATUS.md), [presentation guide](docs/QA_AND_DEMO.md), [deployment operations](docs/PUBLIC_DEPLOYMENT.md), and [art and font credits](CREDITS.md) are in the repository. Earlier design documents are preserved as planning history. Independent content review and playtesting remain open; the game doesn't claim proven educational results. The repository owner has not yet selected a project license.

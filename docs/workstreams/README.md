@@ -1,5 +1,8 @@
 # Workstream packets
 
+These are the original contributor packets. For the shipped game and current code map, start with [implementation status](../IMPLEMENTATION_STATUS.md) and [development instructions](../DEVELOPMENT.md).
+
+
 Choose one role in [Team Plan](../TEAM_PLAN.md), then give its packet and linked canonical documents to your AI coding partner. Each packet is a starting brief with owned paths, ordered work, tests, an exit gate and the next handoff. All ten begin with a thin contribution to the same first-promotion slice.
 
 - [W01: Platform, contracts and provider](W01-platform.md)

@@ -1,6 +1,6 @@
 # Corporate Ladder: bounded adaptive director
 
-Implemented on `codex/adaptive-ai-director` from `f9743ef`. This document supersedes implementation assumptions in the older proposed `AGENT_SPEC.md`; the reviewed catalog and reducer remain authoritative.
+Released on `main` and available in the public game. The original implementation began on `codex/adaptive-ai-director` from `f9743ef`. This document supersedes implementation assumptions in the older proposed `AGENT_SPEC.md`; the reviewed catalog and reducer remain authoritative.
 
 ## Playing
 

@@ -1,6 +1,6 @@
 # Shared implementation contracts
 
-> Implementation note: this document describes the planning-stage proposal and its historical baseline. See [current implementation status](IMPLEMENTATION_STATUS.md) for the playable first chapter and its concrete contracts. The full-game/AI proposal is not completion evidence.
+> This is a historical design proposal. The full career and optional AI features are now live. See [current implementation status](IMPLEMENTATION_STATUS.md) and [development instructions](DEVELOPMENT.md) for shipped behavior and runtime contracts. Historical targets below are not a completion checklist.
 
 Status: proposed v1 contracts, November 28, 2026. These are specifications to implement in M0, not existing code. [PRD](PRD.md) controls scope; [Game Design](GAME_DESIGN.md) controls balance. W01 maintains shared schemas, W02 owns career semantics, W05 owns content semantics, and W06 owns the director contract. Changes require the affected owners' review in the same PR.
 

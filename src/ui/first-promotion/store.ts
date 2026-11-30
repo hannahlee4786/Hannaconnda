@@ -1,3 +1,5 @@
+import { createDemo } from "../../core/demo.ts";
+import type { DemoId } from "../../content/demos.ts";
 import { teamFailureMessage } from "../../team/messages.ts";
 import {
   TeamResultSchema,
@@ -477,12 +479,14 @@ export const gameStore = {
     });
   },
 
-  preview(rank: number) {
+  preview(rank: number, demo?: DemoId) {
     cancelGeneration();
     const prev = getSnapshot();
     emit({
       ...prev,
-      game: createPreview(rank, crypto.randomUUID()),
+      game: demo
+        ? createDemo(demo, crypto.randomUUID())
+        : createPreview(rank, crypto.randomUUID()),
       teamMessage: null,
       teamBusy: false,
       directing: false,

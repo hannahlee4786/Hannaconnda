@@ -1,5 +1,7 @@
 # Ten-person team plan
 
+This is the original contributor plan. Current code locations, shipped features and remaining work are summarized in [implementation status](IMPLEMENTATION_STATUS.md) and [development instructions](DEVELOPMENT.md).
+
 Each role below is a workstream that one contributor can claim. Names are deliberately unassigned. Split by owned systems and files, then integrate through shared contracts. A teammate can give their packet and the linked canonical docs to any capable AI without needing this chat.
 
 Every role has an M1 contribution and an M2/M3 completion scope. Roles aren't ten isolated projects: each person helps integrate the first promotion before expanding their subsystem. Effort varies; after M1, pair available contributors with the director, content review and QA work.

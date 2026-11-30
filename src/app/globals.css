@@ -2261,12 +2261,12 @@ footer {
 .team-desk .source-label {
   display: inline-block;
 }
-dialog:has(.team-desk) .modal-head {
+dialog:has(:is(.team-desk, .journal-list)) .modal-head {
   position: sticky;
   top: -22px;
   z-index: 3;
 }
-dialog:has(.team-desk) .modal-head button {
+dialog:has(:is(.team-desk, .journal-list)) .modal-head button {
   min-height: 44px;
 }
 
@@ -2426,31 +2426,31 @@ dialog:has(.team-desk) .modal-head button {
 .team-roster ul {
   padding-left: 20px;
 }
-dialog:has(.team-desk) {
+dialog:has(:is(.team-desk, .journal-list)) {
   scrollbar-gutter: stable;
 }
-dialog:has(.team-desk)::-webkit-scrollbar,
+dialog:has(:is(.team-desk, .journal-list))::-webkit-scrollbar,
 html::-webkit-scrollbar {
   width: 14px;
   height: 14px;
 }
-dialog:has(.team-desk)::-webkit-scrollbar-track,
+dialog:has(:is(.team-desk, .journal-list))::-webkit-scrollbar-track,
 html::-webkit-scrollbar-track {
   background: #e8dfc8;
   border-left: 2px solid #899078;
 }
-dialog:has(.team-desk)::-webkit-scrollbar-thumb,
+dialog:has(:is(.team-desk, .journal-list))::-webkit-scrollbar-thumb,
 html::-webkit-scrollbar-thumb {
   background: #3f6258;
   border: 3px solid #e8dfc8;
   border-radius: 0;
 }
-dialog:has(.team-desk)::-webkit-scrollbar-corner,
+dialog:has(:is(.team-desk, .journal-list))::-webkit-scrollbar-corner,
 html::-webkit-scrollbar-corner {
   background: #e8dfc8;
 }
 @supports not selector(::-webkit-scrollbar) {
-  dialog:has(.team-desk),
+  dialog:has(:is(.team-desk, .journal-list)),
   html {
     scrollbar-color: #3f6258 #e8dfc8;
     scrollbar-width: thin;
@@ -2678,5 +2678,64 @@ html::-webkit-scrollbar-corner {
   }
   .team-evolution table {
     font-size: 12px;
+  }
+}
+
+/* The public demo shelf uses the same paper, borders and controls as the game. */
+.demo-hub {
+  max-width: 1100px;
+}
+.demo-hub main {
+  padding: clamp(18px, 4vw, 42px);
+}
+.demo-hub h1 {
+  font-size: clamp(28px, 5vw, 44px);
+}
+.demo-hub > main > p {
+  max-width: 74ch;
+}
+.demo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-block: 22px 36px;
+}
+.demo-grid article {
+  border: 2px solid #899078;
+  border-top: 5px solid #3f6258;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+}
+.demo-grid h3 {
+  margin: 0 0 8px;
+  font-size: 19px;
+}
+.demo-grid p {
+  margin-top: 0;
+  flex: 1;
+}
+.demo-grid .button {
+  align-self: flex-start;
+}
+.demo-levels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 30px;
+  padding-left: 28px;
+}
+.demo-levels a {
+  display: block;
+  min-height: 44px;
+  padding: 8px 0;
+}
+.demo-note {
+  border-top: 2px dashed #899078;
+  padding-top: 18px;
+}
+@media (max-width: 600px) {
+  .demo-grid,
+  .demo-levels {
+    grid-template-columns: 1fr;
   }
 }

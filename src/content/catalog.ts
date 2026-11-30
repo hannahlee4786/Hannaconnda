@@ -1,3 +1,8 @@
+import {
+  EXTRA_PHRASES,
+  EXTRA_ORDINARY,
+  EXTRA_QUESTIONS,
+} from "./phrase-expansion.ts";
 import { editedFeedback, FEEDBACK_COPY } from "./feedback-copy.ts";
 import {
   ORDINARY,
@@ -20,7 +25,7 @@ import {
 } from "./later-career.ts";
 import type { PlayableRank } from "./ranks.ts";
 export const CONTENT_VERSION = "career-3";
-export const PHRASES = [...JUNIOR_PHRASES, ...LATER_PHRASES];
+export const PHRASES = [...JUNIOR_PHRASES, ...LATER_PHRASES, ...EXTRA_PHRASES];
 export const PHRASE_BY_ID = Object.fromEntries(PHRASES.map((p) => [p.id, p]));
 export { ORDINARY, INBOX, REVIEWS };
 export const CHAPTERS = {
@@ -32,6 +37,14 @@ export const CHAPTERS = {
     reviews: ENGINEER_REVIEWS,
   },
 };
+for (let rank = 1; rank <= 7; rank++) {
+  const chapter = CHAPTERS[rank as PlayableRank];
+  chapter.ordinary = [...chapter.ordinary, ...EXTRA_ORDINARY[rank]];
+}
+const CURRENT_ENGINEER_BANDS = {
+  ...ENGINEER_BANDS,
+  ...Object.fromEntries(EXTRA_ORDINARY[2].map((q) => [q.id, 2])),
+};
 export const QUESTIONS = [
   ...ORDINARY,
   ...INBOX,
@@ -40,6 +53,7 @@ export const QUESTIONS = [
   ...ENGINEER_INBOX,
   ...ENGINEER_REVIEWS,
   ...LATER_QUESTIONS,
+  ...EXTRA_QUESTIONS,
 ].map(editedFeedback);
 export const QUESTION_BY_ID = Object.fromEntries(
   QUESTIONS.map((q) => [q.id, q]),
@@ -70,7 +84,10 @@ export function validateContent(): string[] {
     for (const c of q.choices)
       if (c.phraseId && !PHRASE_BY_ID[c.phraseId])
         errors.push(`Unknown phrase ${c.phraseId}`);
-    if (questionRank(q.id) === 2 && ![1, 2].includes(ENGINEER_BANDS[q.id]))
+    if (
+      questionRank(q.id) === 2 &&
+      ![1, 2].includes(CURRENT_ENGINEER_BANDS[q.id])
+    )
       errors.push(`Invalid band ${q.id}`);
   }
   return errors;

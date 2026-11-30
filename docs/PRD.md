@@ -1,5 +1,7 @@
 # Corporate Ladder: product requirements
 
+This is the original product proposal. For shipped features, presentation links and remaining gaps, read [current implementation status](IMPLEMENTATION_STATUS.md) and the [public README](../README.md). Historical targets below are not completion claims.
+
 > Implementation note: this document describes the planning-stage proposal and its historical baseline. See [current implementation status](IMPLEMENTATION_STATUS.md) for the playable first chapter and its concrete contracts. The full-game/AI proposal is not completion evidence.
 
 Version 1.0, November 28, 2026. Proposed build specification for Scope's evolution competition. Working game title: **Corporate Ladder**. Repository: **Hannaconnda**. The team can rename the game without changing its mechanics.

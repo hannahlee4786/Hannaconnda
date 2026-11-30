@@ -1,3 +1,4 @@
+import { QUESTION_BY_ID as PUBLISHED_QUESTIONS } from "../../src/content/catalog-v4.ts";
 import { publishedGame } from "./helpers.ts";
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -46,9 +47,9 @@ function roundtrip(g: ReturnType<typeof engineer>) {
   assert.equal(result.kind, "ok");
   if (result.kind === "ok") assert.deepEqual(result.save.game, g);
 }
-test("Engineer pool has six ordinary scenes, one ordered inbox and four separate reviews", () => {
+test("Engineer pool includes the expanded ordinary scenes, one ordered inbox and four separate reviews", () => {
   assert.deepEqual(validateContent(), []);
-  assert.equal(CHAPTERS[2].ordinary.length, 6);
+  assert.equal(CHAPTERS[2].ordinary.length, 10);
   assert.equal(CHAPTERS[2].inbox.length, 3);
   assert.equal(CHAPTERS[2].reviews.length, 4);
   assert.equal(
@@ -57,7 +58,7 @@ test("Engineer pool has six ordinary scenes, one ordered inbox and four separate
         .flat()
         .map((q) => q.id),
     ).size,
-    13,
+    17,
   );
 });
 test("explicit continuation retains recap and learning; duplicate/stale continuation is rejected", () => {
@@ -221,9 +222,24 @@ test("all Engineer first-attempt reply branches persist, including pending Inbox
   }
   assert.ok(count > 1000, `Only ${count} states traversed`);
 });
+// Historical migration fixtures must contain only published IDs, even after
+// the current practice pool gains new content. Find a deterministic old-only path.
+function publishedCareer(label: string) {
+  for (let n = 0; n < 500; n++) {
+    const initial = createCareer(`${label}:${n}`);
+    let game = initial;
+    for (const grades of [[2], [2, 2, 2], [2], [2, 2]] as Grade[][])
+      game = session(game, grades);
+    if (game.seen.every((id) => !!PUBLISHED_QUESTIONS[id])) return initial;
+  }
+  throw new Error("No published-only fixture path");
+}
 test("published v1/v2/v3 saves migrate read-only, including promotion, Inbox, review and settings-only", () => {
-  const states = [createCareer("published"), start(createCareer("pending"))];
-  let g = createCareer("legacy-path");
+  const states = [
+    publishedCareer("published"),
+    start(publishedCareer("pending")),
+  ];
+  let g = publishedCareer("legacy-path");
   for (const grades of [[2], [2, 2, 2], [2]] as Grade[][]) {
     g = session(g, grades);
     states.push(g);
@@ -289,7 +305,7 @@ test("published v1/v2/v3 saves migrate read-only, including promotion, Inbox, re
 });
 
 test("published retry with an old delivered flag migrates into a fresh schedulable attempt", () => {
-  let g = createCareer("old-retry");
+  let g = publishedCareer("old-retry");
   for (const grades of [[2], [2, 2, 2], [2], [0, 0]] as Grade[][])
     g = session(g, grades);
   const game = JSON.parse(JSON.stringify(publishedGame(g)));

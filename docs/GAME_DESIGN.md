@@ -1,6 +1,6 @@
 # Game design and content guide
 
-> Implementation note: this document describes the planning-stage proposal and its historical baseline. See [current implementation status](IMPLEMENTATION_STATUS.md) for the playable first chapter and its concrete contracts. The full-game/AI proposal is not completion evidence.
+> This is a historical design proposal. The full career and optional AI features are now live. See [current implementation status](IMPLEMENTATION_STATUS.md) and [development instructions](DEVELOPMENT.md) for shipped behavior and runtime contracts. Historical targets below are not a completion checklist.
 
 This document defines the proposed rules for Corporate Ladder. Read it with the [PRD](PRD.md) and [Contracts](CONTRACTS.md). Numbers are initial balance settings to test, not measured difficulty.
 

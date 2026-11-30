@@ -1,6 +1,6 @@
 # AI intern to managed team
 
-Status: implemented locally, November 29, 2026. See [runtime and operations](AI_INTERN_TEAM_RUNTIME.md), [refined PRD](AI_INTERN_TEAM_PRD.md), and [verification ledger](verification/AI_INTERN_TEAM.md). The original approved brief below records the scope; later implementation decisions are documented in the runtime guide.
+Status: released publicly on November 30, 2026. The approved original brief below is preserved as design history. The setup-heavy flow was simplified after user feedback. Use the [runtime guide](AI_INTERN_TEAM_RUNTIME.md), [current status](IMPLEMENTATION_STATUS.md), and [public verification](verification/PUBLIC_INTERN_RELEASE.md) for the shipped behavior.
 
 The user approved: “i like the ai intern, and we could even extend it to a team you manage as you get more senior.” They requested a new implementation chat using the relevant skills to build the complete feature. This document supplies proposed implementation defaults; it does not describe shipped behavior.
 

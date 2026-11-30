@@ -1,5 +1,6 @@
 "use client";
 
+import { demoFor, type DemoId } from "../../content/demos.ts";
 import { TeamDesk } from "./team-desk.tsx";
 import { PriorityBoardPanel } from "./priority-board.tsx";
 import { BOARD_BY_ID } from "../../content/priority-board.ts";
@@ -141,18 +142,26 @@ function Modal({
 export default function Game({
   play = false,
   testRank,
+  demo,
 }: {
   play?: boolean;
   testRank?: number;
+  demo?: DemoId;
 }) {
   const snapshot = useGameStore();
   const { game, settings, loaded, notice, blocked, temporary } = snapshot;
   useEffect(() => {
     if (testRank === undefined) return;
-    gameStore.preview(testRank);
+    gameStore.preview(testRank, demo);
     return () => gameStore.reload();
-  }, [testRank]);
-  const [panel, setPanel] = useState<Panel>(null);
+  }, [testRank, demo]);
+  const [panel, setPanel] = useState<Panel>(
+    demo === "phrasebook"
+      ? "journal"
+      : ["intern", "team", "portfolio"].includes(demo ?? "")
+        ? "team"
+        : null,
+  );
   const [stageAction, setStageAction] = useState({ kind: "restore", id: 0 });
   const router = useRouter();
   const heading = useRef<HTMLHeadingElement>(null);
@@ -189,7 +198,7 @@ export default function Game({
   };
   const start = (temp = false) => {
     if (testRank !== undefined) {
-      gameStore.preview(testRank);
+      gameStore.preview(testRank, demo);
       setPanel(null);
       return;
     }
@@ -290,6 +299,9 @@ export default function Game({
                 Team desk{game.team.active ? " (in progress)" : ""}
               </button>
             )}
+          <Link className="quiet" href="/demo">
+            Try features
+          </Link>
           <button className="quiet" onClick={() => setPanel("journal")}>
             Phrasebook{game ? ` (${game.learning.discovered.length})` : ""}
           </button>
@@ -300,16 +312,23 @@ export default function Game({
       </div>
       <main id="main-content" tabIndex={-1}>
         {testRank !== undefined && (
-          <nav className="save-notice" aria-label="Level testing">
+          <nav
+            className="save-notice"
+            aria-label={demo ? "Feature demo" : "Level testing"}
+          >
             <strong>
-              Test level {testRank}: {rankInfo(testRank).title}
-              {testRank === 8 ? " ending" : ""}
+              {demo
+                ? demoFor(demo)!.title
+                : `Test level ${testRank}: ${rankInfo(testRank).title}${testRank === 8 ? " ending" : ""}`}
             </strong>
             <p>
-              Your saved career won’t change. Reload this page to start the test
-              level again.
+              {demo
+                ? "You’re in a temporary demo. Your saved career stays untouched, and reloading starts this demo again."
+                : "Your saved career won’t change. Reload this page to start the test level again."}
             </p>
+            {demo && <p>{demoFor(demo)!.description}</p>}
             <div className="inline-actions">
+              <Link href="/demo">Try another feature</Link>
               <Link href="/test">Choose another test level</Link>
               <Link href="/play">Return to your saved career</Link>
             </div>
@@ -1057,6 +1076,13 @@ export default function Game({
           }
           close={() => setPanel(null)}
         >
+          {demo && (
+            <p className="footnote">
+              {demo === "phrasebook"
+                ? "Sample phrasebook: all 32 cards are unlocked here. Your saved career and discoveries stay as they were."
+                : "Temporary demo. Your saved career stays untouched."}
+            </p>
+          )}
           {panel === "team" ? (
             <TeamDesk />
           ) : panel === "journal" ? (
