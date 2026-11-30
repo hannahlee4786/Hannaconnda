@@ -8,6 +8,10 @@ Each promotion changes the office while retaining the same pixel style. Explicit
 
 Public game: [Play Corporate Ladder](https://corporate-ladder-scope.vercel.app). See [deployment operations](docs/PUBLIC_DEPLOYMENT.md) and [public launch verification](docs/verification/PUBLIC_LAUNCH.md).
 
+## Next major feature
+
+[AI intern and managed team](docs/AI_INTERN_TEAM.md) is the approved next feature: mentor a persistent intern, then manage a small team as you advance. The brief describes planned behavior and measurable agent learning; it is not implemented in the current release.
+
 ## Run locally
 
 Use **Node.js 24 LTS and npm 11**, matching Joyce's foundation. With nvm, run `nvm install` and `nvm use` in the repository.
