@@ -132,9 +132,9 @@ try {
   report.strategyVersion = game.team.version;
   report.quotaAfter = await quota();
 } finally {
-  await mkdir("outputs", { recursive: true });
+  await mkdir("outputs/agent-live", { recursive: true });
   await writeFile(
-    "outputs/team-live-verification.json",
+    "outputs/agent-live/team-latest.json",
     JSON.stringify(report, null, 2) + "\n",
   );
   console.log(

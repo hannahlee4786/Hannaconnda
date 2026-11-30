@@ -151,7 +151,7 @@ the **existing production shared budget**, invokes the actual server orchestrato
 and Groq transport, durably completes results, and applies the real reducer.
 It makes at most two transactions/four calls. It reports actual live programs and
 comparison results, including rejection. It does not claim hosted BotID/browser
-verification. It never prints credentials or creates a replacement quota namespace.
+verification. It never prints credentials or creates a replacement quota namespace. Fresh runs write ignored `outputs/agent-live/team-latest.json`; the published `outputs/team-live-verification.json` capture stays frozen for regression replay.
 Do not put this command in CI or routine tests. No need to rerun it merely for a
 new timestamp. The existing dev server on port 3200 belongs to the user.
 
