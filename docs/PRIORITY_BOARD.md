@@ -4,7 +4,7 @@ Priority Board is an authored planning minigame available from any **ordinary co
 
 ## Play
 
-Choose **Open Priority Board**. Four requests each have a duration. Read the three constraints, then use **Move up** and **Move down** to arrange the requests. The displayed minute ranges update with the plan; there is no countdown. All tasks are done sequentially, starting at minute 0. A task meets its deadline when it finishes at or before the stated minute. “Before” means the whole first task finishes before the second begins.
+Choose **Open Priority Board**. Four requests each have a duration. Read the three constraints, then use **Move up** and **Move down** to arrange the requests. Each card shows its duration; the right-hand cumulative minute range has been removed to avoid confusing duration with schedule. There is no countdown. All tasks are done sequentially, starting at minute 0. A task meets its deadline when it finishes at or before the stated minute. “Before” means the whole first task finishes before the second begins.
 
 **Submit plan** checks all three constraints at once. Three met gives a Fit (+2 readiness); two gives Awkward (+1); zero or one gives a Misfire (one warning). This is one activity and one result, regardless of how many tasks miss. The debrief preserves the submitted order, labels each constraint Met/Missed and explains its consequence. Existing second-warning rules still fire Junior or demote higher ranks once. Boards can unlock review or trigger the existing insufficient-readiness retry.
 
@@ -26,7 +26,7 @@ Packet IDs end in `-v1` and are save contracts. Published packet text, durations
 - `src/contracts/first-promotion.ts`: nullable `board`, `planning` / `plan-feedback` phases and envelopev7.
 - `src/contracts/career-v6.ts`: frozen pre-board v6 shape. Migration adds only `board:null`; accepted AI contexts, replies, learning, scores and settings stay unchanged.
 - `src/persistence/save.ts`: schema plus semantic checks recompute the board result against its saved pre-activity snapshot. The original save slot and 64,000-character cap remain. Reads never write, and invalid/future saves remain untouched.
-- `src/ui/first-promotion/priority-board.tsx`: native buttons, ordered list, timeline, position announcement, per-constraint feedback and a deliberate submission.
+- `src/ui/first-promotion/priority-board.tsx`: native buttons, ordered list, duration labels, position announcement, per-constraint feedback and a deliberate submission.
 
 The office store persists every accepted action through the existing validated save path. Cross-tab conflict blocks mutations; storage failure retains the current tab and offers the existing recovery controls. Actors and walking pause during planning, as with other activities. A board has no provider configuration or server API.
 

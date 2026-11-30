@@ -1,5 +1,7 @@
 # AI intern and managed team verification
 
+Historical feature-completion ledger. The later [usability/provider/Git follow-up](TEAM_DESK_USABILITY.md) records the current UI and bounded schema-repair behavior.
+
 Verified November 29, 2026, America/Los_Angeles. Implementation branch
 `codex/ai-intern-team`, based on `872a4b2`. This is a local, reviewable feature;
 the existing public deployment was not replaced.

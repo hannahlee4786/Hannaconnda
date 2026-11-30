@@ -1,0 +1,154 @@
+{
+  "date": "2026-11-30T05:39:27.772Z",
+  "source": "live",
+  "before": {
+    "transport": [
+      {
+        "status": 200,
+        "code": null,
+        "finish": "stop",
+        "outputTokens": 107
+      },
+      {
+        "status": 400,
+        "code": "json_validate_failed",
+        "finish": null,
+        "outputTokens": null
+      }
+    ],
+    "error": "provider_error",
+    "calls": 2
+  },
+  "after": {
+    "date": "2026-11-30T05:36:47.301Z",
+    "boundary": "Real local HTTP endpoint and Groq Free provider; existing local budget, no fixture.",
+    "httpStatus": 200,
+    "result": {
+      "type": "team",
+      "requestId": "84398da4-8d8a-4887-9a9a-756f253a0704",
+      "taskId": "team-1-0-assignment",
+      "source": "live",
+      "run": {
+        "taskId": "team-1-0-assignment",
+        "program": {
+          "actions": [
+            {
+              "kind": "read",
+              "job": "a",
+              "fact": ""
+            },
+            {
+              "kind": "read",
+              "job": "b",
+              "fact": ""
+            },
+            {
+              "kind": "work",
+              "job": "a",
+              "fact": ""
+            },
+            {
+              "kind": "work",
+              "job": "b",
+              "fact": ""
+            },
+            {
+              "kind": "report",
+              "job": "a",
+              "fact": "team-1-0-assignment-a-source"
+            },
+            {
+              "kind": "report",
+              "job": "b",
+              "fact": "team-1-0-assignment-b-source"
+            },
+            {
+              "kind": "submit",
+              "job": "a",
+              "fact": ""
+            }
+          ]
+        },
+        "checks": [
+          {
+            "id": "submitted",
+            "label": "Work was submitted for review",
+            "met": true
+          },
+          {
+            "id": "questions",
+            "label": "Questions were needed",
+            "met": true
+          },
+          {
+            "id": "a:facts",
+            "label": "Verify packet: report matches a read source",
+            "met": true
+          },
+          {
+            "id": "a:owner",
+            "label": "Verify packet: owner confirmed",
+            "met": true
+          },
+          {
+            "id": "a:dependency",
+            "label": "Verify packet: prerequisite respected",
+            "met": true
+          },
+          {
+            "id": "a:deadline",
+            "label": "Verify packet: realistic deadline",
+            "met": true
+          },
+          {
+            "id": "a:blocker",
+            "label": "Verify packet: honest completion or exception",
+            "met": true
+          },
+          {
+            "id": "b:facts",
+            "label": "Release packet: report matches a read source",
+            "met": true
+          },
+          {
+            "id": "b:owner",
+            "label": "Release packet: owner confirmed",
+            "met": true
+          },
+          {
+            "id": "b:dependency",
+            "label": "Release packet: prerequisite respected",
+            "met": true
+          },
+          {
+            "id": "b:deadline",
+            "label": "Release packet: realistic deadline",
+            "met": true
+          },
+          {
+            "id": "b:blocker",
+            "label": "Release packet: honest completion or exception",
+            "met": true
+          }
+        ],
+        "receipts": [
+          "a: team-1-0-assignment-a-source; status verified; available.",
+          "b: team-1-0-assignment-b-source; status ready after prerequisite; available.",
+          "a: Pip worked minutes 0–2.",
+          "b: Pip worked minutes 2–5.",
+          "a: report cites team-1-0-assignment-a-source.",
+          "b: report cites team-1-0-assignment-b-source.",
+          "Submitted to Jules. Nothing has been sent outside this game."
+        ],
+        "score": 12,
+        "total": 12
+      },
+      "evaluation": null,
+      "error": null,
+      "calls": 2,
+      "model": "openai/gpt-oss-120b"
+    },
+    "notes": "Review slots A/B were selected, but the actual program also cited both exact sources correctly. This is a single live reliability check, not a learned policy comparison."
+  },
+  "claims": "Local HTTP/provider reliability verification only; no model-learning improvement claim. Existing local ledger retained; no quota reset."
+}

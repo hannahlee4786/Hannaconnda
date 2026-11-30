@@ -45,7 +45,7 @@ Run `npm run check` and `npm run test:e2e -- --workers=4` before release. The br
 
 After linking the authorized project and configuring environment variables, use `vercel deploy --prod --skip-domain` to prepare the full production deployment before launch. Verify the prepared URL with a normal browser, including live AI. Assign the production alias only after the deployed checks pass. Retain the previous deployment for rollback; do not reset the shared quota namespace during rollback.
 
-The initial project link could not connect the repository through the current Vercel GitHub app permissions. CLI deployment remains available. Automatic main-branch deployment requires the repository owner to grant the Vercel GitHub app access and connect the project. Do not claim automatic deployments are enabled until that connection is verified. Future CLI releases must use the authorized project, current tested main and the same production quota namespace.
+On November 29, 2026, the transferred repository `mihirduvedi/Hannaconnda` was connected to the existing `corporate-ladder-scope` project after the user verified GitHub access and approved adding this repository to the existing Vercel app. Vercel’s project API and Git settings both confirm the connection, with production branch `main`. The local origin now points to the transferred repository. The prior GitHub app permission blocker is resolved. Feature-branch pushes use preview deployments; production follows main. CLI deployment remains available and must preserve the same production quota namespace. Linking did not merge the intern feature or replace the existing production deployment.
 
 ## Operations and verification
 

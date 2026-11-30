@@ -12,7 +12,7 @@ import { validGame } from "../src/persistence/save.ts";
 // namespace and conservative launch caps, never a fresh or refunded allowance.
 if (!process.argv.includes("--live"))
   throw Error(
-    "Pass --live for at most two Groq Free transactions (four calls). No call made.",
+    "Pass --live for at most two Groq Free transactions (eight calls). No call made.",
   );
 const credentials = JSON.parse(
   await readFile(".director-local/launch-secrets.json", "utf8"),

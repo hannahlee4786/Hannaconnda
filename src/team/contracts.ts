@@ -80,6 +80,7 @@ export const TeamResultSchema = z.strictObject({
       "budget",
       "invalid_action",
       "provider_error",
+      "invalid_response",
       "rate_limited",
       "timeout",
     ])

@@ -17,7 +17,7 @@ Public game: [Play Corporate Ladder](https://corporate-ladder-scope.vercel.app).
 Use **Node.js 24 LTS and npm 11**, matching Joyce's foundation. With nvm, run `nvm install` and `nvm use` in the repository.
 
 ```sh
-git clone https://github.com/hannahlee4786/Hannaconnda.git
+git clone https://github.com/mihirduvedi/Hannaconnda.git
 cd Hannaconnda
 npm ci
 npm run dev

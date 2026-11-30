@@ -1,3 +1,4 @@
+import { teamFailureMessage } from "../../team/messages.ts";
 import { TeamResultSchema, type Brief } from "../../team/contracts.ts";
 import { parseTask } from "../../team/tasks.ts";
 import { authoredProgram, execute } from "../../team/simulation.ts";
@@ -322,10 +323,23 @@ async function runTeam(operation: "assignment" | "evaluate", authored = false) {
         body: JSON.stringify({ game, requestId, operation }),
         signal,
       });
-      if (!response.ok) throw Error("unavailable");
       const raw = await response.text();
-      if (raw.length > 22000) throw Error("unavailable");
-      result = TeamResultSchema.parse(JSON.parse(raw));
+      if (raw.length > 22000) throw Error("invalid_response");
+      const body = JSON.parse(raw);
+      if (!response.ok)
+        throw Error(
+          [
+            "unavailable",
+            "session_required",
+            "verification_required",
+            "origin_denied",
+            "stale_or_illegal",
+            "invalid_request",
+          ].includes(body.error)
+            ? body.error
+            : "provider_error",
+        );
+      result = TeamResultSchema.parse(body);
     }
     const current = getSnapshot();
     if (
@@ -360,10 +374,13 @@ async function runTeam(operation: "assignment" | "evaluate", authored = false) {
     emit({
       ...current,
       teamBusy: false,
-      teamMessage:
-        error instanceof Error && error.message === "budget"
-          ? "The shared AI allowance is used up. Retry later or use authored practice. No points changed."
-          : "Live work didn't come through. Retry or use authored practice. Your current work and points are safe.",
+      teamMessage: teamFailureMessage(
+        error instanceof Error
+          ? error.name === "TimeoutError"
+            ? "timeout"
+            : error.message
+          : "provider_error",
+      ),
     });
   } finally {
     if (generation === controller) {

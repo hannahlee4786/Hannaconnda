@@ -67,9 +67,6 @@ export function PriorityBoardPanel({
               >
                 {index + 1}
               </span>
-              <span className="board-time">
-                Minute {task.start}–{task.end}
-              </span>
             </div>
             <h2
               tabIndex={-1}

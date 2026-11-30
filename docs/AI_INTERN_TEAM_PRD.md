@@ -25,7 +25,7 @@ unlimited background agents, or GitHub ownership work is included.
 | --- | --- | --- |
 | Can memory adapt without training weights? | [Reflexion](https://arxiv.org/abs/2303.11366) describes episodic linguistic feedback | Store finite, evidence-linked instructions. This does not establish game efficacy. |
 | Can transport constrain actions? | [Groq structured outputs](https://console.groq.com/docs/structured-outputs) | Strict schema plus independent semantic validation; schema validity alone is insufficient. |
-| Can Free capacity be assumed? | [Groq rate limits](https://console.groq.com/docs/rate-limits), existing budget/Redis implementation | Reserve four potential calls in the same namespace; actual assignment/comparison uses at most two. No automatic repair calls. Fail honestly on exhaustion. |
+| Can Free capacity be assumed? | [Groq rate limits](https://console.groq.com/docs/rate-limits), existing budget/Redis implementation | Reserve four potential calls in the same namespace; normal assignment/comparison uses two; schema-only repair is bounded to four total calls. Fail honestly on exhaustion. |
 | Replace current career architecture? | `career.ts`, `save.ts`, 104 passing baseline unit tests | Extend reducer and v8 envelope. Preserve historical schemas verbatim. |
 | One call per teammate? | Bounded roster and shared quota constraint | One team program describes operations executed by assigned owners. Member capacity and specialty affect timings. |
 | Automatic reflection vs coaching? | Need provenance and bounded instructions | Jules selects a lesson only when matching failed checks exist; live comparison may activate it. |
@@ -152,7 +152,7 @@ complete all independent work and document the exact remaining smoke boundary.
 All existing Free services and admission caps remain. Two calls per explicit action
 fit the existing four-call reservation; six guest transactions/day still means a
 limited amount of live play shared with scenes. Authored practice remains available.
-There is no background polling, generation on render, automatic retry or usage reset.
+There is no background polling, generation on render, usage reset or unbounded retry. Schema-only repairs are limited to one per stage and four total provider calls per transaction.
 Provider errors are finite labels, never raw error text, secret data or reasoning.
 
 Migration is read-only until the existing successful write path writes v8. Invalid

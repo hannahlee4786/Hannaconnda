@@ -17,6 +17,11 @@ async function open(page: import("@playwright/test").Page, rank = 1) {
     .getByRole("button", { name: "Open Team desk →", exact: true })
     .click();
   await expect(page.getByRole("dialog")).toBeVisible();
+  await expect(page.getByText("Your goal:", { exact: true })).toBeVisible();
+  await expect(
+    page.getByRole("list", { name: "Assignment steps" }),
+  ).toBeVisible();
+  await expect(page.getByRole("dialog").locator("select")).toHaveCount(0);
 }
 test("authored intern review, specific coaching, reload and exactly one activity", async ({
   page,
@@ -24,20 +29,24 @@ test("authored intern review, specific coaching, reload and exactly one activity
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
   await open(page);
+  await page.screenshot({
+    path: `docs/verification/images/team-followup/${info.project.name}-instructions.png`,
+    fullPage: true,
+  });
   await page
     .getByRole("button", { name: "Save this brief", exact: true })
     .click();
   await page
-    .getByRole("button", { name: "Use authored practice", exact: true })
+    .getByRole("button", { name: "Try practice (no AI)", exact: true })
     .click();
   await expect(
-    page.getByText("Review the handoff", { exact: true }),
+    page.getByText("2. Review the handoff", { exact: true }),
   ).toBeVisible();
   expect((await saved(page)).completed).toBe(0);
   await page.getByLabel("Check before promising", { exact: true }).check();
   await expect(page.getByText(/Candidate lesson:/)).toBeVisible();
   await page.screenshot({
-    path: `docs/verification/images/team/${info.project.name}-intern-review.png`,
+    path: `docs/verification/images/team-followup/${info.project.name}-intern-review.png`,
     fullPage: true,
   });
   const before = await saved(page);
@@ -51,7 +60,7 @@ test("authored intern review, specific coaching, reload and exactly one activity
   ).toBeChecked();
   await page
     .getByRole("button", {
-      name: "Apply suggested repair (+2)",
+      name: "Finish with corrections (+2)",
       exact: true,
     })
     .click();
@@ -74,34 +83,51 @@ test("later ranks expose distinct bounded team, capacity and portfolio choices",
   for (const rank of [4, 5, 6, 7]) {
     await open(page, rank);
     const d = page.getByRole("dialog");
+    if (rank >= 5)
+      await expect(d.getByText(/^Choose up to 1 report\./)).toBeVisible();
     await expect(
       d.getByText(rank === 4 ? "Manage 2 colleagues" : "Manage 3 colleagues", {
         exact: true,
       }),
     ).toBeVisible();
-    await page.getByLabel("Assign C", { exact: true }).selectOption("ada");
     await page
-      .getByLabel("Assign D", { exact: true })
-      .selectOption(rank === 4 ? "ada" : "ren");
+      .getByRole("group", { name: "Assign C", exact: true })
+      .getByRole("radio", { name: "Ada", exact: true })
+      .check();
     await page
-      .getByLabel("Autonomy", { exact: true })
-      .selectOption("independent");
+      .getByRole("group", { name: "Assign D", exact: true })
+      .getByRole("radio", { name: rank === 4 ? "Ada" : "Ren", exact: true })
+      .check();
+    if (rank === 7) {
+      await page
+        .getByRole("group", { name: "First job", exact: true })
+        .scrollIntoViewIfNeeded();
+      await page.screenshot({
+        path: `docs/verification/images/team-followup/${info.project.name}-pixel-choices.png`,
+        fullPage: true,
+      });
+    }
+    await page
+      .getByRole("group", { name: "Autonomy", exact: true })
+      .getByRole("radio", { name: "Work independently", exact: true })
+      .check();
     if (rank === 7)
       await page
-        .getByLabel("Protect this workstream", { exact: true })
-        .selectOption("research");
+        .getByRole("group", { name: "Protect this workstream", exact: true })
+        .getByRole("radio", { name: "Research", exact: true })
+        .check();
     await page
       .getByRole("button", { name: "Save this brief", exact: true })
       .click();
     await page
-      .getByRole("button", { name: "Use authored practice", exact: true })
+      .getByRole("button", { name: "Try practice (no AI)", exact: true })
       .click();
     await expect(
-      page.getByText("Review the handoff", { exact: true }),
+      page.getByText("2. Review the handoff", { exact: true }),
     ).toBeVisible();
     if (rank === 7)
       await page.screenshot({
-        path: `docs/verification/images/team/${info.project.name}-portfolio.png`,
+        path: `docs/verification/images/team-followup/${info.project.name}-portfolio.png`,
         fullPage: true,
       });
     expect(
@@ -133,7 +159,7 @@ test("provider failure and cancellation keep assignment reviewable and do not sc
   await page
     .getByRole("button", { name: "Run live assignment", exact: true })
     .click();
-  await expect(page.getByText(/Live work didn't come through/)).toBeVisible();
+  await expect(page.getByText(/Live AI isn't available/)).toBeVisible();
   expect((await saved(page)).readiness).toBe(0);
   await page.unroute("**/api/team");
   await page.route("**/api/team", async (route) => {
@@ -148,10 +174,10 @@ test("provider failure and cancellation keep assignment reviewable and do not sc
     .click();
   await expect(page.getByText(/Preparation cancelled/)).toBeVisible();
   await page
-    .getByRole("button", { name: "Use authored practice", exact: true })
+    .getByRole("button", { name: "Try practice (no AI)", exact: true })
     .click();
   await expect(
-    page.getByText("Review the handoff", { exact: true }),
+    page.getByText("2. Review the handoff", { exact: true }),
   ).toBeVisible();
   expect((await saved(page)).completed).toBe(0);
 });
@@ -229,6 +255,18 @@ test("keyboard focus stays in dialog and returns to its office trigger", async (
 }) => {
   await open(page);
   const d = page.getByRole("dialog");
+  const priority = d.getByRole("group", { name: "First job", exact: true });
+  await priority
+    .getByRole("radio", { name: "A. Verify packet", exact: true })
+    .focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(
+    priority.getByRole("radio", { name: "B. Release packet", exact: true }),
+  ).toBeChecked();
+  await page.keyboard.press("ArrowLeft");
+  await expect(
+    priority.getByRole("radio", { name: "A. Verify packet", exact: true }),
+  ).toBeChecked();
   for (let i = 0; i < 22; i++) {
     await page.keyboard.press("Tab");
     expect(
@@ -323,14 +361,16 @@ test("narrow readable delegation retains labels and stays inside its dialog", as
   await page
     .getByRole("button", { name: "Open Team desk →", exact: true })
     .click();
-  await expect(page.getByLabel("Assign D", { exact: true })).toBeVisible();
+  await expect(
+    page.getByRole("group", { name: "Assign D", exact: true }),
+  ).toBeVisible();
   expect(
     await page
       .getByRole("dialog")
       .evaluate((el) => el.scrollWidth <= el.clientWidth),
   ).toBe(true);
   await page.screenshot({
-    path: `docs/verification/images/team/${info.project.name}-readable-320.png`,
+    path: `docs/verification/images/team-followup/${info.project.name}-readable-320.png`,
     fullPage: true,
   });
 });

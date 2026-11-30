@@ -1,3 +1,5 @@
+import { ProviderSchemaError } from "../../src/server/provider-error.ts";
+import { teamFailureMessage } from "../../src/team/messages.ts";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -529,4 +531,85 @@ test("captured live programs replay exactly under the current evaluator without 
     );
   }
   assert.equal(report.transactions[1].result.evaluation.accepted, false);
+});
+
+test("a Groq schema rejection has one bounded repair and can produce validated work", async () => {
+  const g = act(createCareer("repair-protocol"), {
+    type: "team-start",
+    brief: defaultBrief(1),
+  });
+  let calls = 0;
+  const p: DirectorProvider = {
+    name: "injected",
+    model: "fixture",
+    async call() {
+      calls++;
+      if (calls === 2) throw new ProviderSchemaError();
+      return {
+        value:
+          calls === 1
+            ? {
+                actions: [
+                  { kind: "read", job: "a", fact: "" },
+                  { kind: "read", job: "b", fact: "" },
+                ],
+              }
+            : {
+                actions: authoredProgram(taskFor(1), g.team.active!.brief, [
+                  "verify",
+                  "dependencies",
+                ]).actions.filter((a) => a.kind !== "read"),
+              },
+        inputTokens: 0,
+        outputTokens: 0,
+      };
+    },
+  };
+  const r = await directTeam(
+    g,
+    randomUUID(),
+    "assignment",
+    p,
+    new AbortController().signal,
+  );
+  assert.equal(r.error, null);
+  assert.equal(r.calls, 3);
+  assert.equal(r.run!.score, r.run!.total);
+});
+test("repeated provider schema failure stops and reports invalid_response without fake work", async () => {
+  const g = act(createCareer("repair-limit"), {
+    type: "team-start",
+    brief: defaultBrief(1),
+  });
+  let calls = 0;
+  const p: DirectorProvider = {
+    name: "injected",
+    model: "fixture",
+    async call() {
+      calls++;
+      throw new ProviderSchemaError();
+    },
+  };
+  const r = await directTeam(
+    g,
+    randomUUID(),
+    "assignment",
+    p,
+    new AbortController().signal,
+  );
+  assert.equal(r.error, "invalid_response");
+  assert.equal(calls, 2);
+  assert.equal(r.calls, 2);
+  assert.equal(r.run, null);
+  assert.equal(r.evaluation, null);
+});
+test("team error copy distinguishes allowance, malformed output and unavailable configuration", () => {
+  assert.match(teamFailureMessage("budget"), /allowance/);
+  assert.match(teamFailureMessage("invalid_response"), /couldn't validate/);
+  assert.match(teamFailureMessage("unavailable"), /isn't available/);
+  assert.match(teamFailureMessage("timeout"), /too long/);
+  assert.doesNotMatch(
+    teamFailureMessage("private raw error"),
+    /private raw error/,
+  );
 });

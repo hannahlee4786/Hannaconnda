@@ -95,6 +95,12 @@ test("Priority Board keyboard moves, draft reload, atomic score and feedback rel
   await expect(
     page.getByRole("list", { name: "Your task order" }),
   ).toBeVisible();
+  await expect(page.locator(".board-time")).toHaveCount(0);
+  await expect(page.locator(".board-task-bottom > span")).toHaveCount(4);
+  await page.screenshot({
+    path: `docs/verification/images/team-followup/${info.project.name}-board-without-ranges.png`,
+    fullPage: true,
+  });
   const second = page.locator(".board-tasks > li").nth(1);
   const taskId = await second.getAttribute("data-task-id");
   const up = second.getByRole("button", { name: / up$/ });

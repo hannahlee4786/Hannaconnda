@@ -88,8 +88,7 @@ invented trust scores or automatic confidence gains.
 
 ## Budget and privacy
 
-`/api/team` uses the existing Groq Free configuration only. Assignment and comparison
-each use at most two calls, with no repair/retry loop. Each explicit request still
+`/api/team` uses the existing Groq Free configuration only. Assignment and comparison each normally use two calls. A Groq JSON-schema rejection can receive one bounded repair per stage, with a hard maximum of four calls for the whole transaction. Rate limits, timeouts and other provider errors do not trigger repairs. Each explicit request still
 reserves the existing four potential calls. The same Redis namespace, lifetime
 cap, global rate, guest/day and IP/day limits are used for both scenes and team
 work. There is no quota reset/refund and no paid fallback. A request hash includes
@@ -149,7 +148,7 @@ npm run smoke:team -- --live
 This operator-only script reads the existing ignored launch credentials, reserves
 the **existing production shared budget**, invokes the actual server orchestrator
 and Groq transport, durably completes results, and applies the real reducer.
-It makes at most two transactions/four calls. It reports actual live programs and
+It makes at most two transactions/eight calls, with at most four per transaction. It reports actual live programs and
 comparison results, including rejection. It does not claim hosted BotID/browser
 verification. It never prints credentials or creates a replacement quota namespace. Fresh runs write ignored `outputs/agent-live/team-latest.json`; the published `outputs/team-live-verification.json` capture stays frozen for regression replay.
 Do not put this command in CI or routine tests. No need to rerun it merely for a
@@ -158,3 +157,9 @@ new timestamp. The existing dev server on port 3200 belongs to the user.
 A runtime deployment must include v8 readers before exposing v8 writers. Rolling
 back to a v7-only runtime protects rather than opens a new v8 save; roll forward
 with the v8-compatible code to resume. Back up a browser save before manual downgrade.
+
+## November 29 usability follow-up
+
+Team desk now states the goal and readiness reward, shows Plan → Review → Coach, explains each control and action, and keeps saved choices in a compact summary with a Change the plan action. Radio choices replace native dropdowns; review choices and scrollbars use square pixel styling. Solo work names Pip without an unnecessary owner selector. Singular review capacity says “1 report.” Priority Board task cards show duration without the right-hand cumulative minute range.
+
+A user-reported local failure was reproduced as Groq HTTP 400 `json_validate_failed` on the second call, not exhausted quota. The preparation schema and action-format instructions were tightened; one bounded schema repair per stage stays within the existing four-call reservation. Error copy now distinguishes invalid output, allowance/rate limit, timeout, unavailable configuration and stale/browser verification failures. A subsequent real POST to local `/api/team` succeeded with two Groq calls, grounded source citations and 12/12 objective checks. This is request reliability evidence, not learned improvement. See `outputs/team-ui-followup-live.json`.
