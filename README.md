@@ -10,7 +10,7 @@ Public game: [Play Corporate Ladder](https://corporate-ladder-scope.vercel.app).
 
 ## Next major feature
 
-[AI intern and managed team](docs/AI_INTERN_TEAM.md) is the approved next feature: mentor a persistent intern, then manage a small team as you advance. The brief describes planned behavior and measurable agent learning; it is not implemented in the current release.
+[AI intern and managed team](docs/AI_INTERN_TEAM.md) is implemented on the feature branch: give Pip a job, inspect the AI’s work, and teach a habit that must pass a live comparison before it is saved. Production still follows `main`.
 
 ## Run locally
 
@@ -108,4 +108,4 @@ There are two authored packets for each of the seven working ranks, alternating 
 
 ## AI intern and managed team
 
-Open Team desk during an ordinary activity to mentor Pip, then delegate across Ada and Ren as Jules advances. Review actual simulated work, coach a failure, and compare a lesson on unfamiliar tasks. Live work is optional and quota-limited; authored practice is labeled. See [runtime guide](docs/AI_INTERN_TEAM_RUNTIME.md), [PRD](docs/AI_INTERN_TEAM_PRD.md) and [verification](docs/verification/AI_INTERN_TEAM.md).
+Open Team desk and press **Give Pip the job**. Inspect the actual work, then use a **Teach** button to test one habit or **File handoff** to finish. Habits carry into later jobs only after a successful live comparison. Ada and Ren join as Jules advances; staffing is automatic. A labeled practice mode lets you play the full loop without AI requests. See [runtime guide](docs/AI_INTERN_TEAM_RUNTIME.md), [PRD](docs/AI_INTERN_TEAM_PRD.md) and [verification](docs/verification/TEAM_DESK_SIMPLIFIED.md).

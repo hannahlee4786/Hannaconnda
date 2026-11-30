@@ -613,3 +613,34 @@ test("team error copy distinguishes allowance, malformed output and unavailable 
     /private raw error/,
   );
 });
+
+test("one-click delegation is valid at every rank and leaves tool decisions to the agent", async () => {
+  const { delegationBrief } = await import("../../src/team/desk.ts");
+  const { validBrief } = await import("../../src/team/simulation.ts");
+  for (let rank = 1; rank <= 7; rank++) {
+    const task = taskFor(rank),
+      brief = delegationBrief(task, "research");
+    assert.ok(validBrief(task, brief));
+    assert.equal(brief.autonomy, "independent");
+    assert.deepEqual(brief.review, []);
+    assert.equal(brief.priority, "research");
+    if (rank >= 4) assert.notEqual(brief.owners[0], brief.owners[2]);
+    const raw = execute(task, brief, authoredProgram(task, brief));
+    assert.ok(raw.checks.some((c) => !c.met && c.id.endsWith(":facts")));
+  }
+});
+
+test("coaching cards are tied to observed mistakes and omit retained habits", async () => {
+  const { delegationBrief, coachingOptions, jobOutcome, actionLabel } =
+    await import("../../src/team/desk.ts");
+  const task = taskFor(1),
+    brief = delegationBrief(task);
+  const run = execute(task, brief, authoredProgram(task, brief));
+  assert.deepEqual(coachingOptions(run, []), ["verify"]);
+  assert.deepEqual(coachingOptions(run, ["verify"]), []);
+  assert.match(jobOutcome(task, run, "a"), /didn’t match a checked source/);
+  assert.match(actionLabel(task, run, 2), /without the correct source/);
+  const good = execute(task, brief, authoredProgram(task, brief, ["verify"]));
+  assert.deepEqual(coachingOptions(good, []), []);
+  assert.match(jobOutcome(task, good, "a"), /ready to hand off/);
+});

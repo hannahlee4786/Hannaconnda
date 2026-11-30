@@ -33,7 +33,16 @@ unlimited background agents, or GitHub ownership work is included.
 These are implementation decisions within the authorized direction. No user study,
 market research, or measured model improvement has been assumed.
 
-## Journey and state contract
+## Current player flow (November 30 revision)
+
+The initial setup-heavy flow below is superseded by
+[`verification/TEAM_DESK_SIMPLIFIED.md`](verification/TEAM_DESK_SIMPLIFIED.md).
+The current interaction is one-click delegation, visible job results, direct
+Teach buttons, and one File handoff action. Automatic staffing replaces the
+owner/order/review form; VP retains one portfolio choice. Existing briefs remain
+compatible. The agent, evaluator, evidence gate and quota contract are preserved.
+
+## Original journey and state contract
 
 1. In an ordinary activity slot, open Team desk. No autonomous API request occurs.
 2. Read task durations, deadlines, dependencies, visible owners, and source labels.

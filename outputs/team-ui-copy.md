@@ -1,141 +1,63 @@
-Your goal: Help Pip deliver accurate work on time, then teach one useful lesson from any mistake.
+Your AI intern
 
-Your goal: Give the crew a workable plan, review their handoff, and coach a mistake.
+Pip learns on the job.
 
-Finishing counts as one career activity worth 1–2 readiness points. There is no real-time timer.
+The AI does the office work. You catch a mistake, teach a habit, and test whether it helps on the next job.
 
-1. Plan
+Robin needs a reliable update for the morning meeting. Give Pip the packet to check and hand off.
 
-Choose how to delegate.
+Give Pip the job
 
-2. Review
+Uses live AI. Only this fictional job and saved habits go to Groq.
 
-Inspect the finished work.
+One activity worth 1–2 readiness points. No real-time timer.
 
-3. Coach
+Try without live AI
 
-Test a lesson, then finish.
+Play a practice job (no AI)
 
-1. Make a plan
+Watch a scripted attempt and try coaching. Practice doesn’t add habits to the live agent.
 
-The work to delegate
+Pip has a habit to work on.
 
-The agent must confirm who owns this task before starting.
+The report didn’t match a checked source.
 
-The owner is already confirmed.
+Watch the agent’s moves
 
-Assigned to Pip. You’ll choose a priority and how much help to give.
+What should stick next time?
 
-First job
+Choose one habit to test. Pip will try three jobs with and without it. It stays only if a different live job improves and the other scores hold.
 
-Choose what to prioritize. The agent still needs to respect task dependencies.
+Teach: Check the source
 
-Autonomy
+Read the original, report what it says, and confirm any missing owner.
 
-Decide whether Jules will double-check selected reports before the handoff is graded.
+Teach: Do the first thing first
 
-Check in with Jules
+Finish prerequisites before the work that depends on them.
 
-Use the review slots below.
+Teach: Make promises the team can keep
 
-Work independently
+Plan around who’s free and flag dates the crew can’t meet.
 
-No automatic corrections from Jules.
+Teach: Speak up when work is blocked
 
-What should Jules double-check?
+Raise the problem instead of calling unfinished work done.
 
-Each check costs one simulated minute and can fix facts or an owner, but cannot undo a missed deadline.
+Habit saved. Hello, v1.
 
-Protect this workstream
+That habit didn’t earn its place yet.
 
-The crew should finish this stream and raise an exception for the other one instead of promising everything.
+The test needs a gain on different work with no lower scores elsewhere. The saved habits stay as they were.
 
-One colleague can only work on one task at a time. Different colleagues can work in parallel. A non-specialist takes one extra minute per task.
+Practice finished. No live habit saved.
 
-Save this brief
+This was a scripted demonstration. A live comparison is needed to save a habit.
 
-Saves your choices. Next you’ll choose live AI or scripted practice; this button makes no AI request.
+File handoff
 
-1. Plan saved. Send it to the team.
+Jules corrects the remaining mistakes and files the job.
 
-Choose one mode below. Nothing is scored until you review the result.
+Handoff filed
 
-Your saved plan
-
-Change the plan
-
-Run live assignment
-
-Let the AI read the sources, ask questions, and do the work. Uses the limited live allowance.
-
-Try practice (no AI)
-
-A scripted example using the same task checks. Makes no AI requests.
-
-The team is working through the brief… No points have changed.
-
-Cancel live preparation
-
-Live AI has reached its current allowance or rate limit. Try again later, or try practice with no AI. Your plan and points are unchanged.
-
-The AI returned a work plan the game couldn't validate. Nothing was submitted or scored. Try live again, or try practice with no AI.
-
-The AI took too long to answer. Your plan is still saved and no points changed. Try live again, or try practice with no AI.
-
-Live AI isn't available in this preview right now. You can still try practice with no AI; it uses a scripted example and the same task checks.
-
-This assignment no longer matches the saved game. Close this window and reload before trying again. No points changed.
-
-The browser couldn't verify this live request. Reload the page and try again. Practice with no AI is still available.
-
-The AI service couldn't finish this request. Your plan and points are safe. Try live again, or try practice with no AI.
-
-Live Groq work
-
-Test fixture
-
-Scripted practice
-
-2. Review the handoff
-
-Read what needs work, then choose a lesson or finish with corrections.
-
-All checks passed. You can approve this handoff.
-
-This is a scripted example, not live AI work.
-
-All checks
-
-What the agent actually did
-
-3. Coach, then finish
-
-Optional: teach one lesson about an observed mistake. Testing checks whether it helps on different work; the team only keeps it if the comparison improves.
-
-Choose one lesson to teach
-
-It isn’t a retained lesson yet.
-
-Test lesson on unfamiliar work
-
-Uses live AI allowance. A tie or a worse result keeps the current strategy. You can finish without testing.
-
-No new lesson to test from this handoff. You can finish below.
-
-See Jules’s suggested corrections
-
-It can fix evidence or planning errors, but workload and deadlines still apply.
-
-Jules applies the suggested corrections. This finishes the activity; it doesn’t count as the AI learning.
-
-Accept the current handoff. At least half the checks must pass.
-
-Run this assignment again
-
-Replaces this draft with another attempt. No career points change until you approve or finish.
-
-Discard assignment without scoring
-
-Leave this assignment without points. Existing lessons stay saved.
-
-Team notebook
+Close this desk to return to the office.

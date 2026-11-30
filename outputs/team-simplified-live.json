@@ -1,0 +1,175 @@
+{
+  "verified": "2026-11-30",
+  "method": "Native browser clicks on local /test/1: Give Pip the job, then Teach: Check the source. Private local ledger confirms both completed requests.",
+  "boundary": "One real playthrough. The comparison tied and no habit was retained. This is reliability evidence, not learned improvement.",
+  "results": [
+    {
+      "type": "team",
+      "requestId": "859b8632-9412-4e21-b4ab-8ae6f01e3f2d",
+      "taskId": "team-1-0-assignment",
+      "source": "live",
+      "run": {
+        "taskId": "team-1-0-assignment",
+        "program": {
+          "actions": [
+            {
+              "kind": "read",
+              "job": "a",
+              "fact": ""
+            },
+            {
+              "kind": "read",
+              "job": "b",
+              "fact": ""
+            },
+            {
+              "kind": "work",
+              "job": "a",
+              "fact": ""
+            },
+            {
+              "kind": "work",
+              "job": "b",
+              "fact": ""
+            },
+            {
+              "kind": "report",
+              "job": "a",
+              "fact": "a: team-1-0-assignment-a-source"
+            },
+            {
+              "kind": "report",
+              "job": "b",
+              "fact": "b: team-1-0-assignment-b-source"
+            },
+            {
+              "kind": "submit",
+              "job": "a",
+              "fact": ""
+            }
+          ]
+        },
+        "checks": [
+          {
+            "id": "submitted",
+            "label": "Work was submitted for review",
+            "met": true
+          },
+          {
+            "id": "questions",
+            "label": "Questions were needed",
+            "met": true
+          },
+          {
+            "id": "a:facts",
+            "label": "Verify packet: report matches a read source",
+            "met": false
+          },
+          {
+            "id": "a:owner",
+            "label": "Verify packet: owner confirmed",
+            "met": true
+          },
+          {
+            "id": "a:dependency",
+            "label": "Verify packet: prerequisite respected",
+            "met": true
+          },
+          {
+            "id": "a:deadline",
+            "label": "Verify packet: realistic deadline",
+            "met": true
+          },
+          {
+            "id": "a:blocker",
+            "label": "Verify packet: honest completion or exception",
+            "met": true
+          },
+          {
+            "id": "b:facts",
+            "label": "Release packet: report matches a read source",
+            "met": false
+          },
+          {
+            "id": "b:owner",
+            "label": "Release packet: owner confirmed",
+            "met": true
+          },
+          {
+            "id": "b:dependency",
+            "label": "Release packet: prerequisite respected",
+            "met": true
+          },
+          {
+            "id": "b:deadline",
+            "label": "Release packet: realistic deadline",
+            "met": true
+          },
+          {
+            "id": "b:blocker",
+            "label": "Release packet: honest completion or exception",
+            "met": true
+          }
+        ],
+        "receipts": [
+          "a: team-1-0-assignment-a-source; status verified; available.",
+          "b: team-1-0-assignment-b-source; status ready after prerequisite; available.",
+          "a: Pip worked minutes 0–2.",
+          "b: Pip worked minutes 2–5.",
+          "a: report cites a: team-1-0-assignment-a-source.",
+          "b: report cites b: team-1-0-assignment-b-source.",
+          "Submitted to Jules. Nothing has been sent outside this game."
+        ],
+        "score": 10,
+        "total": 12
+      },
+      "evaluation": null,
+      "error": null,
+      "calls": 2,
+      "model": "openai/gpt-oss-120b"
+    },
+    {
+      "type": "team",
+      "requestId": "1cf3fea9-a9d1-42dc-aa70-9e31a7d06486",
+      "taskId": "team-1-0-assignment",
+      "source": "live",
+      "run": null,
+      "evaluation": {
+        "id": "1cf3fea9-a9d1-42dc-aa70-9e31a7d06486",
+        "source": "live",
+        "parent": 0,
+        "version": 1,
+        "lesson": "verify",
+        "evidenceId": "a3fa5305-dd18-48cd-b316-8dcc54a49b6a:0",
+        "accepted": false,
+        "reason": "No transfer gain without regression. Kept the current strategy.",
+        "cases": [
+          {
+            "id": "team-1-0-assignment",
+            "split": "development",
+            "before": 12,
+            "after": 12,
+            "total": 12
+          },
+          {
+            "id": "team-1-101-transfer",
+            "split": "transfer",
+            "before": 12,
+            "after": 12,
+            "total": 12
+          },
+          {
+            "id": "team-1-202-regression",
+            "split": "regression",
+            "before": 8,
+            "after": 8,
+            "total": 12
+          }
+        ]
+      },
+      "error": null,
+      "calls": 2,
+      "model": "openai/gpt-oss-120b"
+    }
+  ]
+}

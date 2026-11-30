@@ -1,7 +1,16 @@
 import { teamFailureMessage } from "../../team/messages.ts";
-import { TeamResultSchema, type Brief } from "../../team/contracts.ts";
+import {
+  TeamResultSchema,
+  type Brief,
+  type LessonId,
+} from "../../team/contracts.ts";
 import { parseTask } from "../../team/tasks.ts";
-import { authoredProgram, execute } from "../../team/simulation.ts";
+import {
+  authoredProgram,
+  compareRuns,
+  evaluationTasks,
+  execute,
+} from "../../team/simulation.ts";
 import { ResultSchema } from "../../director/contracts.ts";
 import { nextKind } from "../../core/career.ts";
 import { createPreview } from "../../core/preview.ts";
@@ -288,17 +297,47 @@ async function runTeam(operation: "assignment" | "evaluate", authored = false) {
     if (authored) {
       const a = game.team.active!,
         task = parseTask(a.taskId)!;
+      const evaluation =
+        operation === "evaluate" && a.candidate
+          ? compareRuns({
+              id: requestId,
+              parent: game.team.version,
+              lesson: a.candidate,
+              evidenceId: a.id,
+              source: "authored",
+              before: evaluationTasks(task, game.team.finished).map((t) =>
+                execute(
+                  t,
+                  a.brief,
+                  authoredProgram(t, a.brief, game.team.lessons),
+                ),
+              ),
+              after: evaluationTasks(task, game.team.finished).map((t) =>
+                execute(
+                  t,
+                  a.brief,
+                  authoredProgram(t, a.brief, [
+                    ...game.team.lessons,
+                    a.candidate!,
+                  ]),
+                ),
+              ),
+            })
+          : null;
       result = TeamResultSchema.parse({
         type: "team",
         requestId,
         taskId: task.id,
         source: "authored",
-        run: execute(
-          task,
-          a.brief,
-          authoredProgram(task, a.brief, game.team.lessons),
-        ),
-        evaluation: null,
+        run:
+          operation === "assignment"
+            ? execute(
+                task,
+                a.brief,
+                authoredProgram(task, a.brief, game.team.lessons),
+              )
+            : null,
+        evaluation,
         error: null,
         calls: 0,
         model: "Authored practice",
@@ -403,12 +442,38 @@ export const gameStore = {
         expectedRevision: g.revision,
       });
   },
+  teamDelegate(brief: Brief, authored = false) {
+    const prev = getSnapshot();
+    if (
+      !prev.game ||
+      prev.game.team.active ||
+      prev.blocked ||
+      prev.teamBusy ||
+      prev.directing
+    )
+      return;
+    this.teamStart(brief);
+    if (getSnapshot().game?.team.active) void runTeam("assignment", authored);
+  },
+  teamTeach(lesson: LessonId, authored = false) {
+    const prev = getSnapshot();
+    if (!prev.game || prev.blocked || prev.teamBusy || prev.directing) return;
+    const next = reduceCareer(prev.game, {
+      type: "team-coach",
+      lesson,
+      careerId: prev.game.id,
+      expectedRevision: prev.game.revision,
+    });
+    if (!next.ok) return;
+    persist({ ...prev, game: next.state, teamMessage: null });
+    void runTeam("evaluate", authored);
+  },
   cancelTeam() {
     cancelGeneration();
     emit({
       ...getSnapshot(),
       teamBusy: false,
-      teamMessage: "Preparation cancelled. No points or lessons changed.",
+      teamMessage: "Stopped. Your handoff and saved habits are safe.",
     });
   },
 
@@ -495,6 +560,7 @@ export const gameStore = {
         directorOffer: null,
         directorMessage: null,
       });
+    return result.ok;
   },
   world(
     action:

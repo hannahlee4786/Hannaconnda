@@ -108,7 +108,7 @@ function Modal({
           (el) =>
             !el.matches(":disabled") &&
             el.tabIndex >= 0 &&
-            el.getClientRects().length,
+            el.checkVisibility(),
         );
         const first = controls[0],
           last = controls.at(-1);
@@ -584,8 +584,8 @@ export default function Game({
               ) : game.team.active ? (
                 <>
                   <p className="lead">
-                    The team has your brief. Review their work before starting
-                    another activity.
+                    Your AI has a job in progress. Check the handoff before
+                    starting another activity.
                   </p>
                   <button className="primary" onClick={() => setPanel("team")}>
                     Review team assignment
@@ -666,11 +666,11 @@ export default function Game({
                           <h2>
                             {game.rank >= 4
                               ? "Put the crew to work."
-                              : "Meet Pip, your intern."}
+                              : "Meet Pip, your AI intern."}
                           </h2>
                           <p>
-                            Delegate a task, review the handoff, and test what
-                            your coaching changed.
+                            Give the AI a job, spot a mistake, and teach a habit
+                            that can carry into the next job.
                           </p>
                         </div>
                         <button

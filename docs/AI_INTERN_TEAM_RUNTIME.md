@@ -1,7 +1,7 @@
 # Team desk: implementation and operations
 
-November 29, 2026. Implemented locally; see `verification/AI_INTERN_TEAM.md`
-for verification and release state. The design specification is
+Updated November 30, 2026. See `verification/TEAM_DESK_SIMPLIFIED.md`
+for current verification and release state. The design specification is
 [`AI_INTERN_TEAM_PRD.md`](AI_INTERN_TEAM_PRD.md).
 
 ## Play
@@ -12,30 +12,37 @@ adds missing owners and blocked work. Director connects two workstreams. Vice
 President chooses which portfolio to protect; deferred work requires escalation.
 The CEO screen opens the actual recorded team notebook.
 
-Choose workers, first priority, autonomy and limited review slots. Save the brief,
-then explicitly run live or choose authored practice. The model first requests
-sources/owner clarification, then receives real simulated receipts and chooses
-work, source-backed reports, escalation and submission. Different workers can
-run in parallel; one worker cannot perform two jobs simultaneously. Specialty
-saves a minute, and Ren handles dependent coordination without the extra minute.
-Questions and selected check-in reviews consume simulated time. Independent work
-receives no automatic review corrections.
+The November 30 redesign removes the setup form. **Give Pip the job** (or
+**Give the crew the job**) creates a valid staffing brief and starts the real
+request in one action. New briefs use independent work and no automatic source
+corrections. Pip handles delivery, Ada research, and Ren dependent research
+handoffs after joining. The agent still chooses source reads, questions, work
+order, reports and exceptions. At VP the player makes one explicit choice:
+protect delivery or research. Exact timings and crew details are expandable.
+Earlier saved briefs retain their owners, autonomy and review slots unchanged.
 
-No points change until review. The handoff displays failed checks, an optional
-full trace, and a suggested authored repair evaluated against the same brief.
-A repair cannot undo capacity or deadline constraints. Accepting a full result
-scores 2; sufficient partial work scores 1. A result below half the checks cannot
-be accepted directly. Discarding scores nothing. Changing delegation means
-starting a new brief. Existing scheduled Inbox/Meeting/Review slots keep their
-place, and promotion thresholds are unchanged. There is no warning before Jules
-has the opportunity to inspect the work; this activity never silently awards a
-Misfire for an agent's draft.
+The result shows each job as PASS or NEEDS WORK with an ordinary-language reason,
+plus counts of the actual selected tools. Expand the moves to see the exact action
+sequence in readable language, or the scorecard for original checks and receipts.
+No career points change while the agent works or a lesson is tested.
+
+**Teach: [habit]** selects the lesson and runs its comparison in one action.
+**File handoff (+N)** is the sole finish action: Jules corrects outstanding mistakes
+and the deterministic repair score awards 1–2 points, once. Corrections are recorded
+as Jules’s repair, separately from agent learning. A clean handoff is filed as-is.
+Discarding awards nothing. Scheduled activities, warnings and promotion thresholds
+are unchanged. A filed receipt confirms the reward and sends the player back to
+the floor; there is no scheduling wizard or separate save-brief stage.
+
+**Try without live AI** offers a scripted job and scripted lesson comparison with
+no provider requests. Both are labeled. Even a successful practice comparison
+cannot save a habit. This makes the whole loop playable when live AI is unavailable.
 
 ## Coaching and evidence
 
 Select a preset lesson only if its category has a failed check. There is no free
 text instruction field. The candidate refers to that assignment; it is not an
-active memory yet. **Test lesson on unfamiliar work** makes a paired live
+active memory yet. The same button makes a paired live
 comparison on the original development case and distinct transfer/regression
 cases. The incumbent and candidate receive identical supplied facts and different
 policy instructions, without the evaluator's checks, answer key or acceptance
@@ -46,8 +53,7 @@ regression. Ties and overfit candidates are rejected. Only a live accepted
 comparison changes the active policy. Authored practice and injected fixtures
 cannot activate lessons. Four bounded memory records preserve the observed
 failure IDs, task, source, evaluation and version independently of the rolling
-comparison log. The notebook shows provenance and paired scores; **Restore
-previous strategy** rolls back instructions and advances the strategy version.
+comparison log. The notebook shows provenance and paired scores; **Undo last saved habit** rolls back instructions and advances the strategy version.
 No model weights change. A three-case comparison is limited evidence, subject to
 model variability; it is not a population estimate or educational efficacy study.
 
@@ -158,7 +164,9 @@ A runtime deployment must include v8 readers before exposing v8 writers. Rolling
 back to a v7-only runtime protects rather than opens a new v8 save; roll forward
 with the v8-compatible code to resume. Back up a browser save before manual downgrade.
 
-## November 29 usability follow-up
+## Historical November 29 usability follow-up
+
+The November 30 player flow above supersedes the setup controls in this section.
 
 Team desk now states the goal and readiness reward, shows Plan → Review → Coach, explains each control and action, and keeps saved choices in a compact summary with a Change the plan action. Radio choices replace native dropdowns; review choices and scrollbars use square pixel styling. Solo work names Pip without an unnecessary owner selector. Singular review capacity says “1 report.” Priority Board task cards show duration without the right-hand cumulative minute range.
 
