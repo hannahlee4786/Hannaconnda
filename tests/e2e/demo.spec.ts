@@ -30,7 +30,9 @@ test("every demo opens its activity without touching the career or calling AI", 
       await expect(page.locator(".board-tasks > li")).toHaveCount(4);
     if (["intern", "team", "portfolio"].includes(d.id))
       await expect(
-        page.getByRole("dialog").getByRole("button", { name: /^Give / }),
+        page
+          .getByRole("dialog")
+          .getByRole("button", { name: "Send Pip to work →", exact: true }),
       ).toBeVisible();
     if (d.id === "phrasebook")
       await expect(page.getByRole("dialog").locator("article")).toHaveCount(32);

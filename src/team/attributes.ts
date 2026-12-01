@@ -39,7 +39,7 @@ export const ATTRIBUTES: Record<
     checks: ["research"],
   },
   delivery: {
-    name: "Deliverables",
+    name: "Delivery",
     helps: "Finish the job and leave a clear update.",
     checks: ["handoff", "submitted"],
   },
@@ -134,3 +134,32 @@ export function attributeResults(run: Run) {
     };
   });
 }
+
+// Player-facing consequences mirror the executor's three training tiers.
+export const ATTRIBUTE_UPGRADES: Record<AttributeId, readonly string[]> = {
+  efficiency: [
+    "Plan prerequisites before starting.",
+    "Use faster tools and plan around capacity.",
+    "Save one minute on each piece of work.",
+  ],
+  research: [
+    "Check one source per job.",
+    "Check every source on the job.",
+    "Confirm missing owners without spending time.",
+  ],
+  communication: [
+    "Confirm the request before starting.",
+    "Raise blockers before making a promise.",
+    "Check unclear owners and missing updates.",
+  ],
+  accuracy: [
+    "Use exact source IDs in reports.",
+    "Correct citations against sources Pip read.",
+    "Review completion claims before sending.",
+  ],
+  delivery: [
+    "Prepare a handoff before submitting.",
+    "Build the handoff from work receipts.",
+    "Run a final handoff check at submit.",
+  ],
+};

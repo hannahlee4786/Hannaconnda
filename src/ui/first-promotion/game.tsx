@@ -1085,11 +1085,13 @@ export default function Game({
             <p className="footnote">
               {demo === "phrasebook"
                 ? "Sample phrasebook: all 32 cards are unlocked here. Your saved career and discoveries stay as they were."
-                : "Temporary demo. Your saved career stays untouched."}
+                : ["intern", "team", "portfolio"].includes(demo)
+                  ? "Temporary demo with 3 sample training tokens. Pip starts at level 0 in every skill. Your saved career stays untouched."
+                  : "Temporary demo. Your saved career stays untouched."}
             </p>
           )}
           {panel === "team" ? (
-            <TeamDesk onClose={() => setPanel(null)} />
+            <TeamDesk onClose={() => setPanel(null)} demo={!!demo} />
           ) : panel === "journal" ? (
             <>
               {!game?.learning.discovered.length ? (

@@ -31,3 +31,7 @@ A further localized grip correction in `jules-watering-master-v3.png` replaces t
 Seven original AI-assisted sibling backgrounds in `public/art/offices/` progressively improve furnishings, technology, windows and skyline views while retaining the approved Junior room style. Junior remains unchanged. All eight rank settings are reachable in the current game: seven working ranks and the CEO ending. The CEO interior entry and telephone and VP decanter use localized generated edits with deterministic compositing. Accepted bases and generated detail candidates are preserved in `offices/masters/`. Prompts, hashes and a zero-outside-region pixel preservation ledger document the process. See `docs/art-direction/OFFICE_PROGRESSION.md`.
 
 Further localized office repairs correct the Director sofa-side cabinet and add closed walnut backing behind the VP bookshelves. Generated edit candidates and accepted prior bases are retained; deterministic compositing and the regional preservation ledger document the changes.
+
+## AI robot crew
+
+Pip (antenna bot), Ada (little terminal), and Ren (capsule) are original grid-drawn 32×32 vector characters, approved together in the design preview. `src/ui/first-promotion/agent-bot.tsx` preserves those shapes and the office palette. State-driven CSS animates their eyes, arms, screen, keys, and feet. No external character asset is used. The approved office cast and backgrounds remain unchanged.

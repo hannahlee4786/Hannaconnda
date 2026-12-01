@@ -8,6 +8,7 @@ import {
   reduceCareer,
   type ActionPayload,
 } from "./career.ts";
+import { EMPTY_ATTRIBUTES } from "../team/attributes.ts";
 import { initialCast } from "./world.ts";
 import type { GameState } from "../contracts/first-promotion.ts";
 
@@ -67,6 +68,11 @@ export function createDemo(id: DemoId, seed: string): GameState {
       }
     }
     if (!game.active) throw new Error("No new phrase demo available");
+  }
+  if (["intern", "team", "portfolio"].includes(id)) {
+    // Explicit sample currency lets a presenter show training without editing a save.
+    // Performance still comes from a real validated live or scripted task run.
+    game.team.training = { earned: 3, spent: { ...EMPTY_ATTRIBUTES } };
   }
   game.world.cast = initialCast(game);
   return game;

@@ -3,16 +3,30 @@ import { useEffect, useRef, useState } from "react";
 import { nextKind } from "../../core/career.ts";
 import { authoredProgram, execute } from "../../team/simulation.ts";
 import { parseTask, taskFor } from "../../team/tasks.ts";
-import { actionLabel, delegationBrief } from "../../team/desk.ts";
+import {
+  actionLabel,
+  delegationBrief,
+  jobName,
+  jobOutcome,
+} from "../../team/desk.ts";
 import {
   ATTRIBUTES,
-  ATTRIBUTE_IDS,
+  ATTRIBUTE_UPGRADES,
   attributeLevels,
   attributeResults,
   tokenBalance,
 } from "../../team/attributes.ts";
 import type { AttributeId, Brief } from "../../team/contracts.ts";
+import { AgentCrew } from "./agent-crew.tsx";
 import { gameStore, useGameStore } from "./store.ts";
+
+const ATTRIBUTE_IDS: AttributeId[] = [
+  "efficiency",
+  "research",
+  "communication",
+  "accuracy",
+  "delivery",
+];
 
 const REPORTS: Record<AttributeId, { good: string; bad: string }> = {
   efficiency: {
@@ -36,11 +50,27 @@ const REPORTS: Record<AttributeId, { good: string; bad: string }> = {
     bad: "The request or a problem needed a clearer update.",
   },
 };
-export function TeamDesk({ onClose }: { onClose?: () => void }) {
-  const { game, blocked, teamBusy, teamMessage } = useGameStore();
+export function TeamDesk({
+  onClose,
+  demo = false,
+}: {
+  onClose?: () => void;
+  demo?: boolean;
+}) {
+  const { game, blocked, teamBusy, teamMessage, directing, settings } =
+    useGameStore();
   const [priority, setPriority] = useState<Brief["priority"]>("delivery");
   const [filed, setFiled] = useState<number | null>(null);
   const [trained, setTrained] = useState<AttributeId | null>(null);
+  const [celebrating, setCelebrating] = useState(false);
+  const trainingTimer = useRef<number | null>(null);
+  useEffect(
+    () => () => {
+      if (trainingTimer.current !== null)
+        window.clearTimeout(trainingTimer.current);
+    },
+    [],
+  );
   const heading = useRef<HTMLHeadingElement>(null);
   const active = game?.team.active,
     run = active?.run;
@@ -56,9 +86,13 @@ export function TeamDesk({ onClose }: { onClose?: () => void }) {
   const brief = active?.brief ?? delegationBrief(task, priority);
   const levels = attributeLevels(game.team),
     tokens = tokenBalance(game.team);
-  const disabled = blocked || teamBusy;
+  const disabled = blocked || teamBusy || directing;
+  const totalLevels = ATTRIBUTE_IDS.reduce((sum, id) => sum + levels[id], 0);
   const canTrain =
-    !disabled && game.rank < 8 && (!active || (!!run && !active.requestId));
+    !disabled &&
+    game.phase === "office" &&
+    game.rank < 8 &&
+    (!active || (!!run && !active.requestId));
   const last = game.team.history.at(-1);
   const performance = run ? attributeResults(run) : (last?.performance ?? []);
   const positive = performance.filter(
@@ -85,9 +119,13 @@ export function TeamDesk({ onClose }: { onClose?: () => void }) {
         )
       : run;
   const reward = corrected?.score === corrected?.total ? 2 : 1;
-  const resting = game.rank === 8 || (!active && nextKind(game) !== "ordinary");
+  const resting =
+    game.phase !== "office" ||
+    game.rank === 8 ||
+    (!active && nextKind(game) !== "ordinary");
   const start = (scripted = false) => {
     setTrained(null);
+    setCelebrating(false);
     return active
       ? gameStore.teamRun("assignment", scripted)
       : gameStore.teamDelegate(brief, scripted);
@@ -106,25 +144,45 @@ export function TeamDesk({ onClose }: { onClose?: () => void }) {
     }
   };
   const train = (id: AttributeId) => {
-    if (gameStore.teamUpgrade(id)) setTrained(id);
+    if (gameStore.teamUpgrade(id)) {
+      setTrained(id);
+      setCelebrating(true);
+      if (trainingTimer.current !== null)
+        window.clearTimeout(trainingTimer.current);
+      trainingTimer.current = window.setTimeout(
+        () => setCelebrating(false),
+        1600,
+      );
+    }
   };
-  let title = "Ready for a job?";
-  let speech =
-    "Send me to help Robin. Then use your training tokens on anything I got wrong.";
+  let title = game.team.finished
+    ? "Ready for another job?"
+    : "Ready for a job?";
+  let speech = game.team.finished
+    ? "I’m ready to try the next task with my current training. Review the result, then choose what I should learn next."
+    : "I’m the new agent intern. Send me a task, review my work, then choose what I should learn next.";
   if (resting) {
     title = game.rank === 8 ? "We made it!" : "Your turn!";
     speech =
       game.rank === 8
         ? `We finished ${game.team.finished} jobs together.`
-        : "Answer office questions to earn training tokens. I’ll be here when you get back.";
+        : game.phase !== "office"
+          ? "Finish your current activity first. I’ll be here when you get back."
+          : "Answer office questions to earn training tokens. I’ll be here when you get back.";
   }
   if (filed !== null) {
     title = "Job finished!";
-    speech = `+${filed} readiness. Your training will help on my next job.`;
+    speech = `+${filed} readiness for the reviewed job. Answer office questions to earn tokens for my next one.`;
+  }
+  if (teamMessage && !teamBusy && !run) {
+    title = "Let’s try another way.";
+    speech =
+      "The live plan didn’t come through. Your points are safe. Try again or use a guided example of the same task.";
   }
   if (teamBusy) {
-    title = "On it!";
-    speech = "Let me try Robin’s update with my current training.";
+    title = "Thinking it through…";
+    speech =
+      "I’m putting together a plan with my current training. You’ll see the actions and checks when it returns.";
   } else if (run && filed === null) {
     title = negative.length ? "Here’s how I did!" : "Nice, a clean job!";
     speech = negative.length
@@ -138,11 +196,14 @@ export function TeamDesk({ onClose }: { onClose?: () => void }) {
     >
       <header className="pip-top">
         <div>
-          <p className="section-label">Your work buddy</p>
-          <h2>Pip</h2>
+          <p className="section-label">Synergia personnel / Agent intern</p>
+          <h2>
+            Pip<span className="pip-experience">Training {totalLevels}/15</span>
+          </h2>
         </div>
         <span className="pip-wallet" role="status" aria-label="Training tokens">
-          ◆ {tokens} <small>training {tokens === 1 ? "token" : "tokens"}</small>
+          <span aria-hidden="true">◆</span> {tokens}{" "}
+          <small>training {tokens === 1 ? "token" : "tokens"}</small>
         </span>
       </header>
       <div
@@ -150,22 +211,6 @@ export function TeamDesk({ onClose }: { onClose?: () => void }) {
         data-busy={teamBusy}
         data-happy={!!trained || filed !== null}
       >
-        <div
-          className="pip-character"
-          role="img"
-          aria-label={teamBusy ? "Pip working" : "Pip, your office buddy"}
-        >
-          <div className="pip-hair" />
-          <div className="pip-head">
-            <i />
-            <i />
-            <b />
-          </div>
-          <div className="pip-shirt">
-            <span />
-          </div>
-          <div className="pip-shoes" />
-        </div>
         <div className="pip-speech">
           <h3 ref={heading} tabIndex={-1}>
             {title}
@@ -173,30 +218,73 @@ export function TeamDesk({ onClose }: { onClose?: () => void }) {
           <p>{speech}</p>
         </div>
       </div>
+      <AgentCrew
+        key={active?.id ?? "desk"}
+        task={task}
+        brief={brief}
+        run={run}
+        busy={teamBusy}
+        error={!!teamMessage}
+        trained={celebrating}
+        reducedMotion={settings.reducedMotion}
+        eventId={game.team.version}
+      />
+      {!run && filed === null && !resting && (
+        <section className="pip-assignment" aria-label="Pip’s assignment">
+          <p className="section-label">Assignment {game.team.finished + 1}</p>
+          <h3>{task.title}</h3>
+          <p>{task.brief}</p>
+          <p className="pip-task-list">
+            Work items:{" "}
+            {task.jobs.map((job) => jobName(task, job.id)).join(", ")}
+          </p>
+        </section>
+      )}
       {!teamBusy && performance.length > 0 && (
         <section className="pip-report" aria-label="Job report">
           <h3>
             {run ? "This job" : "Last job"}
-            {practice ? " · guided example" : ""}
+            {practice ? " — guided example" : ""}
           </h3>
+          {run && (
+            <div className="pip-handoff">
+              <p>
+                <strong>
+                  {run.score}/{run.total} checks passed
+                </strong>{" "}
+                before Jules’s review
+              </p>
+              <ul>
+                {task.jobs.map((job) => (
+                  <li key={job.id}>
+                    <strong>{jobName(task, job.id)}</strong>
+                    <span>{jobOutcome(task, run, job.id)}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
           <div className="pip-report-columns">
             <div>
               <h4>✓ Went well</h4>
               {positive.length ? (
                 <ul>
-                  {positive.slice(0, 2).map((p) => (
+                  {positive.map((p) => (
                     <li key={p.id}>{REPORTS[p.id].good}</li>
                   ))}
                 </ul>
+              ) : run?.checks.some((check) => check.met) ? (
+                <ul>
+                  {run.checks
+                    .filter((check) => check.met)
+                    .slice(0, 3)
+                    .map((check) => (
+                      <li key={check.id}>{check.label}</li>
+                    ))}
+                </ul>
               ) : (
                 <p>
-                  {(
-                    run
-                      ? run.checks.some((c) => c.id === "submitted" && c.met)
-                      : performance.some(
-                          (p) => p.id === "delivery" && p.passed > 0,
-                        )
-                  )
+                  {performance.some((p) => p.id === "delivery" && p.passed > 0)
                     ? "Sent the work for review."
                     : "A first attempt. We’ll build from here."}
                 </p>
@@ -206,8 +294,11 @@ export function TeamDesk({ onClose }: { onClose?: () => void }) {
               <h4>↗ Work on</h4>
               {negative.length ? (
                 <ul>
-                  {negative.slice(0, 2).map((p) => (
-                    <li key={p.id}>{REPORTS[p.id].bad}</li>
+                  {negative.map((p) => (
+                    <li key={p.id}>
+                      <strong>{ATTRIBUTES[p.id].name}:</strong>{" "}
+                      {REPORTS[p.id].bad}
+                    </li>
                   ))}
                 </ul>
               ) : (
@@ -217,54 +308,15 @@ export function TeamDesk({ onClose }: { onClose?: () => void }) {
           </div>
         </section>
       )}
-      <section className="pip-attribute-panel" aria-label="Pip’s attributes">
-        <h3>Train Pip</h3>
-        <p className="pip-training-hint">
-          {tokens > 0
-            ? "Spend 1 token for +1 level. Upgrades help on the next job."
-            : "Each fully correct office answer earns 1 training token."}
+      {run && repaired && filed === null && (
+        <p className="pip-review-note">
+          Finishing adds {reward} readiness after Jules corrects the missed
+          checks. Pip’s report stays as it was; upgrades apply to the next job.
         </p>
-        <ul className="pip-attributes">
-          {ATTRIBUTE_IDS.map((id) => {
-            const result = performance.find((p) => p.id === id);
-            const upgraded = beforeLevels && levels[id] > beforeLevels[id];
-            return (
-              <li key={id}>
-                <div className="pip-attribute-name">
-                  <strong>{ATTRIBUTES[id].name}</strong>
-                  {result && result.total > 0 && (
-                    <small data-weak={needsWork.has(id)}>
-                      {upgraded
-                        ? "Upgraded for next job"
-                        : `${result.passed}/${result.total} ${id === "research" ? "sources" : "checks"}${needsWork.has(id) ? " · Needs work" : ""}`}
-                    </small>
-                  )}
-                </div>
-                <span
-                  className="pip-level"
-                  aria-label={`${ATTRIBUTES[id].name} level ${levels[id]} of 3`}
-                >
-                  {[1, 2, 3].map((n) => (
-                    <i key={n} data-filled={n <= levels[id]} />
-                  ))}
-                  <b>{levels[id]}/3</b>
-                </span>
-                <button
-                  disabled={!canTrain || tokens < 1 || levels[id] >= 3}
-                  title={ATTRIBUTES[id].helps}
-                  aria-label={`Train ${ATTRIBUTES[id].name} for 1 token`}
-                  onClick={() => train(id)}
-                >
-                  {levels[id] >= 3 ? "Max" : "+1 ◆"}
-                </button>
-              </li>
-            );
-          })}
-        </ul>
-      </section>
-      {trained && (
-        <p className="pip-unlocked" role="status">
-          {ATTRIBUTES[trained].name} +1! I’ll use that training on my next job.
+      )}
+      {teamMessage && !teamBusy && (
+        <p className="pip-error" role="status">
+          {teamMessage}
         </p>
       )}
       <div className="pip-actions">
@@ -280,7 +332,9 @@ export function TeamDesk({ onClose }: { onClose?: () => void }) {
                 </button>
               )}
             <button className="primary" onClick={onClose}>
-              Back to office →
+              {game.phase === "office"
+                ? "Back to office →"
+                : "Back to activity →"}
             </button>
           </>
         ) : !run ? (
@@ -303,14 +357,36 @@ export function TeamDesk({ onClose }: { onClose?: () => void }) {
                 ))}
               </fieldset>
             )}
+            {demo && (
+              <>
+                <button
+                  className="primary"
+                  disabled={disabled}
+                  onClick={() => start(true)}
+                >
+                  Try a guided example
+                </button>
+                <p className="pip-mode">
+                  Scripted task. No AI request or free allowance needed.
+                </p>
+              </>
+            )}
             <button
-              className="primary"
+              className={demo ? undefined : "primary"}
               disabled={disabled}
               onClick={() => start()}
             >
               Send Pip to work →
             </button>
-            <p className="pip-mode">Uses live AI</p>
+            <p className="pip-mode">
+              Live AI chooses Pip’s actions. Training helps; mistakes can still
+              happen.
+            </p>
+            {!demo && (
+              <button disabled={disabled} onClick={() => start(true)}>
+                Try a guided example
+              </button>
+            )}
           </>
         ) : (
           <button className="primary" disabled={disabled} onClick={finish}>
@@ -318,13 +394,81 @@ export function TeamDesk({ onClose }: { onClose?: () => void }) {
           </button>
         )}
       </div>
-      {teamMessage && !teamBusy && (
-        <p className="pip-error" role="status">
-          {teamMessage}
+      <section className="pip-attribute-panel" aria-label="Pip’s attributes">
+        <h3>Choose Pip’s next skill</h3>
+        <p className="pip-training-hint">
+          {tokens > 0
+            ? "Spend 1 token for +1 level in any skill. You choose what Pip needs for the next job."
+            : "Each fully correct office answer earns 1 training token. Upgrades apply to the next job."}
+        </p>
+        <ul className="pip-attributes">
+          {ATTRIBUTE_IDS.map((id) => {
+            const result = performance.find((p) => p.id === id);
+            const upgraded = beforeLevels && levels[id] > beforeLevels[id];
+            return (
+              <li
+                key={id}
+                data-needs-work={needsWork.has(id)}
+                data-upgraded={upgraded || false}
+              >
+                <div className="pip-attribute-name">
+                  <strong>{ATTRIBUTES[id].name}</strong>
+                  <span className="pip-next-skill">
+                    {levels[id] < 3
+                      ? `Next: ${ATTRIBUTE_UPGRADES[id][levels[id]]}`
+                      : "Fully trained. Keep an eye on the next job."}
+                  </span>
+                  {result && result.total > 0 && (
+                    <small data-weak={needsWork.has(id)}>
+                      {upgraded
+                        ? "Upgraded for next job"
+                        : `${result.passed}/${result.total} ${id === "research" ? "sources" : "checks"}${needsWork.has(id) ? " — Needs work" : ""}`}
+                    </small>
+                  )}
+                </div>
+                <span
+                  className="pip-level"
+                  aria-label={`${ATTRIBUTES[id].name} level ${levels[id]} of 3`}
+                >
+                  {[1, 2, 3].map((n) => (
+                    <i key={n} data-filled={n <= levels[id]} />
+                  ))}
+                  <b>{levels[id]}/3</b>
+                </span>
+                <button
+                  disabled={!canTrain || tokens < 1 || levels[id] >= 3}
+                  title={
+                    levels[id] >= 3
+                      ? "Fully trained"
+                      : !canTrain
+                        ? "Finish or discard the current job before training"
+                        : tokens < 1
+                          ? "Answer office questions correctly to earn training tokens"
+                          : ATTRIBUTE_UPGRADES[id][levels[id]]
+                  }
+                  aria-label={`Train ${ATTRIBUTES[id].name} for 1 token`}
+                  onClick={() => train(id)}
+                >
+                  {levels[id] >= 3 ? "Max" : "+1 ◆"}
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+      {!canTrain && !teamBusy && active && !run && (
+        <p className="pip-training-hint">
+          This job’s skills are already set. Finish or discard it before
+          training Pip.
+        </p>
+      )}
+      {trained && (
+        <p className="pip-unlocked" role="status">
+          {ATTRIBUTES[trained].name} +1! I’ll use that training on my next job.
         </p>
       )}
       {active?.source === "authored" && (
-        <p className="pip-mode">Guided job · scripted, no AI request</p>
+        <p className="pip-mode">Guided job, scripted with no AI request</p>
       )}
       {active?.source === "fixture" && <p className="pip-mode">Test example</p>}
       <details className="pip-more">
@@ -334,11 +478,6 @@ export function TeamDesk({ onClose }: { onClose?: () => void }) {
           better checklists and work aids, not guaranteed perfect answers or
           model retraining.
         </p>
-        {!teamBusy && !run && !resting && filed === null && (
-          <button disabled={disabled} onClick={() => start(true)}>
-            Try a guided example
-          </button>
-        )}
         <details>
           <summary>What each attribute does</summary>
           <ul>
@@ -378,7 +517,12 @@ export function TeamDesk({ onClose }: { onClose?: () => void }) {
             </ul>
             <ul>
               {run.receipts.map((receipt, i) => (
-                <li key={i}>{receipt}</li>
+                <li key={i}>
+                  {receipt.replace(
+                    "beginner source-checking skill is locked. Teach Check the source to unlock it.",
+                    "source checking is locked. Train Research to level 1 to check a source.",
+                  )}
+                </li>
               ))}
             </ul>
           </details>
@@ -406,7 +550,7 @@ export function TeamDesk({ onClose }: { onClose?: () => void }) {
                   : h.source === "authored"
                     ? " scripted"
                     : " test"}
-                {h.repaired ? " · corrected by Jules" : ""}
+                {h.repaired ? " — corrected by Jules" : ""}
               </li>
             ))}
           </ol>

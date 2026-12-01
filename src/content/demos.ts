@@ -39,7 +39,7 @@ export const DEMOS = [
     title: "Manage the AI crew",
     rank: 5,
     description:
-      "Pip, Ada and Ren share a job. Review the result and coach a habit the crew can keep.",
+      "Pip, Ada and Ren share a job. Review the result and choose which of Pip’s skills to train.",
   },
   {
     id: "portfolio",

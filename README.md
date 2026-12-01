@@ -23,7 +23,7 @@ Seven working ranks lead from Junior Engineer to Vice President, followed by a C
 - **Inbox Triage:** answer three messages without losing track of who needs what.
 - **Meeting Rescue:** make two connected decisions. Your first answer changes the next situation.
 - **Priority Board:** put four jobs in order while respecting deadlines and dependencies.
-- **An AI intern who can keep useful habits:** give Pip work, inspect the result, and test your coaching. Ada and Ren join as you advance.
+- **An AI intern you can train:** give Pip work, inspect the checks, and spend tokens on five skills. Ada and Ren join as you advance.
 - **Optional AI situations:** request a fresh fictional setup for a conversation, while the game's written replies and scoring stay fixed.
 - **A walkable pixel office:** talk to coworkers, find your inbox, and water the plant. It has fewer opinions than the rest of the floor.
 
@@ -76,13 +76,13 @@ Complete the required activities, then pass the promotion review. Inbox Triage a
 
 ## Where the AI fits
 
-Pip has five attributes: **Efficiency, Accuracy, Research, Deliverables, and
-Communication**. Each fully correct office reply earns one training token.
+Pip has five attributes: **Efficiency, Research, Communication, Accuracy, and
+Delivery**. Each fully correct office reply earns one training token.
 After a job, inspect what went well and what needs work, then spend tokens on the
 weak areas. One token buys +1 level, up to level 3. These are game points.
 
 Training applies to the next job. Research expands source access, Efficiency
-improves planning and speed, Accuracy adds citation checking, Deliverables adds
+improves planning and speed, Accuracy adds citation checking, Delivery adds
 handoff support, and Communication improves clarification and escalation. An
 upgrade does not rewrite an old result or guarantee a perfect next attempt.
 
@@ -97,17 +97,24 @@ Upgrading costs game currency and makes no AI request.
 
 **Finish job** completes one activity. Jules can correct outstanding mistakes;
 those repairs don't count as Pip's improvement and earn no training tokens.
-**Try a guided example**, under **More**, is scripted and makes no AI requests.
-It cannot mint training tokens. Purchases always use your earned game balance.
+**Try a guided example** is visible beside the live action. It is scripted and makes no AI requests or training tokens. Real careers spend earned tokens; isolated feature demos include three clearly labeled sample tokens.
+
+Pip is the antenna bot, Ada the terminal, and Ren the capsule. Their animations
+follow task state. While a live plan is pending, Pip thinks and the team waits.
+**Watch job replay** shows recorded, validated actions with the assigned agent
+animating. It supports pause, stepping, and reduced motion, and never changes
+points or calls AI.
 
 <details>
-<summary>A real result from the public game</summary>
+<summary>Verified training flow in this branch</summary>
 
-In a hosted test on November 30, 2026, “Check the source” improved a new-job result from 8/12 to 12/12 without lowering the other test scores, so the game retained the habit. The first handoff's 10/12 score stayed visible separately from the fresh test runs. This is one small comparison, not a claim that every lesson works.
+In the local production browser, an untrained live assignment returned 10/17 checks.
+After Research level 2 and Efficiency level 1, a different live assignment returned
+15/17, including 2/2 checked sources. The original report stayed unchanged. These
+are two fictional game assignments, not a controlled claim about general model
+improvement. The intervening inbox replies awarded tokens through normal gameplay.
 
-![A real public AI lesson comparison that retained a habit](docs/verification/images/production-intern/live-lesson.jpg)
-
-[Read the verification record](docs/verification/PUBLIC_INTERN_RELEASE.md).
+[Demo instructions and verification](docs/verification/PIP_TRAINING.md).
 
 </details>
 

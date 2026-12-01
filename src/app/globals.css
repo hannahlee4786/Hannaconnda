@@ -2523,251 +2523,316 @@ html::-webkit-scrollbar-corner {
   margin-left: 8px;
 }
 
-/* Pip's small coaching game. */
+/* Pip belongs to the same paper-and-pixel workstation as the office. */
+dialog:has(.pip-game) {
+  max-width: 760px;
+}
 .pip-game {
-  max-width: 520px;
+  max-width: 680px;
   margin: 0 auto;
 }
 .pip-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+.pip-top .section-label {
+  margin: 0 0 6px;
+  font-size: 14px;
 }
 .pip-top h2 {
-  margin: 4px 0 14px;
-  font-size: 1.7rem;
-}
-.pip-top p {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  font-size: 36px;
   margin: 0;
 }
-.pip-count {
-  font-size: 12px;
-  color: #3f6258;
-  white-space: nowrap;
+.pip-experience {
+  color: var(--muted);
+  font-size: 16px;
+}
+.pip-wallet {
+  flex: 0 0 auto;
+  color: #63491d;
+  background: #eee1b6;
+  border: 1px solid #9c8756;
+  box-shadow:
+    inset 1px 1px #fff6d8,
+    2px 2px #c6bea5;
+  padding: 10px 14px;
+  font-size: 26px;
+  line-height: 1;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.pip-wallet small {
+  display: block;
+  font-size: 14px;
+  margin-top: 7px;
 }
 .pip-scene {
-  position: relative;
-  min-height: 210px;
-  display: flex;
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
   align-items: center;
-  border: 3px solid #3f6258;
-  border-bottom-width: 10px;
-  padding: 20px 18px 20px 145px;
-  background: #e4e7d3;
+  gap: 20px;
+  min-height: 180px;
+  padding: 16px 20px 16px 12px;
+  background: #d9decd;
+  border: 1px solid #7b8976;
+  box-shadow:
+    inset 2px 2px #edf0df,
+    inset -2px -2px #a3af97;
 }
 .pip-speech {
   position: relative;
-  flex: 1;
-  min-width: 0;
-  padding: 14px;
-  background: #fff9e8;
-  border: 2px solid #3f6258;
-  box-shadow: 4px 4px #a5b096;
+  padding: 16px 18px;
+  background: var(--paper);
+  border: 1px solid #7b8976;
+  box-shadow: 3px 3px #a3af97;
 }
 .pip-speech::before {
   content: "";
   position: absolute;
-  left: -12px;
-  top: 28px;
-  width: 14px;
-  height: 14px;
-  background: #fff9e8;
-  border-left: 2px solid #3f6258;
-  border-bottom: 2px solid #3f6258;
+  left: -9px;
+  top: 24px;
+  width: 15px;
+  height: 15px;
+  background: var(--paper);
+  border-left: 1px solid #7b8976;
+  border-bottom: 1px solid #7b8976;
   transform: rotate(45deg);
 }
 .pip-game .pip-speech h3 {
-  font-size: 1.05rem;
-  margin: 0 0 10px;
+  font-size: 24px;
+  margin: 0 0 8px;
+}
+.pip-game p {
+  font-size: 17px;
+  line-height: 1.45;
 }
 .pip-speech p {
   margin: 0;
-  font-size: 14px;
-  line-height: 1.6;
 }
-.pip-character {
-  position: absolute;
-  bottom: 32px;
-  left: 35px;
-  width: 76px;
-  height: 125px;
-  image-rendering: pixelated;
+.pip-assignment {
+  padding: 16px 0;
+  border-bottom: 1px solid #b4b8a5;
 }
-.pip-head {
-  position: absolute;
-  width: 60px;
-  height: 57px;
-  left: 8px;
-  top: 13px;
-  background: #e8b68b;
-  border: 4px solid #493e33;
+.pip-assignment .section-label {
+  margin: 0 0 5px;
+  font-size: 13px;
 }
-.pip-hair {
-  position: absolute;
-  width: 68px;
-  height: 23px;
-  left: 4px;
-  top: 2px;
-  z-index: 1;
-  background: #493e33;
-  clip-path: polygon(
-    0 0,
-    100% 0,
-    100% 70%,
-    72% 70%,
-    72% 100%,
-    51% 100%,
-    51% 60%,
-    0 60%
-  );
+.pip-game .pip-assignment h3 {
+  font-size: 23px;
+  margin: 0;
 }
-.pip-head i {
-  position: absolute;
-  width: 6px;
-  height: 8px;
-  background: #493e33;
-  top: 20px;
-  left: 12px;
+.pip-assignment p {
+  margin: 6px 0 0;
 }
-.pip-head i + i {
-  left: 34px;
+.pip-game .pip-task-list {
+  color: var(--muted);
+  font-size: 15px;
 }
-.pip-head b {
-  position: absolute;
-  left: 23px;
-  top: 38px;
-  width: 12px;
-  height: 4px;
-  background: #704431;
+.pip-attribute-panel {
+  margin-top: 22px;
 }
-.pip-shirt {
-  position: absolute;
-  left: 4px;
-  top: 68px;
-  width: 68px;
-  height: 43px;
-  background: #fff9e8;
-  border: 4px solid #3f6258;
+.pip-game .pip-attribute-panel h3 {
+  font-size: 25px;
+  margin: 0 0 6px;
 }
-.pip-shirt span {
+.pip-game .pip-training-hint {
+  margin: 0 0 12px;
+  font-size: 16px;
+}
+.pip-attributes {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.pip-attributes li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 78px 62px;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid #bcc1ac;
+}
+.pip-attribute-name {
+  min-width: 0;
+}
+.pip-attribute-name strong {
   display: block;
-  margin: 0 auto;
+  font-size: 20px;
+  font-weight: 500;
+}
+.pip-next-skill {
+  display: block;
+  font-size: 15px;
+  line-height: 1.35;
+  color: #53634d;
+  margin-top: 3px;
+}
+.pip-attribute-name small {
+  display: block;
+  margin-top: 5px;
+  font-size: 14px;
+  line-height: 1.3;
+  color: #3f6258;
+}
+.pip-attribute-name small[data-weak="true"] {
+  color: #884421;
+}
+.pip-attributes li[data-upgraded="true"] {
+  background: #e5e8d5;
+}
+.pip-level {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+.pip-level i {
   width: 10px;
-  height: 28px;
-  background: #b47c3d;
-  clip-path: polygon(0 0, 100% 0, 65% 22%, 100% 75%, 50% 100%, 0 75%, 35% 22%);
+  height: 20px;
+  background: #d3d7c4;
+  border: 1px solid #899078;
 }
-.pip-shoes {
-  position: absolute;
-  left: 9px;
-  bottom: 0;
-  width: 22px;
-  height: 15px;
-  background: #493e33;
-  box-shadow: 34px 0 #493e33;
+.pip-level i[data-filled="true"] {
+  background: #527d63;
+  border-color: #3f6258;
+  box-shadow: inset 0 3px #91a580;
 }
-.pip-star {
-  position: absolute;
-  left: 91px;
-  top: 15px;
-  color: #80500f;
-  font-size: 36px;
+.pip-level b {
+  margin-left: 3px;
+  font-size: 15px;
+  font-weight: normal;
+  white-space: nowrap;
 }
-.pip-scene[data-busy="true"] .pip-character {
-  animation: pip-bob 1s steps(2, end) infinite;
+.pip-attributes button {
+  min-width: 62px;
+  min-height: 44px;
+  padding: 8px;
+  font-size: 17px;
 }
-@keyframes pip-bob {
-  50% {
-    transform: translateY(-5px);
-  }
-}
-.still .pip-character {
-  animation: none !important;
-}
-@media (prefers-reduced-motion: reduce) {
-  .pip-character {
-    animation: none !important;
-  }
+.pip-attributes button:disabled {
+  opacity: 1;
+  color: #697161;
+  background: #e0ddce;
+  box-shadow: inset 1px 1px #c5c7b7;
+  border: 1px solid #b7bbaa;
 }
 .pip-actions {
   display: grid;
   gap: 10px;
-  margin: 18px 0;
+  margin: 20px 0;
 }
 .pip-actions button {
   width: 100%;
-  padding: 14px 10px;
+  min-height: 46px;
+  font-size: 19px;
 }
-.pip-actions button:not(.primary) {
-  font-size: 13px;
-  background: transparent;
-  box-shadow: none;
+.pip-actions .pip-mode {
+  margin: 0 0 4px;
 }
-.pip-game .pip-actions .pip-mode {
+.pip-game .pip-mode {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.4;
+}
+.pip-report {
+  padding: 20px 0;
+  border-bottom: 1px solid #b4b8a5;
+}
+.pip-game .pip-report h3 {
+  font-size: 25px;
+  margin: 0 0 10px;
+}
+.pip-handoff {
+  border: 1px solid #b4b8a5;
+  padding: 12px 14px;
+  background: #faf5e8;
+  margin-bottom: 16px;
+}
+.pip-handoff p {
+  margin: 0 0 10px;
+}
+.pip-handoff ul {
+  list-style: none;
+  padding: 0;
   margin: 0;
 }
-.pip-mode {
-  font-size: 11px;
-  text-align: center;
-  line-height: 1.5;
-  color: #526249;
+.pip-handoff li + li {
+  margin-top: 10px;
 }
-.pip-remembered,
-.pip-unlocked {
-  background: #e4e7d3;
-  padding: 10px;
-  border-left: 4px solid #3f6258;
-  font-size: 13px;
-}
-.pip-unlocked {
-  background: #f5e9bf;
-  border-color: #80500f;
-}
-.pip-habits {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  padding: 0;
-  margin: 18px 0;
-  gap: 4px;
-  list-style: none;
-}
-.pip-habits li {
-  text-align: center;
-  font-size: 10px;
-  padding: 8px 0;
-  color: #526249;
-  border-top: 2px solid #c4c7b6;
-}
-.pip-habits span {
+.pip-handoff li strong,
+.pip-handoff li span {
   display: block;
-  font-size: 25px;
-  margin-bottom: 6px;
 }
-.pip-habits li[data-learned="true"] {
-  color: #704610;
-  border-color: #a26c24;
-  background: #f5e9bf;
+.pip-handoff li strong {
+  font-weight: 500;
+  font-size: 18px;
+}
+.pip-handoff li span {
+  color: #53634d;
+  font-size: 16px;
+  line-height: 1.4;
+}
+.pip-report-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+.pip-game .pip-report h4 {
+  font-size: 18px;
+  margin: 0 0 8px;
+  color: #3f6258;
+}
+.pip-report-columns > div + div h4 {
+  color: #884421;
+}
+.pip-report-columns ul {
+  padding-left: 18px;
+  margin: 0;
+}
+.pip-report-columns li,
+.pip-report-columns p {
+  font-size: 16px;
+  line-height: 1.4;
+  margin: 5px 0;
+}
+.pip-unlocked,
+.pip-token-reward {
+  padding: 12px;
+  border-left: 4px solid #8f773a;
+  background: #eee1b6;
+  color: #63491d;
+}
+.pip-game .pip-review-note {
+  padding-left: 12px;
+  border-left: 3px solid #9c8756;
+  font-size: 15px;
+}
+.pip-error {
+  padding: 10px 12px;
+  border-left: 3px solid #9b471f;
 }
 .pip-more {
-  font-size: 12px;
+  border-top: 1px solid #b4b8a5;
+  padding-top: 10px;
+  font-size: 16px;
 }
 .pip-more summary {
-  padding: 8px 0;
-}
-.pip-more button {
-  display: block;
-  margin: 12px 0;
-  max-width: 100%;
+  cursor: pointer;
+  padding: 10px 0;
+  min-height: 44px;
 }
 .pip-more li {
   margin: 8px 0;
-  overflow-wrap: anywhere;
+  line-height: 1.4;
 }
-.pip-error {
-  border-left: 3px solid #9b471f;
-  padding: 8px 12px;
-  font-size: 13px;
+.pip-more button {
+  margin: 12px 0;
 }
 .pip-priority {
   display: flex;
@@ -2778,182 +2843,67 @@ html::-webkit-scrollbar-corner {
   accent-color: #3f6258;
   margin-right: 6px;
 }
-.pip-training .pip-scene {
-  min-height: 160px;
-}
-.pip-training .pip-character {
-  bottom: 15px;
-  transform: scale(0.85);
-  transform-origin: bottom center;
-}
-.pip-wallet {
-  color: #704610;
-  background: #f5e9bf;
-  border: 2px solid #a26c24;
-  padding: 8px 10px;
-  white-space: nowrap;
-  font-size: 18px;
-}
-.pip-wallet small {
-  display: block;
-  font-size: 10px;
-  margin-top: 5px;
-}
-.pip-report {
-  border-bottom: 2px dashed #a5b096;
-  padding: 12px 0;
-}
-.pip-training .pip-report h3 {
-  font-size: 14px;
-  margin: 6px 0 12px;
-}
-.pip-report-columns {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 14px;
-}
-.pip-report h4 {
-  font-size: 12px;
-  margin: 0 0 8px;
-  color: #3f6258;
-}
-.pip-report-columns > div + div h4 {
-  color: #92502a;
-}
-.pip-report ul {
-  padding-left: 16px;
-  margin: 0;
-}
-.pip-report li,
-.pip-report p {
-  font-size: 11px;
-  line-height: 1.6;
-  margin: 4px 0;
-}
-.pip-attribute-panel {
-  margin-top: 18px;
-}
-.pip-training .pip-attribute-panel h3 {
-  margin: 0 0 8px;
-  font-size: 15px;
-}
-.pip-training-hint {
-  font-size: 11px;
-  line-height: 1.6;
-  margin: 0 0 12px;
-}
-.pip-attributes {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-.pip-attributes li {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 0;
-  border-bottom: 1px solid #c4c7b6;
-}
-.pip-attribute-name {
-  min-width: 0;
-  flex: 1;
-}
-.pip-attribute-name strong {
-  display: block;
-  font-size: 12px;
-}
-.pip-attribute-name small {
-  display: block;
-  margin-top: 5px;
-  font-size: 9px;
-  color: #3f6258;
-  line-height: 1.5;
-}
-.pip-attribute-name small[data-weak="true"] {
-  color: #92502a;
-}
-.pip-level {
-  display: flex;
-  align-items: center;
-  gap: 3px;
-  flex: 0 0 auto;
-}
-.pip-level i {
-  width: 7px;
-  height: 15px;
-  background: #d3d7c4;
-  border: 1px solid #899078;
-}
-.pip-level i[data-filled="true"] {
-  background: #3f6258;
-  border-color: #3f6258;
-}
-.pip-level b {
-  font-size: 10px;
-  margin-left: 5px;
-  font-weight: normal;
-}
-.pip-attributes button {
-  font-size: 11px;
-  padding: 8px 6px;
-  min-width: 54px;
-  min-height: 44px;
-  flex: 0 0 auto;
-}
-.pip-token-reward {
-  background: #f5e9bf;
-  color: #704610;
-  border-left: 4px solid #a26c24;
-  padding: 12px;
-  font-size: 13px;
-}
-@media (max-width: 420px) {
-  .pip-scene {
-    min-height: 210px;
-    padding: 18px 12px 18px 92px;
+@media (max-width: 520px) {
+  dialog:has(.pip-game) {
+    width: calc(100% - 16px);
+    padding: 16px;
+    max-height: 92svh;
   }
-  .pip-character {
-    left: 6px;
-    bottom: 38px;
-    transform: scale(0.8);
-    transform-origin: bottom center;
+  dialog:has(.pip-game) .modal-head {
+    margin: -13px -13px 16px;
   }
-  .pip-scene[data-busy="true"] .pip-character {
-    animation: none;
+  .pip-top {
+    gap: 8px;
   }
-  .pip-speech {
-    padding: 10px;
-  }
-  .pip-speech p {
+  .pip-top .section-label {
     font-size: 13px;
   }
-  .pip-habits li {
-    font-size: 9px;
-  }
-  .pip-star {
-    left: 53px;
-  }
-  .pip-training .pip-scene {
-    padding-left: 85px;
-  }
-  .pip-training .pip-character {
-    transform: scale(0.72);
-  }
   .pip-wallet {
-    font-size: 16px;
-    padding: 6px 8px;
+    padding: 9px;
+    font-size: 24px;
   }
   .pip-wallet small {
-    font-size: 9px;
+    font-size: 13px;
+  }
+  .pip-scene {
+    grid-template-columns: 80px minmax(0, 1fr);
+    padding: 12px 10px;
+    gap: 10px;
+  }
+  .pip-speech {
+    padding: 12px;
+  }
+  .pip-game .pip-speech h3 {
+    font-size: 22px;
+  }
+  .pip-game .pip-speech p {
+    font-size: 16px;
   }
   .pip-attributes li {
-    gap: 6px;
+    grid-template-columns: minmax(0, 1fr) 56px;
+    gap: 8px 12px;
   }
-  .pip-attribute-name strong {
-    font-size: 11px;
+  .pip-attribute-name {
+    grid-row: span 2;
   }
   .pip-attributes button {
-    min-width: 48px;
+    grid-column: 2;
+    min-width: 56px;
+  }
+  .pip-level {
+    justify-content: center;
+    gap: 2px;
+  }
+  .pip-level i {
+    width: 6px;
+    height: 12px;
+  }
+  .pip-level b {
+    font-size: 14px;
+  }
+  .pip-report-columns {
+    grid-template-columns: 1fr;
+    gap: 14px;
   }
 }
 .team-intro {
@@ -3200,5 +3150,302 @@ html::-webkit-scrollbar-corner {
   .demo-grid,
   .demo-levels {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Approved robot crew: shared 32px grid, distinct silhouettes and task states. */
+.pip-scene {
+  display: block;
+  min-height: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+.pip-speech {
+  box-shadow: none;
+  background: #e5e6d5;
+  border: 1px solid #a3af97;
+}
+.pip-speech::before {
+  display: none;
+}
+.agent-crew-panel {
+  margin: 18px 0;
+  scroll-margin-top: 90px;
+}
+.agent-crew {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.agent-crew[data-count="1"] {
+  grid-template-columns: 1fr;
+}
+.agent-crew[data-count="2"] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.agent-crew > li {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  text-align: center;
+  padding: 12px;
+  min-width: 0;
+}
+.agent-crew > li + li {
+  border-left: 1px solid #bcc1ac;
+}
+.agent-crew[data-count="1"] > li {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  text-align: left;
+  padding: 0;
+}
+.agent-bot {
+  width: 80px;
+  height: 80px;
+  flex: 0 0 80px;
+  overflow: visible;
+  image-rendering: pixelated;
+}
+.agent-crew strong {
+  display: block;
+  font-size: 23px;
+  font-weight: 500;
+}
+.agent-role {
+  display: block;
+  font-size: 15px;
+  color: #53634d;
+}
+.pip-game .agent-crew p {
+  font-size: 15px;
+  line-height: 1.35;
+  margin: 6px 0 0;
+}
+.pip-game .agent-replay-note {
+  font-size: 14px;
+  color: #53634d;
+  line-height: 1.4;
+}
+.agent-replay {
+  border-top: 1px solid #bcc1ac;
+  margin-top: 16px;
+}
+.agent-replay button {
+  min-height: 44px;
+  font-size: 16px;
+  padding: 8px 12px;
+}
+.pip-game .agent-replay-action {
+  font-size: 17px;
+  padding: 10px 12px;
+  background: #e5e6d5;
+  border-left: 3px solid #527d63;
+}
+.agent-bot .bot-eyes {
+  transform-box: view-box;
+  transform-origin: 16px 14px;
+}
+.agent-bot .bot-signal,
+.agent-bot .bot-scan,
+.agent-bot .bot-keys {
+  opacity: 0;
+}
+.agent-bot[data-motion="idle"] .bot-eyes {
+  animation: bot-blink 4.6s steps(1, end) infinite;
+}
+.agent-bot:is(
+    [data-motion="thinking"],
+    [data-motion="planning"],
+    [data-motion="review"]
+  )
+  .bot-eyes {
+  animation: bot-ponder 2.2s steps(1, end) infinite;
+}
+.agent-bot[data-agent="pip"]:is(
+    [data-motion="working"],
+    [data-motion="delivering"]
+  )
+  .bot-arms {
+  animation: bot-arms 600ms steps(1, end) infinite;
+}
+.agent-bot[data-agent="pip"]:is(
+    [data-motion="researching"],
+    [data-motion="working"],
+    [data-motion="communicating"],
+    [data-motion="delivering"]
+  )
+  .bot-signal {
+  animation: bot-signal 600ms steps(1, end) infinite;
+}
+.agent-bot[data-agent="ada"]:is(
+    [data-motion="researching"],
+    [data-motion="working"]
+  )
+  .bot-scan {
+  opacity: 1;
+  animation: bot-scan 1.4s steps(7, end) infinite;
+}
+.agent-bot[data-agent="ada"]:is(
+    [data-motion="working"],
+    [data-motion="delivering"],
+    [data-motion="communicating"]
+  )
+  .bot-keys {
+  animation: bot-signal 750ms steps(1, end) infinite;
+}
+.agent-bot[data-agent="ren"]:is(
+    [data-motion="working"],
+    [data-motion="delivering"]
+  )
+  .bot-feet {
+  animation: bot-shuffle 600ms steps(1, end) infinite;
+}
+.agent-bot[data-agent="ren"]:is(
+    [data-motion="working"],
+    [data-motion="delivering"],
+    [data-motion="communicating"]
+  )
+  .bot-body {
+  animation: bot-nod 1.2s steps(1, end) infinite;
+}
+.agent-bot[data-agent="pip"]:is(
+    [data-motion="success"],
+    [data-motion="upgraded"]
+  )
+  .bot-body {
+  animation: bot-hop 650ms steps(2, end) 2;
+}
+.agent-bot[data-agent="ada"][data-motion="success"] .bot-body {
+  animation: bot-nod 700ms steps(1, end) 2;
+}
+.agent-bot[data-agent="ada"][data-motion="success"] .bot-keys {
+  animation: bot-signal 700ms steps(1, end) 2;
+}
+.agent-bot[data-agent="ren"][data-motion="success"] .bot-body {
+  animation: bot-wiggle 550ms steps(1, end) 2;
+}
+.agent-bot[data-still="true"] *,
+.still .agent-bot * {
+  animation: none !important;
+}
+@keyframes bot-blink {
+  0%,
+  90%,
+  95%,
+  100% {
+    transform: scaleY(1);
+  }
+  92%,
+  94% {
+    transform: scaleY(0.25);
+  }
+}
+@keyframes bot-ponder {
+  0%,
+  70%,
+  100% {
+    transform: translateX(0);
+  }
+  75%,
+  95% {
+    transform: translateX(1px);
+  }
+}
+@keyframes bot-arms {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-1px);
+  }
+}
+@keyframes bot-signal {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@keyframes bot-scan {
+  0% {
+    transform: translateY(0);
+    opacity: 0.5;
+  }
+  100% {
+    transform: translateY(7px);
+    opacity: 0.5;
+  }
+}
+@keyframes bot-shuffle {
+  0%,
+  100% {
+    transform: translateX(-1px);
+  }
+  50% {
+    transform: translateX(1px);
+  }
+}
+@keyframes bot-nod {
+  0%,
+  75%,
+  100% {
+    transform: translateY(0);
+  }
+  25%,
+  50% {
+    transform: translateY(1px);
+  }
+}
+@keyframes bot-hop {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  35%,
+  65% {
+    transform: translateY(-2px);
+  }
+}
+@keyframes bot-wiggle {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-1px);
+  }
+  75% {
+    transform: translateX(1px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .agent-bot * {
+    animation: none !important;
+  }
+}
+@media (max-width: 520px) {
+  .agent-crew > li {
+    padding: 8px 6px;
+  }
+  .agent-bot {
+    width: 64px;
+    height: 64px;
+    flex-basis: 64px;
+  }
+  .agent-crew strong {
+    font-size: 21px;
+  }
+  .agent-role,
+  .pip-game .agent-crew p {
+    font-size: 14px;
   }
 }

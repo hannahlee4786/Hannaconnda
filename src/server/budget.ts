@@ -127,7 +127,9 @@ export function directorConfig(
 const Entry = z.strictObject({
   hash: z.string(),
   reservedAt: z.number().int().nonnegative().default(0),
-  result: ResultSchema.nullable(),
+  // Keep historical payloads opaque so a different application version cannot
+  // invalidate or erase the reservation ledger. Validate only on cache reuse.
+  result: z.record(z.string(), z.unknown()).nullable(),
 });
 const Ledger = z.strictObject({
   reservedUSD: z.number().finite().nonnegative(),
@@ -185,10 +187,15 @@ export async function reserve(
   }
   return locked(config, (l) => {
     const entry = l.entries[id];
-    if (entry)
-      return entry.hash === hash && entry.result
-        ? { kind: "cached", result: entry.result }
+    if (entry) {
+      const cached =
+        entry.hash === hash && entry.result
+          ? ResultSchema.safeParse(entry.result)
+          : null;
+      return cached?.success
+        ? { kind: "cached", result: cached.data }
         : { kind: "denied" };
+    }
     if (
       l.blockedUntil > now ||
       (config.billingMode === "free" &&
