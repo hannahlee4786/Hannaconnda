@@ -1,5 +1,11 @@
 # Corporate Ladder: bounded adaptive director
 
+**Current protocol update:** [Adaptive questions](ADAPTIVE_QUESTIONS.md) supersedes
+the scene-only generation and v7 save description below.
+It adapts scenes from learner history, preserves authored lingo replies with checked
+reference edits, and writes v9 saves.
+The remainder records the earlier protocol for historical context.
+
 Released on `main` and available in the public game. The original implementation began on `codex/adaptive-ai-director` from `f9743ef`. This document supersedes implementation assumptions in the older proposed `AGENT_SPEC.md`; the reviewed catalog and reducer remain authoritative.
 
 ## Playing

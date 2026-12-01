@@ -35,6 +35,13 @@ export const DEMOS = [
       "See Pip’s job report and train five attributes with tokens earned from correct replies.",
   },
   {
+    id: "experienced-intern",
+    title: "An experienced AI crew",
+    rank: 5,
+    description:
+      "Start as Manager with three recorded live AI jobs and the saved habit Check the source. Inspect the notebook, then give the crew another job. Career progress is prepared for this temporary demo.",
+  },
+  {
     id: "team",
     title: "Manage the AI crew",
     rank: 5,
@@ -50,7 +57,7 @@ export const DEMOS = [
   },
   {
     id: "phrasebook",
-    title: "Browse all 32 phrase cards",
+    title: `Browse all ${PHRASES.length} phrase cards`,
     rank: 1,
     description:
       "Read the meaning, a fitting use and a common mistake for every phrase. This sample book starts fully unlocked.",
@@ -81,3 +88,4 @@ export type DemoId = (typeof DEMOS)[number]["id"];
 export function demoFor(id: string) {
   return DEMOS.find((d) => d.id === id);
 }
+import { PHRASES } from "./catalog.ts";

@@ -18,7 +18,7 @@ records delivered behavior and remaining limits.
 | AI intern and crew | Bounded live simulated tools, coaching, paired comparison and retained habits |
 | Save/recovery | Browser save/resume, historical migration, temporary play and explicit corrupt-save recovery |
 | Access settings | Keyboard play, readable text and reduced motion; silent, untimed play |
-| Direct demos | Eleven feature entry points and all eight rank previews |
+| Direct demos | Twelve feature entry points and all eight rank previews |
 | Public deployment | Account-free game; GitHub main automatically deploys to Vercel |
 
 The original plan also proposed five office coworkers, more per-band content,

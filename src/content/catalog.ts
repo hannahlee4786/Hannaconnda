@@ -24,8 +24,19 @@ import {
   LATER_QUESTIONS,
 } from "./later-career.ts";
 import type { PlayableRank } from "./ranks.ts";
+import { CHALLENGE_QUESTIONS, challengePool } from "./challenges.ts";
+import {
+  ADVANCED_PHRASES,
+  ADVANCED_QUESTIONS,
+  advancedPool,
+} from "./advanced-lingo.ts";
 export const CONTENT_VERSION = "career-3";
-export const PHRASES = [...JUNIOR_PHRASES, ...LATER_PHRASES, ...EXTRA_PHRASES];
+export const PHRASES = [
+  ...JUNIOR_PHRASES,
+  ...LATER_PHRASES,
+  ...EXTRA_PHRASES,
+  ...ADVANCED_PHRASES,
+];
 export const PHRASE_BY_ID = Object.fromEntries(PHRASES.map((p) => [p.id, p]));
 export { ORDINARY, INBOX, REVIEWS };
 export const CHAPTERS = {
@@ -39,11 +50,22 @@ export const CHAPTERS = {
 };
 for (let rank = 1; rank <= 7; rank++) {
   const chapter = CHAPTERS[rank as PlayableRank];
-  chapter.ordinary = [...chapter.ordinary, ...EXTRA_ORDINARY[rank]];
+  chapter.ordinary = [
+    ...chapter.ordinary,
+    ...EXTRA_ORDINARY[rank],
+    ...challengePool(rank, "ordinary"),
+    ...advancedPool(rank),
+  ];
+  chapter.reviews = [...chapter.reviews, ...challengePool(rank, "review")];
 }
 const CURRENT_ENGINEER_BANDS = {
   ...ENGINEER_BANDS,
   ...Object.fromEntries(EXTRA_ORDINARY[2].map((q) => [q.id, 2])),
+  ...Object.fromEntries(
+    [...CHALLENGE_QUESTIONS, ...ADVANCED_QUESTIONS]
+      .filter((q) => q.id.startsWith("eng_"))
+      .map((q) => [q.id, 2]),
+  ),
 };
 export const QUESTIONS = [
   ...ORDINARY,
@@ -54,6 +76,8 @@ export const QUESTIONS = [
   ...ENGINEER_REVIEWS,
   ...LATER_QUESTIONS,
   ...EXTRA_QUESTIONS,
+  ...CHALLENGE_QUESTIONS,
+  ...ADVANCED_QUESTIONS,
 ].map(editedFeedback);
 export const QUESTION_BY_ID = Object.fromEntries(
   QUESTIONS.map((q) => [q.id, q]),

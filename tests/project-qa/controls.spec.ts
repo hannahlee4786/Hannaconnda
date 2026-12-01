@@ -1,3 +1,4 @@
+import { DEMOS } from "../../src/content/demos.ts";
 import { test, expect } from "@playwright/test";
 import { createPreview } from "../../src/core/preview.ts";
 import { taskFor, defaultBrief } from "../../src/team/tasks.ts";
@@ -116,7 +117,7 @@ test("settings, dismissal and demo links remain usable", async ({ page }) => {
   await expect(page.locator(".game-shell")).toHaveClass(/still/);
   await page.getByRole("link", { name: "Try features", exact: true }).click();
   await expect(page).toHaveURL(/\/demo$/);
-  await expect(page.locator(".demo-grid article")).toHaveCount(11);
+  await expect(page.locator(".demo-grid article")).toHaveCount(DEMOS.length);
 });
 test("save controls protect the isolated QA career until deletion is confirmed", async ({
   page,

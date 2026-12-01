@@ -39,3 +39,9 @@ Local implementation on `codex/pip-workflow-game`; deployment is separate.
 Two actual Groq Free requests completed through the local production browser UI. The first untrained assignment returned 10/17 checks with 0/2 checked sources. The presenter spent the three sample tokens on Research level 2 and Efficiency level 1, finished the reviewed job, then answered all three inbox questions correctly and saw one token awarded for each reply. A new live assignment returned 15/17 checks with 2/2 sources checked and 6/6 Efficiency checks. Delivery and Communication still needed work, and Pip retained its review pose. The first report remained unchanged.
 
 These were two different assignments in the fictional game, not a controlled claim about general model improvement. No paid calls, fallback provider, quota reset, or cap increase was used. Cached reservations from other app versions were retained.
+
+## Release integration
+
+Before publication, merged the latest main (`4f205da`) into the robot crew branch. The merge preserves adaptive-question generation, the v9 save reader and older save migrations, dynamic phrasebook size, and the experienced Manager demo with its recorded live notebook and undo action. Legacy instruction history remains inspectable beside the token-funded attributes.
+
+The integrated release passed `npm run check` with 161 unit tests and the production build. All 34 desktop/mobile intern, demo, experienced-crew and adaptive-question browser tests passed. These checks ran with AI disabled or request fixtures; the earlier two actual local Groq Free runs are documented separately above. Production uses the existing server-side configuration and shared quota namespace.

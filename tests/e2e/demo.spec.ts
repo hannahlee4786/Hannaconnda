@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 import { DEMOS } from "../../src/content/demos.ts";
-import { CHAPTERS } from "../../src/content/catalog.ts";
+import { CHAPTERS, PHRASES } from "../../src/content/catalog.ts";
 import { SAVE_KEY } from "../../src/persistence/save.ts";
 
 test("every demo opens its activity without touching the career or calling AI", async ({
@@ -28,14 +28,16 @@ test("every demo opens its activity without touching the career or calling AI", 
       await expect(page.locator(".choices button")).toHaveCount(3);
     if (d.id === "priority-board")
       await expect(page.locator(".board-tasks > li")).toHaveCount(4);
-    if (["intern", "team", "portfolio"].includes(d.id))
+    if (["intern", "experienced-intern", "team", "portfolio"].includes(d.id))
       await expect(
         page
           .getByRole("dialog")
           .getByRole("button", { name: "Send Pip to work →", exact: true }),
       ).toBeVisible();
     if (d.id === "phrasebook")
-      await expect(page.getByRole("dialog").locator("article")).toHaveCount(32);
+      await expect(page.getByRole("dialog").locator("article")).toHaveCount(
+        PHRASES.length,
+      );
     if (d.id === "ai-situations")
       await expect(
         page.getByRole("checkbox", { name: "Try AI situations", exact: true }),
@@ -140,4 +142,33 @@ test("long phrasebook keeps its Close control reachable", async ({ page }) => {
   ).toBeInViewport();
   await d.getByRole("button", { name: "Close dialog", exact: true }).click();
   await expect(d).not.toBeVisible();
+});
+
+test("experienced crew demo shows recorded progress, supports undo and resets on reload", async ({
+  page,
+}) => {
+  await page.goto("/demo/experienced-intern");
+  const dialog = page.getByRole("dialog");
+  await expect(page.locator(".id-role")).toContainText("Manager");
+  await expect(dialog).toContainText("three live AI jobs");
+  const notebook = dialog.locator(".team-notebook");
+  await expect(notebook).toHaveAttribute("open", "");
+  await expect(notebook).toContainText("3 jobs filed in this career");
+  await expect(notebook).toContainText("Check the source");
+  await expect(notebook).toContainText("Live test: habit saved");
+  await notebook.getByText("Job history and evidence", { exact: true }).click();
+  await expect(notebook).toContainText("First handoff: 10/12, live");
+  await expect(notebook).toContainText("Release notes: 12/12, live");
+  await expect(notebook).toContainText("A quiet exception: 11/12, live");
+  await notebook
+    .getByRole("button", { name: "Undo last saved habit", exact: true })
+    .click();
+  await expect(notebook).toContainText("No habits saved yet");
+  await page.reload();
+  await expect(
+    page.getByRole("dialog").locator(".team-notebook"),
+  ).toContainText("3 jobs filed");
+  await expect(
+    page.getByRole("dialog").locator(".team-notebook"),
+  ).toContainText("Live test: habit saved");
 });

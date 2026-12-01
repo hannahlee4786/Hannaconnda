@@ -51,12 +51,12 @@ test("edited player-facing copy preserves published clues, reply IDs and grading
   }
 });
 
-test("expanded phrase deck has 32 usable cards, each new card in two rank-specific scenes", async () => {
+test("expanded phrase deck retains its original two-scene cards alongside advanced vocabulary", async () => {
   const { EXTRA_PHRASES, EXTRA_QUESTIONS } =
     await import("../../src/content/phrase-expansion.ts");
   const { CHAPTERS, questionRank } =
     await import("../../src/content/catalog.ts");
-  assert.equal(PHRASES.length, 32);
+  assert.equal(PHRASES.length, 38);
   assert.equal(EXTRA_QUESTIONS.length, 26);
   for (const p of EXTRA_PHRASES) {
     assert.ok(

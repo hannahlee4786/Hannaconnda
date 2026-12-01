@@ -1,3 +1,5 @@
+import recordedIntern from "../content/experienced-intern.json" with { type: "json" };
+import { GameSchema } from "../contracts/first-promotion.ts";
 import { DEMOS, type DemoId } from "../content/demos.ts";
 import { PHRASES } from "../content/catalog.ts";
 import { EXTRA_ORDINARY } from "../content/phrase-expansion.ts";
@@ -13,10 +15,12 @@ import { initialCast } from "./world.ts";
 import type { GameState } from "../contracts/first-promotion.ts";
 
 // Demo routes use the same transitions as normal play, in a temporary career.
+// The experienced demo restores recorded live evidence; other demos start fresh.
 // No request, score or saved habit is fabricated to showcase an AI result.
 export function createDemo(id: DemoId, seed: string): GameState {
   const demo = DEMOS.find((d) => d.id === id);
   if (!demo) throw new RangeError("Unknown demo");
+  if (id === "experienced-intern") return GameSchema.parse(recordedIntern);
   let game = createPreview(demo.rank, seed);
   const apply = (payload: ActionPayload) => {
     const result = reduceCareer(game, {

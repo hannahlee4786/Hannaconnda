@@ -3,6 +3,7 @@ import { gameStore, useGameStore } from "./store.ts";
 import { focusPhrase } from "../../director/practice.ts";
 import { offers } from "../../core/career.ts";
 import { PHRASE_BY_ID } from "../../content/catalog.ts";
+import { adaptationPlan } from "../../director/adaptation.ts";
 
 export function DirectorControls() {
   const snapshot = useGameStore();
@@ -11,6 +12,7 @@ export function DirectorControls() {
   const first = offers(game)[0],
     target = first ? focusPhrase(first) : null;
   const rows = game.learning.phrases.filter((p) => p.phraseId === target);
+  const plan = first ? adaptationPlan(game, first) : null;
   return (
     <aside className="director-controls" aria-label="Situation source">
       <label className="director-toggle">
@@ -31,8 +33,8 @@ export function DirectorControls() {
       </label>
       <p className="footnote">
         {game.director.mode === "ai"
-          ? "Your next conversation will ask for a new fictional situation. Replies and points stay tied to reviewed game content."
-          : "You're playing the authored situations. Practice choices still adapt to your replies."}
+          ? "AI adapts the situation to your rank and practice history. The authored corporate-lingo replies stay intact."
+          : "You're playing authored situations. Higher ranks bring closer choices, and missed concepts get more practice."}
       </p>
       <p className="footnote">
         AI situations share a limited fictional game snapshot with Groq. Your
@@ -65,8 +67,22 @@ export function DirectorControls() {
         <p>
           {target
             ? `Next target: ${PHRASE_BY_ID[target].text}. ${rows.length ? "Selected using your phrase practice history." : "No recorded practice for this phrase yet."}`
-            : "The next activity uses authored content."}
+            : first
+              ? `Next target: ${first.topic}. Selected using your question practice history.`
+              : "The next activity uses authored content."}
         </p>
+        {plan && (
+          <p>
+            {game.director.mode !== "ai"
+              ? "Authored questions keep this rank's challenge while missed concepts get more practice."
+              : plan.mode === "revisit"
+                ? "This concept needs another look. AI will try a different setting and make the key facts concrete."
+                : plan.mode === "transfer"
+                  ? "You've used this concept well more than once. AI will test it in a subtler situation with the same corporate lingo."
+                  : "Your next question follows this rank's challenge."}{" "}
+            {plan.challenge}
+          </p>
+        )}
         <p>
           {game.learning.clock} graded replies recorded. Recent phrases get a
           break before another practice scene, when another target is available.
@@ -96,8 +112,10 @@ export function DirectorControls() {
           </p>
         ))}
         <p>
-          Practice adapts to recent choices. No improvement in learning or
-          director quality has been established.
+          Missed concepts return after a short break. Successful concepts get
+          more space. Live question framing also adapts to your recent results;
+          it can still get a question wrong, so rejected questions never count
+          against you.
         </p>
       </details>
     </aside>

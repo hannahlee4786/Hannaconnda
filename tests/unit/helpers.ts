@@ -49,13 +49,14 @@ export function session(game: GameState, grades: Grade[]): GameState {
 export function publishedGame(game: GameState) {
   const { team, board, director, learning, active, ...rest } =
     structuredClone(game);
-  const { clock, phrases, recent, ...oldLearning } = learning;
+  const { clock, phrases, recent, questions, ...oldLearning } = learning;
   void team;
   void board;
   void director;
   void clock;
   void phrases;
   void recent;
+  void questions;
   let oldActive = null;
   if (active) {
     const { encounter, ...session } = active;

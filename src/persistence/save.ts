@@ -1,4 +1,5 @@
 import { SaveSchema as CareerV7SaveSchema } from "../contracts/career-v7.ts";
+import { SaveSchema as CareerV8SaveSchema } from "../contracts/career-v8.ts";
 import { initialTeam } from "../team/contracts.ts";
 import { validTeam } from "../team/simulation.ts";
 import { SaveSchema as CareerV6SaveSchema } from "../contracts/career-v6.ts";
@@ -89,6 +90,16 @@ export function validGame(game: GameState, oldFootprint = false): boolean {
         p.streak > p.observations ||
         Math.abs(p.alpha + p.beta - 2 - p.observations) > 0.00001,
     ) ||
+    new Set(game.learning.questions?.map((p) => p.questionId) ?? []).size !==
+      (game.learning.questions?.length ?? 0) ||
+    game.learning.questions?.some(
+      (p) =>
+        p.last > game.learning.clock ||
+        p.due < p.last ||
+        p.observations > game.learning.clock ||
+        p.streak > p.observations ||
+        Math.abs(p.alpha + p.beta - 2 - p.observations) > 0.00001,
+    ) ||
     game.learning.recent.length > game.learning.clock ||
     new Set(game.learning.recent.map((e) => e.eventId)).size !==
       game.learning.recent.length ||
@@ -98,7 +109,13 @@ export function validGame(game: GameState, oldFootprint = false): boolean {
         !q ||
         q.npc !== e.npc ||
         q.skill !== e.skill ||
-        focusPhrase(q) !== e.phraseId
+        focusPhrase(q) !== e.phraseId ||
+        (e.misconception !== undefined && e.grade === 2) ||
+        (e.choiceId !== undefined &&
+          !q.choices.some((c) => c.id === e.choiceId && c.grade === e.grade)) ||
+        (e.practice !== undefined &&
+          (e.practice.level < questionRank(q.id) ||
+            e.practice.level > questionRank(q.id) + 1))
       );
     }) ||
     new Set(game.director.traces.map((t) => t.requestId)).size !==
@@ -411,7 +428,7 @@ export function readSave(storage: SaveStorage): ReadResult {
       value &&
       typeof value === "object" &&
       "schemaVersion" in value &&
-      (![1, 2, 3, 4, 5, 6, 7, 8].includes(value.schemaVersion as number) ||
+      (![1, 2, 3, 4, 5, 6, 7, 8, 9].includes(value.schemaVersion as number) ||
         !("contentVersion" in value) ||
         ![CONTENT_VERSION, "engineer-2", "first-promotion-1"].includes(
           value.contentVersion as string,
@@ -662,6 +679,16 @@ export function readSave(storage: SaveStorage): ReadResult {
         game: old.data.game ? { ...old.data.game, team: initialTeam() } : null,
       };
     }
+    if (
+      value &&
+      typeof value === "object" &&
+      "schemaVersion" in value &&
+      value.schemaVersion === 8
+    ) {
+      const old = CareerV8SaveSchema.safeParse(value);
+      if (!old.success) return { kind: "invalid" };
+      value = { ...old.data, schemaVersion: 9 };
+    }
     const parsed = SaveSchema.safeParse(value);
     if (!parsed.success) return { kind: "invalid" };
     if (parsed.data.game) {
@@ -683,7 +710,7 @@ export function writeSave(
 ): boolean {
   try {
     const save = SaveSchema.parse({
-      schemaVersion: 8,
+      schemaVersion: 9,
       contentVersion: CONTENT_VERSION,
       savedAt: new Date().toISOString(),
       game,

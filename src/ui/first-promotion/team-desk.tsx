@@ -4,6 +4,7 @@ import { nextKind } from "../../core/career.ts";
 import { authoredProgram, execute } from "../../team/simulation.ts";
 import { parseTask, taskFor } from "../../team/tasks.ts";
 import {
+  HABITS,
   actionLabel,
   delegationBrief,
   jobName,
@@ -53,12 +54,15 @@ const REPORTS: Record<AttributeId, { good: string; bad: string }> = {
 export function TeamDesk({
   onClose,
   demo = false,
+  experiencedDemo = false,
 }: {
   onClose?: () => void;
   demo?: boolean;
+  experiencedDemo?: boolean;
 }) {
   const { game, blocked, teamBusy, teamMessage, directing, settings } =
     useGameStore();
+  const [notebookOpen, setNotebookOpen] = useState(experiencedDemo);
   const [priority, setPriority] = useState<Brief["priority"]>("delivery");
   const [filed, setFiled] = useState<number | null>(null);
   const [trained, setTrained] = useState<AttributeId | null>(null);
@@ -189,6 +193,96 @@ export function TeamDesk({
       ? "I got some things right and some things wrong. Train a weak spot for next time."
       : "Everything passed this time. You can save your tokens for a tougher job.";
   }
+  const notebook = (
+    <details
+      className="team-notebook"
+      open={notebookOpen}
+      onToggle={(event) => setNotebookOpen(event.currentTarget.open)}
+    >
+      <summary>
+        Agent notebook ({game.team.lessons.length} saved{" "}
+        {game.team.lessons.length === 1 ? "habit" : "habits"})
+      </summary>
+      <p>
+        Version {game.team.version}. {game.team.finished}{" "}
+        {game.team.finished === 1 ? "job" : "jobs"} filed in this career.
+      </p>
+      <p>
+        {game.team.lessons.length
+          ? "These instructions are included in future live jobs:"
+          : "No habits saved yet. A lesson has to help on a different live job before it stays."}
+      </p>
+      <ul>
+        {game.team.lessons.map((id) => (
+          <li key={id}>
+            <strong>{HABITS[id].title}.</strong> {HABITS[id].why}
+          </li>
+        ))}
+      </ul>
+      {game.team.evaluations.map((e) => (
+        <article key={e.id}>
+          <h4>{HABITS[e.lesson].title}</h4>
+          <p>
+            {e.source === "live"
+              ? "Live test"
+              : e.source === "authored"
+                ? "Scripted demonstration"
+                : "Test fixture"}
+            :{" "}
+            {e.accepted && e.source === "live"
+              ? "habit saved"
+              : "no habit saved"}
+            .
+          </p>
+          <ul>
+            {e.cases.map((c, i) => (
+              <li key={c.id}>
+                {["Same job (rerun)", "New job", "Another test job"][i]}:{" "}
+                {c.before} → {c.after} of {c.total} checks.
+              </li>
+            ))}
+          </ul>
+        </article>
+      ))}
+      <details>
+        <summary>Job history and evidence</summary>
+        {game.team.history.map((h) => (
+          <p key={h.id}>
+            {parseTask(h.taskId)?.title}: {h.score}/{h.total},{" "}
+            {h.source === "authored" ? "scripted" : h.source}
+            {h.repaired ? ", corrected by Jules" : ""}, version {h.version}.
+          </p>
+        ))}
+        {game.team.memories.map((m) => (
+          <p key={m.lesson}>
+            {HABITS[m.lesson].title}: observed on {m.taskId} ({m.observedSource}
+            ); checks {m.failures.join(", ")}; saved after live test{" "}
+            {m.evaluationId}.
+          </p>
+        ))}
+        <p>
+          Testing changes the agent’s saved instructions. It doesn’t retrain the
+          model. These are small fictional office tests.
+        </p>
+      </details>
+      {!active &&
+        game.rank < 8 &&
+        game.team.lessons.join() !== game.team.previous.join() && (
+          <button
+            disabled={disabled}
+            onClick={() =>
+              gameStore.dispatch({
+                type: "team-rollback",
+                careerId: game.id,
+                expectedRevision: game.revision,
+              })
+            }
+          >
+            Undo last saved habit
+          </button>
+        )}
+    </details>
+  );
   return (
     <section
       className="team-desk pip-game pip-training"
@@ -229,6 +323,7 @@ export function TeamDesk({
         reducedMotion={settings.reducedMotion}
         eventId={game.team.version}
       />
+      {experiencedDemo && notebook}
       {!run && filed === null && !resting && (
         <section className="pip-assignment" aria-label="Pip’s assignment">
           <p className="section-label">Assignment {game.team.finished + 1}</p>
@@ -471,6 +566,9 @@ export function TeamDesk({
         <p className="pip-mode">Guided job, scripted with no AI request</p>
       )}
       {active?.source === "fixture" && <p className="pip-mode">Test example</p>}
+      {!experiencedDemo &&
+        (game.team.lessons.length > 0 || game.team.evaluations.length > 0) &&
+        notebook}
       <details className="pip-more">
         <summary>More</summary>
         <p>

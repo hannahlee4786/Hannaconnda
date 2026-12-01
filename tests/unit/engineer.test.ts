@@ -47,18 +47,18 @@ function roundtrip(g: ReturnType<typeof engineer>) {
   assert.equal(result.kind, "ok");
   if (result.kind === "ok") assert.deepEqual(result.save.game, g);
 }
-test("Engineer pool includes the expanded ordinary scenes, one ordered inbox and four separate reviews", () => {
+test("Engineer pool includes progressively closer conversations, one ordered inbox and five separate reviews", () => {
   assert.deepEqual(validateContent(), []);
-  assert.equal(CHAPTERS[2].ordinary.length, 10);
+  assert.equal(CHAPTERS[2].ordinary.length, 14);
   assert.equal(CHAPTERS[2].inbox.length, 3);
-  assert.equal(CHAPTERS[2].reviews.length, 4);
+  assert.equal(CHAPTERS[2].reviews.length, 5);
   assert.equal(
     new Set(
       Object.values(CHAPTERS[2])
         .flat()
         .map((q) => q.id),
     ).size,
-    17,
+    22,
   );
 });
 test("explicit continuation retains recap and learning; duplicate/stale continuation is rejected", () => {
@@ -356,7 +356,7 @@ test("rank-local invalid sessions, fake aggregates and future/unknown legacy con
   review = reply(review, 2);
   assert.equal(validGame({ ...review, reviewPoints: 3 }), false);
   for (const [schemaVersion, contentVersion] of [
-    [9, "engineer-2"],
+    [10, "engineer-2"],
     [3, "future-content"],
   ] as const) {
     const raw = JSON.stringify({ schemaVersion, contentVersion });

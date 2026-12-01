@@ -43,11 +43,26 @@ test("injected-provider encounter plays through the UI, freezes on reload and co
               ? {
                   scene: `The office is rehearsing a fictional vendor demonstration in a borrowed training room. Someone has left a cardboard mock-up on the conference table, and the guest screen has just come online. ${b.npc} sets the agenda beside it and turns to Jules. ${b.cue}`,
                   angle: "A vendor demo rehearsal",
+                  cue: b.cue,
+                  replies: b.choices.map(({ id, text }) => ({
+                    id,
+                    text: `My approach: ${text}`,
+                  })),
                 }
               : {
                   verdict: "accept",
                   bestChoiceId: b.choices.find((c) => c.grade === 2)!.id,
                   requiredFactsPreserved: true,
+                  difficultyAppropriate: true,
+                  distractorsPlausible: true,
+                  assessments: b.choices.map(
+                    ({ id, grade, reaction, explanation }) => ({
+                      id,
+                      grade,
+                      reaction,
+                      explanation,
+                    }),
+                  ),
                   reasons: [],
                 },
           inputTokens: 300,

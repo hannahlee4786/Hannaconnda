@@ -1,10 +1,13 @@
-import { fingerprint } from "./text.ts";
+import { fingerprint, questionChecksum } from "./text.ts";
+import { phraseInReply } from "./phrases.ts";
+import { minorReplyAllowed } from "./reply-policy.ts";
 import { INCUMBENT, CANDIDATE } from "./strategy.ts";
 import { z } from "zod";
 import {
   CONTENT_VERSION,
   PHRASE_BY_ID,
   QUESTION_BY_ID,
+  questionRank,
 } from "../content/catalog.ts";
 
 export const STRATEGY_VERSION = "office-context-v1";
@@ -14,6 +17,8 @@ export const CodeSchema = z.enum([
   "missing_cue",
   "contradiction",
   "ambiguous_best",
+  "bad_difficulty",
+  "grade_mismatch",
   "bad_tone",
   "duplicate_scene",
   "timeout",
@@ -35,6 +40,33 @@ export const CandidateSchema = z.strictObject({
   angle: plain(100),
 });
 export type Candidate = z.infer<typeof CandidateSchema>;
+export const ReplyRewriteSchema = z.strictObject({
+  id: plain(100),
+  text: plain(220),
+});
+export const AdaptiveCandidateSchema = CandidateSchema.extend({
+  cue: plain(200),
+  replies: z.array(ReplyRewriteSchema).length(3),
+});
+export type AdaptiveCandidate = z.infer<typeof AdaptiveCandidateSchema>;
+export const SceneCandidateSchema = CandidateSchema.extend({
+  cue: plain(200),
+  minorEdits: z.array(ReplyRewriteSchema).max(3),
+});
+export const PracticeFrameSchema = z.enum([
+  "new-artifact",
+  "new-audience",
+  "new-handoff",
+]);
+export const PracticeEvidenceSchema = z.strictObject({
+  level: z.number().int().min(1).max(8),
+  mode: z.enum(["introduce", "revisit", "transfer"]),
+  reframe: PracticeFrameSchema,
+});
+const AssessmentSchema = z.strictObject({
+  id: plain(100),
+  grade: z.union([z.literal(0), z.literal(1), z.literal(2)]),
+});
 export const ReviewSchema = z.strictObject({
   verdict: z.enum(["accept", "reject"]),
   bestChoiceId: z.string().nullable(),
@@ -51,6 +83,15 @@ export const ReviewSchema = z.strictObject({
     )
     .max(4),
 });
+const ReviewedAssessmentSchema = AssessmentSchema.extend({
+  reaction: plain(200),
+  explanation: plain(400),
+});
+export const AdaptiveReviewSchema = ReviewSchema.extend({
+  assessments: z.array(ReviewedAssessmentSchema).length(3),
+  difficultyAppropriate: z.boolean(),
+  distractorsPlausible: z.boolean(),
+});
 const ChoiceSchema = z.strictObject({
   id: plain(100),
   text: plain(600),
@@ -59,7 +100,7 @@ const ChoiceSchema = z.strictObject({
   reaction: plain(300),
   explanation: plain(1000),
 });
-export const EncounterSchema = z.strictObject({
+export const LegacyEncounterSchema = z.strictObject({
   requestId: plain(100),
   blueprintId: z.string().refine((id) => !!QUESTION_BY_ID[id]),
   contentVersion: z.literal(CONTENT_VERSION),
@@ -76,6 +117,21 @@ export const EncounterSchema = z.strictObject({
     choices: z.tuple([ChoiceSchema, ChoiceSchema, ChoiceSchema]),
   }),
   fingerprint: plain(1600),
+});
+export const EncounterSchema = LegacyEncounterSchema.extend({
+  adaptation: PracticeEvidenceSchema.extend({
+    version: z.literal("ranked-practice-v1"),
+    checksum: z.string().regex(/^[0-9a-f]{8}$/),
+    phraseTags: z.literal("literal").optional(),
+    replyPolicy: z.literal("authored-minor").optional(),
+    rank: z.number().int().min(1).max(7),
+    observations: z.number().int().min(0).max(100000),
+    assessments: z.tuple([
+      AssessmentSchema,
+      AssessmentSchema,
+      AssessmentSchema,
+    ]),
+  }).optional(),
 });
 export type Encounter = z.infer<typeof EncounterSchema>;
 export const TraceSchema = z.strictObject({
@@ -138,6 +194,12 @@ export const PhraseObservationSchema = z.strictObject({
   due: z.number().int().nonnegative().max(1000030),
   streak: z.number().int().min(0).max(100000),
 });
+export const QuestionObservationSchema = PhraseObservationSchema.omit({
+  phraseId: true,
+  skill: true,
+}).extend({
+  questionId: z.string().refine((id) => !!QUESTION_BY_ID[id]),
+});
 export function validEncounter(encounter: Encounter): boolean {
   const b = QUESTION_BY_ID[encounter.blueprintId],
     q = encounter.question;
@@ -146,16 +208,46 @@ export function validEncounter(encounter: Encounter): boolean {
     q.id === b.id &&
     q.npc === b.npc &&
     q.topic === b.topic &&
-    q.cue === b.cue &&
+    (encounter.adaptation ? q.cue.length <= 200 : q.cue === b.cue) &&
     q.skill === b.skill &&
-    q.scene.includes(b.cue) &&
+    q.scene.includes(q.cue) &&
     encounter.fingerprint.length >= 60 &&
     encounter.fingerprint === fingerprint(q.scene, q.cue) &&
     q.choices.every((c, i) =>
-      Object.entries(b.choices[i]).every(
-        ([key, value]) => c[key as keyof typeof c] === value,
+      Object.entries(b.choices[i]).every(([key, value]) =>
+        encounter.adaptation &&
+        (["text", "reaction", "explanation"].includes(key) ||
+          (key === "phraseId" && encounter.adaptation.phraseTags === "literal"))
+          ? true
+          : c[key as keyof typeof c] === value,
       ),
-    )
+    ) &&
+    (!encounter.adaptation ||
+      (encounter.adaptation.rank === questionRank(b.id) &&
+        (encounter.adaptation.replyPolicy !== "authored-minor" ||
+          q.choices.every(
+            (c, i) =>
+              minorReplyAllowed(
+                b.choices[i].text,
+                c.text,
+                b.choices[i].phraseId,
+              ) &&
+              c.reaction === b.choices[i].reaction &&
+              c.explanation === b.choices[i].explanation &&
+              c.phraseId === b.choices[i].phraseId,
+          )) &&
+        encounter.adaptation.checksum === questionChecksum(q) &&
+        (encounter.adaptation.phraseTags !== "literal" ||
+          q.choices.every((c) => c.phraseId === phraseInReply(c.text, b))) &&
+        encounter.adaptation.level >= encounter.adaptation.rank &&
+        encounter.adaptation.level <= encounter.adaptation.rank + 1 &&
+        new Set(q.choices.map((c) => c.text.trim().toLowerCase())).size === 3 &&
+        new Set(encounter.adaptation.assessments.map((a) => a.id)).size === 3 &&
+        b.choices.every((c) =>
+          encounter.adaptation!.assessments.some(
+            (a) => a.id === c.id && a.grade === c.grade,
+          ),
+        )))
   );
 }
 export type DirectorResult = {

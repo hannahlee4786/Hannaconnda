@@ -1,0 +1,494 @@
+{
+  "team": {
+    "memories": [
+      {
+        "lesson": "verify",
+        "evidenceId": "e71c136a-3411-40e7-835a-f55d1f582640:0",
+        "taskId": "team-1-0-assignment",
+        "observedSource": "live",
+        "failures": ["a:facts", "b:facts"],
+        "evaluationId": "75c12900-1a58-4e76-9330-47783039f705",
+        "version": 1
+      }
+    ],
+    "version": 1,
+    "lessons": ["verify"],
+    "previous": [],
+    "active": null,
+    "history": [
+      {
+        "id": "e71c136a-3411-40e7-835a-f55d1f582640:0",
+        "taskId": "team-1-0-assignment",
+        "source": "live",
+        "score": 10,
+        "total": 12,
+        "version": 0,
+        "repaired": true
+      },
+      {
+        "id": "e71c136a-3411-40e7-835a-f55d1f582640:23",
+        "taskId": "team-2-1-assignment",
+        "source": "live",
+        "score": 12,
+        "total": 12,
+        "version": 1,
+        "repaired": true
+      },
+      {
+        "id": "e71c136a-3411-40e7-835a-f55d1f582640:46",
+        "taskId": "team-3-2-assignment",
+        "source": "live",
+        "score": 11,
+        "total": 12,
+        "version": 1,
+        "repaired": true
+      }
+    ],
+    "evaluations": [
+      {
+        "id": "75c12900-1a58-4e76-9330-47783039f705",
+        "source": "live",
+        "parent": 0,
+        "version": 1,
+        "lesson": "verify",
+        "evidenceId": "e71c136a-3411-40e7-835a-f55d1f582640:0",
+        "accepted": true,
+        "reason": "Transfer improved; development and regression held.",
+        "cases": [
+          {
+            "id": "team-1-0-assignment",
+            "split": "development",
+            "before": 8,
+            "after": 12,
+            "total": 12
+          },
+          {
+            "id": "team-1-101-transfer",
+            "split": "transfer",
+            "before": 8,
+            "after": 12,
+            "total": 12
+          },
+          {
+            "id": "team-1-202-regression",
+            "split": "regression",
+            "before": 8,
+            "after": 8,
+            "total": 12
+          }
+        ]
+      }
+    ],
+    "finished": 3
+  },
+  "board": null,
+  "director": {
+    "proposals": [],
+    "mode": "authored",
+    "requests": 0,
+    "recentScenes": [],
+    "traces": [],
+    "critiques": []
+  },
+  "schemaVersion": 1,
+  "contentVersion": "career-3",
+  "id": "e71c136a-3411-40e7-835a-f55d1f582640",
+  "seed": "recorded-experienced-intern",
+  "world": {
+    "room": "engineering",
+    "x": 144,
+    "y": 152,
+    "facing": "right",
+    "watered": false,
+    "review": "waiting",
+    "reviewRank": 5,
+    "reviewAttempt": 1,
+    "cast": [
+      {
+        "person": "robin",
+        "x": 112,
+        "y": 132,
+        "facing": "down",
+        "state": "present"
+      }
+    ]
+  },
+  "revision": 90,
+  "phase": "office",
+  "rank": 5,
+  "attempt": 1,
+  "readiness": 0,
+  "completed": 0,
+  "warnings": 0,
+  "active": null,
+  "result": null,
+  "outcomeGrade": null,
+  "reviewPoints": null,
+  "seen": [
+    "mail_start",
+    "mail_file",
+    "mail_wait",
+    "extra_loop_in",
+    "review_plan",
+    "review_reuse",
+    "eng_mail_capacity",
+    "eng_mail_status",
+    "eng_mail_repair",
+    "eng_client",
+    "eng_dependency",
+    "eng_review_audience",
+    "eng_review_reuse",
+    "r3_meeting_0",
+    "r3_meeting_3",
+    "r3_extra_level_set",
+    "r3_extra_scope_creep",
+    "r3_review_1",
+    "r3_review_0",
+    "r4_extra_loop_in",
+    "r4_meeting_0",
+    "r4_meeting_3",
+    "r4_ordinary_0",
+    "r4_extra_level_set",
+    "r4_extra_push_back",
+    "r4_review_0",
+    "r4_review_1"
+  ],
+  "learning": {
+    "clock": 27,
+    "phrases": [
+      {
+        "phraseId": "ball_rolling",
+        "skill": "meaning",
+        "alpha": 2,
+        "beta": 1,
+        "observations": 1,
+        "last": 1,
+        "due": 8,
+        "streak": 1
+      },
+      {
+        "phraseId": "drop_ball",
+        "skill": "accountability",
+        "alpha": 3,
+        "beta": 1,
+        "observations": 2,
+        "last": 9,
+        "due": 19,
+        "streak": 2
+      },
+      {
+        "phraseId": "circle_back",
+        "skill": "timing",
+        "alpha": 3,
+        "beta": 1,
+        "observations": 2,
+        "last": 11,
+        "due": 21,
+        "streak": 2
+      },
+      {
+        "phraseId": "loop_in",
+        "skill": "accountability",
+        "alpha": 2,
+        "beta": 1,
+        "observations": 1,
+        "last": 4,
+        "due": 11,
+        "streak": 1
+      },
+      {
+        "phraseId": "ducks",
+        "skill": "timing",
+        "alpha": 2,
+        "beta": 1,
+        "observations": 1,
+        "last": 5,
+        "due": 12,
+        "streak": 1
+      },
+      {
+        "phraseId": "wheel",
+        "skill": "meaning",
+        "alpha": 4,
+        "beta": 1,
+        "observations": 3,
+        "last": 19,
+        "due": 32,
+        "streak": 3
+      },
+      {
+        "phraseId": "bandwidth",
+        "skill": "accountability",
+        "alpha": 3,
+        "beta": 1,
+        "observations": 2,
+        "last": 23,
+        "due": 33,
+        "streak": 2
+      },
+      {
+        "phraseId": "chickens",
+        "skill": "audience",
+        "alpha": 2,
+        "beta": 1,
+        "observations": 1,
+        "last": 8,
+        "due": 15,
+        "streak": 1
+      },
+      {
+        "phraseId": "water",
+        "skill": "audience",
+        "alpha": 3,
+        "beta": 1,
+        "observations": 2,
+        "last": 12,
+        "due": 22,
+        "streak": 2
+      },
+      {
+        "phraseId": "wheel",
+        "skill": "accountability",
+        "alpha": 3,
+        "beta": 1,
+        "observations": 2,
+        "last": 15,
+        "due": 25,
+        "streak": 2
+      },
+      {
+        "phraseId": "level_set",
+        "skill": "meaning",
+        "alpha": 2,
+        "beta": 1,
+        "observations": 1,
+        "last": 16,
+        "due": 23,
+        "streak": 1
+      },
+      {
+        "phraseId": "scope_creep",
+        "skill": "accountability",
+        "alpha": 2,
+        "beta": 1,
+        "observations": 1,
+        "last": 17,
+        "due": 24,
+        "streak": 1
+      },
+      {
+        "phraseId": "news_flash",
+        "skill": "audience",
+        "alpha": 2,
+        "beta": 1,
+        "observations": 1,
+        "last": 18,
+        "due": 25,
+        "streak": 1
+      },
+      {
+        "phraseId": "loop_in",
+        "skill": "audience",
+        "alpha": 2,
+        "beta": 1,
+        "observations": 1,
+        "last": 20,
+        "due": 27,
+        "streak": 1
+      },
+      {
+        "phraseId": "touch_base",
+        "skill": "accountability",
+        "alpha": 3,
+        "beta": 1,
+        "observations": 2,
+        "last": 22,
+        "due": 32,
+        "streak": 2
+      },
+      {
+        "phraseId": "level_set",
+        "skill": "audience",
+        "alpha": 2,
+        "beta": 1,
+        "observations": 1,
+        "last": 24,
+        "due": 31,
+        "streak": 1
+      },
+      {
+        "phraseId": "push_back",
+        "skill": "audience",
+        "alpha": 2,
+        "beta": 1,
+        "observations": 1,
+        "last": 25,
+        "due": 32,
+        "streak": 1
+      },
+      {
+        "phraseId": "north_star",
+        "skill": "meaning",
+        "alpha": 2,
+        "beta": 1,
+        "observations": 1,
+        "last": 26,
+        "due": 33,
+        "streak": 1
+      },
+      {
+        "phraseId": "take_offline",
+        "skill": "audience",
+        "alpha": 2,
+        "beta": 1,
+        "observations": 1,
+        "last": 27,
+        "due": 34,
+        "streak": 1
+      }
+    ],
+    "recent": [
+      {
+        "eventId": "e71c136a-3411-40e7-835a-f55d1f582640:55:r3_extra_level_set",
+        "questionId": "r3_extra_level_set",
+        "phraseId": "level_set",
+        "skill": "meaning",
+        "grade": 2,
+        "npc": "robin"
+      },
+      {
+        "eventId": "e71c136a-3411-40e7-835a-f55d1f582640:58:r3_extra_scope_creep",
+        "questionId": "r3_extra_scope_creep",
+        "phraseId": "scope_creep",
+        "skill": "accountability",
+        "grade": 2,
+        "npc": "jo"
+      },
+      {
+        "eventId": "e71c136a-3411-40e7-835a-f55d1f582640:61:r3_review_1",
+        "questionId": "r3_review_1",
+        "phraseId": "news_flash",
+        "skill": "audience",
+        "grade": 2,
+        "npc": "mara"
+      },
+      {
+        "eventId": "e71c136a-3411-40e7-835a-f55d1f582640:61:r3_review_0",
+        "questionId": "r3_review_0",
+        "phraseId": "wheel",
+        "skill": "meaning",
+        "grade": 2,
+        "npc": "mara"
+      },
+      {
+        "eventId": "e71c136a-3411-40e7-835a-f55d1f582640:67:r4_extra_loop_in",
+        "questionId": "r4_extra_loop_in",
+        "phraseId": "loop_in",
+        "skill": "audience",
+        "grade": 2,
+        "npc": "jo"
+      },
+      {
+        "eventId": "e71c136a-3411-40e7-835a-f55d1f582640:70:r4_meeting_0",
+        "questionId": "r4_meeting_0",
+        "phraseId": "touch_base",
+        "skill": "accountability",
+        "grade": 2,
+        "npc": "dev"
+      },
+      {
+        "eventId": "e71c136a-3411-40e7-835a-f55d1f582640:70:r4_meeting_3",
+        "questionId": "r4_meeting_3",
+        "phraseId": "touch_base",
+        "skill": "accountability",
+        "grade": 2,
+        "npc": "dev"
+      },
+      {
+        "eventId": "e71c136a-3411-40e7-835a-f55d1f582640:75:r4_ordinary_0",
+        "questionId": "r4_ordinary_0",
+        "phraseId": "bandwidth",
+        "skill": "accountability",
+        "grade": 2,
+        "npc": "mara"
+      },
+      {
+        "eventId": "e71c136a-3411-40e7-835a-f55d1f582640:78:r4_extra_level_set",
+        "questionId": "r4_extra_level_set",
+        "phraseId": "level_set",
+        "skill": "audience",
+        "grade": 2,
+        "npc": "mara"
+      },
+      {
+        "eventId": "e71c136a-3411-40e7-835a-f55d1f582640:81:r4_extra_push_back",
+        "questionId": "r4_extra_push_back",
+        "phraseId": "push_back",
+        "skill": "audience",
+        "grade": 2,
+        "npc": "jo"
+      },
+      {
+        "eventId": "e71c136a-3411-40e7-835a-f55d1f582640:84:r4_review_0",
+        "questionId": "r4_review_0",
+        "phraseId": "north_star",
+        "skill": "meaning",
+        "grade": 2,
+        "npc": "mara"
+      },
+      {
+        "eventId": "e71c136a-3411-40e7-835a-f55d1f582640:84:r4_review_1",
+        "questionId": "r4_review_1",
+        "phraseId": "take_offline",
+        "skill": "audience",
+        "grade": 2,
+        "npc": "mara"
+      }
+    ],
+    "discovered": [
+      "ball_rolling",
+      "drop_ball",
+      "circle_back",
+      "loop_in",
+      "ducks",
+      "wheel",
+      "bandwidth",
+      "chickens",
+      "level_set",
+      "scope_creep",
+      "news_flash",
+      "touch_base",
+      "push_back",
+      "north_star",
+      "take_offline"
+    ],
+    "skills": {
+      "meaning": {
+        "alpha": 7,
+        "beta": 1,
+        "observations": 6
+      },
+      "timing": {
+        "alpha": 4,
+        "beta": 1,
+        "observations": 3
+      },
+      "audience": {
+        "alpha": 9,
+        "beta": 1,
+        "observations": 8
+      },
+      "accountability": {
+        "alpha": 11,
+        "beta": 1,
+        "observations": 10
+      }
+    }
+  },
+  "totals": {
+    "fits": 30,
+    "awkward": 0,
+    "misfires": 0,
+    "inboxes": 2
+  }
+}

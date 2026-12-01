@@ -10,6 +10,10 @@ You're Jules, the new engineer at Synergia Systems. Read the room, survive the i
 
 [How it works: design, architecture and tech stack](docs/ARCHITECTURE.md)
 
+**Adaptive scenarios:** [Adaptive questions](docs/ADAPTIVE_QUESTIONS.md) adds rank-aware
+scene generation and checked reply touch-ups, outcome-based reframing, 30 authored challenges and
+six advanced phrase cards.
+
 No account or download needed. Your career saves in your browser. Feature demos and level previews use temporary careers, so you can try the later game without changing your progress.
 
 ![Jules in the office, choosing a reply in a new phrase scenario](docs/presentation/images/desktop-office.png)
@@ -33,19 +37,20 @@ Readable text, reduced motion, keyboard controls, save recovery, and a phraseboo
 
 These links open the actual activity. You don't have to earn a promotion or finish another minigame first. Reloading restarts the demo.
 
-| Try it                                                                             | What opens                                                    |
-| ---------------------------------------------------------------------------------- | ------------------------------------------------------------- |
-| [Office conversation](https://corporate-ladder-scope.vercel.app/demo/conversation) | A new phrase scenario with three playable replies             |
-| [Inbox Triage](https://corporate-ladder-scope.vercel.app/demo/inbox)               | The first message in a three-message packet                   |
-| [Meeting Rescue](https://corporate-ladder-scope.vercel.app/demo/meeting)           | The opening decision of a branching meeting                   |
-| [Priority Board](https://corporate-ladder-scope.vercel.app/demo/priority-board)    | Four tasks ready to reorder                                   |
-| [AI intern](https://corporate-ladder-scope.vercel.app/demo/intern)                 | Pip's desk, with live AI and no-AI practice                   |
-| [AI crew](https://corporate-ladder-scope.vercel.app/demo/team)                     | A job for Pip, Ada and Ren                                    |
-| [VP portfolio decision](https://corporate-ladder-scope.vercel.app/demo/portfolio)  | A choice about which workstream the crew should protect       |
-| [All 32 phrase cards](https://corporate-ladder-scope.vercel.app/demo/phrasebook)   | A sample phrasebook with every card unlocked                  |
-| [AI situations](https://corporate-ladder-scope.vercel.app/demo/ai-situations)      | AI mode switched on; choose a conversation to request a scene |
-| [Final promotion review](https://corporate-ladder-scope.vercel.app/demo/review)    | A prepared VP career with the review ready to answer          |
-| [CEO ending](https://corporate-ladder-scope.vercel.app/demo/ceo)                   | The executive office and terminal ending                      |
+| Try it                                                                                   | What opens                                                                  |
+| ---------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| [Office conversation](https://corporate-ladder-scope.vercel.app/demo/conversation)       | A new phrase scenario with three playable replies                           |
+| [Inbox Triage](https://corporate-ladder-scope.vercel.app/demo/inbox)                     | The first message in a three-message packet                                 |
+| [Meeting Rescue](https://corporate-ladder-scope.vercel.app/demo/meeting)                 | The opening decision of a branching meeting                                 |
+| [Priority Board](https://corporate-ladder-scope.vercel.app/demo/priority-board)          | Four tasks ready to reorder                                                 |
+| [AI intern](https://corporate-ladder-scope.vercel.app/demo/intern)                       | Pip's desk, with live AI and no-AI practice                                 |
+| [Experienced AI crew](https://corporate-ladder-scope.vercel.app/demo/experienced-intern) | A prepared Manager career with three recorded live jobs and one saved habit |
+| [AI crew](https://corporate-ladder-scope.vercel.app/demo/team)                           | A job for Pip, Ada and Ren                                                  |
+| [VP portfolio decision](https://corporate-ladder-scope.vercel.app/demo/portfolio)        | A choice about which workstream the crew should protect                     |
+| [All 32 phrase cards](https://corporate-ladder-scope.vercel.app/demo/phrasebook)         | A sample phrasebook with every card unlocked                                |
+| [AI situations](https://corporate-ladder-scope.vercel.app/demo/ai-situations)            | AI mode switched on; choose a conversation to request a scene               |
+| [Final promotion review](https://corporate-ladder-scope.vercel.app/demo/review)          | A prepared VP career with the review ready to answer                        |
+| [CEO ending](https://corporate-ladder-scope.vercel.app/demo/ceo)                         | The executive office and terminal ending                                    |
 
 Opening a demo makes no AI request. Live AI is optional and shares a limited allowance. If it's unavailable, ordinary conversations and minigames still work, and the intern offers clearly labeled scripted practice.
 
@@ -75,6 +80,11 @@ Complete the required activities, then pass the promotion review. Inbox Triage a
 ![The AI intern's desk, ready for a job](docs/presentation/images/desktop-intern.png)
 
 ## Where the AI fits
+
+[See an experienced crew](https://corporate-ladder-scope.vercel.app/demo/experienced-intern):
+start as Manager with three recorded live AI jobs and the saved habit “Check the source.”
+The notebook opens immediately. Career progress is prepared for the demo, and opening
+it makes no AI request.
 
 Pip has five attributes: **Efficiency, Research, Communication, Accuracy, and
 Delivery**. Each fully correct office reply earns one training token.

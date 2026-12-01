@@ -115,6 +115,11 @@ for (const c of selectedCases)
                             ? "A fictional office scene with no required clue."
                             : `The team is rehearsing a fictional supplier demo in a borrowed training room. A cardboard prototype is blocking the guest screen, and someone has brought an old attendance sheet instead of an agenda. ${b.npc} moves the prototype aside and turns to Jules. ${b.cue}`,
                         angle: "A supplier demonstration rehearsal",
+                        cue: b.cue,
+                        replies: b.choices.map(({ id, text }) => ({
+                          id,
+                          text: `My approach: ${text}`,
+                        })),
                       }
                     : {
                         verdict:
@@ -124,6 +129,16 @@ for (const c of selectedCases)
                             ? null
                             : b.choices.find((v) => v.grade === 2).id,
                         requiredFactsPreserved: true,
+                        difficultyAppropriate: true,
+                        distractorsPlausible: true,
+                        assessments: b.choices.map(
+                          ({ id, grade, reaction, explanation }) => ({
+                            id,
+                            grade,
+                            reaction,
+                            explanation,
+                          }),
+                        ),
                         reasons:
                           c.fixture === "ambiguous_best"
                             ? ["ambiguous_best"]
