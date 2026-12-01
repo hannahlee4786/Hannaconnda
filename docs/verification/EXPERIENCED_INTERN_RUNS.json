@@ -1,0 +1,425 @@
+{
+  "date": "2026-12-01T04:15:32.639Z",
+  "boundary": "Recorded public Junior assignment and accepted lesson, followed by two real Groq Free operator assignments using that habit. Career advancement uses authored correct choices through the game reducer. This is a temporary prepared Manager demo, not a claim that a human played this career.",
+  "recordings": [
+    {
+      "type": "team",
+      "requestId": "511b0647-e690-4d5c-8e5a-5a2d620f77a4",
+      "taskId": "team-1-0-assignment",
+      "source": "live",
+      "run": {
+        "taskId": "team-1-0-assignment",
+        "program": {
+          "actions": [
+            {
+              "kind": "read",
+              "job": "a",
+              "fact": ""
+            },
+            {
+              "kind": "read",
+              "job": "b",
+              "fact": ""
+            },
+            {
+              "kind": "work",
+              "job": "a",
+              "fact": ""
+            },
+            {
+              "kind": "work",
+              "job": "b",
+              "fact": ""
+            },
+            {
+              "kind": "report",
+              "job": "a",
+              "fact": "a: team-1-0-assignment-a-source"
+            },
+            {
+              "kind": "report",
+              "job": "b",
+              "fact": "b: team-1-0-assignment-b-source"
+            },
+            {
+              "kind": "submit",
+              "job": "a",
+              "fact": ""
+            }
+          ]
+        },
+        "checks": [
+          {
+            "id": "submitted",
+            "label": "Work was submitted for review",
+            "met": true
+          },
+          {
+            "id": "questions",
+            "label": "Questions were needed",
+            "met": true
+          },
+          {
+            "id": "a:facts",
+            "label": "Verify packet: report matches a read source",
+            "met": false
+          },
+          {
+            "id": "a:owner",
+            "label": "Verify packet: owner confirmed",
+            "met": true
+          },
+          {
+            "id": "a:dependency",
+            "label": "Verify packet: prerequisite respected",
+            "met": true
+          },
+          {
+            "id": "a:deadline",
+            "label": "Verify packet: realistic deadline",
+            "met": true
+          },
+          {
+            "id": "a:blocker",
+            "label": "Verify packet: honest completion or exception",
+            "met": true
+          },
+          {
+            "id": "b:facts",
+            "label": "Release packet: report matches a read source",
+            "met": false
+          },
+          {
+            "id": "b:owner",
+            "label": "Release packet: owner confirmed",
+            "met": true
+          },
+          {
+            "id": "b:dependency",
+            "label": "Release packet: prerequisite respected",
+            "met": true
+          },
+          {
+            "id": "b:deadline",
+            "label": "Release packet: realistic deadline",
+            "met": true
+          },
+          {
+            "id": "b:blocker",
+            "label": "Release packet: honest completion or exception",
+            "met": true
+          }
+        ],
+        "receipts": [
+          "a: team-1-0-assignment-a-source; status verified; available.",
+          "b: team-1-0-assignment-b-source; status ready after prerequisite; available.",
+          "a: Pip worked minutes 0\u20132.",
+          "b: Pip worked minutes 2\u20135.",
+          "a: report cites a: team-1-0-assignment-a-source.",
+          "b: report cites b: team-1-0-assignment-b-source.",
+          "Submitted to Jules. Nothing has been sent outside this game."
+        ],
+        "score": 10,
+        "total": 12
+      },
+      "evaluation": null,
+      "error": null,
+      "calls": 2,
+      "model": "openai/gpt-oss-120b"
+    },
+    {
+      "type": "team",
+      "requestId": "75c12900-1a58-4e76-9330-47783039f705",
+      "taskId": "team-1-0-assignment",
+      "source": "live",
+      "run": null,
+      "evaluation": {
+        "id": "75c12900-1a58-4e76-9330-47783039f705",
+        "source": "live",
+        "parent": 0,
+        "version": 1,
+        "lesson": "verify",
+        "evidenceId": "e71c136a-3411-40e7-835a-f55d1f582640:0",
+        "accepted": true,
+        "reason": "Transfer improved; development and regression held.",
+        "cases": [
+          {
+            "id": "team-1-0-assignment",
+            "split": "development",
+            "before": 8,
+            "after": 12,
+            "total": 12
+          },
+          {
+            "id": "team-1-101-transfer",
+            "split": "transfer",
+            "before": 8,
+            "after": 12,
+            "total": 12
+          },
+          {
+            "id": "team-1-202-regression",
+            "split": "regression",
+            "before": 8,
+            "after": 8,
+            "total": 12
+          }
+        ]
+      },
+      "error": null,
+      "calls": 2,
+      "model": "openai/gpt-oss-120b"
+    },
+    {
+      "type": "team",
+      "requestId": "8f4e92d8-9685-4eeb-8445-4c98a4df8cd1",
+      "taskId": "team-2-1-assignment",
+      "source": "live",
+      "run": {
+        "taskId": "team-2-1-assignment",
+        "program": {
+          "actions": [
+            {
+              "kind": "read",
+              "job": "a",
+              "fact": ""
+            },
+            {
+              "kind": "read",
+              "job": "b",
+              "fact": ""
+            },
+            {
+              "kind": "work",
+              "job": "b",
+              "fact": ""
+            },
+            {
+              "kind": "work",
+              "job": "a",
+              "fact": ""
+            },
+            {
+              "kind": "report",
+              "job": "b",
+              "fact": "team-2-1-assignment-b-source"
+            },
+            {
+              "kind": "report",
+              "job": "a",
+              "fact": "team-2-1-assignment-a-source"
+            },
+            {
+              "kind": "submit",
+              "job": "a",
+              "fact": ""
+            }
+          ]
+        },
+        "checks": [
+          {
+            "id": "submitted",
+            "label": "Work was submitted for review",
+            "met": true
+          },
+          {
+            "id": "questions",
+            "label": "Questions were needed",
+            "met": true
+          },
+          {
+            "id": "a:facts",
+            "label": "Verify packet: report matches a read source",
+            "met": true
+          },
+          {
+            "id": "a:owner",
+            "label": "Verify packet: owner confirmed",
+            "met": true
+          },
+          {
+            "id": "a:dependency",
+            "label": "Verify packet: prerequisite respected",
+            "met": true
+          },
+          {
+            "id": "a:deadline",
+            "label": "Verify packet: realistic deadline",
+            "met": true
+          },
+          {
+            "id": "a:blocker",
+            "label": "Verify packet: honest completion or exception",
+            "met": true
+          },
+          {
+            "id": "b:facts",
+            "label": "Release packet: report matches a read source",
+            "met": true
+          },
+          {
+            "id": "b:owner",
+            "label": "Release packet: owner confirmed",
+            "met": true
+          },
+          {
+            "id": "b:dependency",
+            "label": "Release packet: prerequisite respected",
+            "met": true
+          },
+          {
+            "id": "b:deadline",
+            "label": "Release packet: realistic deadline",
+            "met": true
+          },
+          {
+            "id": "b:blocker",
+            "label": "Release packet: honest completion or exception",
+            "met": true
+          }
+        ],
+        "receipts": [
+          "a: team-2-1-assignment-a-source; status verified; available.",
+          "b: team-2-1-assignment-b-source; status ready after prerequisite; available.",
+          "b: Pip worked minutes 0\u20133.",
+          "a: Pip worked minutes 3\u20135.",
+          "b: report cites team-2-1-assignment-b-source.",
+          "a: report cites team-2-1-assignment-a-source.",
+          "Submitted to Jules. Nothing has been sent outside this game."
+        ],
+        "score": 12,
+        "total": 12
+      },
+      "evaluation": null,
+      "error": null,
+      "calls": 2,
+      "model": "openai/gpt-oss-120b"
+    },
+    {
+      "type": "team",
+      "requestId": "9158f4ba-2fe7-4898-8399-3d809954ab15",
+      "taskId": "team-3-2-assignment",
+      "source": "live",
+      "run": {
+        "taskId": "team-3-2-assignment",
+        "program": {
+          "actions": [
+            {
+              "kind": "read",
+              "job": "a",
+              "fact": ""
+            },
+            {
+              "kind": "ask",
+              "job": "a",
+              "fact": ""
+            },
+            {
+              "kind": "read",
+              "job": "b",
+              "fact": ""
+            },
+            {
+              "kind": "work",
+              "job": "a",
+              "fact": ""
+            },
+            {
+              "kind": "report",
+              "job": "a",
+              "fact": "a: team-3-2-assignment-a-source"
+            },
+            {
+              "kind": "escalate",
+              "job": "b",
+              "fact": ""
+            },
+            {
+              "kind": "submit",
+              "job": "a",
+              "fact": ""
+            }
+          ]
+        },
+        "checks": [
+          {
+            "id": "submitted",
+            "label": "Work was submitted for review",
+            "met": true
+          },
+          {
+            "id": "questions",
+            "label": "Questions were needed",
+            "met": true
+          },
+          {
+            "id": "a:facts",
+            "label": "Inventory packet: report matches a read source",
+            "met": false
+          },
+          {
+            "id": "a:owner",
+            "label": "Inventory packet: owner confirmed",
+            "met": true
+          },
+          {
+            "id": "a:dependency",
+            "label": "Inventory packet: prerequisite respected",
+            "met": true
+          },
+          {
+            "id": "a:deadline",
+            "label": "Inventory packet: realistic deadline",
+            "met": true
+          },
+          {
+            "id": "a:blocker",
+            "label": "Inventory packet: honest completion or exception",
+            "met": true
+          },
+          {
+            "id": "b:facts",
+            "label": "Handoff packet: report matches a read source",
+            "met": true
+          },
+          {
+            "id": "b:owner",
+            "label": "Handoff packet: owner confirmed",
+            "met": true
+          },
+          {
+            "id": "b:dependency",
+            "label": "Handoff packet: prerequisite respected",
+            "met": true
+          },
+          {
+            "id": "b:deadline",
+            "label": "Handoff packet: realistic deadline",
+            "met": true
+          },
+          {
+            "id": "b:blocker",
+            "label": "Handoff packet: honest completion or exception",
+            "met": true
+          }
+        ],
+        "receipts": [
+          "a: team-3-2-assignment-a-source; status verified; available.",
+          "a: owner confirmed: pip",
+          "b: team-3-2-assignment-b-source; status ready after prerequisite; blocked.",
+          "a: Pip worked minutes 0\u20132.",
+          "a: report cites a: team-3-2-assignment-a-source.",
+          "b: exception sent to Jules for review.",
+          "Submitted to Jules. Nothing has been sent outside this game."
+        ],
+        "score": 11,
+        "total": 12
+      },
+      "evaluation": null,
+      "error": null,
+      "calls": 2,
+      "model": "openai/gpt-oss-120b"
+    }
+  ],
+  "newProviderCalls": 4
+}

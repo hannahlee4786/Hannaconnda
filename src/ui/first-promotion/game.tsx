@@ -158,7 +158,9 @@ export default function Game({
   const [panel, setPanel] = useState<Panel>(
     demo === "phrasebook"
       ? "journal"
-      : ["intern", "team", "portfolio"].includes(demo ?? "")
+      : ["intern", "experienced-intern", "team", "portfolio"].includes(
+            demo ?? "",
+          )
         ? "team"
         : null,
   );
@@ -1080,11 +1082,13 @@ export default function Game({
             <p className="footnote">
               {demo === "phrasebook"
                 ? "Sample phrasebook: all 32 cards are unlocked here. Your saved career and discoveries stay as they were."
-                : "Temporary demo. Your saved career stays untouched."}
+                : demo === "experienced-intern"
+                  ? "Recorded Manager demo: three live AI jobs and one saved habit. Career progress is prepared; the job results and lesson are real recordings. Your saved career stays untouched."
+                  : "Temporary demo. Your saved career stays untouched."}
             </p>
           )}
           {panel === "team" ? (
-            <TeamDesk />
+            <TeamDesk experiencedDemo={demo === "experienced-intern"} />
           ) : panel === "journal" ? (
             <>
               {!game?.learning.discovered.length ? (

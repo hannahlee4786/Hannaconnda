@@ -15,7 +15,12 @@ import {
 } from "../../team/desk.ts";
 import type { Brief } from "../../team/contracts.ts";
 
-export function TeamDesk() {
+export function TeamDesk({
+  experiencedDemo = false,
+}: {
+  experiencedDemo?: boolean;
+}) {
+  const [notebookOpen, setNotebookOpen] = useState(experiencedDemo);
   const { game, blocked, teamBusy, teamMessage } = useGameStore();
   const [priority, setPriority] = useState<Brief["priority"]>("delivery");
   const [filed, setFiled] = useState<number | null>(null);
@@ -85,7 +90,11 @@ export function TeamDesk() {
       ? gameStore.teamRun("assignment", authored)
       : gameStore.teamDelegate(brief, authored);
   const notebook = (
-    <details className="team-notebook">
+    <details
+      className="team-notebook"
+      open={notebookOpen}
+      onToggle={(event) => setNotebookOpen(event.currentTarget.open)}
+    >
       <summary>
         Agent notebook ({game.team.lessons.length} saved{" "}
         {game.team.lessons.length === 1 ? "habit" : "habits"})
@@ -222,6 +231,7 @@ export function TeamDesk() {
           </p>
         </div>
       </header>
+      {experiencedDemo && notebook}
       {!run && !teamBusy && (
         <p className="team-intro">
           The AI does the office work. You catch a mistake, teach a habit, and
@@ -583,7 +593,7 @@ export function TeamDesk() {
           </button>
         </details>
       )}
-      {notebook}
+      {!experiencedDemo && notebook}
     </section>
   );
 }

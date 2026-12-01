@@ -21,6 +21,13 @@ or [Meeting Rescue](https://corporate-ladder-scope.vercel.app/demo/meeting).
 starts ready to answer. All [level links](https://corporate-ladder-scope.vercel.app/test)
 remain available too.
 
+To skip straight to a crew with history, open the
+[experienced intern demo](https://corporate-ladder-scope.vercel.app/demo/experienced-intern).
+It starts at Manager with three recorded live jobs, one accepted source-checking
+habit and an open notebook. The career progression is prepared; the live results
+and comparison are recordings, not newly generated work. Reloading restores that
+starting point.
+
 ## Explain the AI plainly
 
 “Pip does the work. I spot a mistake and teach a habit. The game compares fresh

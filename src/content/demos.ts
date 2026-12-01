@@ -35,6 +35,13 @@ export const DEMOS = [
       "Give Pip a job, inspect the handoff, and test a habit. Live AI and no-AI practice are available.",
   },
   {
+    id: "experienced-intern",
+    title: "An experienced AI crew",
+    rank: 5,
+    description:
+      "Start as Manager with three recorded live AI jobs and the saved habit Check the source. Inspect the notebook, then give the crew another job. Career progress is prepared for this temporary demo.",
+  },
+  {
     id: "team",
     title: "Manage the AI crew",
     rank: 5,

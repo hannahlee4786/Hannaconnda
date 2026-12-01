@@ -19,7 +19,7 @@ major activity directly. Production follows `main`.
 | Evolution | Paired live comparisons; save only a transfer gain with no loss elsewhere; ties/rejections and rollback remain visible |
 | Persistence | Normal browser save/resume, guarded v1–v7 migration to v8, stale-tab protection and explicit invalid-save recovery |
 | Access | Keyboard controls, readable text, reduced motion, responsive screens; no sound or timed questions |
-| Demos | Eleven direct feature routes and eight rank previews; temporary state protects the normal career |
+| Demos | Twelve direct feature routes and eight rank previews; temporary state protects the normal career |
 | Hosting | Public Vercel deployment, linked GitHub main, Groq Free configuration, shared Upstash limits, signed guests and BotID |
 
 The intern's planning form was deliberately replaced with automatic staffing and
