@@ -331,7 +331,7 @@ test("published v6 saves migrate read-only to v8 without changing pending questi
     });
     assert.equal(r.kind, "ok");
     if (r.kind === "ok") {
-      assert.equal(r.save.schemaVersion, 8);
+      assert.equal(r.save.schemaVersion, 9);
       assert.deepEqual(r.save.game, {
         ...old.game,
         board: null,

@@ -45,7 +45,7 @@ test("every demo is valid; only the recorded experienced demo restores learned h
       assert.equal(game.active?.kind, d.id);
     if (d.id === "priority-board") assert.equal(game.phase, "planning");
     if (d.id === "phrasebook")
-      assert.equal(game.learning.discovered.length, 32);
+      assert.equal(game.learning.discovered.length, 38);
     if (d.id === "ai-situations") assert.equal(game.director.mode, "ai");
     if (d.id === "conversation")
       assert.match(currentQuestion(game)!.id, /^extra_/);

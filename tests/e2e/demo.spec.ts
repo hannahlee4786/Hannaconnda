@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 import { DEMOS } from "../../src/content/demos.ts";
-import { CHAPTERS } from "../../src/content/catalog.ts";
+import { CHAPTERS, PHRASES } from "../../src/content/catalog.ts";
 import { SAVE_KEY } from "../../src/persistence/save.ts";
 
 test("every demo opens its activity without touching the career or calling AI", async ({
@@ -33,7 +33,9 @@ test("every demo opens its activity without touching the career or calling AI", 
         page.getByRole("dialog").getByRole("button", { name: /^Give / }),
       ).toBeVisible();
     if (d.id === "phrasebook")
-      await expect(page.getByRole("dialog").locator("article")).toHaveCount(32);
+      await expect(page.getByRole("dialog").locator("article")).toHaveCount(
+        PHRASES.length,
+      );
     if (d.id === "ai-situations")
       await expect(
         page.getByRole("checkbox", { name: "Try AI situations", exact: true }),

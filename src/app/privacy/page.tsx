@@ -22,8 +22,11 @@ export default function Privacy() {
         <p>
           When you turn on AI situations, the game sends a limited snapshot of
           your fictional career and recent phrase practice to our server and
-          Groq to prepare and review a new scene. Authored play and minigames
-          work without AI requests.
+          Groq to prepare and review a new scene, with only small reference
+          tweaks to authored replies when needed. That includes practice counts
+          and the distinction behind a recent missed answer, so the next
+          question can approach it differently. Authored play and minigames work
+          without AI requests.
         </p>
         <p>
           AI requests use a signed guest cookie that expires after one day. We

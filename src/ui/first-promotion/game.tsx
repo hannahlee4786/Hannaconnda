@@ -11,6 +11,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   PEOPLE,
+  PHRASES,
   PHRASE_BY_ID,
   QUESTION_BY_ID,
   type Choice,
@@ -1081,7 +1082,7 @@ export default function Game({
           {demo && (
             <p className="footnote">
               {demo === "phrasebook"
-                ? "Sample phrasebook: all 32 cards are unlocked here. Your saved career and discoveries stay as they were."
+                ? `Sample phrasebook: all ${PHRASES.length} cards are unlocked here. Your saved career and discoveries stay as they were.`
                 : demo === "experienced-intern"
                   ? "Recorded Manager demo: three live AI jobs and one saved habit. Career progress is prepared; the job results and lesson are real recordings. Your saved career stays untouched."
                   : "Temporary demo. Your saved career stays untouched."}

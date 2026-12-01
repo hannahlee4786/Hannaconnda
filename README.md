@@ -10,6 +10,10 @@ You're Jules, the new engineer at Synergia Systems. Read the room, survive the i
 
 [How it works: design, architecture and tech stack](docs/ARCHITECTURE.md)
 
+**Adaptive scenarios:** [Adaptive questions](docs/ADAPTIVE_QUESTIONS.md) adds rank-aware
+scene generation and checked reply touch-ups, outcome-based reframing, 30 authored challenges and
+six advanced phrase cards.
+
 No account or download needed. Your career saves in your browser. Feature demos and level previews use temporary careers, so you can try the later game without changing your progress.
 
 ![Jules in the office, choosing a reply in a new phrase scenario](docs/presentation/images/desktop-office.png)

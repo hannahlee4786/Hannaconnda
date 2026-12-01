@@ -15,7 +15,7 @@ import {
   type Question,
 } from "../../src/content/catalog.ts";
 import {
-  CandidateSchema,
+  AdaptiveCandidateSchema,
   ResultSchema,
   validEncounter,
 } from "../../src/director/contracts.ts";
@@ -52,6 +52,11 @@ export function candidateFor(b: Question) {
   return {
     scene: `The team is preparing a fictional supplier demo in the downstairs training room. A screen is reserved for a ten-minute dry run, and someone has brought last month's sign-in sheet instead of the agenda. ${b.npc} puts the sheet aside and turns to Jules. ${b.cue}`,
     angle: "A rehearsal in the training room",
+    cue: b.cue,
+    replies: b.choices.map(({ id, text }) => ({
+      id,
+      text: `My approach for this request: ${text}`,
+    })),
   };
 }
 function injected(
@@ -72,6 +77,16 @@ function injected(
               verdict: "accept",
               bestChoiceId: b.choices.find((c) => c.grade === 2)!.id,
               requiredFactsPreserved: true,
+              difficultyAppropriate: true,
+              distractorsPlausible: true,
+              assessments: b.choices.map(
+                ({ id, grade, reaction, explanation }) => ({
+                  id,
+                  grade,
+                  reaction,
+                  explanation,
+                }),
+              ),
               reasons: [],
             });
       return { value, inputTokens: 300, outputTokens: 150 };
@@ -148,6 +163,14 @@ test("blinded reviewer sees no grades, explanations or intended answer; one boun
         verdict: "reject",
         bestChoiceId: null,
         requiredFactsPreserved: true,
+        difficultyAppropriate: true,
+        distractorsPlausible: true,
+        assessments: b.choices.map(({ id, grade, reaction, explanation }) => ({
+          id,
+          grade,
+          reaction,
+          explanation,
+        })),
         reasons: ["ambiguous_best"],
       };
     if (n === 3) assert.match(JSON.stringify(i.data), /Remove competing needs/);
@@ -188,7 +211,7 @@ test("invalid JSON shape, unknown choice IDs, missing cue, injection and duplica
     assert.deepEqual(g, before);
   }
   const c = candidateFor(b);
-  assert.ok(CandidateSchema.safeParse(c).success);
+  assert.ok(AdaptiveCandidateSchema.safeParse(c).success);
   const accepted = await directEncounter(
     g,
     b.id,
@@ -207,6 +230,14 @@ test("review mismatch, contradictions and malformed review are rejected independ
       verdict: "accept",
       bestChoiceId: "made-up",
       requiredFactsPreserved: true,
+      difficultyAppropriate: true,
+      distractorsPlausible: true,
+      assessments: b.choices.map(({ id, grade, reaction, explanation }) => ({
+        id,
+        grade,
+        reaction,
+        explanation,
+      })),
       reasons: [],
     },
     {
@@ -462,8 +493,14 @@ test("all seven ranks can freeze a legal ordinary payload with their original NP
       assert.ok(validEncounter(result.encounter));
       assert.equal(result.encounter.question.npc, b.npc);
       assert.deepEqual(
-        result.encounter.question.choices,
-        QUESTION_BY_ID[b.id].choices,
+        result.encounter.question.choices.map(({ id, grade }) => ({
+          id,
+          grade,
+        })),
+        QUESTION_BY_ID[b.id].choices.map(({ id, grade }) => ({
+          id,
+          grade,
+        })),
       );
     }
 });
@@ -645,6 +682,8 @@ test("new scenes stay concise through bounded repair while previously saved long
   assert.deepEqual(result.trace.codes, ["bad_schema"]);
   assert.ok(result.encounter.question.scene.trim().split(/\s+/u).length <= 100);
   const old = structuredClone(result.encounter);
+  delete old.adaptation;
+  old.question.choices = structuredClone(QUESTION_BY_ID[b.id].choices);
   old.question.scene = longScene;
   old.fingerprint = fingerprint(longScene, b.cue);
   assert.equal(validEncounter(old), true);

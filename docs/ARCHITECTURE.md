@@ -1,5 +1,9 @@
 # How Corporate Ladder works
 
+The [adaptive-question update](ADAPTIVE_QUESTIONS.md) extends the published
+architecture described here with learner-aware scenes, harder vocabulary and saved
+framing outcomes.
+
 [Try the live demo](https://corporate-ladder-scope.vercel.app/demo) or return to the
 [project overview](../README.md).
 

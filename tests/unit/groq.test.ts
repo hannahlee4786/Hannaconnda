@@ -274,11 +274,26 @@ test("Groq provenance is preserved in accepted results, independent of injected 
           ? {
               scene: `The office is preparing a fictional supplier demonstration in the training room. A cardboard prototype is blocking the guest screen, and the team has brought a pile of last month's attendance sheets instead of the agenda. ${b.cue}`,
               angle: "A supplier demo rehearsal",
+              cue: b.cue,
+              replies: b.choices.map(({ id, text }) => ({
+                id,
+                text: `My approach: ${text}`,
+              })),
             }
           : {
               verdict: "accept",
               bestChoiceId: b.choices.find((c) => c.grade === 2)!.id,
               requiredFactsPreserved: true,
+              difficultyAppropriate: true,
+              distractorsPlausible: true,
+              assessments: b.choices.map(
+                ({ id, grade, reaction, explanation }) => ({
+                  id,
+                  grade,
+                  reaction,
+                  explanation,
+                }),
+              ),
               reasons: [],
             };
       return Response.json({
@@ -348,11 +363,26 @@ test("a transient Groq JSON rejection uses only the director's one repair allowa
           ? {
               scene: `The office is rehearsing a supplier demonstration in the training room. A cardboard prototype is blocking the guest screen, and a stack of last month's attendance sheets has replaced the agenda. ${b.cue}`,
               angle: "Supplier demonstration rehearsal",
+              cue: b.cue,
+              replies: b.choices.map(({ id, text }) => ({
+                id,
+                text: `My approach: ${text}`,
+              })),
             }
           : {
               verdict: "accept",
               bestChoiceId: b.choices.find((c) => c.grade === 2)!.id,
               requiredFactsPreserved: true,
+              difficultyAppropriate: true,
+              distractorsPlausible: true,
+              assessments: b.choices.map(
+                ({ id, grade, reaction, explanation }) => ({
+                  id,
+                  grade,
+                  reaction,
+                  explanation,
+                }),
+              ),
               reasons: [],
             };
       return Response.json({

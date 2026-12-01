@@ -3,6 +3,9 @@ import {
   DirectorMemorySchema,
   EncounterSchema,
   PhraseObservationSchema,
+  QuestionObservationSchema,
+  PracticeEvidenceSchema,
+  plain,
 } from "../director/contracts.ts";
 import { BoardPlanSchema } from "../core/priority-board.ts";
 import { z } from "zod";
@@ -30,10 +33,17 @@ export const EstimateSchema = z.strictObject({
 export const LearningSchema = z.strictObject({
   clock: z.number().int().min(0).max(1000000),
   phrases: z.array(PhraseObservationSchema).max(PHRASES.length * 4),
+  questions: z
+    .array(QuestionObservationSchema)
+    .max(QUESTIONS.length)
+    .optional(),
   recent: z
     .array(
       z.strictObject({
         eventId: z.string().min(1).max(250),
+        choiceId: z.string().max(100).optional(),
+        practice: PracticeEvidenceSchema.optional(),
+        misconception: plain(400).optional(),
         questionId: z.string().refine((id) => !!QUESTION_BY_ID[id]),
         phraseId: z
           .string()
@@ -132,7 +142,7 @@ export const SettingsSchema = z.strictObject({
 });
 export type Settings = z.infer<typeof SettingsSchema>;
 export const SaveSchema = z.strictObject({
-  schemaVersion: z.literal(8),
+  schemaVersion: z.literal(9),
   contentVersion: z.literal(CONTENT_VERSION),
   savedAt: z.iso.datetime(),
   game: GameSchema.nullable(),

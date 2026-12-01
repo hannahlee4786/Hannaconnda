@@ -22,7 +22,14 @@ import {
   type Encounter,
   type DirectorTrace,
 } from "../director/contracts.ts";
-import { practiceOffers, observeReply } from "../director/practice.ts";
+import {
+  practiceOffers,
+  observeReply,
+  practicePriority,
+  focusPhrase,
+} from "../director/practice.ts";
+import { isChallenge } from "../content/challenges.ts";
+import { matchesPracticePlan } from "../director/adaptation.ts";
 import { rankInfo, type PlayableRank } from "../content/ranks.ts";
 import { meetingFor } from "../content/later-career.ts";
 import {
@@ -535,6 +542,7 @@ export function reduceCareer(state: GameState, action: Action): Transition {
         action.encounter &&
         (!EncounterSchema.safeParse(action.encounter).success ||
           !validEncounter(action.encounter) ||
+          !matchesPracticePlan(state, action.encounter) ||
           action.encounter.blueprintId !== action.questionId ||
           state.director.recentScenes.includes(action.encounter.fingerprint))
       )
@@ -549,8 +557,11 @@ export function reduceCareer(state: GameState, action: Action): Transition {
       questionIds = [...chapter(state).reviews]
         .sort(
           (a, b) =>
+            practicePriority(state.learning, b) -
+              practicePriority(state.learning, a) ||
             Number(state.seen.includes(a.id)) -
               Number(state.seen.includes(b.id)) ||
+            Number(isChallenge(b)) - Number(isChallenge(a)) ||
             hash(`${state.seed}:${state.attempt}:${a.id}`) -
               hash(`${state.seed}:${state.attempt}:${b.id}`),
         )
@@ -608,6 +619,7 @@ export function reduceCareer(state: GameState, action: Action): Transition {
       question,
       choice,
       `${session.id}:${question.id}`,
+      session.encounter,
     );
     const estimate = next.learning.skills[question.skill];
     estimate.alpha += choice.grade / 2;
@@ -619,6 +631,7 @@ export function reduceCareer(state: GameState, action: Action): Transition {
           ...next.learning.discovered,
           choice.phraseId,
           question.choices.find((c) => c.grade === 2)!.phraseId,
+          focusPhrase(question),
         ].filter((id): id is string => id !== null),
       ),
     ];

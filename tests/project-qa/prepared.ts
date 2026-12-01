@@ -19,6 +19,7 @@ import {
   DEFAULT_SETTINGS,
 } from "../../src/persistence/save.ts";
 import type { GameState } from "../../src/contracts/first-promotion.ts";
+import { observeReply } from "../../src/director/practice.ts";
 export function action(g: GameState, p: ActionPayload): GameState {
   const r = reduceCareer(g, {
     ...p,
@@ -52,15 +53,28 @@ export function preparedQuestion(q: Question): GameState {
   for (let i = 0; i < 300; i++) {
     let g = createPreview(rank, `scenario-${q.id}-${i}`);
     if (pool.ordinary.some((x) => x.id === q.id)) {
-      // A synthetic weak-skill profile makes every eligible scenario reachable,
-      // rather than relying on a fresh profile's accountability tie-break.
+      // Include a committed-style phrase observation so exploration is available.
+      // Fresh advanced careers intentionally favor their new rank challenges.
       g.learning.skills[q.skill].beta = 2;
       g.learning.skills[q.skill].observations = 1;
-      g.learning.clock = 1;
+      observeReply(
+        g.learning,
+        q,
+        q.choices.find((c) => c.grade === 0)!,
+      );
+      g.learning.clock += 3;
       if (!offers(g).some((x) => x.id === q.id)) continue;
       g = action(g, { type: "start", questionId: q.id });
     } else if (pool.reviews.some((x) => x.id === q.id)) {
       for (let n = 0; n < rankRules(rank).outcomes; n++) g = activity(g);
+      // Model a previous-attempt miss so each review item remains reachable
+      // under the same adaptive priority used by real promotion reviews.
+      observeReply(
+        g.learning,
+        q,
+        q.choices.find((c) => c.grade === 0)!,
+      );
+      g.learning.clock += 3;
       g = action(g, { type: "start" });
       if (!g.active!.questionIds.includes(q.id)) continue;
     } else {

@@ -57,7 +57,7 @@ export const DEMOS = [
   },
   {
     id: "phrasebook",
-    title: "Browse all 32 phrase cards",
+    title: `Browse all ${PHRASES.length} phrase cards`,
     rank: 1,
     description:
       "Read the meaning, a fitting use and a common mistake for every phrase. This sample book starts fully unlocked.",
@@ -88,3 +88,4 @@ export type DemoId = (typeof DEMOS)[number]["id"];
 export function demoFor(id: string) {
   return DEMOS.find((d) => d.id === id);
 }
+import { PHRASES } from "./catalog.ts";
