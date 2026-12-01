@@ -1,62 +1,94 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { authoredProgram, execute } from "../../team/simulation.ts";
 import { nextKind } from "../../core/career.ts";
-import { gameStore, useGameStore } from "./store.ts";
-import { parseTask, rosterFor, taskFor } from "../../team/tasks.ts";
+import { authoredProgram, execute } from "../../team/simulation.ts";
+import { parseTask, taskFor } from "../../team/tasks.ts";
 import {
   actionLabel,
-  assignee,
   coachingOptions,
   delegationBrief,
   HABITS,
-  jobName,
-  jobOutcome,
+  workflowEvidence,
 } from "../../team/desk.ts";
-import type { Brief } from "../../team/contracts.ts";
+import type { Brief, LessonId } from "../../team/contracts.ts";
+import { gameStore, useGameStore } from "./store.ts";
 
-export function TeamDesk() {
+const TIPS: Record<
+  LessonId,
+  { name: string; tip: string; oops: string; learned: string }
+> = {
+  clarify: {
+    name: "Ask",
+    tip: "Ask what’s needed first",
+    oops: "I rushed in without confirming what Robin needed.",
+    learned: "I asked what Robin needed first.",
+  },
+  verify: {
+    name: "Check",
+    tip: "Check before you send",
+    oops: "I sent that without checking first.",
+    learned: "I checked before sending.",
+  },
+  dependencies: {
+    name: "Plan",
+    tip: "Make a plan first",
+    oops: "I started without a good plan.",
+    learned: "I followed my plan.",
+  },
+  capacity: {
+    name: "Promise",
+    tip: "Only promise what you can finish",
+    oops: "I promised more than we could finish on time.",
+    learned: "I kept our promises realistic.",
+  },
+  escalate: {
+    name: "Speak up",
+    tip: "Ask for help when you’re stuck",
+    oops: "I didn’t handle a problem safely.",
+    learned: "I asked for help when I got stuck.",
+  },
+  handoff: {
+    name: "Update",
+    tip: "Leave a clear update",
+    oops: "I forgot to leave a clear update for Robin.",
+    learned: "I left Robin a clear update.",
+  },
+};
+const IDS = Object.keys(TIPS) as LessonId[];
+
+export function TeamDesk({ onClose }: { onClose?: () => void }) {
   const { game, blocked, teamBusy, teamMessage } = useGameStore();
   const [priority, setPriority] = useState<Brief["priority"]>("delivery");
   const [filed, setFiled] = useState<number | null>(null);
-  const a = game?.team.active;
+  const heading = useRef<HTMLHeadingElement>(null);
+  const active = game?.team.active;
+  const run = active?.run;
+  const evaluation = active?.evaluation;
   const stage =
     filed !== null
       ? "filed"
-      : a?.evaluation
-        ? "tested"
-        : a?.run
-          ? "result"
-          : "job";
-  const previousStage = useRef(stage);
+      : teamBusy
+        ? "busy"
+        : evaluation
+          ? "lesson"
+          : run
+            ? "result"
+            : "ready";
   useEffect(() => {
-    if (previousStage.current !== stage) {
-      previousStage.current = stage;
-      requestAnimationFrame(() =>
-        document
-          .querySelector<HTMLElement>(`[data-team-stage-heading="${stage}"]`)
-          ?.focus(),
-      );
-    }
+    if (stage !== "ready") heading.current?.focus();
   }, [stage]);
   if (!game) return null;
-  const task = a
-    ? parseTask(a.taskId)!
+  const task = active
+    ? parseTask(active.taskId)!
     : taskFor(game.rank, game.team.finished);
-  const roster = rosterFor(game.rank);
-  const solo = roster.length === 1;
-  const who = solo ? "Pip" : "the crew";
-  const subject = solo ? "Pip" : "The crew";
-  const brief = a?.brief ?? delegationBrief(task, priority);
-  const run = a?.run;
-  const failed = run?.checks.filter((c) => !c.met) ?? [];
-  const teachable = run ? coachingOptions(run, game.team.lessons) : [];
-  const practice = a?.source === "authored";
-  const evaluation = a?.evaluation;
-  const kept = evaluation?.accepted && evaluation.source === "live";
-  const repair = failed.length > 0;
+  const brief = active?.brief ?? delegationBrief(task, priority);
+  const disabled = blocked || teamBusy;
+  const practice = active?.source === "authored";
+  const lesson = run ? coachingOptions(run, game.team.lessons)[0] : undefined;
+  const saved = evaluation?.accepted && evaluation.source === "live";
+  const repaired = !!run?.checks.some((c) => !c.met);
   const corrected =
-    run && repair
+    run && repaired
       ? execute(
           task,
           brief,
@@ -69,521 +101,363 @@ export function TeamDesk() {
         )
       : run;
   const reward = corrected?.score === corrected?.total ? 2 : 1;
-  const disabled = blocked || teamBusy;
-  const dispatch = (
-    payload:
-      | { type: "team-cancel" | "team-rollback" }
-      | { type: "team-accept"; repair: boolean },
-  ) =>
-    gameStore.dispatch({
-      ...payload,
-      careerId: game.id,
-      expectedRevision: game.revision,
-    });
-  const start = (authored = false) =>
-    a
-      ? gameStore.teamRun("assignment", authored)
-      : gameStore.teamDelegate(brief, authored);
-  const notebook = (
-    <details className="team-notebook">
-      <summary>
-        Agent notebook ({game.team.lessons.length} saved{" "}
-        {game.team.lessons.length === 1 ? "habit" : "habits"})
-      </summary>
-      <p>
-        Version {game.team.version}. {game.team.finished}{" "}
-        {game.team.finished === 1 ? "job" : "jobs"} filed in this career.
-      </p>
-      <p>
-        {game.team.lessons.length
-          ? "These instructions are included in future live jobs:"
-          : "No habits saved yet. A lesson has to help on a different live job before it stays."}
-      </p>
-      <ul>
-        {game.team.lessons.map((id) => (
-          <li key={id}>
-            <strong>{HABITS[id].title}.</strong> {HABITS[id].why}
-          </li>
-        ))}
-      </ul>
-      {game.team.evaluations.map((e) => (
-        <article key={e.id}>
-          <h4>{HABITS[e.lesson].title}</h4>
-          <p>
-            {e.source === "live"
-              ? "Live test"
-              : e.source === "authored"
-                ? "Scripted demonstration"
-                : "Test fixture"}
-            :{" "}
-            {e.accepted && e.source === "live"
-              ? "habit saved"
-              : "no habit saved"}
-            .
-          </p>
-          <ul>
-            {e.cases.map((c, i) => (
-              <li key={c.id}>
-                {["Same job (rerun)", "New job", "Another test job"][i]}:{" "}
-                {c.before} → {c.after} of {c.total} checks.
-              </li>
-            ))}
-          </ul>
-        </article>
-      ))}
-      <details>
-        <summary>Job history and evidence</summary>
-        {game.team.history.map((h) => (
-          <p key={h.id}>
-            {parseTask(h.taskId)?.title}: {h.score}/{h.total},{" "}
-            {h.source === "authored" ? "scripted" : h.source}
-            {h.repaired ? ", corrected by Jules" : ""}, version {h.version}.
-          </p>
-        ))}
-        {game.team.memories.map((m) => (
-          <p key={m.lesson}>
-            {HABITS[m.lesson].title}: observed on {m.taskId} ({m.observedSource}
-            ); checks {m.failures.join(", ")}; saved after live test{" "}
-            {m.evaluationId}.
-          </p>
-        ))}
-        <p>
-          Testing changes the agent’s saved instructions. It doesn’t retrain the
-          model. These are small fictional office tests.
-        </p>
-      </details>
-      {!a &&
-        game.rank < 8 &&
-        game.team.lessons.join() !== game.team.previous.join() && (
-          <button
-            disabled={disabled}
-            onClick={() => dispatch({ type: "team-rollback" })}
-          >
-            Undo last saved habit
-          </button>
-        )}
-    </details>
+  const resting = game.rank === 8 || (!active && nextKind(game) !== "ordinary");
+  const applied = run?.workflow
+    ? workflowEvidence(task, run).filter(
+        (s) => s.status === "Learned rule used",
+      )
+    : [];
+  const start = (scripted = false) =>
+    active
+      ? gameStore.teamRun("assignment", scripted)
+      : gameStore.teamDelegate(brief, scripted);
+  const finish = () => {
+    if (
+      gameStore.dispatch({
+        type: "team-accept",
+        repair: repaired,
+        careerId: game.id,
+        expectedRevision: game.revision,
+      })
+    )
+      setFiled(reward);
+  };
+  let title = "Let’s try a little job!";
+  let speech = "Robin needs an update. Can you help me get it right?";
+  if (resting) {
+    title = game.rank === 8 ? "Look how far we’ve come!" : "Your turn!";
+    speech =
+      game.rank === 8
+        ? `We finished ${game.team.finished} jobs together.`
+        : "Finish your next office activity. I’ll be here when you get back.";
+  }
+  if (filed !== null) {
+    title = "Nice teamwork!";
+    speech = `+${filed} readiness. I’ll bring my saved habits to the next job.`;
+  }
+  if (teamBusy) {
+    title = run ? "Trying your tip…" : "On it!";
+    speech = run
+      ? "Let me try another job with your advice."
+      : "I’m working on Robin’s update…";
+  } else if (evaluation) {
+    title = saved
+      ? "New habit!"
+      : practice
+        ? "Practice complete!"
+        : "Not quite yet…";
+    speech = saved
+      ? TIPS[evaluation.lesson].learned
+      : practice
+        ? "That was a guided example. Play with real Pip to save a habit."
+        : "Your tip didn’t stick in the test yet. Let’s keep practicing.";
+  } else if (run && filed === null) {
+    title = lesson
+      ? applied.length
+        ? "Getting better!"
+        : "Oops. Can you help?"
+      : "Job done!";
+    speech = lesson
+      ? `${applied.length ? TIPS[applied[0].id].learned + " " : ""}${TIPS[lesson].oops}`
+      : "I finished this job. No new lesson needed this time.";
+  }
+  const finishButton = run && !teamBusy && filed === null && (
+    <button
+      className={evaluation || !lesson ? "primary" : ""}
+      disabled={disabled}
+      onClick={finish}
+    >
+      Finish job (+{reward})
+    </button>
   );
-  if (game.rank === 8)
-    return (
-      <section className="team-desk">
-        <h2>The crew you brought along</h2>
-        <p>
-          {game.team.finished
-            ? `${game.team.finished} jobs filed together.`
-            : "No team assignments recorded in this career."}
-        </p>
-        {notebook}
-      </section>
-    );
-  if (filed !== null || (!a && nextKind(game) !== "ordinary"))
-    return (
-      <section className="team-desk">
-        <p className="section-label">Back to the floor</p>
-        <h2 tabIndex={-1} data-team-stage-heading="filed">
-          Handoff filed
-        </h2>
-        <p>
-          {filed !== null
-            ? `+${filed} readiness. That counts as one career activity.`
-            : "Finish your scheduled inbox, meeting or review before the next job."}
-        </p>
-        <p>
-          {game.team.lessons.length
-            ? `${subject} will carry the saved habits into the next job.`
-            : "The next job is another chance to find a habit worth keeping."}
-        </p>
-        {filed !== null && nextKind(game) === "ordinary" && (
-          <button onClick={() => setFiled(null)}>See the next job</button>
-        )}
-        <p className="footnote">Close this desk to return to the office.</p>
-        {notebook}
-      </section>
-    );
   return (
-    <section className="team-desk team-apprentice" aria-label="Team desk">
-      <header className="team-agent-header">
-        <div className="team-agent-badge" aria-hidden="true">
-          {solo ? "P" : roster.length}
-        </div>
+    <section className="team-desk pip-game" aria-label="Pip’s desk">
+      <header className="pip-top">
         <div>
-          <p className="section-label">
-            {solo ? "Your AI intern" : "Your AI crew"}
-          </p>
-          <h2>
-            {solo
-              ? "Pip learns on the job."
-              : "A bigger desk. The same habits."}
-          </h2>
-          <p>
-            {game.team.lessons.length} saved{" "}
-            {game.team.lessons.length === 1 ? "habit" : "habits"}{" "}
-            <span className="team-version">v{game.team.version}</span>
-          </p>
+          <p className="section-label">Your work buddy</p>
+          <h2>Pip</h2>
         </div>
+        <span className="pip-count">
+          {game.team.lessons.length}/{IDS.length} habits
+        </span>
       </header>
-      {!run && !teamBusy && (
-        <p className="team-intro">
-          The AI does the office work. You catch a mistake, teach a habit, and
-          test whether it helps on the next job.
+      <div
+        className="pip-scene"
+        data-busy={teamBusy}
+        data-happy={!!saved || filed !== null}
+      >
+        <div
+          className="pip-character"
+          role="img"
+          aria-label={
+            teamBusy
+              ? "Pip working"
+              : saved
+                ? "Pip celebrating"
+                : "Pip, your little office buddy"
+          }
+        >
+          <div className="pip-hair" />
+          <div className="pip-head">
+            <i />
+            <i />
+            <b />
+          </div>
+          <div className="pip-shirt">
+            <span />
+          </div>
+          <div className="pip-shoes" />
+        </div>
+        <div className="pip-speech">
+          <h3 ref={heading} tabIndex={-1}>
+            {title}
+          </h3>
+          <p>{speech}</p>
+        </div>
+        {saved && filed === null && (
+          <span className="pip-star" aria-hidden="true">
+            ★
+          </span>
+        )}
+      </div>
+      {run &&
+        filed === null &&
+        !teamBusy &&
+        !evaluation &&
+        applied.length > 0 && (
+          <p className="pip-remembered" aria-label="What Pip remembered">
+            Remembered: {applied.map((s) => TIPS[s.id].name).join(" · ")}{" "}
+            <span aria-hidden="true">★</span>
+          </p>
+        )}
+      {saved && filed === null && (
+        <p className="pip-unlocked" role="status">
+          ★ {TIPS[evaluation!.lesson].name} unlocked! I’ll use it next time.
         </p>
       )}
-      {!run && (
-        <>
-          <section className="team-job-ticket" aria-label="Job to delegate">
-            <p className="section-label">Job {game.team.finished + 1}</p>
-            <h3 tabIndex={-1} data-team-stage-heading="job">
-              {task.title}
-            </h3>
-            <p>
-              {game.rank >= 7
-                ? "The board wants two updates, but the crew can’t promise both. Choose which workstream to protect."
-                : game.rank >= 4
-                  ? "The morning update needs delivery and research. Your crew can share the work while you handle the floor."
-                  : "Robin needs a reliable update for the morning meeting. Give Pip the packet to check and hand off."}
-            </p>
-            {game.rank >= 7 && !a && (
-              <fieldset className="team-priority">
-                <legend>Which promise should the crew keep?</legend>
+      <div className="pip-actions">
+        {teamBusy ? (
+          <button disabled={blocked} onClick={() => gameStore.cancelTeam()}>
+            Stop
+          </button>
+        ) : filed !== null || resting ? (
+          <>
+            {filed !== null &&
+              nextKind(game) === "ordinary" &&
+              game.rank < 8 && (
+                <button className="primary" onClick={() => setFiled(null)}>
+                  Next job →
+                </button>
+              )}
+            <button className="primary" onClick={onClose}>
+              Back to office →
+            </button>
+          </>
+        ) : !run ? (
+          <>
+            {game.rank >= 7 && (
+              <fieldset className="pip-priority">
+                <legend>Which update matters most?</legend>
                 {(["delivery", "research"] as const).map((value) => (
-                  <label
-                    className="team-choice"
-                    data-selected={priority === value}
-                    key={value}
-                  >
+                  <label key={value}>
                     <input
                       type="radio"
                       name="priority"
                       value={value}
-                      checked={priority === value}
-                      disabled={disabled}
+                      checked={brief.priority === value}
+                      disabled={disabled || !!active}
                       onChange={() => setPriority(value)}
                     />
-                    <span>
-                      {value === "delivery"
-                        ? "Protect delivery"
-                        : "Protect research"}
-                    </span>
+                    {value === "delivery" ? "Delivery" : "Research"}
                   </label>
                 ))}
-                <p className="footnote">
-                  The other stream needs an honest exception, not a missed
-                  promise.
-                </p>
               </fieldset>
             )}
-            {a && game.rank >= 7 && <p>Protecting {brief.priority}.</p>}
-          </section>
-          {!teamBusy && (
-            <div className="team-next">
+            <button
+              className="primary"
+              disabled={disabled}
+              onClick={() => start()}
+            >
+              Send Pip to work →
+            </button>
+            <p className="pip-mode">Uses live AI</p>
+          </>
+        ) : (
+          <>
+            {!evaluation && lesson && (
               <button
-                className="primary"
+                className="primary pip-teach"
                 disabled={disabled}
-                onClick={() => start()}
-              >{`Give ${who} the job`}</button>
-              <p>
-                Uses live AI. Only this fictional job and saved habits go to
-                Groq.
-              </p>
-              <p className="footnote">
-                One activity worth 1–2 readiness points. No real-time timer.
-              </p>
-              <details>
-                <summary>Try without live AI</summary>
-                <p>
-                  Watch a scripted attempt and try coaching. Practice doesn’t
-                  add habits to the live agent.
-                </p>
-                <button disabled={disabled} onClick={() => start(true)}>
-                  Play a practice job (no AI)
-                </button>
-              </details>
-            </div>
-          )}
-          <details>
-            <summary>Job details and crew</summary>
-            <ul className="team-ticket-jobs">
-              {task.jobs.map((job) => (
-                <li key={job.id}>
-                  <strong>{jobName(task, job.id)}</strong>
-                  <span>
-                    {roster.find((m) => m.id === assignee(brief, job.id))?.name}
-                    {job.depends
-                      ? `, after ${jobName(task, job.depends).toLowerCase()}`
-                      : ""}
-                  </span>
-                </li>
-              ))}
-            </ul>
-
-            <p>
-              The clock below is simulated. The AI handles the order; you don’t
-              need to schedule each task.
-            </p>
-            <ul>
-              {task.jobs.map((job) => (
-                <li key={job.id}>
-                  {jobName(task, job.id)}: {job.minutes} minutes before
-                  specialty adjustments, due by minute {job.by}.
-                </li>
-              ))}
-            </ul>
-            <ul>
-              {roster.map((m) => (
-                <li key={m.id}>
-                  <strong>
-                    {m.name}, {m.role}.
-                  </strong>{" "}
-                  {m.voice}
-                </li>
-              ))}
-            </ul>
-            <p>
-              No automatic source corrections are applied to new jobs. You’ll
-              see the agent’s own attempt.
-            </p>
-            {a && (
-              <p>
-                This job uses its saved staffing plan, including any review
-                choices made before the redesign.
-              </p>
+                onClick={() => gameStore.teamTeach(lesson, practice)}
+              >
+                Teach: {TIPS[lesson].tip}
+              </button>
             )}
-          </details>
-        </>
+            {finishButton}
+          </>
+        )}
+      </div>
+      {teamMessage && !evaluation && !teamBusy && (
+        <p className="pip-error" role="status">
+          {teamMessage}
+        </p>
       )}
-      {run && (
-        <>
-          <div className="team-attempt-label">
-            {a.source === "live"
-              ? "Live AI attempt"
-              : a.source === "fixture"
-                ? "Test fixture"
-                : "Scripted practice — no live AI"}
-          </div>
-          <section className="team-handoff" aria-label="Agent handoff">
-            <p className="section-label">{task.title}</p>
-            <h3 tabIndex={-1} data-team-stage-heading="result">
-              {failed.length
-                ? `${subject} has a habit to work on.`
-                : "A clean handoff."}
-            </h3>
-            <p className="team-action-receipt">
-              The agent chose{" "}
-              {run.program.actions.filter((op) => op.kind === "read").length}{" "}
-              source reads,{" "}
-              {run.program.actions.filter((op) => op.kind === "ask").length}{" "}
-              questions and{" "}
-              {
-                run.program.actions.filter((op) => op.kind === "escalate")
-                  .length
-              }{" "}
-              exceptions.
+      {practice && (
+        <p className="pip-mode">
+          Guided example · no live AI · habits aren’t saved
+        </p>
+      )}
+      {active?.source === "fixture" && <p className="pip-mode">Test example</p>}
+      <ul className="pip-habits" aria-label="Pip’s habits">
+        {IDS.map((id) => (
+          <li
+            key={id}
+            data-learned={game.team.lessons.includes(id)}
+            aria-label={`${TIPS[id].name}: ${game.team.lessons.includes(id) ? "learned" : "not learned"}`}
+          >
+            <span aria-hidden="true">
+              {game.team.lessons.includes(id) ? "★" : "☆"}
+            </span>
+            {TIPS[id].name}
+          </li>
+        ))}
+      </ul>
+      <details className="pip-more">
+        <summary>More</summary>
+        {!teamBusy && !run && !resting && filed === null && (
+          <div className="pip-option">
+            <p>
+              Want to try a guided example? It is scripted and won’t save live
+              habits.
             </p>
-            <ul className="team-work-results">
-              {task.jobs.map((job) => {
-                const ok = !run.checks.some(
-                  (c) => c.id.startsWith(job.id + ":") && !c.met,
-                );
-                return (
-                  <li key={job.id} data-ok={ok}>
-                    <strong>{jobName(task, job.id)}</strong>
-                    <span>{ok ? "PASS" : "NEEDS WORK"}</span>
-                    <p>{jobOutcome(task, run, job.id)}</p>
-                  </li>
-                );
-              })}
-            </ul>
+            <button disabled={disabled} onClick={() => start(true)}>
+              Try a guided example
+            </button>
+          </div>
+        )}
+        {!teamBusy &&
+          run &&
+          !evaluation &&
+          coachingOptions(run, game.team.lessons).length > 1 && (
             <details>
-              <summary>
-                Watch the agent’s moves ({run.program.actions.length})
-              </summary>
-              <ol className="team-moves">
-                {run.program.actions.map((_, i) => (
-                  <li key={i}>{actionLabel(task, run, i)}</li>
-                ))}
-              </ol>
-            </details>
-            <details>
-              <summary>
-                Scorecard and source receipts ({run.score}/{run.total})
-              </summary>
-              <ul>
-                {run.checks.map((c) => (
-                  <li key={c.id}>
-                    {c.met ? "Pass" : "Needs work"}: {c.label}
-                  </li>
-                ))}
-              </ul>
-              <ol>
-                {run.receipts.map((r, i) => (
-                  <li key={i}>{r}</li>
-                ))}
-              </ol>
-            </details>
-          </section>
-          {!evaluation && (
-            <section className="team-coaching" aria-label="Coach the agent">
-              <h3>
-                {teachable.length
-                  ? "What should stick next time?"
-                  : "Nothing new to teach from this job."}
-              </h3>
-              <p>
-                {teachable.length
-                  ? `Choose one habit to test. ${subject} will try three jobs with and without it. It stays only if a different live job improves and the other scores hold.`
-                  : "You can file this handoff and try another job."}
-              </p>
-              {practice && teachable.length > 0 && (
-                <p className="footnote">
-                  Practice shows a scripted comparison. It won’t change the live
-                  agent’s habits.
-                </p>
-              )}
-              <div className="team-habit-options">
-                {teachable.map((id) => (
+              <summary>Choose a different lesson</summary>
+              {coachingOptions(run, game.team.lessons)
+                .slice(1)
+                .map((id) => (
                   <button
                     key={id}
                     disabled={disabled}
                     onClick={() => gameStore.teamTeach(id, practice)}
                   >
-                    <strong>
-                      {a.candidate === id ? "Retry: " : "Teach: "}
-                      {HABITS[id].title}
-                    </strong>
-                    <span>{HABITS[id].why}</span>
+                    Teach: {TIPS[id].tip}
                   </button>
                 ))}
-              </div>
-              {teachable.length > 0 && !practice && (
-                <p className="footnote">
-                  Each test uses live AI allowance. You can also file the job
-                  without teaching.
-                </p>
-              )}
-            </section>
+            </details>
           )}
-          {evaluation && (
-            <section
-              className="team-evolution"
-              aria-label="Lesson test result"
-              role="status"
-            >
-              <p className="section-label">
-                {evaluation.source === "live"
-                  ? "Live lesson test"
-                  : evaluation.source === "authored"
-                    ? "Practice lesson test"
-                    : "Fixture lesson test"}
-              </p>
-              <h3 tabIndex={-1} data-team-stage-heading="tested">
-                {kept
-                  ? `Habit saved. Hello, v${game.team.version}.`
-                  : evaluation.source === "authored"
-                    ? "Practice finished. No live habit saved."
-                    : "That habit didn’t earn its place yet."}
-              </h3>
-              <p>
-                <strong>{HABITS[evaluation.lesson].title}.</strong>{" "}
-                {kept
-                  ? `${subject} will use this instruction on future jobs.`
-                  : evaluation.source === "authored"
-                    ? "This was a scripted demonstration. A live comparison is needed to save a habit."
-                    : "The test needs a gain on different work with no lower scores elsewhere. The saved habits stay as they were."}
-              </p>
-              <p>
-                Your first handoff:{" "}
-                <strong>
-                  {run.score}/{run.total} checks passed.
-                </strong>{" "}
-                The test below uses fresh attempts, so its scores can differ
-                from that first handoff.
-              </p>
-              <table>
-                <caption>Fresh attempts with and without the lesson</caption>
-                <thead>
-                  <tr>
-                    <th scope="col">Job</th>
-                    <th scope="col">Without lesson</th>
-                    <th scope="col">With lesson</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {evaluation.cases.map((c, i) => (
-                    <tr key={c.id}>
-                      <th scope="row">
-                        {["Same job (rerun)", "New job", "Another test job"][i]}
-                      </th>
-                      <td>
-                        {c.before}/{c.total}
-                      </td>
-                      <td>
-                        {c.after}/{c.total}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </section>
-          )}
-          {!teamBusy && (
-            <div className="team-next team-file">
-              <button
-                className="primary"
-                disabled={disabled}
-                onClick={() => {
-                  if (dispatch({ type: "team-accept", repair }))
-                    setFiled(reward);
-                }}
-              >
-                File handoff (+{reward})
-              </button>
-              <p>
-                {repair
-                  ? "Jules corrects the remaining mistakes and files the job."
-                  : "Jules signs off on the finished job."}{" "}
-                {evaluation
-                  ? "Your lesson test is recorded separately."
-                  : "You can teach a habit first, or finish here."}
-              </p>
-            </div>
-          )}
-        </>
-      )}
-      {teamBusy && (
-        <div className="team-progress" role="status">
-          <strong>
-            {run
-              ? "Testing the habit on three jobs…"
-              : `${subject} is reading and doing the work…`}
-          </strong>
+        {run && (
+          <details>
+            <summary>What happened on this job?</summary>
+            <p>
+              {run.score}/{run.total} checks passed before any corrections.
+            </p>
+            <ol>
+              {run.program.actions.map((_, i) => (
+                <li key={i}>{actionLabel(task, run, i)}</li>
+              ))}
+            </ol>
+            <ul>
+              {run.checks.map((c) => (
+                <li key={c.id}>
+                  {c.met ? "✓" : "—"} {c.label}
+                </li>
+              ))}
+            </ul>
+            <p>
+              {repaired
+                ? "Finishing lets Jules correct the remaining mistakes. Those corrections do not count as Pip learning."
+                : "Finishing signs off on Pip’s work."}
+            </p>
+          </details>
+        )}
+        {evaluation && (
+          <details>
+            <summary>How was the lesson tested?</summary>
+            <p>
+              {evaluation.source === "live"
+                ? "Live AI"
+                : evaluation.source === "authored"
+                  ? "Scripted example"
+                  : "Test fixture"}
+              . The rule needs to help on a different job without lower scores
+              for that skill in the other tests.
+            </p>
+            <ul>
+              {evaluation.cases.map((c, i) => (
+                <li key={c.id}>
+                  {["Same job, fresh try", "Different job", "Another test"][i]}:{" "}
+                  {c.before}/{c.total} → {c.after}/{c.total}
+                </li>
+              ))}
+            </ul>
+          </details>
+        )}
+        <details>
+          <summary>Saved habits and recent jobs</summary>
+          <ul>
+            {game.team.lessons.map((id) => (
+              <li key={id}>
+                {HABITS[id].title}: {HABITS[id].why}
+              </li>
+            ))}
+          </ul>
+          {!game.team.lessons.length && <p>No habits saved yet.</p>}
+          <ol>
+            {game.team.history.map((h) => (
+              <li key={h.id}>
+                {parseTask(h.taskId)?.title}: {h.score}/{h.total}{" "}
+                {h.source === "live"
+                  ? "live"
+                  : h.source === "authored"
+                    ? "scripted"
+                    : "test"}
+                {h.repaired ? " · corrected by Jules" : ""}
+              </li>
+            ))}
+          </ol>
           <p>
-            {run
-              ? "Comparing the current instructions with your lesson. No habit has been saved yet."
-              : "The AI is choosing its own moves. Your score hasn’t changed."}
+            Saved habits guide future jobs. Teaching unlocks game routines and
+            instructions; it doesn’t retrain the model.
           </p>
-          <button onClick={() => gameStore.cancelTeam()}>
-            Stop and keep my progress
-          </button>
-        </div>
-      )}
-      {teamMessage && !evaluation && (
-        <p className="team-status" role="status">
-          {teamMessage}
-        </p>
-      )}
-      {a && (
-        <details className="team-discard">
-          <summary>Leave this job</summary>
-          <p>Discard the unfinished job without points. Saved habits stay.</p>
+        </details>
+        {active && !teamBusy && filed === null && (
           <button
             disabled={disabled}
-            onClick={() => dispatch({ type: "team-cancel" })}
+            onClick={() =>
+              gameStore.dispatch({
+                type: "team-cancel",
+                careerId: game.id,
+                expectedRevision: game.revision,
+              })
+            }
           >
-            Discard job
+            Discard this job
           </button>
-        </details>
-      )}
-      {notebook}
+        )}
+        {!active && game.team.lessons.join() !== game.team.previous.join() && (
+          <button
+            disabled={disabled}
+            onClick={() =>
+              gameStore.dispatch({
+                type: "team-rollback",
+                careerId: game.id,
+                expectedRevision: game.revision,
+              })
+            }
+          >
+            Undo last learned habit
+          </button>
+        )}
+      </details>
     </section>
   );
 }

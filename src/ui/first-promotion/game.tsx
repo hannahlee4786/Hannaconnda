@@ -296,7 +296,7 @@ export default function Game({
             (finished ||
               (game.phase === "office" && nextKind(game) === "ordinary")) && (
               <button className="quiet" onClick={() => setPanel("team")}>
-                Team desk{game.team.active ? " (in progress)" : ""}
+                Pip{game.team.active ? " (waiting)" : ""}
               </button>
             )}
           <Link className="quiet" href="/demo">
@@ -603,11 +603,10 @@ export default function Game({
               ) : game.team.active ? (
                 <>
                   <p className="lead">
-                    Your AI has a job in progress. Check the handoff before
-                    starting another activity.
+                    Pip is waiting for you. Come see how the job went.
                   </p>
                   <button className="primary" onClick={() => setPanel("team")}>
-                    Review team assignment
+                    See Pip’s job →
                   </button>
                 </>
               ) : game.phase === "office" ? (
@@ -681,22 +680,21 @@ export default function Game({
                     <>
                       <div className="board-entry">
                         <div>
-                          <p className="section-label">Your extra desk</p>
+                          <p className="section-label">Your work buddy</p>
                           <h2>
                             {game.rank >= 4
                               ? "Put the crew to work."
                               : "Meet Pip, your AI intern."}
                           </h2>
                           <p>
-                            Give the AI a job, spot a mistake, and teach a habit
-                            that can carry into the next job.
+                            Send Pip to help. Teach a tip. Watch a habit grow.
                           </p>
                         </div>
                         <button
                           disabled={blocked || snapshot.directing}
                           onClick={() => setPanel("team")}
                         >
-                          Open Team desk →
+                          Visit Pip →
                         </button>
                       </div>
                       <div className="board-entry">
@@ -1065,7 +1063,7 @@ export default function Game({
         <Modal
           title={
             panel === "team"
-              ? "Team desk"
+              ? "Pip"
               : panel === "journal"
                 ? "Your phrasebook"
                 : panel === "settings"
@@ -1084,7 +1082,7 @@ export default function Game({
             </p>
           )}
           {panel === "team" ? (
-            <TeamDesk />
+            <TeamDesk onClose={() => setPanel(null)} />
           ) : panel === "journal" ? (
             <>
               {!game?.learning.discovered.length ? (

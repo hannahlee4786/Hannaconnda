@@ -1,4 +1,3 @@
-import { HABITS } from "../../src/team/desk.ts";
 import { test, expect } from "@playwright/test";
 import { createPreview } from "../../src/core/preview.ts";
 import { taskFor, defaultBrief } from "../../src/team/tasks.ts";
@@ -14,6 +13,7 @@ function handoff(rank = 7) {
   let g = createPreview(rank, "control-qa");
   const brief = defaultBrief(rank);
   brief.autonomy = "independent";
+  brief.order = ["b", "a", "d", "c"];
   g = action(g, { type: "team-start", brief });
   const requestId = crypto.randomUUID();
   g = action(g, { type: "team-request", requestId });
@@ -44,7 +44,7 @@ async function restore(
   );
   await page.goto("/play");
   await page
-    .getByRole("button", { name: "Review team assignment", exact: true })
+    .getByRole("button", { name: "See Pip’s job →", exact: true })
     .click();
 }
 
@@ -56,22 +56,31 @@ for (const lesson of [
 ] as const)
   test(`${lesson}: scripted coaching and one file action`, async ({ page }) => {
     await restore(page, handoff());
-    const names = await page
-      .getByRole("button", { name: /^Teach:/ })
-      .allTextContents();
-    expect(names.length).toBeGreaterThan(1);
+    await expect(page.getByRole("button", { name: /^Teach:/ })).toHaveCount(1);
+    if (lesson !== "verify") {
+      await page.getByText("More", { exact: true }).click();
+      await page
+        .getByText("Choose a different lesson", { exact: true })
+        .click();
+    }
+    const tips = {
+      verify: "Check before you send",
+      dependencies: "Make a plan first",
+      capacity: "Only promise what you can finish",
+      escalate: "Ask for help when you’re stuck",
+    };
     await page
-      .getByRole("button", { name: "Teach: " + HABITS[lesson].title })
+      .getByRole("button", { name: "Teach: " + tips[lesson], exact: true })
       .click();
     await expect(
       page.getByRole("heading", {
-        name: "Practice finished. No live habit saved.",
+        name: "Practice complete!",
         exact: true,
       }),
     ).toBeVisible();
-    await page.getByRole("button", { name: /^File handoff/ }).click();
+    await page.getByRole("button", { name: /^Finish job/ }).click();
     await expect(
-      page.getByRole("heading", { name: "Handoff filed", exact: true }),
+      page.getByRole("heading", { name: "Nice teamwork!", exact: true }),
     ).toBeVisible();
     const g = await page.evaluate(
       (key) => JSON.parse(localStorage.getItem(key)!).game,
@@ -119,12 +128,10 @@ test("saved habit notebook, undo control and version are durable (synthetic comp
     },
   });
   await restore(page, g);
-  await page.getByRole("button", { name: /^File handoff/ }).click();
+  await page.getByRole("button", { name: /^Finish job/ }).click();
+  await page.getByText("More", { exact: true }).click();
   await page
-    .getByText("Agent notebook (1 saved habit)", { exact: true })
-    .click();
-  await page
-    .getByRole("button", { name: "Undo last saved habit", exact: true })
+    .getByRole("button", { name: "Undo last learned habit", exact: true })
     .click();
   const after = await page.evaluate(
     (key) => JSON.parse(localStorage.getItem(key)!).game,

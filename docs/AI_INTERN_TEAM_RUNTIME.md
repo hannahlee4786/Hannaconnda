@@ -6,6 +6,25 @@ for current verification and release state. The design specification is
 
 ## Play
 
+### Current simple game view
+
+Open **Visit Pip**. The main view is one pixel character, one speech bubble, one
+primary action, and six habit stars. **Send Pip to work** runs a live job. Pip
+describes one observed mistake and offers one **Teach** button. A saved live rule
+earns a star and a **New habit!** message. Stars count saved habits, not model
+performance. A later job shows **Remembered: [habit]** only when that attempt
+actually used the learned routine successfully.
+
+**Finish job (+N)** commits the activity once, then **Back to office** returns
+to normal play. Jules's corrections remain distinct from Pip's own work. Existing
+scheduled activities and automatic staffing are preserved; VP still chooses a
+priority. **More** holds alternative lessons, action/score details, comparisons,
+history, undo/discard, and **Try a guided example**. The guided example is labeled,
+scripted, and cannot save a live habit or star. This view replaces the detailed
+player-facing checklist and skill-analysis panel described below.
+
+### Earlier detailed presentation (historical)
+
 During an ordinary activity, open **Team desk** beside the office. Pip is an
 intern from rank 1; Ada joins at Team Lead (4), Ren at Manager (5). Senior work
 adds missing owners and blocked work. Director connects two workstreams. Vice
@@ -21,10 +40,14 @@ order, reports and exceptions. At VP the player makes one explicit choice:
 protect delivery or research. Exact timings and crew details are expandable.
 Earlier saved briefs retain their owners, autonomy and review slots unchanged.
 
-The result shows each job as PASS or NEEDS WORK with an ordinary-language reason,
-plus counts of the actual selected tools. Expand the moves to see the exact action
-sequence in readable language, or the scorecard for original checks and receipts.
-No career points change while the agent works or a lesson is tested.
+The desk guides the player through four steps: give the intern a job, spot one
+mistake, teach a rule, and see its result on a different job. Other coachable
+mistakes, the full handoff, moves and scorecard are available in expandable
+details. The skill growth panel lists saved and tested rules and their recorded
+before/after checks on the different job. It labels scripted practice and fixtures;
+only an accepted live comparison saves a rule. When the rolling comparison history
+no longer includes a saved rule's evidence, the panel says so rather than inventing
+scores. No career points change while the agent works or a lesson is tested.
 
 **Teach: [habit]** selects the lesson and runs its comparison in one action.
 **File handoff (+N)** is the sole finish action: Jules corrects outstanding mistakes
@@ -40,18 +63,41 @@ cannot save a habit. This makes the whole loop playable when live AI is unavaila
 
 ## Coaching and evidence
 
+The workflow update adds six lessons across five stages: clarify the request,
+verify sources, plan (including realistic promises), escalate blockers, and hand
+off. New runs carry `workflow: true`; historical runs without it replay with their
+original rules. `clarify`, `plan`, and `handoff` are explicit bounded actions. The
+executor checks that confirmation and planning precede work, the plan respects
+prerequisites and actual work order, and the handoff accurately accounts for all
+jobs before submission. Blocker escalation is a coached routine in workflow runs.
+The program limit is 24 actions; scores and checks allow up to 32. Six retained
+lessons/memories are supported; the rolling comparison log remains four entries.
+The remembered-habit message derives actual use from the current run's frozen
+training profile and checks, never from a lesson saved after that attempt.
+
+Beginner progression adds an optional `training` list to new live runs. Runs
+without it retain their original execution semantics. In training runs, source
+reads produce no evidence until `verify` is learned; guessed source IDs cannot
+pass source checks. Teaching evaluates the combined game skill unlock and policy
+instruction, rather than claiming an instruction-only model improvement. The
+candidate receives source access when that skill is unlocked. Jobs filed after
+this change record per-skill check totals for the recent-job growth panel. These
+use the agent's original attempt and run version, never Jules's repaired score.
+
 Select a preset lesson only if its category has a failed check. There is no free
 text instruction field. The candidate refers to that assignment; it is not an
 active memory yet. The same button makes a paired live
 comparison on the original development case and distinct transfer/regression
-cases. The incumbent and candidate receive identical supplied facts and different
-policy instructions, without the evaluator's checks, answer key or acceptance
-thresholds. The application executes both action programs and scores them.
+cases. The jobs have the same underlying facts, but the beginner's source access
+is unlocked for the candidate when teaching verify. Neither receives evaluator
+checks, answer keys or acceptance thresholds. The application executes both
+action programs and scores the skill being taught. Other job failures remain
+visible and do not erase improvement in an unrelated skill.
 
 Acceptance requires strict transfer gain, with no decrease on development or
 regression. Ties and overfit candidates are rejected. Only a live accepted
 comparison changes the active policy. Authored practice and injected fixtures
-cannot activate lessons. Four bounded memory records preserve the observed
+cannot activate lessons. Six bounded memory records preserve the observed
 failure IDs, task, source, evaluation and version independently of the rolling
 comparison log. The notebook shows provenance and paired scores; **Undo last saved habit** rolls back instructions and advances the strategy version.
 No model weights change. A three-case comparison is limited evidence, subject to

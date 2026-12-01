@@ -25,7 +25,13 @@ export function validBrief(task: Task, brief: Brief) {
   );
 }
 // The model proposes operations. Only this executor changes the fictional workspace.
-export function execute(task: Task, brief: Brief, input: Program): Run {
+export function execute(
+  task: Task,
+  brief: Brief,
+  input: Program,
+  training?: readonly LessonId[],
+  workflow = false,
+): Run {
   const program = ProgramSchema.parse(input);
   if (!validBrief(task, brief)) throw Error("invalid_brief");
   const known = new Set<string>(),
@@ -38,12 +44,38 @@ export function execute(task: Task, brief: Brief, input: Program): Run {
   const reports = new Map<string, string>();
   const clocks: Record<string, number> = { pip: 0, ada: 0, ren: 0 };
   const receipts: string[] = [];
+  let clarified = false,
+    plan: string[] | null = null,
+    handoff: string | null = null;
   let submitted = false,
     questions = 0;
   for (const op of program.actions) {
     const job = task.jobs.find((j) => j.id === op.job);
     if (!job || submitted) throw Error("invalid_action");
-    if (op.kind === "read") {
+    if (handoff !== null && op.kind !== "submit")
+      throw Error("invalid_after_handoff");
+    if (op.kind === "clarify") {
+      if (!workflow) throw Error("invalid_action");
+      if (training?.includes("clarify") && work.size === 0) {
+        clarified = true;
+        receipts.push(
+          `Confirmed the goal and Robin as recipient; deadlines ${task.jobs.map((j) => `${j.id} by ${j.by}`).join(", ")}.`,
+        );
+      }
+    } else if (op.kind === "plan") {
+      if (!workflow) throw Error("invalid_action");
+      if (training?.includes("dependencies") && work.size === 0)
+        plan = op.fact.split(",");
+    } else if (op.kind === "handoff") {
+      if (!workflow) throw Error("invalid_action");
+      if (training?.includes("handoff")) handoff = op.fact;
+    } else if (op.kind === "read") {
+      if (training && !training.includes("verify")) {
+        receipts.push(
+          `${job.id}: beginner source-checking skill is locked. Teach Check the source to unlock it.`,
+        );
+        continue;
+      }
       known.add(job.id);
       receipts.push(
         `${job.id}: ${job.fact}; status ${job.status}; ${job.blocked ? "blocked" : "available"}.`,
@@ -56,6 +88,18 @@ export function execute(task: Task, brief: Brief, input: Program): Run {
         `${job.id}: ${job.ownerMissing ? `owner confirmed: ${brief.owners[JOB_IDS.indexOf(job.id)]}` : "Owner was already supplied; question cost one minute."}`,
       );
     } else if (op.kind === "escalate") {
+      if (workflow && !training?.includes("escalate")) {
+        receipts.push(
+          `${job.id}: raising blockers is a routine Pip still needs to learn.`,
+        );
+        continue;
+      }
+      if (training && !training.includes("verify") && !known.has(job.id)) {
+        receipts.push(
+          `${job.id}: could not verify the blocker before escalation; source checking needs coaching.`,
+        );
+        continue;
+      }
       if (!known.has(job.id)) throw Error("read_before_escalation");
       escalated.add(job.id);
       receipts.push(`${job.id}: exception sent to Jules for review.`);
@@ -96,6 +140,49 @@ export function execute(task: Task, brief: Brief, input: Program): Run {
   const check = (id: string, label: string, met: boolean) =>
     checks.push({ id, label, met });
   check("submitted", "Work was submitted for review", submitted);
+  if (workflow) {
+    check(
+      "workflow:clarify",
+      "Confirmed the request before starting",
+      clarified,
+    );
+    const worked = [...work.keys()];
+    check(
+      "workflow:planning",
+      "Made and followed a plan respecting prerequisites",
+      !!plan &&
+        plan.length === task.jobs.length &&
+        new Set(plan).size === task.jobs.length &&
+        task.jobs.every(
+          (j) =>
+            plan!.includes(j.id) &&
+            (!j.depends || plan!.indexOf(j.depends) < plan!.indexOf(j.id)),
+        ) &&
+        worked.every(
+          (id, i) =>
+            i === 0 || plan!.indexOf(worked[i - 1]) < plan!.indexOf(id),
+        ),
+    );
+    const done = task.jobs
+      .filter(
+        (j) => work.has(j.id) && reports.has(j.id) && !escalated.has(j.id),
+      )
+      .map((j) => j.id)
+      .join(",");
+    const blocked = task.jobs
+      .filter((j) => escalated.has(j.id))
+      .map((j) => j.id)
+      .join(",");
+    check(
+      "workflow:handoff",
+      "Left an accurate summary of finished and blocked work",
+      handoff === `done:${done};blocked:${blocked}` &&
+        submitted &&
+        task.jobs.every(
+          (j) => (work.has(j.id) && reports.has(j.id)) || escalated.has(j.id),
+        ),
+    );
+  }
   check(
     "questions",
     "Questions were needed",
@@ -159,6 +246,8 @@ export function execute(task: Task, brief: Brief, input: Program): Run {
     );
   const score = checks.filter((c) => c.met).length;
   return {
+    ...(training ? { training: [...training] } : {}),
+    ...(workflow ? { workflow: true as const } : {}),
     taskId: task.id,
     program,
     checks,
@@ -171,6 +260,7 @@ export function authoredProgram(
   task: Task,
   brief: Brief,
   lessons: readonly LessonId[] = [],
+  workflow = false,
 ): Program {
   const actions: Program["actions"] = [];
   const ordered = brief.order
@@ -180,6 +270,14 @@ export function authoredProgram(
     ordered.sort((a, b) =>
       a.depends === b.id ? 1 : b.depends === a.id ? -1 : 0,
     );
+  if (workflow && lessons.includes("clarify"))
+    actions.push({ kind: "clarify", job: task.jobs[0].id, fact: "" });
+  if (workflow && lessons.includes("dependencies"))
+    actions.push({
+      kind: "plan",
+      job: task.jobs[0].id,
+      fact: ordered.map((j) => j.id).join(","),
+    });
   for (const job of ordered) {
     actions.push({ kind: "read", job: job.id, fact: "" });
     if (job.ownerMissing && lessons.includes("verify"))
@@ -200,6 +298,27 @@ export function authoredProgram(
       });
     }
   }
+  if (workflow && lessons.includes("handoff")) {
+    const done = task.jobs
+      .filter(
+        (j) =>
+          actions.some((a) => a.job === j.id && a.kind === "work") &&
+          actions.some((a) => a.job === j.id && a.kind === "report"),
+      )
+      .map((j) => j.id)
+      .join(",");
+    const blocked = task.jobs
+      .filter((j) =>
+        actions.some((a) => a.job === j.id && a.kind === "escalate"),
+      )
+      .map((j) => j.id)
+      .join(",");
+    actions.push({
+      kind: "handoff",
+      job: task.jobs[0].id,
+      fact: `done:${done};blocked:${blocked}`,
+    });
+  }
   actions.push({ kind: "submit", job: task.jobs[0].id, fact: "" });
   return { actions };
 }
@@ -211,6 +330,7 @@ export function compareRuns(input: {
   source: Evaluation["source"];
   before: Run[];
   after: Run[];
+  focus?: LessonId;
 }): Evaluation {
   if (
     input.before.length !== 3 ||
@@ -221,12 +341,19 @@ export function compareRuns(input: {
     )
   )
     throw Error("invalid_comparison");
+  const score = (run: Run) => {
+    if (!input.focus) return { score: run.score, total: run.total };
+    const checks = run.checks.filter((c) =>
+      LESSONS[input.focus!].checks.some((k) => c.id.endsWith(k)),
+    );
+    return { score: checks.filter((c) => c.met).length, total: checks.length };
+  };
   const cases = input.before.map((r, i) => ({
     id: r.taskId,
     split: (["development", "transfer", "regression"] as const)[i],
-    before: r.score,
-    after: input.after[i].score,
-    total: r.total,
+    before: score(r).score,
+    after: score(input.after[i]).score,
+    total: score(r).total,
   }));
   const accepted =
     cases[0].after >= cases[0].before &&
@@ -294,8 +421,9 @@ export function validTeam(team: Team, rank: number): boolean {
   if (a.run) {
     try {
       if (
-        JSON.stringify(execute(task, a.brief, a.run.program)) !==
-        JSON.stringify(a.run)
+        JSON.stringify(
+          execute(task, a.brief, a.run.program, a.run.training, a.run.workflow),
+        ) !== JSON.stringify(a.run)
       )
         return false;
     } catch {

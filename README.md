@@ -76,13 +76,25 @@ Complete the required activities, then pass the promotion review. Inbox Triage a
 
 ## Where the AI fits
 
-Pip is the worker; you're the mentor. Press **Give Pip the job** and the AI chooses simulated actions: read a source, ask a question, do the work, write a report, or raise a blocker. The game checks those actions against the task's facts and constraints.
+Visit Pip, send him to help, then teach one tip. Pip speaks in a small game card
+and earns a habit star when a lesson sticks. On the next job, **Remembered:**
+shows what he actually used. Detailed scores and lesson tests are under **More**.
 
-If something goes wrong, a **Teach** button lets you test one habit. The agent tries three jobs with and without that instruction. It saves the habit only if a new job improves and the other scores don't fall. Future live jobs include the saved habit. A lesson can tie or fail, and the game shows that result too.
+Pip learns a corporate workflow: confirm the request, check facts, plan the work,
+raise blockers and leave a clear handoff. A sixth habit covers realistic promises
+as the crew grows. Coaching unlocks routines after a lesson test; the AI must
+then use them on later jobs. The **Remembered:** message lists a saved rule only
+when Pip's actual actions pass its checks on that job.
+The underlying record tracks recent live jobs before and after coaching, excluding
+corrections made by Jules. These are game skill unlocks and saved instructions.
 
-That's the agent's evolution: a growing set of tested instructions, alongside your own climb through the company. The model's weights don't change. One bounded AI controller directs the fictional crew; this isn't a separate model call for every named colleague.
+Pip is the worker; you're the mentor. Give Pip a job, spot a mistake, teach one rule, and see how that rule works on another job. The game checks Pip's simulated actions against the task's facts and constraints.
 
-**File handoff** finishes the activity. Jules can correct outstanding mistakes before filing, but a correction by Jules doesn't count as the AI learning. **Practice** uses scripted actions and comparisons, makes no AI requests, and doesn't add habits to the live agent.
+If something goes wrong, a **Teach** button lets you test one habit. The agent tries three jobs with and without that routine. It saves the habit only if the taught skill improves on a different job without lower scores for that skill on the other two. Future live jobs include the saved habit. A lesson can tie or fail, and the game shows that result too.
+
+Habit stars show saved rules, and **More** holds the recorded comparison on a different job. That's the agent's evolution: a growing set of tested instructions, alongside your own climb through the company. The model's weights don't change. One bounded AI controller directs the fictional crew; this isn't a separate model call for every named colleague.
+
+**Finish job** completes the activity. Jules can correct outstanding mistakes, but those corrections don't count as Pip learning. **Try a guided example** uses scripted actions and comparisons, makes no AI requests, and doesn't add live habits.
 
 <details>
 <summary>A real result from the public game</summary>

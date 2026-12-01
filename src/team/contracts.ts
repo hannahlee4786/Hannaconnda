@@ -1,19 +1,31 @@
 import { z } from "zod";
 export const AgentId = z.enum(["pip", "ada", "ren"]);
 export const Lesson = z.enum([
+  "clarify",
   "verify",
   "dependencies",
   "capacity",
   "escalate",
+  "handoff",
 ]);
 export type LessonId = z.infer<typeof Lesson>;
 export const Operation = z.strictObject({
-  kind: z.enum(["read", "ask", "work", "report", "escalate", "submit"]),
+  kind: z.enum([
+    "clarify",
+    "plan",
+    "handoff",
+    "read",
+    "ask",
+    "work",
+    "report",
+    "escalate",
+    "submit",
+  ]),
   job: z.enum(["a", "b", "c", "d"]),
   fact: z.string().max(40),
 });
 export const ProgramSchema = z.strictObject({
-  actions: z.array(Operation).min(1).max(16),
+  actions: z.array(Operation).min(1).max(24),
 });
 export type Program = z.infer<typeof ProgramSchema>;
 export const BriefSchema = z.strictObject({
@@ -36,12 +48,14 @@ export const CheckSchema = z.strictObject({
   met: z.boolean(),
 });
 export const RunSchema = z.strictObject({
+  training: z.array(Lesson).max(6).optional(),
+  workflow: z.literal(true).optional(),
   taskId: z.string().max(80),
   program: ProgramSchema,
-  checks: z.array(CheckSchema).max(24),
+  checks: z.array(CheckSchema).max(32),
   receipts: z.array(z.string().max(180)).max(20),
-  score: z.number().int().min(0).max(24),
-  total: z.number().int().min(1).max(24),
+  score: z.number().int().min(0).max(32),
+  total: z.number().int().min(1).max(32),
 });
 export type Run = z.infer<typeof RunSchema>;
 const EvidenceSource = z.enum(["live", "authored", "fixture"]);
@@ -59,9 +73,9 @@ export const EvaluationSchema = z.strictObject({
       z.strictObject({
         id: z.string().max(80),
         split: z.enum(["development", "transfer", "regression"]),
-        before: z.number().int().min(0).max(24),
-        after: z.number().int().min(0).max(24),
-        total: z.number().int().min(1).max(24),
+        before: z.number().int().min(0).max(32),
+        after: z.number().int().min(0).max(32),
+        total: z.number().int().min(1).max(32),
       }),
     )
     .length(3),
@@ -102,13 +116,13 @@ export const TeamSchema = z.strictObject({
         version: z.number().int().min(1).max(10000),
       }),
     )
-    .max(4),
+    .max(6),
   version: z.number().int().min(0).max(10000),
   lessons: z
     .array(Lesson)
-    .max(4)
+    .max(6)
     .refine((v) => new Set(v).size === v.length),
-  previous: z.array(Lesson).max(4),
+  previous: z.array(Lesson).max(6),
   active: z
     .strictObject({
       id: z.string().max(120),
@@ -129,10 +143,20 @@ export const TeamSchema = z.strictObject({
         id: z.string().max(120),
         taskId: z.string().max(80),
         source: EvidenceSource,
-        score: z.number().int().min(0).max(24),
-        total: z.number().int().min(1).max(24),
+        score: z.number().int().min(0).max(32),
+        total: z.number().int().min(1).max(32),
         version: z.number().int().min(0).max(10000),
         repaired: z.boolean(),
+        skills: z
+          .array(
+            z.strictObject({
+              lesson: Lesson,
+              passed: z.number().int().min(0),
+              total: z.number().int().min(1),
+            }),
+          )
+          .max(6)
+          .optional(),
       }),
     )
     .max(8),

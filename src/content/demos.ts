@@ -31,8 +31,7 @@ export const DEMOS = [
     id: "intern",
     title: "Meet Pip, your AI intern",
     rank: 1,
-    description:
-      "Give Pip a job, inspect the handoff, and test a habit. Live AI and no-AI practice are available.",
+    description: "Send Pip to help, teach a tip, and collect habit stars.",
   },
   {
     id: "team",

@@ -307,21 +307,28 @@ async function runTeam(operation: "assignment" | "evaluate", authored = false) {
               lesson: a.candidate,
               evidenceId: a.id,
               source: "authored",
+              focus: a.candidate,
               before: evaluationTasks(task, game.team.finished).map((t) =>
                 execute(
                   t,
                   a.brief,
-                  authoredProgram(t, a.brief, game.team.lessons),
+                  authoredProgram(t, a.brief, game.team.lessons, true),
+                  game.team.lessons,
+                  true,
                 ),
               ),
               after: evaluationTasks(task, game.team.finished).map((t) =>
                 execute(
                   t,
                   a.brief,
-                  authoredProgram(t, a.brief, [
-                    ...game.team.lessons,
-                    a.candidate!,
-                  ]),
+                  authoredProgram(
+                    t,
+                    a.brief,
+                    [...game.team.lessons, a.candidate!],
+                    true,
+                  ),
+                  [...game.team.lessons, a.candidate!],
+                  true,
                 ),
               ),
             })
@@ -336,7 +343,9 @@ async function runTeam(operation: "assignment" | "evaluate", authored = false) {
             ? execute(
                 task,
                 a.brief,
-                authoredProgram(task, a.brief, game.team.lessons),
+                authoredProgram(task, a.brief, game.team.lessons, true),
+                game.team.lessons,
+                true,
               )
             : null,
         evaluation,

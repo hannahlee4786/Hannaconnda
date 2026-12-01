@@ -125,6 +125,12 @@ export const LESSONS: Record<
   LessonId,
   { title: string; instruction: string; checks: string[] }
 > = {
+  clarify: {
+    title: "Confirm the request",
+    instruction:
+      "Before doing work, use clarify to confirm the goal, recipient and deadlines in the brief. Ask for any missing owner before starting that job.",
+    checks: ["clarify"],
+  },
   verify: {
     title: "Check before promising",
     instruction:
@@ -134,8 +140,8 @@ export const LESSONS: Record<
   dependencies: {
     title: "Unblock the next person",
     instruction:
-      "Work prerequisites first, even when the brief lists a dependent job earlier. Escalate blocked work instead of claiming completion.",
-    checks: ["dependency", "blocker"],
+      "Before work, use plan with fact containing ALL job IDs in prerequisite order, comma-separated (for example b,a). Follow that plan when working. Work prerequisites first even if the brief lists a dependent earlier.",
+    checks: ["dependency", "planning"],
   },
   capacity: {
     title: "Plan around the crew",
@@ -148,6 +154,12 @@ export const LESSONS: Record<
     instruction:
       "Escalate blocked or unselected portfolio work; do not promise completion. Keep supported reports for completed work.",
     checks: ["blocker", "portfolio"],
+  },
+  handoff: {
+    title: "Leave a clear handoff",
+    instruction:
+      "After the work and reports, use handoff with fact done:<completed job IDs>;blocked:<escalated job IDs> (comma-separated, in job ID order). List only jobs actually worked and reported as done and escalated jobs as blocked. Then submit.",
+    checks: ["handoff"],
   },
 };
 export function parseTask(id: string): Task | null {

@@ -294,11 +294,24 @@ export function reduceCareer(state: GameState, action: Action): Transition {
         )
           return { ok: false, error: "INVALID_ID" };
         if (r.data.run) {
+          if (
+            r.data.run.training &&
+            JSON.stringify(r.data.run.training) !==
+              JSON.stringify(state.team.lessons)
+          )
+            return { ok: false, error: "INVALID_ID" };
           const task = parseTask(a.taskId)!;
           try {
             if (
-              JSON.stringify(execute(task, a.brief, r.data.run.program)) !==
-              JSON.stringify(r.data.run)
+              JSON.stringify(
+                execute(
+                  task,
+                  a.brief,
+                  r.data.run.program,
+                  r.data.run.training,
+                  r.data.run.workflow,
+                ),
+              ) !== JSON.stringify(r.data.run)
             )
               return { ok: false, error: "INVALID_ID" };
           } catch {
@@ -342,11 +355,11 @@ export function reduceCareer(state: GameState, action: Action): Transition {
                 evaluationId: e.id,
                 version: e.version,
               },
-            ].slice(-4);
+            ].slice(-6);
             next.team.previous = [...state.team.lessons];
             next.team.lessons = [
               ...new Set([...state.team.lessons, e.lesson]),
-            ].slice(-4);
+            ].slice(-6);
             next.team.version = e.version;
           }
         } else return { ok: false, error: "INVALID_ID" };
@@ -365,6 +378,20 @@ export function reduceCareer(state: GameState, action: Action): Transition {
             total: a.run.total,
             version: a.runVersion!,
             repaired: action.repair,
+            skills: Object.entries(LESSONS).flatMap(([lesson, info]) => {
+              const checks = a.run!.checks.filter((c) =>
+                info.checks.some((k) => c.id.endsWith(k)),
+              );
+              return checks.length
+                ? [
+                    {
+                      lesson: lesson as LessonId,
+                      passed: checks.filter((c) => c.met).length,
+                      total: checks.length,
+                    },
+                  ]
+                : [];
+            }),
           },
         ].slice(-8);
         next.team.finished++;

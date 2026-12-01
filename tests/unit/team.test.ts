@@ -192,6 +192,26 @@ test("assignments do not score until reviewed and duplicate/stale results cannot
   assert.equal(r.state.completed, 1);
   assert.equal(r.state.readiness, 2);
   assert.equal(r.state.team.history[0].repaired, true);
+  const sourceSkill = r.state.team.history[0].skills?.find(
+    (s) => s.lesson === "verify",
+  );
+  assert.ok(sourceSkill && sourceSkill.passed < sourceSkill.total);
+  let serialized = "";
+  const storage = {
+    getItem: () => serialized,
+    removeItem() {},
+    setItem: (_key: string, value: string) => {
+      serialized = value;
+    },
+  };
+  assert.equal(writeSave(storage, r.state, DEFAULT_SETTINGS), true);
+  const restored = readSave(storage);
+  assert.equal(restored.kind, "ok");
+  if (restored.kind === "ok")
+    assert.deepEqual(
+      restored.save.game?.team.history[0].skills,
+      r.state.team.history[0].skills,
+    );
   assert.ok(validGame(r.state));
   assert.equal(reduceCareer(r.state, action).ok, false);
   assert.equal(
@@ -330,6 +350,7 @@ test("real orchestrator executes injected tool choices and labels them fixture",
     type: "team-start",
     brief: defaultBrief(1),
   });
+  g.team.lessons = ["verify"];
   let calls = 0;
   const provider: DirectorProvider = {
     name: "injected",
@@ -374,7 +395,8 @@ test("real orchestrator executes injected tool choices and labels them fixture",
   assert.equal(r.error, null);
   assert.equal(r.source, "fixture");
   assert.equal(r.calls, 2);
-  assert.equal(r.run?.score, r.run?.total);
+  assert.equal(r.run?.score, r.run!.total - 3);
+  assert.equal(r.run?.workflow, true);
   assert.ok(TransactionResultSchema.safeParse(r).success);
 });
 test("invalid or failed provider never creates a run or evaluation", async () => {
@@ -538,6 +560,7 @@ test("a Groq schema rejection has one bounded repair and can produce validated w
     type: "team-start",
     brief: defaultBrief(1),
   });
+  g.team.lessons = ["verify"];
   let calls = 0;
   const p: DirectorProvider = {
     name: "injected",
@@ -574,7 +597,7 @@ test("a Groq schema rejection has one bounded repair and can produce validated w
   );
   assert.equal(r.error, null);
   assert.equal(r.calls, 3);
-  assert.equal(r.run!.score, r.run!.total);
+  assert.equal(r.run!.score, r.run!.total - 3);
 });
 test("repeated provider schema failure stops and reports invalid_response without fake work", async () => {
   const g = act(createCareer("repair-limit"), {
