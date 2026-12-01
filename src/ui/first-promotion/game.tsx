@@ -687,7 +687,8 @@ export default function Game({
                               : "Meet Pip, your AI intern."}
                           </h2>
                           <p>
-                            Send Pip to help. Teach a tip. Watch a habit grow.
+                            Correct answers earn training tokens. Spend them to
+                            help Pip improve.
                           </p>
                         </div>
                         <button

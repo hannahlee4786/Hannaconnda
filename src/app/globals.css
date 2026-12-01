@@ -2778,6 +2778,135 @@ html::-webkit-scrollbar-corner {
   accent-color: #3f6258;
   margin-right: 6px;
 }
+.pip-training .pip-scene {
+  min-height: 160px;
+}
+.pip-training .pip-character {
+  bottom: 15px;
+  transform: scale(0.85);
+  transform-origin: bottom center;
+}
+.pip-wallet {
+  color: #704610;
+  background: #f5e9bf;
+  border: 2px solid #a26c24;
+  padding: 8px 10px;
+  white-space: nowrap;
+  font-size: 18px;
+}
+.pip-wallet small {
+  display: block;
+  font-size: 10px;
+  margin-top: 5px;
+}
+.pip-report {
+  border-bottom: 2px dashed #a5b096;
+  padding: 12px 0;
+}
+.pip-training .pip-report h3 {
+  font-size: 14px;
+  margin: 6px 0 12px;
+}
+.pip-report-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.pip-report h4 {
+  font-size: 12px;
+  margin: 0 0 8px;
+  color: #3f6258;
+}
+.pip-report-columns > div + div h4 {
+  color: #92502a;
+}
+.pip-report ul {
+  padding-left: 16px;
+  margin: 0;
+}
+.pip-report li,
+.pip-report p {
+  font-size: 11px;
+  line-height: 1.6;
+  margin: 4px 0;
+}
+.pip-attribute-panel {
+  margin-top: 18px;
+}
+.pip-training .pip-attribute-panel h3 {
+  margin: 0 0 8px;
+  font-size: 15px;
+}
+.pip-training-hint {
+  font-size: 11px;
+  line-height: 1.6;
+  margin: 0 0 12px;
+}
+.pip-attributes {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.pip-attributes li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  border-bottom: 1px solid #c4c7b6;
+}
+.pip-attribute-name {
+  min-width: 0;
+  flex: 1;
+}
+.pip-attribute-name strong {
+  display: block;
+  font-size: 12px;
+}
+.pip-attribute-name small {
+  display: block;
+  margin-top: 5px;
+  font-size: 9px;
+  color: #3f6258;
+  line-height: 1.5;
+}
+.pip-attribute-name small[data-weak="true"] {
+  color: #92502a;
+}
+.pip-level {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  flex: 0 0 auto;
+}
+.pip-level i {
+  width: 7px;
+  height: 15px;
+  background: #d3d7c4;
+  border: 1px solid #899078;
+}
+.pip-level i[data-filled="true"] {
+  background: #3f6258;
+  border-color: #3f6258;
+}
+.pip-level b {
+  font-size: 10px;
+  margin-left: 5px;
+  font-weight: normal;
+}
+.pip-attributes button {
+  font-size: 11px;
+  padding: 8px 6px;
+  min-width: 54px;
+  min-height: 44px;
+  flex: 0 0 auto;
+}
+.pip-token-reward {
+  background: #f5e9bf;
+  color: #704610;
+  border-left: 4px solid #a26c24;
+  padding: 12px;
+  font-size: 13px;
+}
 @media (max-width: 420px) {
   .pip-scene {
     min-height: 210px;
@@ -2803,6 +2932,28 @@ html::-webkit-scrollbar-corner {
   }
   .pip-star {
     left: 53px;
+  }
+  .pip-training .pip-scene {
+    padding-left: 85px;
+  }
+  .pip-training .pip-character {
+    transform: scale(0.72);
+  }
+  .pip-wallet {
+    font-size: 16px;
+    padding: 6px 8px;
+  }
+  .pip-wallet small {
+    font-size: 9px;
+  }
+  .pip-attributes li {
+    gap: 6px;
+  }
+  .pip-attribute-name strong {
+    font-size: 11px;
+  }
+  .pip-attributes button {
+    min-width: 48px;
   }
 }
 .team-intro {

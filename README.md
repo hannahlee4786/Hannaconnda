@@ -76,25 +76,29 @@ Complete the required activities, then pass the promotion review. Inbox Triage a
 
 ## Where the AI fits
 
-Visit Pip, send him to help, then teach one tip. Pip speaks in a small game card
-and earns a habit star when a lesson sticks. On the next job, **Remembered:**
-shows what he actually used. Detailed scores and lesson tests are under **More**.
+Pip has five attributes: **Efficiency, Accuracy, Research, Deliverables, and
+Communication**. Each fully correct office reply earns one training token.
+After a job, inspect what went well and what needs work, then spend tokens on the
+weak areas. One token buys +1 level, up to level 3. These are game points.
 
-Pip learns a corporate workflow: confirm the request, check facts, plan the work,
-raise blockers and leave a clear handoff. A sixth habit covers realistic promises
-as the crew grows. Coaching unlocks routines after a lesson test; the AI must
-then use them on later jobs. The **Remembered:** message lists a saved rule only
-when Pip's actual actions pass its checks on that job.
-The underlying record tracks recent live jobs before and after coaching, excluding
-corrections made by Jules. These are game skill unlocks and saved instructions.
+Training applies to the next job. Research expands source access, Efficiency
+improves planning and speed, Accuracy adds citation checking, Deliverables adds
+handoff support, and Communication improves clarification and escalation. An
+upgrade does not rewrite an old result or guarantee a perfect next attempt.
 
-Pip is the worker; you're the mentor. Give Pip a job, spot a mistake, teach one rule, and see how that rule works on another job. The game checks Pip's simulated actions against the task's facts and constraints.
+Pip is the worker; you're the mentor. Invest in the areas Pip struggled with,
+then see how its next job goes. Job reports use actual simulated work checks.
 
-If something goes wrong, a **Teach** button lets you test one habit. The agent tries three jobs with and without that routine. It saves the habit only if the taught skill improves on a different job without lower scores for that skill on the other two. Future live jobs include the saved habit. A lesson can tie or fail, and the game shows that result too.
+Levels improve the agent's instructions and work aids. Earlier learned habits
+carry over into starting levels. The model's weights do not change.
 
-Habit stars show saved rules, and **More** holds the recorded comparison on a different job. That's the agent's evolution: a growing set of tested instructions, alongside your own climb through the company. The model's weights don't change. One bounded AI controller directs the fictional crew; this isn't a separate model call for every named colleague.
+**More** holds the job evidence and training profile used for that attempt.
+Upgrading costs game currency and makes no AI request.
 
-**Finish job** completes the activity. Jules can correct outstanding mistakes, but those corrections don't count as Pip learning. **Try a guided example** uses scripted actions and comparisons, makes no AI requests, and doesn't add live habits.
+**Finish job** completes one activity. Jules can correct outstanding mistakes;
+those repairs don't count as Pip's improvement and earn no training tokens.
+**Try a guided example**, under **More**, is scripted and makes no AI requests.
+It cannot mint training tokens. Purchases always use your earned game balance.
 
 <details>
 <summary>A real result from the public game</summary>

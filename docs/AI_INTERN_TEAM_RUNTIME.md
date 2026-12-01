@@ -6,6 +6,31 @@ for current verification and release state. The design specification is
 
 ## Play
 
+### Current attribute training game
+
+Pip has Efficiency, Accuracy, Research, Deliverables and Communication levels
+0–3. Each grade-2 reply earns one game training token; grades 0/1, board results,
+Pip assignments, and Jules repairs do not. The wallet stores earned tokens and
+five purchased level counts. Balance is earned minus purchases; purchases cost
+one, reject overspending and cap at level 3. Old saves with no wallet start at
+zero coins and retain levels derived from their saved habits.
+
+The main screen shows a job report, five attribute rows, the balance and +1
+buttons. Missing checks mark areas needing work. Spending is immediate and local;
+it makes no provider request. Active assignments freeze their attribute profile,
+so upgrades apply only to the next job. The executor and save validation replay
+that frozen profile. Research expands source access (none, one, all; level 3 also
+reduces question time); Efficiency adds planning and speed; Accuracy level 2 adds
+a citation checker grounded only in read sources; Deliverables adds handoff
+templates and a submit checklist; Communication adds clarification and escalation
+guidance. Higher levels also add focused instructions. Errors remain possible.
+
+`team-upgrade` is guarded by career revision, available balance, level cap and
+pending-request state. Correct replies record their reward event for feedback.
+Job history retains original performance and levels, excluding Jules repairs.
+This replaces the star/tip/paired-test player flow below; legacy runs, lessons,
+and comparisons remain readable for compatibility. More contains job evidence.
+
 ### Current simple game view
 
 Open **Visit Pip**. The main view is one pixel character, one speech bubble, one

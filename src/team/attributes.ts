@@ -39,7 +39,7 @@ export const ATTRIBUTES: Record<
     checks: ["research"],
   },
   delivery: {
-    name: "Delivery",
+    name: "Deliverables",
     helps: "Finish the job and leave a clear update.",
     checks: ["handoff", "submitted"],
   },
@@ -87,8 +87,8 @@ export function attributePolicy(levels: Attributes) {
   const guidance: Record<AttributeId, string[]> = {
     efficiency: [
       "Write a prerequisite-first plan before work.",
-      "Account for every owner’s capacity and deadline.",
-      "Recheck the work order and avoid redundant actions; trained work tools are faster.",
+      "Account for every owner’s capacity and deadline. Trained work tools remove the non-specialist time surcharge.",
+      "Recheck work order and avoid redundant actions. Work tools reduce each job by one simulated minute, with a one-minute minimum.",
     ],
     accuracy: [
       "Copy exact source IDs instead of guessing.",

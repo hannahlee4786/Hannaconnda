@@ -127,6 +127,11 @@ export function actionLabel(task: Task, run: Run, index: number) {
     case "work":
       return `Did the work: ${name}.`;
     case "report":
+      if (
+        (run.attributes?.accuracy ?? 0) >= 2 &&
+        run.checks.some((c) => c.id === `${op.job}:facts` && c.met)
+      )
+        return `Checked the report's citation against a source: ${name}.`;
       return op.fact === job.fact
         ? `Cited the source ID in a report: ${name}.`
         : `Wrote a report without the correct source: ${name}.`;
