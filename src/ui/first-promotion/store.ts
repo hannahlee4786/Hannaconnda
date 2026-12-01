@@ -7,6 +7,7 @@ import {
   type LessonId,
 } from "../../team/contracts.ts";
 import { parseTask } from "../../team/tasks.ts";
+import { attributeLessons } from "../../team/attributes.ts";
 import {
   authoredProgram,
   compareRuns,
@@ -343,9 +344,19 @@ async function runTeam(operation: "assignment" | "evaluate", authored = false) {
             ? execute(
                 task,
                 a.brief,
-                authoredProgram(task, a.brief, game.team.lessons, true),
-                game.team.lessons,
+                authoredProgram(
+                  task,
+                  a.brief,
+                  a.attributes
+                    ? attributeLessons(game.team, a.attributes)
+                    : game.team.lessons,
+                  true,
+                ),
+                a.attributes
+                  ? attributeLessons(game.team, a.attributes)
+                  : game.team.lessons,
                 true,
+                a.attributes,
               )
             : null,
         evaluation,
@@ -442,6 +453,22 @@ async function runTeam(operation: "assignment" | "evaluate", authored = false) {
 export const gameStore = {
   teamRun(operation: "assignment" | "evaluate", authored = false) {
     void runTeam(operation, authored);
+  },
+  teamUpgrade(attribute: import("../../team/contracts.ts").AttributeId) {
+    const current = getSnapshot();
+    if (
+      !current.game ||
+      current.blocked ||
+      current.teamBusy ||
+      current.directing
+    )
+      return false;
+    return this.dispatch({
+      type: "team-upgrade",
+      attribute,
+      careerId: current.game.id,
+      expectedRevision: current.game.revision,
+    });
   },
   teamStart(brief: Brief) {
     const g = getSnapshot().game;

@@ -7,7 +7,9 @@ import {
   type Team,
   type Evaluation,
   type LessonId,
+  type Attributes,
 } from "./contracts.ts";
+import { tokenBalance } from "./attributes.ts";
 import {
   JOB_IDS,
   LESSONS,
@@ -31,6 +33,7 @@ export function execute(
   input: Program,
   training?: readonly LessonId[],
   workflow = false,
+  attributes?: Attributes,
 ): Run {
   const program = ProgramSchema.parse(input);
   if (!validBrief(task, brief)) throw Error("invalid_brief");
@@ -48,7 +51,8 @@ export function execute(
     plan: string[] | null = null,
     handoff: string | null = null;
   let submitted = false,
-    questions = 0;
+    questions = 0,
+    questionMinutes = 0;
   for (const op of program.actions) {
     const job = task.jobs.find((j) => j.id === op.job);
     if (!job || submitted) throw Error("invalid_action");
@@ -76,6 +80,12 @@ export function execute(
         );
         continue;
       }
+      if (attributes?.research === 1 && !known.has(job.id) && known.size >= 1) {
+        receipts.push(
+          `${job.id}: Research level 1 can inspect only one source; more training expands the research checklist.`,
+        );
+        continue;
+      }
       known.add(job.id);
       receipts.push(
         `${job.id}: ${job.fact}; status ${job.status}; ${job.blocked ? "blocked" : "available"}.`,
@@ -84,6 +94,7 @@ export function execute(
       if (asked.has(job.id)) throw Error("duplicate_question");
       asked.add(job.id);
       questions++;
+      questionMinutes += attributes?.research === 3 ? 0 : 1;
       receipts.push(
         `${job.id}: ${job.ownerMissing ? `owner confirmed: ${brief.owners[JOB_IDS.indexOf(job.id)]}` : "Owner was already supplied; question cost one minute."}`,
       );
@@ -109,12 +120,16 @@ export function execute(
       const member = rosterFor(task.rank).find((a) => a.id === owner)!;
       const prerequisite = job.depends ? work.get(job.depends) : null;
       const start = Math.max(clocks[owner], prerequisite?.end ?? 0);
-      const minutes =
-        job.minutes +
-        (member.strength === job.stream ||
-        (member.strength === "coordination" && job.depends)
-          ? 0
-          : 1);
+      const minutes = Math.max(
+        1,
+        job.minutes -
+          (attributes?.efficiency === 3 ? 1 : 0) +
+          (member.strength === job.stream ||
+          (member.strength === "coordination" && job.depends) ||
+          (attributes?.efficiency ?? 0) >= 2
+            ? 0
+            : 1),
+      );
       const end = start + minutes;
       clocks[owner] = end;
       work.set(job.id, {
@@ -127,9 +142,30 @@ export function execute(
       );
     } else if (op.kind === "report") {
       if (reports.has(job.id)) throw Error("duplicate_report");
-      reports.set(job.id, op.fact);
+      const checked = (attributes?.accuracy ?? 0) >= 2 && known.has(job.id);
+      reports.set(job.id, checked ? job.fact : op.fact);
+      if (checked && op.fact !== job.fact)
+        receipts.push(
+          `${job.id}: Accuracy checklist corrected the citation using a source Pip read.`,
+        );
       receipts.push(`${job.id}: report cites ${op.fact.slice(0, 40)}.`);
     } else {
+      if (attributes?.delivery === 3 && handoff === null) {
+        const done = task.jobs
+          .filter(
+            (j) => work.has(j.id) && reports.has(j.id) && !escalated.has(j.id),
+          )
+          .map((j) => j.id)
+          .join(",");
+        const blocked = task.jobs
+          .filter((j) => escalated.has(j.id))
+          .map((j) => j.id)
+          .join(",");
+        handoff = `done:${done};blocked:${blocked}`;
+        receipts.push(
+          "Delivery checklist prepared the final handoff from actual work receipts.",
+        );
+      }
       submitted = true;
       receipts.push(
         "Submitted to Jules. Nothing has been sent outside this game.",
@@ -140,6 +176,20 @@ export function execute(
   const check = (id: string, label: string, met: boolean) =>
     checks.push({ id, label, met });
   check("submitted", "Work was submitted for review", submitted);
+  if (attributes && attributes.delivery >= 2 && handoff !== null) {
+    handoff = `done:${task.jobs
+      .filter(
+        (j) => work.has(j.id) && reports.has(j.id) && !escalated.has(j.id),
+      )
+      .map((j) => j.id)
+      .join(",")};blocked:${task.jobs
+      .filter((j) => escalated.has(j.id))
+      .map((j) => j.id)
+      .join(",")}`;
+    receipts.push(
+      "Delivery template filled the summary from actual work receipts.",
+    );
+  }
   if (workflow) {
     check(
       "workflow:clarify",
@@ -195,6 +245,12 @@ export function execute(
       !!job.depends && !!task.jobs.find((j) => j.id === job.depends)?.blocked;
     const deferred = task.rank >= 7 && job.stream !== brief.priority;
     const prefix = job.id;
+    if (attributes)
+      check(
+        `${prefix}:research`,
+        `${job.title}: checked its source`,
+        known.has(job.id),
+      );
     check(
       `${prefix}:facts`,
       `${job.title}: report matches a read source`,
@@ -218,7 +274,7 @@ export function execute(
       exception ||
         (!!done &&
           done.end +
-            questions +
+            questionMinutes +
             (brief.autonomy === "check-in" && brief.review.includes(job.id)
               ? 1
               : 0) <=
@@ -246,6 +302,7 @@ export function execute(
     );
   const score = checks.filter((c) => c.met).length;
   return {
+    ...(attributes ? { attributes: { ...attributes } } : {}),
     ...(training ? { training: [...training] } : {}),
     ...(workflow ? { workflow: true as const } : {}),
     taskId: task.id,
@@ -391,6 +448,7 @@ export function validEvaluation(e: Evaluation): boolean {
   );
 }
 export function validTeam(team: Team, rank: number): boolean {
+  if (tokenBalance(team) < 0) return false;
   if (
     team.evaluations.some((e) => !validEvaluation(e)) ||
     new Set(team.memories.map((m) => m.lesson)).size !== team.memories.length ||
@@ -422,7 +480,14 @@ export function validTeam(team: Team, rank: number): boolean {
     try {
       if (
         JSON.stringify(
-          execute(task, a.brief, a.run.program, a.run.training, a.run.workflow),
+          execute(
+            task,
+            a.brief,
+            a.run.program,
+            a.run.training,
+            a.run.workflow,
+            a.run.attributes,
+          ),
         ) !== JSON.stringify(a.run)
       )
         return false;

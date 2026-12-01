@@ -4,7 +4,16 @@ import {
   type Brief,
   type TeamResult,
   type LessonId,
+  Attribute,
+  type AttributeId,
 } from "../team/contracts.ts";
+import {
+  attributeLevels,
+  attributeLessons,
+  trainingWallet,
+  tokenBalance,
+  attributeResults,
+} from "../team/attributes.ts";
 import { taskFor, parseTask, LESSONS } from "../team/tasks.ts";
 import {
   authoredProgram,
@@ -97,6 +106,7 @@ export type Action = { careerId: string; expectedRevision: number } & (
   | { type: "team-coach"; lesson: LessonId }
   | { type: "team-accept"; repair: boolean }
   | { type: "team-rollback" }
+  | { type: "team-upgrade"; attribute: AttributeId }
   | { type: "board-start" }
   | {
       type: "board-move";
@@ -237,11 +247,25 @@ export function reduceCareer(state: GameState, action: Action): Transition {
     if (
       state.phase !== "office" ||
       state.rank >= 8 ||
-      (nextKind(state) !== "ordinary" && action.type !== "team-rollback")
+      (nextKind(state) !== "ordinary" &&
+        action.type !== "team-rollback" &&
+        action.type !== "team-upgrade")
     )
       return { ok: false, error: "WRONG_PHASE" };
     const a = state.team.active;
-    if (action.type === "team-start") {
+    if (action.type === "team-upgrade") {
+      if (
+        !Attribute.safeParse(action.attribute).success ||
+        tokenBalance(state.team) < 1 ||
+        attributeLevels(state.team)[action.attribute] >= 3 ||
+        (a && (!a.run || a.requestId))
+      )
+        return { ok: false, error: "INVALID_ID" };
+      const wallet = structuredClone(trainingWallet(state.team));
+      wallet.spent[action.attribute]++;
+      next.team.training = wallet;
+      next.team.version++;
+    } else if (action.type === "team-start") {
       const task = taskFor(state.rank, state.team.finished);
       if (a || !validBrief(task, action.brief))
         return { ok: false, error: "INVALID_ID" };
@@ -256,6 +280,7 @@ export function reduceCareer(state: GameState, action: Action): Transition {
         candidate: null,
         evaluation: null,
         requestId: null,
+        attributes: attributeLevels(state.team),
       };
     } else if (action.type === "team-rollback") {
       if (
@@ -297,7 +322,17 @@ export function reduceCareer(state: GameState, action: Action): Transition {
           if (
             r.data.run.training &&
             JSON.stringify(r.data.run.training) !==
-              JSON.stringify(state.team.lessons)
+              JSON.stringify(
+                a.attributes
+                  ? attributeLessons(state.team, a.attributes)
+                  : state.team.lessons,
+              )
+          )
+            return { ok: false, error: "INVALID_ID" };
+          if (
+            r.data.run.attributes &&
+            JSON.stringify(r.data.run.attributes) !==
+              JSON.stringify(a.attributes)
           )
             return { ok: false, error: "INVALID_ID" };
           const task = parseTask(a.taskId)!;
@@ -310,6 +345,7 @@ export function reduceCareer(state: GameState, action: Action): Transition {
                   r.data.run.program,
                   r.data.run.training,
                   r.data.run.workflow,
+                  r.data.run.attributes,
                 ),
               ) !== JSON.stringify(r.data.run)
             )
@@ -378,6 +414,10 @@ export function reduceCareer(state: GameState, action: Action): Transition {
             total: a.run.total,
             version: a.runVersion!,
             repaired: action.repair,
+            ...(a.run.attributes ? { attributes: a.run.attributes } : {}),
+            performance: attributeResults(a.run).map(
+              ({ id, passed, total }) => ({ id, passed, total }),
+            ),
             skills: Object.entries(LESSONS).flatMap(([lesson, info]) => {
               const checks = a.run!.checks.filter((c) =>
                 info.checks.some((k) => c.id.endsWith(k)),
@@ -636,6 +676,12 @@ export function reduceCareer(state: GameState, action: Action): Transition {
       choice,
       `${session.id}:${question.id}`,
     );
+    if (choice.grade === 2) {
+      const wallet = structuredClone(trainingWallet(next.team));
+      wallet.earned++;
+      wallet.lastReward = `${session.id}:${question.id}`;
+      next.team.training = wallet;
+    }
     const estimate = next.learning.skills[question.skill];
     estimate.alpha += choice.grade / 2;
     estimate.beta += 1 - choice.grade / 2;

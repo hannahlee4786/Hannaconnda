@@ -6,6 +6,8 @@ import {
   type LessonId,
 } from "../team/contracts.ts";
 import { LESSONS, parseTask, type Task } from "../team/tasks.ts";
+import { attributeLessons, attributePolicy } from "../team/attributes.ts";
+import type { Attributes } from "../team/contracts.ts";
 import { compareRuns, execute, evaluationTasks } from "../team/simulation.ts";
 import type { DirectorProvider } from "./director.ts";
 import {
@@ -76,6 +78,7 @@ function packet(
   task: Task,
   sources: boolean,
   training: readonly LessonId[] = game.team.lessons,
+  attributes?: Attributes,
 ) {
   const brief = game.team.active!.brief;
   return {
@@ -84,6 +87,17 @@ function packet(
     brief,
     apprentice: {
       skills: training,
+      ...(attributes
+        ? {
+            attributes,
+            sourceLimit:
+              attributes.research === 1
+                ? 1
+                : attributes.research >= 2
+                  ? "all"
+                  : "untrained",
+          }
+        : {}),
       sourceChecking: training.includes("verify")
         ? "unlocked"
         : "locked until coached; read attempts return no source receipt",
@@ -164,7 +178,14 @@ export async function directTeam(
     overall.throwIfAborted();
     return output.value;
   };
-  const policy = game.team.lessons.map((id) => LESSONS[id].instruction);
+  const attributes = operation === "assignment" ? active.attributes : undefined;
+  const training = attributes
+    ? attributeLessons(game.team, attributes)
+    : game.team.lessons;
+  const policy = [
+    ...training.map((id) => LESSONS[id].instruction),
+    ...(attributes ? attributePolicy(attributes) : []),
+  ];
   try {
     if (operation === "assignment") {
       const preparationSchema = z.strictObject({
@@ -172,7 +193,7 @@ export async function directTeam(
           .array(
             z.strictObject({
               kind: z.enum(
-                game.team.lessons.includes("clarify")
+                training.includes("clarify")
                   ? ["clarify", "read", "ask"]
                   : ["read", "ask"],
               ),
@@ -191,7 +212,10 @@ export async function directTeam(
       const preparation = ProgramSchema.parse(
         await call(
           " First choose clarify if learned, then read or ask actions for the sources/owners you need. Do not submit or perform work yet. You will receive the real receipts next.",
-          { assignment: packet(game, task, false), policy },
+          {
+            assignment: packet(game, task, false, training, attributes),
+            policy,
+          },
           preparationSchema,
         ),
       );
@@ -205,8 +229,9 @@ export async function directTeam(
         task,
         active.brief,
         preparation,
-        game.team.lessons,
+        training,
         true,
+        attributes,
       );
       const remaining = ProgramSchema.parse(
         await call(
@@ -214,12 +239,12 @@ export async function directTeam(
             (24 - preparation.actions.length) +
             ".",
           {
-            assignment: packet(game, task, false),
+            assignment: packet(game, task, false, training, attributes),
             policy,
             previous: preparation,
             receipts: prepared.receipts,
           },
-          workflowProgramSchema(game.team.lessons, true),
+          workflowProgramSchema(training, true),
         ),
       );
       result.run = execute(
@@ -228,8 +253,9 @@ export async function directTeam(
         {
           actions: [...preparation.actions, ...remaining.actions],
         },
-        game.team.lessons,
+        training,
         true,
+        attributes,
       );
     } else {
       if (!active.candidate || !active.run || active.evaluation)

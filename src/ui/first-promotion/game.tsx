@@ -882,6 +882,12 @@ export default function Game({
                         <p className="said">You: “{selected.text}”</p>
                         <blockquote>“{selected.reaction}”</blockquote>
                         <p>{selected.explanation}</p>
+                        {game.team.training?.lastReward ===
+                          `${session.id}:${question.id}` && (
+                          <p className="pip-token-reward">
+                            +1 training token for Pip!
+                          </p>
+                        )}
                         {["inbox", "meeting"].includes(session.kind) &&
                           game.outcomeGrade !== null && (
                             <p className="result-note">

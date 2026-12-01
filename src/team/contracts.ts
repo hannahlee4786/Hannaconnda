@@ -9,6 +9,27 @@ export const Lesson = z.enum([
   "handoff",
 ]);
 export type LessonId = z.infer<typeof Lesson>;
+export const Attribute = z.enum([
+  "efficiency",
+  "accuracy",
+  "research",
+  "delivery",
+  "communication",
+]);
+export type AttributeId = z.infer<typeof Attribute>;
+export const AttributesSchema = z.strictObject({
+  efficiency: z.number().int().min(0).max(3),
+  accuracy: z.number().int().min(0).max(3),
+  research: z.number().int().min(0).max(3),
+  delivery: z.number().int().min(0).max(3),
+  communication: z.number().int().min(0).max(3),
+});
+export type Attributes = z.infer<typeof AttributesSchema>;
+export const TrainingSchema = z.strictObject({
+  earned: z.number().int().min(0).max(1000000),
+  spent: AttributesSchema,
+  lastReward: z.string().max(250).optional(),
+});
 export const Operation = z.strictObject({
   kind: z.enum([
     "clarify",
@@ -48,6 +69,7 @@ export const CheckSchema = z.strictObject({
   met: z.boolean(),
 });
 export const RunSchema = z.strictObject({
+  attributes: AttributesSchema.optional(),
   training: z.array(Lesson).max(6).optional(),
   workflow: z.literal(true).optional(),
   taskId: z.string().max(80),
@@ -104,6 +126,7 @@ export const TeamResultSchema = z.strictObject({
 });
 export type TeamResult = z.infer<typeof TeamResultSchema>;
 export const TeamSchema = z.strictObject({
+  training: TrainingSchema.optional(),
   memories: z
     .array(
       z.strictObject({
@@ -135,6 +158,7 @@ export const TeamSchema = z.strictObject({
       candidate: Lesson.nullable(),
       evaluation: EvaluationSchema.nullable(),
       requestId: z.string().uuid().nullable(),
+      attributes: AttributesSchema.optional(),
     })
     .nullable(),
   history: z
@@ -147,6 +171,17 @@ export const TeamSchema = z.strictObject({
         total: z.number().int().min(1).max(32),
         version: z.number().int().min(0).max(10000),
         repaired: z.boolean(),
+        attributes: AttributesSchema.optional(),
+        performance: z
+          .array(
+            z.strictObject({
+              id: Attribute,
+              passed: z.number().int().min(0).max(32),
+              total: z.number().int().min(0).max(32),
+            }),
+          )
+          .max(5)
+          .optional(),
         skills: z
           .array(
             z.strictObject({
