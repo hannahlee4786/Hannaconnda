@@ -1,4 +1,4 @@
-Use [$prompt](/Users/mihirduvedi/.agents/skills/prompt/SKILL.md) and [$churn](/Users/mihirduvedi/.agents/skills/churn/SKILL.md) now. Read both skills, enhance this implementation request internally, and execute it immediately. This is an implementation request, not a request for another plan. Also use the humanize skill for all new game text and the handoff skill when ending the run.
+Use $prompt (local skill) and $churn (local skill) now. Read both skills, enhance this implementation request internally, and execute it immediately. This is an implementation request, not a request for another plan. Also use the humanize skill for all new game text and the handoff skill when ending the run.
 
 > Historical planning or handoff record. Statements about current state and next steps apply to that earlier build. Use the [current documentation index](../README.md) for shipped behavior and presentation instructions.
 

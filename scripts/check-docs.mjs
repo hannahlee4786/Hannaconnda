@@ -1,13 +1,15 @@
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
-import { dirname, resolve } from "node:path";
+import { dirname, isAbsolute, relative, resolve } from "node:path";
 import { PHRASES, QUESTIONS } from "../src/content/catalog.ts";
 
-const files = execFileSync("git", ["ls-files", "-z", "*.md"], {
+const trackedFiles = execFileSync("git", ["ls-files", "-z"], {
   encoding: "utf8",
 })
   .split("\0")
   .filter(Boolean);
+const tracked = new Set(trackedFiles);
+const files = trackedFiles.filter((file) => file.endsWith(".md"));
 const errors = [];
 let links = 0;
 for (const file of files) {
@@ -20,8 +22,17 @@ for (const file of files) {
     const path = decodeURIComponent(target.split(/[?#]/)[0]);
     if (!path) continue;
     links++;
-    if (!existsSync(resolve(dirname(file), path)))
-      errors.push(`${file}: missing ${path}`);
+    const resolved = resolve(dirname(file), path);
+    const repoPath = relative(process.cwd(), resolved).replaceAll("\\", "/");
+    if (isAbsolute(path) || repoPath === ".." || repoPath.startsWith("../")) {
+      errors.push(`${file}: non-portable local link ${path}`);
+    } else if (
+      !existsSync(resolved) ||
+      (!tracked.has(repoPath) &&
+        !trackedFiles.some((entry) => entry.startsWith(repoPath + "/")))
+    ) {
+      errors.push(`${file}: missing or untracked ${path}`);
+    }
   }
 }
 // These are the maintained, judge-facing summaries. Dated reports keep their
