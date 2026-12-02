@@ -572,6 +572,9 @@ main {
   margin: 23px 0 13px;
   color: #506444;
 }
+.scenario-help {
+  margin: 0 0 14px;
+}
 .encounter-list {
   display: grid;
   gap: 12px;
@@ -591,7 +594,7 @@ main {
   line-height: 1.4;
 }
 .encounter-card strong {
-  font: 24px var(--pixel);
+  font: 22px/1.2 var(--pixel);
   color: #375e49;
 }
 .card-arrow {

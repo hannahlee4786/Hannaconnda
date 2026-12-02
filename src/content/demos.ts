@@ -3,15 +3,14 @@ export const DEMOS = [
     id: "conversation",
     title: "Office conversation",
     rank: 1,
-    description:
-      "Choose a reply and see how it lands. A new phrase from the expanded deck is ready to play.",
+    description: "Choose a reply and see how your coworker responds.",
   },
   {
     id: "inbox",
     title: "Inbox Triage",
     rank: 1,
     description:
-      "Reply to three messages. They count as one activity, so finish the packet to see your result.",
+      "Reply to three messages to finish one activity and see your result.",
   },
   {
     id: "meeting",
@@ -25,21 +24,21 @@ export const DEMOS = [
     title: "Priority Board",
     rank: 5,
     description:
-      "Put four jobs in order without breaking their deadlines or dependencies.",
+      "Schedule four jobs around their deadlines and the tasks they depend on.",
   },
   {
     id: "intern",
     title: "Meet Pip, your AI intern",
     rank: 1,
     description:
-      "See Pip’s job report and train five attributes with tokens earned from correct replies.",
+      "Read Pip’s job report, then spend tokens from correct replies to improve its skills.",
   },
   {
     id: "experienced-intern",
     title: "An experienced AI crew",
     rank: 5,
     description:
-      "Start as Manager with three recorded live AI jobs and the saved habit Check the source. Inspect the notebook, then give the crew another job. Career progress is prepared for this temporary demo.",
+      "Try a temporary Manager career with three recorded AI jobs. Read the crew’s notebook, see the saved habit Check the source, then assign another job.",
   },
   {
     id: "team",
@@ -53,7 +52,7 @@ export const DEMOS = [
     title: "Make a VP tradeoff",
     rank: 7,
     description:
-      "Choose which workstream the AI crew should protect when it can’t promise everything.",
+      "Decide which project gets the crew’s time when there isn’t enough for every deadline.",
   },
   {
     id: "phrasebook",
@@ -67,7 +66,7 @@ export const DEMOS = [
     title: "Try an AI situation",
     rank: 3,
     description:
-      "AI situations are switched on. Choose a conversation to request one; opening this demo makes no AI call.",
+      "Choose a scenario to try an AI situation. Opening this demo alone doesn’t call the AI.",
   },
   {
     id: "review",

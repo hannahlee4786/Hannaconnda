@@ -33,12 +33,12 @@ export function DirectorControls() {
       </label>
       <p className="footnote">
         {game.director.mode === "ai"
-          ? "AI adapts the situation to your rank and practice history. The authored corporate-lingo replies stay intact."
-          : "You're playing authored situations. Higher ranks bring closer choices, and missed concepts get more practice."}
+          ? "AI adjusts situations and questions to your rank and past answers."
+          : "These situations are written in advance. Choices get harder as you advance, and phrases you miss come back for more practice."}
       </p>
       <p className="footnote">
-        AI situations share a limited fictional game snapshot with Groq. Your
-        saved progress stays in this browser.
+        To create a situation, Groq receives a small snapshot of your fictional
+        career. Your saved progress stays in this browser.
       </p>
       {directing && (
         <div role="status">
@@ -112,10 +112,9 @@ export function DirectorControls() {
           </p>
         ))}
         <p>
-          Missed concepts return after a short break. Successful concepts get
-          more space. Live question framing also adapts to your recent results;
-          it can still get a question wrong, so rejected questions never count
-          against you.
+          Phrases you miss come back sooner; ones you get right come back later.
+          AI questions also adjust to your recent answers. They can contain
+          mistakes, so questions that fail the checks never count against you.
         </p>
       </details>
     </aside>

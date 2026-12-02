@@ -1,5 +1,6 @@
 "use client";
 
+import { scenarioTitle } from "../../content/scenario-copy.ts";
 import { demoFor, type DemoId } from "../../content/demos.ts";
 import { TeamDesk } from "./team-desk.tsx";
 import { PriorityBoardPanel } from "./priority-board.tsx";
@@ -242,7 +243,9 @@ export default function Game({
           ? "A brief career. A strong exit."
           : game.phase === "office"
             ? "Welcome to the floor, Jules."
-            : (question?.topic ?? "Your first day");
+            : question
+              ? scenarioTitle(question)
+              : "Your first day";
   useEffect(() => {
     if (!game || panel || blocked || game.phase !== "question") return;
     const onKey = (event: KeyboardEvent) => {
@@ -597,11 +600,6 @@ export default function Game({
                       </Link>
                     )}
                   </div>
-                  <p className="footnote">
-                    Seven chapters, three mini-games and a CEO ending, saved in
-                    this browser. Optional AI situations add new context to
-                    office conversations.
-                  </p>
                 </>
               ) : game.team.active ? (
                 <>
@@ -725,20 +723,25 @@ export default function Game({
                         {game.attempt > 1 && game.completed === 0
                           ? "No new badge this time. A fresh set of activities gives you another shot at promotion."
                           : game.completed === 0
-                            ? "The printer is jammed. The coffee is questionable. Someone already wants to touch base."
+                            ? "Your coworker has a question. Choose a situation below to get started."
                             : "Keep going; your review comes after the remaining conversations."}
                       </p>
-                      <p className="section-label">
-                        {game.world.cast.some(
-                          (a) =>
-                            a.person === availableOffers(game)[0]?.npc &&
-                            a.state === "present",
-                        )
-                          ? "Who will you talk to?"
-                          : "Your coworker is on the way."}
+                      <h2 className="section-label">Choose a scenario</h2>
+                      <p className="scenario-help">
+                        {availableOffers(game).length === 2
+                          ? "Same coworker, two different situations. Pick one to play."
+                          : "Pick a situation to play."}
                       </p>
-                      <div className="encounter-list">
-                        {availableOffers(game).map((offer) => (
+                      {!game.world.cast.some(
+                        (a) =>
+                          a.person === availableOffers(game)[0]?.npc &&
+                          a.state === "present",
+                      ) && <p role="status">Your coworker is on the way.</p>}
+                      <div
+                        className="encounter-list"
+                        aria-label="Scenario choices"
+                      >
+                        {availableOffers(game).map((offer, index) => (
                           <button
                             className="encounter-card"
                             key={offer.id}
@@ -757,8 +760,11 @@ export default function Game({
                               <PixelPerson person={offer.npc} />
                             </span>
                             <span>
-                              <strong>{PEOPLE[offer.npc].name}</strong>
-                              <span>{offer.topic}</span>
+                              <strong>{scenarioTitle(offer)}</strong>
+                              <span>
+                                Scenario {index + 1} with{" "}
+                                {PEOPLE[offer.npc].name}
+                              </span>
                             </span>
                             <span className="card-arrow" aria-hidden="true">
                               ↗
