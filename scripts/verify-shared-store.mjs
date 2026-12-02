@@ -33,7 +33,7 @@ const visitor = {
   session: digest("synthetic-session"),
   ip: digest("synthetic-ip"),
 };
-const limits = { total: 100, dailyCalls: 400, session: 6, ip: 12 };
+const limits = { total: 100, dailyCalls: 400, session: 30, ip: 60 };
 const records = [];
 async function run(label, fn) {
   await fn();
@@ -161,9 +161,9 @@ try {
       "denied",
     );
   });
-  await run("two transactions per minute cap holds", async () => {
+  await run("six transactions per minute cap holds", async () => {
     const c = fresh();
-    for (let i = 0; i < 2; i++)
+    for (let i = 0; i < 6; i++)
       assert.equal(
         (await reserveShared(c, randomUUID(), "input", visitor, limits)).kind,
         "reserved",

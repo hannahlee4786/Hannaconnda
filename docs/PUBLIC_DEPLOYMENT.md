@@ -31,7 +31,7 @@ The public application refuses the filesystem ledger, another provider or paid f
 
 ## Shared limits
 
-`src/server/redis.ts` sends one Lua `EVAL` for atomic admission and reservation, using Redis server time. Every transaction reserves four potential calls, with no refunds. Checks include lifetime count, rolling-day allowance, **six transactions per guest/day**, **twelve per IP/day**, and **two transactions globally per minute**. A provider429 stores a global cooldown. Pending/conflicting requests are denied; identical completed requests are cached for the signed guest without new provider calls.
+`src/server/redis.ts` sends one Lua `EVAL` for atomic admission and reservation, using Redis server time. Every transaction reserves four potential calls, with no refunds. Checks include lifetime count, rolling-day allowance, **thirty transactions per guest/day**, **sixty per IP/day**, and **six transactions globally per minute**. A provider429 stores a global cooldown. Pending/conflicting requests are denied; identical completed requests are cached for the signed guest without new provider calls.
 
 Guest cookies expire after one day, use the `__Host-` prefix, Secure, HttpOnly, SameSite=Strict and Path=/. Session creation is bot-checked and capped at ten new sessions per IP/hour. AI generation independently rechecks bot status and the signed cookie. There is no bot-check bypass on the public server. Localhost builds omit the client challenge because they use the separately guarded local route.
 
