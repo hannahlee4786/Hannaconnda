@@ -1,5 +1,7 @@
 # AI intern and crew demo verification
 
+> Dated verification record. Counts, interface labels and live-provider observations below apply to the build tested here. Use [current status](../IMPLEMENTATION_STATUS.md) and [presentation readiness](PRESENTATION_READINESS.md) for the current release.
+
 ## Delivered behavior
 
 Pip uses the approved antenna bot, Ada the little terminal, and Ren the capsule. The inline SVG geometry uses the approved 32px grid. CSS animations follow task state rather than decorative, continuous working loops.

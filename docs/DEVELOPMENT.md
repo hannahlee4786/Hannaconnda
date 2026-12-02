@@ -19,9 +19,12 @@ npx playwright install chromium
 npm run test:e2e
 npm run test:project -- --workers=4
 npm run validate:content
+npm run docs:check
+npm run presentation:refresh
+npm run presentation:check
 ```
 
-`check` runs formatting, ESLint, TypeScript, unit tests and a production build.
+`check` runs formatting, ESLint, TypeScript, unit tests, tracked documentation links/current catalog counts and a production build.
 The extended `test:project` suite checks every authored reply branch, all board
 packets and two fresh Junior-to-CEO careers. See the
 [playthrough record](verification/PROJECT_PLAYTHROUGH.md) for coverage.
@@ -37,9 +40,11 @@ operations; they don't belong in routine tests.
 | `src/core/world.ts` | Movement, collision, cast and office scheduling |
 | `src/core/demo.ts` | Valid temporary starting states for direct feature demos |
 | `src/content/catalog.ts` | Current question and phrase index |
-| `src/content/phrase-expansion.ts` | Thirteen new phrase cards and their twenty-six situations |
+| `src/content/phrase-expansion.ts` | Thirteen added phrase cards and their twenty-six situations |
+| `src/content/advanced-lingo.ts`, `src/content/challenges.ts` | Advanced phrases and authored rank challenges |
+| `src/director/adaptation.ts` | Rank, outcome and misconception-based scene framing |
 | `src/content/demos.ts` | Public demo IDs, titles and explanations |
-| `src/team/` | Agent tools, tasks, checks and saved-habit contracts |
+| `src/team/` | Agent tools, tasks, five-attribute training, checks and legacy habits |
 | `src/server/` | Provider access, sessions, bot checks and shared quotas |
 | `src/persistence/` | Browser save admission and historical migrations |
 | `src/ui/first-promotion/` | Actual game, office, board and intern interfaces |
@@ -79,5 +84,5 @@ signed-guest, BotID and shared-budget paths. Don't reset the quota namespace or
 substitute a filesystem ledger on a public host.
 
 Production follows `main`. Keep the prior deployment available for rollback and
-preserve v8 save readers. A provider timeout or rate limit must offer an honest
+preserve the v9 reader and supported v1–v8 migrations. A provider timeout or rate limit must offer an honest
 fallback without changing points or pretending a live call succeeded.

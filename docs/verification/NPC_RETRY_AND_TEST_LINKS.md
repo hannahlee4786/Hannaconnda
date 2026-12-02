@@ -1,5 +1,7 @@
 # Retry NPC movement and direct level tests
 
+> Dated verification record. Counts, interface labels and live-provider observations below apply to the build tested here. Use [current status](../IMPLEMENTATION_STATUS.md) and [presentation readiness](PRESENTATION_READINESS.md) for the current release.
+
 November 29, 2026. Follow-up to the local authored career branch. The user reported that NPCs walked toward an old meeting position after repeating a level, then requested direct links to each level.
 
 ## Movement repair

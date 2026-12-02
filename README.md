@@ -10,6 +10,8 @@ You're Jules, the new engineer at Synergia Systems. Read the room, survive the i
 
 [How it works: design, architecture and tech stack](docs/ARCHITECTURE.md)
 
+[Five files to show judges](presentation/README.md) · [Presentation study guide](docs/PRESENTATION_STUDY_GUIDE.md) · [Demo script](docs/QA_AND_DEMO.md) · [Documentation index](docs/README.md) · [Where data is stored](docs/DATA_STORAGE.md)
+
 **Adaptive scenarios:** [Adaptive questions](docs/ADAPTIVE_QUESTIONS.md) adds rank-aware
 scene generation and checked reply touch-ups, outcome-based reframing, 30 authored challenges and
 six advanced phrase cards.
@@ -23,12 +25,12 @@ No account or download needed. Your career saves in your browser. Feature demos 
 Seven working ranks lead from Junior Engineer to Vice President, followed by a CEO ending. Each promotion changes your office and raises the stakes. A vague answer that was merely awkward on the first floor can become a promise your whole team has to keep.
 
 - **Office conversations:** choose among three replies, see the reaction, and learn why the answer fit or missed the point.
-- **32 phrase cards:** discover meanings, useful examples, and ways each phrase can backfire. The expanded deck adds 26 playable situations across all seven working ranks.
+- **38 phrase cards:** discover meanings, useful examples, and ways each phrase can backfire. The current catalog has 167 authored questions across seven working ranks.
 - **Inbox Triage:** answer three messages without losing track of who needs what.
 - **Meeting Rescue:** make two connected decisions. Your first answer changes the next situation.
 - **Priority Board:** put four jobs in order while respecting deadlines and dependencies.
 - **An AI intern you can train:** give Pip work, inspect the checks, and spend tokens on five skills. Ada and Ren join as you advance.
-- **Optional AI situations:** request a fresh fictional setup for a conversation, while the game's written replies and scoring stay fixed.
+- **Optional AI situations:** request a fresh fictional setup for a conversation, with authored answer keys and feedback. Only small, checked reference edits to replies are allowed.
 - **A walkable pixel office:** talk to coworkers, find your inbox, and water the plant. It has fewer opinions than the rest of the floor.
 
 Readable text, reduced motion, keyboard controls, save recovery, and a phrasebook are built in. The game has no timed questions or sound.
@@ -47,7 +49,7 @@ These links open the actual activity. You don't have to earn a promotion or fini
 | [Experienced AI crew](https://corporate-ladder-scope.vercel.app/demo/experienced-intern) | A prepared Manager career with three recorded live jobs and one saved habit |
 | [AI crew](https://corporate-ladder-scope.vercel.app/demo/team)                           | A job for Pip, Ada and Ren                                                  |
 | [VP portfolio decision](https://corporate-ladder-scope.vercel.app/demo/portfolio)        | A choice about which workstream the crew should protect                     |
-| [All 32 phrase cards](https://corporate-ladder-scope.vercel.app/demo/phrasebook)         | A sample phrasebook with every card unlocked                                |
+| [All 38 phrase cards](https://corporate-ladder-scope.vercel.app/demo/phrasebook)         | A sample phrasebook with every card unlocked                                |
 | [AI situations](https://corporate-ladder-scope.vercel.app/demo/ai-situations)            | AI mode switched on; choose a conversation to request a scene               |
 | [Final promotion review](https://corporate-ladder-scope.vercel.app/demo/review)          | A prepared VP career with the review ready to answer                        |
 | [CEO ending](https://corporate-ladder-scope.vercel.app/demo/ceo)                         | The executive office and terminal ending                                    |

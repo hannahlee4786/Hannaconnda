@@ -1,5 +1,7 @@
 # First-promotion verification
 
+> Dated verification record. Counts, interface labels and live-provider observations below apply to the build tested here. Use [current status](../IMPLEMENTATION_STATUS.md) and [presentation readiness](PRESENTATION_READINESS.md) for the current release.
+
 This ledger covers the authored first chapter on `feat/first-promotion-slice`. It does not establish that the full competition game or live AI director is complete.
 
 ## Automated checks

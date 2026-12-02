@@ -1,5 +1,7 @@
 # Corporate Ladder: Groq live continuation
 
+> Historical planning or handoff record. Statements about current state and next steps apply to that earlier build. Use the [current documentation index](../README.md) for shipped behavior and presentation instructions.
+
 Date: November 29, 2026. Actual repository: `/Users/mihirduvedi/Documents/Codex/2026-11-28/evolve-ai-agent-evolving-white-people/work/Hannaconnda`. Do not work in the unrelated sidebar `scope f26` folder.
 
 ## User intent and publication

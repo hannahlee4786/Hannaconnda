@@ -14,7 +14,7 @@
     "typecheck": "next typegen && tsc --noEmit",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "check": "npm run format:check && npm run lint && npm run typecheck && npm test && npm run build",
+    "check": "npm run format:check && npm run lint && npm run typecheck && npm test && npm run docs:check && npm run presentation:check && npm run build",
     "test": "node --test tests/unit/*.test.ts",
     "test:e2e": "playwright test",
     "validate:content": "node --test tests/unit/content.test.ts",
@@ -24,7 +24,10 @@
     "smoke:groq": "node --env-file-if-exists=.env.local scripts/smoke-groq.mjs",
     "eval:team": "node scripts/eval-team.mjs",
     "smoke:team": "node scripts/smoke-team.mjs",
-    "test:project": "playwright test --config=playwright.project-qa.config.ts"
+    "test:project": "playwright test --config=playwright.project-qa.config.ts",
+    "docs:check": "node scripts/check-docs.mjs",
+    "presentation:refresh": "node scripts/presentation-files.mjs",
+    "presentation:check": "node scripts/presentation-files.mjs --check"
   },
   "dependencies": {
     "botid": "1.5.13",

@@ -1,8 +1,6 @@
 # How Corporate Ladder works
 
-The [adaptive-question update](ADAPTIVE_QUESTIONS.md) extends the published
-architecture described here with learner-aware scenes, harder vocabulary and saved
-framing outcomes.
+Current architecture, December 1, 2026. See the [study guide](PRESENTATION_STUDY_GUIDE.md) for a presentation walkthrough and [data storage](DATA_STORAGE.md) for what stays local and what reaches the server.
 
 [Try the live demo](https://corporate-ladder-scope.vercel.app/demo) or return to the
 [project overview](../README.md).
@@ -10,7 +8,7 @@ framing outcomes.
 Corporate Ladder is a browser game about reading the room at work. You play as
 Jules, starting as a junior engineer and earning promotions through conversations,
 inbox replies, meetings and planning decisions. Along the way, you mentor an AI
-intern whose useful instructions can become tested, saved habits.
+intern whose five skills can be improved with earned training tokens.
 
 The project has three main parts: a playable interface, a set of game rules, and
 an optional AI service. The rules decide what happens. The AI supplies fictional
@@ -24,7 +22,7 @@ flowchart TD
     UI --> Rules[TypeScript game rules and state transitions]
     Content[Authored scenarios, phrase cards and task facts] --> Rules
     Rules --> UI
-    Rules <--> Save[Browser storage: career, settings and habits]
+    Rules <--> Save[Browser storage: career, settings and training]
     UI --> API[Next.js server routes: optional AI requests]
     API <--> Groq[Groq: scene generation and agent action plans]
     API <--> Redis[Upstash Redis: shared limits and completed requests]
@@ -67,11 +65,10 @@ activities. It also prevents a repeated finish action from awarding points twice
 Saves are validated when loaded, and older supported versions are migrated.
 Conflicting tabs and unreadable saves get an explicit recovery choice.
 
-The authored catalog contains **32 phrase cards and 137 reply items**. Replies,
+The authored catalog contains **38 phrase cards and 167 questions**. Replies,
 grades and explanations are written in advance. Practice history helps select
 future encounters, giving missed or overdue phrases more attention while leaving
-room for unseen material. Optional AI situations change the fictional setup while
-keeping the written replies and grade keys fixed.
+room for unseen material. Optional AI situations adapt fictional context from rank and practice history. Authored grade keys and feedback stay fixed; only small, checked reference edits to reply wording are permitted.
 
 Feature demos enter prepared, temporary careers through the same game rules.
 They let judges try later activities without replacing a normal saved career.
@@ -82,30 +79,14 @@ Pip, and later Ada and Ren, work on fictional office assignments. One bounded AI
 controller directs the crew. The names represent persistent characters with roles
 and specialties; they aren't separate models talking endlessly to one another.
 
-1. **Give the job.** The server supplies task facts, the available crew and any
-   saved instructions. The model chooses from six simulated actions: read a
-   source, ask a question, do work, report, escalate or submit.
-2. **Check the work.** The application validates the action plan and executes it
-   in a simulation. Code checks source citations, owners, dependencies, deadlines
-   and completion. The model doesn't award its own score.
-3. **Teach a habit.** If a check fails, the player can test a relevant instruction,
-   such as checking the source. The agent runs with and without that instruction
-   on the original task, a different task and a regression case.
-4. **Keep what helps.** A live comparison saves the instruction only when the
-   different task improves and neither other score falls. Future jobs include
-   accepted instructions. The notebook records the comparison and supports undo.
-5. **File the handoff.** Jules corrects outstanding mistakes and finishes the
-   activity for career points. Jules's repair is recorded separately from the
-   agent's result and learning.
+1. **Give the job.** The server supplies a fictional task, automatically prepared staffing and the frozen training profile. A preparation call selects permitted source reads and questions. The executor returns receipts, and a second model step chooses the remaining plan and work.
+2. **Check the work.** Strict schemas admit bounded operations. The simulation checks sources, owners, dependencies, per-agent time, deadlines, blockers, handoffs and submission. The model does not grade itself.
+3. **Review and train.** Each fully correct office reply earns one token. The player reviews the original failed checks and spends tokens on Efficiency, Research, Communication, Accuracy or Delivery, up to level 3. Training changes instructions and simulated tools for the next job, not old reports or model weights.
+4. **Finish the activity.** Jules can repair outstanding work before filing. Career readiness is committed once; those repairs are separate from Pip's original performance and do not earn training tokens.
 
-**Evolution here means changing the agent's tested instructions.** The model's
-weights stay the same. A lesson can tie, fail or be rejected. The original handoff
-score remains separate from fresh comparison runs, so a better replay isn't
-mistaken for the score of the work you first received.
+Pip starts alone; Ada joins at Team Lead and Ren at Manager. A single bounded controller plans for this named crew. Their animations replay recorded validated actions rather than claiming to display live model internals.
 
-Scripted practice keeps this loop playable without live AI, but it can't save a
-live habit. Agent actions stay inside the game's simulation; they don't send email
-or change real workplace systems.
+The earlier tested-habit comparison system remains readable in old saves and the recorded experienced-crew demo. It is not the main current training interaction. Scripted guided examples require no AI and cannot be represented as live work. Agent operations stay inside the fictional simulation; they do not send real email or change workplace systems.
 
 ## Why the game looks and plays this way
 
@@ -134,14 +115,9 @@ server. Structured responses are validated, and late or duplicate results are
 checked against the active request. Failures offer retry or labeled practice
 without silently awarding points or saving a habit.
 
-The latest gameplay audit passed 132 unit tests, 106 regression browser tests and
-318 extended browser tests. The extended run covered all 822 authored reply
-branches across desktop and mobile, all 14 board packets, and fresh careers from
-Junior to CEO. See the [playthrough record](verification/PROJECT_PLAYTHROUGH.md)
-and [GitHub check run](https://github.com/mihirduvedi/Hannaconnda/actions/runs/46527630351).
-Real public AI verification has a [separate record](verification/PUBLIC_INTERN_RELEASE.md).
-These checks establish behavior in the tested cases, rather than educational
-outcomes or improvement on every possible AI-generated task.
+The latest completed check on the preceding copy release (`bf69b60`) passed 161 unit tests and 114 desktop/mobile browser tests in [GitHub Actions](https://github.com/mihirduvedi/Hannaconnda/actions/runs/46775762421). This presentation audit has its own [verification record](verification/PRESENTATION_READINESS.md). The older [full playthrough](verification/PROJECT_PLAYTHROUGH.md) covers its dated 137-question catalog; it must not be presented as exhaustive coverage of the newer catalog. Real public AI observations are recorded separately in [Pip verification](verification/PIP_TRAINING.md) and [public release evidence](verification/PUBLIC_INTERN_RELEASE.md).
+
+Automated tests and individual fictional jobs establish behavior in those cases, not educational effectiveness or general model improvement.
 
 ## Where to look in the code
 

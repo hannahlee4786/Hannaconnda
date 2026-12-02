@@ -1,5 +1,7 @@
 # Walkable office verification
 
+> Dated verification record. Counts, interface labels and live-provider observations below apply to the build tested here. Use [current status](../IMPLEMENTATION_STATUS.md) and [presentation readiness](PRESENTATION_READINESS.md) for the current release.
+
 Verified November 29, 2026, including the final plant follow-up over `719df1a` in `feat/first-promotion-slice`.
 
 ## Passed

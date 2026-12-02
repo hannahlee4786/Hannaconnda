@@ -6,11 +6,11 @@ and [current status](IMPLEMENTATION_STATUS.md).
 
 For development, use [DEVELOPMENT.md](DEVELOPMENT.md). The current runtime uses
 `src/core/career.ts`, the catalog in `src/content/catalog.ts`, browser save envelope
-v8, the optional director in `src/server/director.ts`, and the intern controller in
+v9, the optional director in `src/server/director.ts`, and the intern controller in
 `src/server/team.ts`. The application is Next.js/React/TypeScript with Node 24 and
 npm 11. Production follows main in `mihirduvedi/Hannaconnda`.
 
-The [presentation guide](QA_AND_DEMO.md) gives a short route and an honest fallback.
+The [presentation study guide](PRESENTATION_STUDY_GUIDE.md) and [demo script](QA_AND_DEMO.md) gives a short route and an honest fallback.
 [Public deployment operations](PUBLIC_DEPLOYMENT.md) cover credentials, existing
 shared quotas and rollback. [Presentation update verification](verification/PRESENTATION_UPDATE.md)
 records new content and direct demo checks. Never reset production quota state or

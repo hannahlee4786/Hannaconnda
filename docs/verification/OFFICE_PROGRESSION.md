@@ -1,5 +1,7 @@
 # Rank-specific office backgrounds
 
+> Dated verification record. Counts, interface labels and live-provider observations below apply to the build tested here. Use [current status](../IMPLEMENTATION_STATUS.md) and [presentation readiness](PRESENTATION_READINESS.md) for the current release.
+
 Approved for main publication by the user, November 29, 2026. Engineer chapter was committed and pushed as `9d1659c1200f8fe85a3173c058c52c82cd4af2d0` before this work began. The background series and E-watering fixes are a separate local change.
 
 ## Requested direction

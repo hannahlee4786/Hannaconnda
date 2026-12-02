@@ -1,3 +1,5 @@
+> Historical writing export. For current counts, behavior and presentation instructions, use the [documentation index](../docs/README.md).
+
 # Corporate Ladder
 
 You're Jules, the new engineer at Synergia Systems. Read the room, survive the inbox, and work your way to the office with the good view. Knowing when to say “circle back” matters more than knowing what it means.
@@ -8,11 +10,11 @@ You're Jules, the new engineer at Synergia Systems. Read the room, survive the i
 
 **[Jump to a level](https://corporate-ladder-scope.vercel.app/test)**
 
-[How it works: design, architecture and tech stack](docs/ARCHITECTURE.md)
+[How it works: design, architecture and tech stack](../docs/ARCHITECTURE.md)
 
 No account or download needed. Your career saves in your browser. Feature demos and level previews use temporary careers, so you can try the later game without changing your progress.
 
-![Jules in the office, choosing a reply in a new phrase scenario](docs/presentation/images/desktop-office.png)
+![Jules in the office, choosing a reply in a new phrase scenario](../docs/presentation/images/desktop-office.png)
 
 ## What you can play
 
@@ -73,7 +75,7 @@ A **Fit** earns two readiness points. An **Awkward** answer earns one. A **Misfi
 
 Complete the required activities, then pass the promotion review. Inbox Triage and Meeting Rescue each count as one activity when their whole packet is finished. There's no time limit, so read the situation before picking the reply that sounds most impressive.
 
-![The AI intern's desk, ready for a job](docs/presentation/images/desktop-intern.png)
+![The AI intern's desk, ready for a job](../docs/presentation/images/desktop-intern.png)
 
 ## Where the AI fits
 
@@ -95,9 +97,9 @@ That's the agent's evolution: a growing set of tested instructions, alongside yo
 
 In a hosted test on November 30, 2026, “Check the source” improved a new-job result from 8/12 to 12/12 without lowering the other test scores, so the game retained the habit. The first handoff's 10/12 score stayed visible separately from the fresh test runs. This is one small comparison, not a claim that every lesson works.
 
-![A real public AI lesson comparison that retained a habit](docs/verification/images/production-intern/live-lesson.jpg)
+![A real public AI lesson comparison that retained a habit](../docs/verification/images/production-intern/live-lesson.jpg)
 
-[Read the verification record](docs/verification/PUBLIC_INTERN_RELEASE.md).
+[Read the verification record](../docs/verification/PUBLIC_INTERN_RELEASE.md).
 
 </details>
 
@@ -116,10 +118,10 @@ npm ci
 npm run dev
 ```
 
-Open the local URL printed in your terminal. Written conversations, minigames and intern practice work without provider credentials. [Development instructions](docs/DEVELOPMENT.md) cover tests, the code layout, and optional live AI setup.
+Open the local URL printed in your terminal. Written conversations, minigames and intern practice work without provider credentials. [Development instructions](../docs/DEVELOPMENT.md) cover tests, the code layout, and optional live AI setup.
 
 ## Project notes
 
 Built with Next.js, React and TypeScript, with Groq for optional AI requests, Upstash for shared public usage limits, and Vercel for hosting. Progress stays in browser storage; there's no account system or cloud save.
 
-[Current implementation status](docs/IMPLEMENTATION_STATUS.md), [presentation guide](docs/QA_AND_DEMO.md), [deployment operations](docs/PUBLIC_DEPLOYMENT.md), and [art and font credits](CREDITS.md) are in the repository. Earlier design documents are preserved as planning history. Independent content review and playtesting remain open; the game doesn't claim proven educational results. The repository owner has not yet selected a project license.
+[Current implementation status](../docs/IMPLEMENTATION_STATUS.md), [presentation guide](../docs/QA_AND_DEMO.md), [deployment operations](../docs/PUBLIC_DEPLOYMENT.md), and [art and font credits](../CREDITS.md) are in the repository. Earlier design documents are preserved as planning history. Independent content review and playtesting remain open; the game doesn't claim proven educational results. The repository owner has not yet selected a project license.

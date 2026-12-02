@@ -1,5 +1,7 @@
 # Pip learns on the job
 
+> Dated verification record. Counts, interface labels and live-provider observations below apply to the build tested here. Use [current status](../IMPLEMENTATION_STATUS.md) and [presentation readiness](PRESENTATION_READINESS.md) for the current release.
+
 November 30, 2026. This is the current interaction design, superseding the
 November 29 setup-heavy Team desk flow. Existing API, save and scoring contracts
 remain compatible.

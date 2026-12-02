@@ -1,5 +1,7 @@
 # Handoff: Engineer chapter implemented locally
 
+> Historical planning or handoff record. Statements about current state and next steps apply to that earlier build. Use the [current documentation index](../README.md) for shipped behavior and presentation instructions.
+
 > Continuation point from November 29, 2026. Read once, verify mutable Git/runtime state, and begin the immediate action below. The requested Engineer implementation is complete locally. Do not restart it from the older launch brief.
 
 ## Continuation Brief

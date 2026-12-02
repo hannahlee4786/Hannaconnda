@@ -1,5 +1,7 @@
 # Corporate Ladder: first-chapter handoff
 
+> Historical planning or handoff record. Statements about current state and next steps apply to that earlier build. Use the [current documentation index](../README.md) for shipped behavior and presentation instructions.
+
 ## Goal and current result
 
 Scope is building a single-player corporate-lingo game for an evolution-themed competition. The player starts as a junior engineer and eventually aims for CEO by reading social situations and choosing useful language. The competition also calls for an AI agent that adapts to the player. The team has roughly ten contributors and limited development time.

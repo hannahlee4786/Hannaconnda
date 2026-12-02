@@ -1,5 +1,7 @@
 # Handoff: Corporate Ladder bounded adaptive AI director
 
+> Historical planning or handoff record. Statements about current state and next steps apply to that earlier build. Use the [current documentation index](../README.md) for shipped behavior and presentation instructions.
+
 > Generated from the implementation conversation on November 29, 2026, America/Los_Angeles. Read once, verify mutable state, then take the immediate next action. Do not ask the user to restate the task. This supersedes the earlier AI continuation queue for completed implementation work.
 
 ## Continuation Brief

@@ -11,22 +11,22 @@ export default function Privacy() {
         </p>
         <h2>Optional live team work</h2>
         <p>
-          When you run a live team assignment or test a lesson, Groq receives
-          the fictional task facts, your delegation choices and selected
-          coaching instructions. We do not send your phrasebook or personal text
-          to this feature. Team history and lessons stay in your browser; short
-          completed AI results share the same two-day cache and usage limits as
-          situations. Authored practice makes no AI request.
+          When you run a live team assignment, your current fictional game state
+          is sent to our server to validate the request. The server sends Groq
+          only the task, delegation choices, training levels, selected
+          instructions and simulated work receipts. Your phrasebook, save ID and
+          guest identifiers are not included in that provider request. Your
+          saved team history stays in this browser; completed AI results use a
+          two-day server cache. Guided examples make no AI request.
         </p>
         <h2>Optional AI situations</h2>
         <p>
-          When you turn on AI situations, the game sends a limited snapshot of
-          your fictional career and recent phrase practice to our server and
-          Groq to prepare and review a new scene, with only small reference
-          tweaks to authored replies when needed. That includes practice counts
-          and the distinction behind a recent missed answer, so the next
-          question can approach it differently. Authored play and minigames work
-          without AI requests.
+          When you request an AI situation, your current fictional game state is
+          sent to our server for validation. The server sends Groq selected
+          context, including your rank, target phrase, practice counts and the
+          distinction behind a recent missed answer. Groq prepares and reviews a
+          new scene, with only small reference tweaks to authored replies when
+          needed. Authored play and minigames work without AI requests.
         </p>
         <p>
           AI requests use a signed guest cookie that expires after one day. We

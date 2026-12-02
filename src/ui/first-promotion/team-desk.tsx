@@ -19,6 +19,7 @@ import {
 } from "../../team/attributes.ts";
 import type { AttributeId, Brief } from "../../team/contracts.ts";
 import { AgentCrew } from "./agent-crew.tsx";
+import { checkCaption } from "../../team/presentation.ts";
 import { gameStore, useGameStore } from "./store.ts";
 
 const ATTRIBUTE_IDS: AttributeId[] = [
@@ -374,7 +375,7 @@ export function TeamDesk({
                     .filter((check) => check.met)
                     .slice(0, 3)
                     .map((check) => (
-                      <li key={check.id}>{check.label}</li>
+                      <li key={check.id}>{checkCaption(check)}</li>
                     ))}
                 </ul>
               ) : (
@@ -609,7 +610,7 @@ export function TeamDesk({
             <ul>
               {run.checks.map((c) => (
                 <li key={c.id}>
-                  {c.met ? "✓" : "—"} {c.label}
+                  {c.met ? "✓" : "—"} {checkCaption(c)}
                 </li>
               ))}
             </ul>

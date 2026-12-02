@@ -1,5 +1,7 @@
 # Presentation and content update
 
+> Dated verification record. Counts, interface labels and live-provider observations below apply to the build tested here. Use [current status](../IMPLEMENTATION_STATUS.md) and [presentation readiness](PRESENTATION_READINESS.md) for the current release.
+
 November 30, 2026. The user requested more usable phrase variety, a public-facing
 README, accurate documentation, and direct links to levels, minigames and features.
 The humanize skill was applied to the README, new scenarios/cards, demo copy and

@@ -1,5 +1,7 @@
 # Team desk usability and Git connection follow-up
 
+> Dated verification record. Counts, interface labels and live-provider observations below apply to the build tested here. Use [current status](../IMPLEMENTATION_STATUS.md) and [presentation readiness](PRESENTATION_READINESS.md) for the current release.
+
 November 29, 2026, America/Los_Angeles. This supplements the original
 `AI_INTERN_TEAM.md` verification ledger. The feature remains on
 `codex/ai-intern-team`; connecting Git did not merge it into main.

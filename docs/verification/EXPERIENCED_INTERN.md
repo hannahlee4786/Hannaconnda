@@ -1,5 +1,7 @@
 # Experienced intern demo
 
+> Dated verification record. Counts, interface labels and live-provider observations below apply to the build tested here. Use [current status](../IMPLEMENTATION_STATUS.md) and [presentation readiness](PRESENTATION_READINESS.md) for the current release.
+
 November 30, 2026. The user requested a link to a more senior career with an AI
 intern who has completed several jobs and already learned something.
 

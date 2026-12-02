@@ -1,5 +1,7 @@
 # Full-project playthrough
 
+> Dated verification record. Counts, interface labels and live-provider observations below apply to the build tested here. Use [current status](../IMPLEMENTATION_STATUS.md) and [presentation readiness](PRESENTATION_READINESS.md) for the current release.
+
 November 30, 2026. This follows the presentation update and uses the expanded
 32-card, 137-question catalog.
 

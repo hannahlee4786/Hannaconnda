@@ -1,5 +1,7 @@
 # Public AI intern release
 
+> Dated verification record. Counts, interface labels and live-provider observations below apply to the build tested here. Use [current status](../IMPLEMENTATION_STATUS.md) and [presentation readiness](PRESENTATION_READINESS.md) for the current release.
+
 November 30, 2026, America/Los_Angeles. User explicitly approved pushing to main
 and bringing up the public Vercel deployment.
 

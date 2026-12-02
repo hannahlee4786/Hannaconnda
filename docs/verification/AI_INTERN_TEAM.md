@@ -1,5 +1,7 @@
 # AI intern and managed team verification
 
+> Dated verification record. Counts, interface labels and live-provider observations below apply to the build tested here. Use [current status](../IMPLEMENTATION_STATUS.md) and [presentation readiness](PRESENTATION_READINESS.md) for the current release.
+
 Historical feature-completion ledger. The later [usability/provider/Git follow-up](TEAM_DESK_USABILITY.md) records the current UI and bounded schema-repair behavior.
 
 Verified November 29, 2026, America/Los_Angeles. Implementation branch

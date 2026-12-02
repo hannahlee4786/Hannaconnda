@@ -1,5 +1,7 @@
 # Handoff: Team desk usability, live-run repair and Vercel Git connection
 
+> Historical planning or handoff record. Statements about current state and next steps apply to that earlier build. Use the [current documentation index](../../docs/README.md) for shipped behavior and presentation instructions.
+
 > Continuation context from November 29, 2026, America/Los_Angeles. Verify mutable
 > state, read the current verification ledger, and start the immediate next action
 > below without asking the user to repeat the work. The underlying intern/team

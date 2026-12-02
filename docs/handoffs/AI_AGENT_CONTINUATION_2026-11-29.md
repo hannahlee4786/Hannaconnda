@@ -1,5 +1,7 @@
 # Handoff: Corporate Ladder adaptive AI director
 
+> Historical planning or handoff record. Statements about current state and next steps apply to that earlier build. Use the [current documentation index](../README.md) for shipped behavior and presentation instructions.
+
 Snapshot: November 29, 2026, America/Los_Angeles. This document is the authoritative continuation queue for the AI phase. The user explicitly requested a new chat containing this handoff and a prompt invoking `$prompt` and `$churn`, then immediate implementation there.
 
 ## What to Do Next

@@ -6,3 +6,7 @@ package-lock.json
 next-env.d.ts
 # Preserve the existing proposal documents' formatting.
 docs/
+
+# Annotated source snapshots are checked byte-for-byte by presentation:check.
+presentation/*.ts
+presentation/*.tsx

@@ -1,28 +1,26 @@
 # Features and release scope
 
-Updated November 30, 2026. Use [the live demo shelf](https://corporate-ladder-scope.vercel.app/demo)
-to try a feature directly. The [current implementation status](IMPLEMENTATION_STATUS.md)
-records delivered behavior and remaining limits.
+Current source inventory, December 1, 2026. Use the [demo shelf](https://corporate-ladder-scope.vercel.app/demo) to try features without changing a saved career.
 
 | Feature | Available now |
 | --- | --- |
-| Career | Seven playable ranks and a CEO ending; promotion reviews, demotion and firing |
-| Office exploration | Walk, talk to four coworkers, use the inbox and water the plant |
-| Conversation practice | Three replies, visible context clues, reactions and explanations |
-| Phrasebook | 32 cards; meanings, fitting uses and common mistakes; discovery through play |
-| Content variety | 137 authored reply items, including 26 added phrase situations across seven ranks |
-| Inbox Triage | Three messages, one combined career outcome |
-| Meeting Rescue | Two linked choices with a consequence chosen by the opening reply |
-| Priority Board | Four jobs, reorder controls and independent deadline/dependency checks |
-| AI situations | Opt-in new fictional context with fixed authored replies and grading |
-| AI intern and crew | Bounded live simulated tools, coaching, paired comparison and retained habits |
-| Save/recovery | Browser save/resume, historical migration, temporary play and explicit corrupt-save recovery |
-| Access settings | Keyboard play, readable text and reduced motion; silent, untimed play |
-| Direct demos | Twelve feature entry points and all eight rank previews |
-| Public deployment | Account-free game; GitHub main automatically deploys to Vercel |
+| Career | Seven playable ranks, Junior through VP, followed by a CEO ending; reviews, demotion and firing |
+| Office | Eight rank-specific rooms, four coworkers, movement, collision, arrivals, inbox and plant watering |
+| Conversations | Three replies, visible cues, reactions, explanations and deterministic scoring |
+| Content | 38 phrase cards and 167 authored questions, including advanced phrases and rank challenges |
+| Practice | Per-player question/phrase observations, targeted revisits, cooldown and exploration |
+| Inbox Triage | Three messages combined into one career activity |
+| Meeting Rescue | Two connected decisions; the first selects the follow-up |
+| Priority Board | Four tasks with durations, deadlines and prerequisites; 14 authored packets |
+| AI situations | Optional rank/history-aware scenes; authored grades and feedback; bounded reference edits only |
+| Pip training | Five attributes starting at zero, earned tokens, +1 purchases to level 3 and original job reports |
+| AI crew | Pip from rank 1, Ada at Team Lead, Ren at Manager; one bounded AI controller with simulated tools |
+| Replay | Recorded validated work, pause/step controls and task-specific robot motion |
+| Storage | Browser-local v9 career save; supported v1–v8 migration, stale-tab checks and recovery |
+| Access | Keyboard, readable text, reduced motion and responsive layouts; silent and untimed |
+| Demos | Twelve feature demos and eight rank previews; isolated temporary state |
+| Hosting | Public Vercel app, main-branch deployments, server-side Groq credentials and shared Upstash limits |
 
-The original plan also proposed five office coworkers, more per-band content,
-scene-reporting controls, audio, independent playtests and a rehearsed competition
-demo. Those items aren't silently marked complete. The current release uses four
-coworkers and does not claim proven educational results. Cloud saves, multiplayer,
-avatar editing and free-text replies remain future ideas.
+The previous paired-comparison habit system remains in legacy contracts, saved evidence and the recorded experienced-crew demo. Token-funded attribute training is the current player flow. Model weights do not change. Training tokens are game currency, separate from provider text tokens and request quotas.
+
+There are no accounts, cloud career saves, multiplayer, free-text dialogue or real workplace integrations. Audio, a fifth office coworker, broader narrative arcs, independent educational evaluation and competition-rubric confirmation remain outside the delivered scope. The owner has not selected a project distribution license; the bundled font has its own included license. See [current status](IMPLEMENTATION_STATUS.md), [data storage](DATA_STORAGE.md) and [credits](../CREDITS.md).

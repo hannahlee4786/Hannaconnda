@@ -1,5 +1,7 @@
 # Remaining authored career chapters
 
+> Dated verification record. Counts, interface labels and live-provider observations below apply to the build tested here. Use [current status](../IMPLEMENTATION_STATUS.md) and [presentation readiness](PRESENTATION_READINESS.md) for the current release.
+
 November 29, 2026. Approved offices, Engineer chapter and watering fixes were merged and pushed to main at `8a549a53fb619ff7953cc11e578ef3f3694a1130` after explicit user approval. This next implementation is on `codex/remaining-career-levels`; it is a separate reviewable change. No new main publication is implied.
 
 ## Result and scope

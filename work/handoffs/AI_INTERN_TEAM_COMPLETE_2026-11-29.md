@@ -1,5 +1,7 @@
 # Handoff: Corporate Ladder AI Intern and Managed Team — implemented
 
+> Historical planning or handoff record. Statements about current state and next steps apply to that earlier build. Use the [current documentation index](../../docs/README.md) for shipped behavior and presentation instructions.
+
 > Continuation context, November 29, 2026, America/Los_Angeles. Read this
 > document and the runtime guide before changing the feature. Verify mutable Git
 > and deployment state. The implementation is complete; do not restart from the

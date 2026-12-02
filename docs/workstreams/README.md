@@ -1,5 +1,7 @@
 # Workstream packets
 
+> Historical planning or handoff record. Statements about current state and next steps apply to that earlier build. Use the [current documentation index](../README.md) for shipped behavior and presentation instructions.
+
 These are the original contributor packets. For the shipped game and current code map, start with [implementation status](../IMPLEMENTATION_STATUS.md) and [development instructions](../DEVELOPMENT.md).
 
 

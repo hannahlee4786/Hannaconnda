@@ -1,5 +1,7 @@
 # Furniture boundaries and promotion retries
 
+> Dated verification record. Counts, interface labels and live-provider observations below apply to the build tested here. Use [current status](../IMPLEMENTATION_STATUS.md) and [presentation readiness](PRESENTATION_READINESS.md) for the current release.
+
 All eight approved rooms share furniture anchors. The common collision rectangles now include the widest desk, sideboard, bookshelf and lounge furniture in the series, plus room for character feet. Jules uses these bounds for held keys, step buttons and click routes; arriving and departing coworkers use the same bounds. Background images are unchanged. CEO remains a terminal ending with no new activities.
 
 Published saves are validated using their original footprint and full career rules before relocating newly blocked characters to the nearest legal floor position. Current geometry is validated afterward. This changes positions only, preserves grades, progress, settings and phrasebook, and performs no storage writes while reading. Frozen v1–v4 validators retain the old footprint. Corrupt scoring remains rejected.

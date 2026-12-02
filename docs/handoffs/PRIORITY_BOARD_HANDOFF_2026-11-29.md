@@ -1,5 +1,7 @@
 # Handoff: Corporate Ladder Priority Board
 
+> Historical planning or handoff record. Statements about current state and next steps apply to that earlier build. Use the [current documentation index](../README.md) for shipped behavior and presentation instructions.
+
 > Generated from a prior conversation. Treat this as established context, verify mutable runtime/Git state, and begin the immediate next action without asking the user to repeat the task.
 
 ## Continuation Brief

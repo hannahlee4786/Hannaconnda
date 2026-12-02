@@ -1,5 +1,7 @@
 # Corporate Ladder: the extra desk
 
+> Historical implementation specification. The current player flow uses five attributes and earned training tokens, replacing Teach buttons and habit stars. See [current intern runtime](AI_INTERN_TEAM_RUNTIME.md) and [Pip design contract](PIP_TRAINING_DESIGN.md).
+
 Implementation specification, November 29, 2026. Baseline `872a4b2`.
 This refines the approved direction in `AI_INTERN_TEAM.md`; the verification
 ledger, rather than this specification, determines what has actually passed.

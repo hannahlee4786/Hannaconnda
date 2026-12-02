@@ -1,5 +1,7 @@
 # Handoff: Corporate Ladder walkable office
 
+> Historical planning or handoff record. Statements about current state and next steps apply to that earlier build. Use the [current documentation index](../README.md) for shipped behavior and presentation instructions.
+
 This feature extends `719df1a` on `feat/first-promotion-slice`. The user approved its publication on November 29, 2026, including the final plant correction. The commit containing this document publishes the office feature; no deployment occurred. Use [the Engineer continuation](NEXT_ENGINEER_IMPLEMENTATION.md) for the next implementation queue.
 
 

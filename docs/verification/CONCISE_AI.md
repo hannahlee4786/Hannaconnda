@@ -1,5 +1,7 @@
 # Shorter AI situations and feature checkpoint
 
+> Dated verification record. Counts, interface labels and live-provider observations below apply to the build tested here. Use [current status](../IMPLEMENTATION_STATUS.md) and [presentation readiness](PRESENTATION_READINESS.md) for the current release.
+
 November 29, 2026. The maintainer requested slightly shorter AI text before committing all current work.
 
 New generation instructions target60–85 words total, with a hard ceiling of100 whitespace-delimited words including the required cue. They favor two short setup sentences and one concrete detail over repeated facts and atmosphere. An overlong candidate is rejected before review and can use only the existing bounded repair allowance. Older accepted scenes retain their original text and remain valid on reload; saved choices, reactions, grades and fingerprints are not rewritten.

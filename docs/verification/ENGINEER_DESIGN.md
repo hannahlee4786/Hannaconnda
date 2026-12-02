@@ -1,5 +1,7 @@
 # Engineer chapter direction and behavior contract
 
+> Dated verification record. Counts, interface labels and live-provider observations below apply to the build tested here. Use [current status](../IMPLEMENTATION_STATUS.md) and [presentation readiness](PRESENTATION_READINESS.md) for the current release.
+
 Direction: **Same Desk, Bigger Promises**. Jules learns to give an answer coworkers can act on as more people depend on the work.
 
 The approved office is the visual reference and immutable art baseline: 320×180 room, quiet olive floor, warm walls, mint/rose/plum/blue cast, solid furniture, pixel shadows, grounded full-body strides and the existing watering atlas. No new imagery or external assets are needed. Existing AI-assisted art provenance and credits remain intact.

@@ -82,3 +82,13 @@ export function actionCaption(task: Task, run: Run, index: number) {
     return "Tried to raise a blocker; the exception still needed review.";
   return actionLabel(task, run, index);
 }
+
+// Persisted check labels are part of historical run validation. Clarify the
+// player-facing wording without changing old receipts or execution results.
+export function checkCaption(
+  check: Pick<Run["checks"][number], "id" | "label">,
+) {
+  return check.id === "questions"
+    ? "Kept the number of questions within the limit"
+    : check.label;
+}

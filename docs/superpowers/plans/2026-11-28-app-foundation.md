@@ -1,5 +1,7 @@
 # App Foundation Implementation Plan
 
+> Historical planning or handoff record. Statements about current state and next steps apply to that earlier build. Use the [current documentation index](../../README.md) for shipped behavior and presentation instructions.
+
 > **For agentic workers:** Use superpowers:executing-plans to implement this small scaffold inline, then obtain a whole-change review.
 
 **Goal:** Give teammates a runnable Next.js app and a branch/PR workflow without deciding game features.

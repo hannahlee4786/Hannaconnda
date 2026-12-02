@@ -1,7 +1,9 @@
+> Historical writing export. For current counts, behavior and presentation instructions, use the [documentation index](../docs/README.md).
+
 # How Corporate Ladder works
 
 [Try the live demo](https://corporate-ladder-scope.vercel.app/demo) or return to the
-[project overview](../README.md).
+[project overview](../docs/../README.md).
 
 Corporate Ladder is a browser game about reading the room at work. You play as
 Jules, starting as a junior engineer and earning promotions through conversations,
@@ -105,13 +107,13 @@ or change real workplace systems.
 
 ## Why the game looks and plays this way
 
-![An office conversation in Corporate Ladder](presentation/images/desktop-office.png)
+![An office conversation in Corporate Ladder](../docs/presentation/images/desktop-office.png)
 
 The pixel office makes career progression visible. Each promotion brings a new
 room, while the recurring coworkers keep the setting familiar. Muted greens,
 cream panels, square borders, pixel lettering and stepped button shadows carry
 the office style into menus and minigames. The art is AI-assisted, with its source
-and processing history recorded in the [credits](../CREDITS.md).
+and processing history recorded in the [credits](../docs/../CREDITS.md).
 
 The interaction centers on short decisions followed by a reaction and an
 explanation. Inbox packets test several requests together, meetings make the first
@@ -133,25 +135,25 @@ without silently awarding points or saving a habit.
 The latest gameplay audit passed 132 unit tests, 106 regression browser tests and
 318 extended browser tests. The extended run covered all 822 authored reply
 branches across desktop and mobile, all 14 board packets, and fresh careers from
-Junior to CEO. See the [playthrough record](verification/PROJECT_PLAYTHROUGH.md)
+Junior to CEO. See the [playthrough record](../docs/verification/PROJECT_PLAYTHROUGH.md)
 and [GitHub check run](https://github.com/mihirduvedi/Hannaconnda/actions/runs/46527630351).
-Real public AI verification has a [separate record](verification/PUBLIC_INTERN_RELEASE.md).
+Real public AI verification has a [separate record](../docs/verification/PUBLIC_INTERN_RELEASE.md).
 These checks establish behavior in the tested cases, rather than educational
 outcomes or improvement on every possible AI-generated task.
 
 ## Where to look in the code
 
-| Area                                   | Start here                                                                                   |
-| -------------------------------------- | -------------------------------------------------------------------------------------------- |
-| Career rules and scoring               | [`src/core/career.ts`](../src/core/career.ts)                                                |
-| Office movement and encounters         | [`src/core/world.ts`](../src/core/world.ts)                                                  |
-| Written content and practice selection | [`src/content/`](../src/content/), [`src/director/practice.ts`](../src/director/practice.ts) |
-| Intern tasks, actions and evaluation   | [`src/team/`](../src/team/)                                                                  |
-| AI routes and provider access          | [`src/app/api/`](../src/app/api/), [`src/server/`](../src/server/)                           |
-| Save validation and migrations         | [`src/persistence/`](../src/persistence/)                                                    |
-| Interface and browser state            | [`src/ui/first-promotion/`](../src/ui/first-promotion/)                                      |
+| Area                                   | Start here                                                                                                   |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| Career rules and scoring               | [`src/core/career.ts`](../docs/../src/core/career.ts)                                                        |
+| Office movement and encounters         | [`src/core/world.ts`](../docs/../src/core/world.ts)                                                          |
+| Written content and practice selection | [`src/content/`](../docs/../src/content/), [`src/director/practice.ts`](../docs/../src/director/practice.ts) |
+| Intern tasks, actions and evaluation   | [`src/team/`](../docs/../src/team/)                                                                          |
+| AI routes and provider access          | [`src/app/api/`](../docs/../src/app/api/), [`src/server/`](../docs/../src/server/)                           |
+| Save validation and migrations         | [`src/persistence/`](../docs/../src/persistence/)                                                            |
+| Interface and browser state            | [`src/ui/first-promotion/`](../docs/../src/ui/first-promotion/)                                              |
 
 For a quick presentation, try [a conversation](https://corporate-ladder-scope.vercel.app/demo/conversation),
 then [Pip's desk](https://corporate-ladder-scope.vercel.app/demo/intern), then
 [Priority Board](https://corporate-ladder-scope.vercel.app/demo/priority-board).
-[Development instructions](DEVELOPMENT.md) cover local setup and checks.
+[Development instructions](../docs/DEVELOPMENT.md) cover local setup and checks.

@@ -1,5 +1,7 @@
 # Remaining career continuation handoff
 
+> Historical planning or handoff record. Statements about current state and next steps apply to that earlier build. Use the [current documentation index](../README.md) for shipped behavior and presentation instructions.
+
 The user approved the office series and explicitly requested committing and pushing it to main, then working on the next levels before AI. Approved work is published on main at `8a549a53fb619ff7953cc11e578ef3f3694a1130` (merge includes office commit `2c86971`, Engineer commit `9d1659c` and watering grip commit `97df45f`). Main was verified remotely after push. Subsequent authored career work belongs to `codex/remaining-career-levels`, not a new main publication. Do not infer approval to publish this new chapter work from approval of the earlier offices.
 
 ## Workspace

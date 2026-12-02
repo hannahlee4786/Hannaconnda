@@ -1,5 +1,7 @@
 # Priority Board verification
 
+> Dated verification record. Counts, interface labels and live-provider observations below apply to the build tested here. Use [current status](../IMPLEMENTATION_STATUS.md) and [presentation readiness](PRESENTATION_READINESS.md) for the current release.
+
 November 29, 2026. Local changes on `codex/adaptive-ai-director`, based on the pushed Groq checkpoint `83a3f8dda56c247df12bf7dc711598159eca3b67`. This record was captured before the feature commit. See [the final checkpoint record](CONCISE_AI.md) and `git log -1` for subsequent commit state. No public deployment is claimed.
 
 ## Passed evidence

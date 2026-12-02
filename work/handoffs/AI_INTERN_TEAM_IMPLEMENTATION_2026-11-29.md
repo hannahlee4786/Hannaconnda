@@ -1,5 +1,7 @@
 # Handoff: Corporate Ladder AI Intern and Managed Team
 
+> Historical planning or handoff record. Statements about current state and next steps apply to that earlier build. Use the [current documentation index](../../docs/README.md) for shipped behavior and presentation instructions.
+
 > Generated from a prior conversation. This is a continuation point: treat the context as established, verify mutable state, and begin the immediate next action without asking the user to repeat the task. Read this document and `docs/AI_INTERN_TEAM.md` in full. The new feature is approved but NOT implemented.
 
 ## Continuation Brief

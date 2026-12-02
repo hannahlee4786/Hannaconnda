@@ -1,5 +1,7 @@
 # Public launch verification
 
+> Dated verification record. Counts, interface labels and live-provider observations below apply to the build tested here. Use [current status](../IMPLEMENTATION_STATUS.md) and [presentation readiness](PRESENTATION_READINESS.md) for the current release.
+
 Local release gates: 104 unit tests; 74 desktop/mobile browser tests; 18 focused director and Priority Board browser tests; formatting, lint, type checking and production build. Seven groups of atomic reservations and durable-result checks passed against the dedicated Upstash Free database, using isolated temporary test namespaces and no provider calls.
 
 Privacy was checked at 390px and 1280px without horizontal overflow or browser errors. Existing generated screenshots were restored; public-launch images are separate. Offline agent evaluation remains an offline result, not evidence of educational effectiveness.

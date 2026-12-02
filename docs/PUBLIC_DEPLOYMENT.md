@@ -1,6 +1,6 @@
 # Public deployment
 
-Corporate Ladder is prepared for Vercel with an account-free browser save and optional Groq scenes. Public AI requests require bot verification, an HTTP-only signed guest session, exact allowed origins and shared atomic reservations in Upstash Redis. Local review mode remains loopback-only and uses its private filesystem ledger.
+Corporate Ladder is deployed on Vercel with an account-free browser save and optional Groq scenes. Public AI requests require bot verification, an HTTP-only signed guest session, exact allowed origins and shared atomic reservations in Upstash Redis. Local review mode remains loopback-only and uses its private filesystem ledger.
 
 ## Public environment
 
@@ -17,10 +17,10 @@ Configure server-only Production variables in the Vercel project. Never prefix s
 | `DIRECTOR_STORE` | `upstash` |
 | `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | Dedicated Free database REST connection |
 | `DIRECTOR_QUOTA_NAMESPACE` | Stable versioned launch namespace; never reset it to bypass usage |
-| `DIRECTOR_SESSION_SECRET` | Cryptographically random server secret, at least32 characters |
+| `DIRECTOR_SESSION_SECRET` | Cryptographically random server secret, at least 32 characters |
 | `DIRECTOR_PUBLIC_ORIGIN` | Exact canonical HTTPS origin, without a path |
 | `DIRECTOR_MAX_TRANSACTIONS` | `1000` total reserved transactions for this namespace |
-| `DIRECTOR_MAX_DAILY_REQUESTS` | `400` potential calls reserved in a rolling24 hours |
+| `DIRECTOR_MAX_DAILY_REQUESTS` | `400` potential calls reserved in a rolling 24 hours |
 | `DIRECTOR_MAX_USD` | `0` |
 | `DIRECTOR_SPEND_AUTHORIZED` | `false` |
 | `DIRECTOR_INPUT_USD_PER_MILLION`, `DIRECTOR_OUTPUT_USD_PER_MILLION` | `0` |

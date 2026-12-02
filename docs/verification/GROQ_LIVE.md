@@ -1,5 +1,7 @@
 # Groq live verification
 
+> Dated verification record. Counts, interface labels and live-provider observations below apply to the build tested here. Use [current status](../IMPLEMENTATION_STATUS.md) and [presentation readiness](PRESENTATION_READINESS.md) for the current release.
+
 November 29, 2026. Follow-up to the pushed director checkpoint `776f57c3771dfa5d548e7b460876a63386ceded9`, on `codex/adaptive-ai-director`. Main is not changed by this work.
 
 ## Real account and local configuration

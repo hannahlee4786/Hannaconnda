@@ -1,5 +1,7 @@
 # Engineer chapter verification
 
+> Dated verification record. Counts, interface labels and live-provider observations below apply to the build tested here. Use [current status](../IMPLEMENTATION_STATUS.md) and [presentation readiness](PRESENTATION_READINESS.md) for the current release.
+
 State snapshot: November 29, 2026. Local implementation over published office commit `d300932493187b8ad70327f4ff875e990a61f9d2`, branch `feat/first-promotion-slice`. This chapter is uncommitted and unpublished.
 
 ## Passed checks
