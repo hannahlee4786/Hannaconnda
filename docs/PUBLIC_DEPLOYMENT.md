@@ -19,8 +19,8 @@ Configure server-only Production variables in the Vercel project. Never prefix s
 | `DIRECTOR_QUOTA_NAMESPACE` | Stable versioned launch namespace; never reset it to bypass usage |
 | `DIRECTOR_SESSION_SECRET` | Cryptographically random server secret, at least 32 characters |
 | `DIRECTOR_PUBLIC_ORIGIN` | Exact canonical HTTPS origin, without a path |
-| `DIRECTOR_MAX_TRANSACTIONS` | `1000` total reserved transactions for this namespace |
-| `DIRECTOR_MAX_DAILY_REQUESTS` | `400` potential calls reserved in a rolling 24 hours |
+| `DIRECTOR_MAX_TRANSACTIONS` | `10000` total reserved transactions for this namespace |
+| `DIRECTOR_MAX_DAILY_REQUESTS` | `1000` potential calls reserved in a rolling 24 hours |
 | `DIRECTOR_MAX_USD` | `0` |
 | `DIRECTOR_SPEND_AUTHORIZED` | `false` |
 | `DIRECTOR_INPUT_USD_PER_MILLION`, `DIRECTOR_OUTPUT_USD_PER_MILLION` | `0` |
@@ -31,7 +31,7 @@ The public application refuses the filesystem ledger, another provider or paid f
 
 ## Shared limits
 
-`src/server/redis.ts` sends one Lua `EVAL` for atomic admission and reservation, using Redis server time. Every transaction reserves four potential calls, with no refunds. Checks include lifetime count, rolling-day allowance, **thirty transactions per guest/day**, **sixty per IP/day**, and **six transactions globally per minute**. A provider429 stores a global cooldown. Pending/conflicting requests are denied; identical completed requests are cached for the signed guest without new provider calls.
+`src/server/redis.ts` sends one Lua `EVAL` for atomic admission and reservation, using Redis server time. Every transaction reserves four potential calls, with no refunds. Checks include lifetime count, rolling-day allowance, **250 transactions per guest/day**, **250 per IP/day**, and **seven transactions globally per minute**. A provider429 stores a global cooldown. Pending/conflicting requests are denied; identical completed requests are cached for the signed guest without new provider calls.
 
 Guest cookies expire after one day, use the `__Host-` prefix, Secure, HttpOnly, SameSite=Strict and Path=/. Session creation is bot-checked and capped at ten new sessions per IP/hour. AI generation independently rechecks bot status and the signed cookie. There is no bot-check bypass on the public server. Localhost builds omit the client challenge because they use the separately guarded local route.
 
@@ -68,3 +68,5 @@ Native public-browser verification completed a real AI assignment, a live lesson
 comparison, habit retention and one scored handoff. Access protection, production
 credentials and the existing shared quota namespace were retained. Full evidence:
 [`verification/PUBLIC_INTERN_RELEASE.md`](verification/PUBLIC_INTERN_RELEASE.md).
+
+The demo allowance reserves at most 1,000 provider calls per rolling day (250 four-call transactions), with seven transactions per minute (at most 28 calls). This matches the published Free request ceilings for the pinned model; provider token limits and organization-specific limits may stop requests earlier. Provider cooldowns and the existing namespace/usage records remain intact. No paid fallback is enabled.

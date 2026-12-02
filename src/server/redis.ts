@@ -69,7 +69,7 @@ redis.call('ZREMRANGEBYSCORE',KEYS[6],'-inf',now-60000)
 if redis.call('ZCARD',KEYS[3])*4+4>tonumber(ARGV[3]) or
    redis.call('ZCARD',KEYS[4])>=tonumber(ARGV[4]) or
    redis.call('ZCARD',KEYS[5])>=tonumber(ARGV[5]) or
-   redis.call('ZCARD',KEYS[6])>=6 then return {'denied'} end
+   redis.call('ZCARD',KEYS[6])>=7 then return {'denied'} end
 redis.call('HINCRBY',KEYS[1],'total',1)
 redis.call('SET',KEYS[2],cjson.encode({hash=ARGV[1]}),'EX',172800)
 for i=3,6 do redis.call('ZADD',KEYS[i],now,ARGV[6]);redis.call('EXPIRE',KEYS[i],172800) end

@@ -181,8 +181,8 @@ export async function reserve(
     return reserveShared(config.store, id, hash, visitor, {
       total: config.maxTransactions,
       dailyCalls: config.maxDailyRequests ?? 0,
-      session: 30,
-      ip: 60,
+      session: 250,
+      ip: 250,
     });
   }
   return locked(config, (l) => {
