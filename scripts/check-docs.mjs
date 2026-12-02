@@ -44,7 +44,6 @@ for (const file of [
   "docs/IMPLEMENTATION_STATUS.md",
   "docs/ARCHITECTURE.md",
   "docs/QA_AND_DEMO.md",
-  "docs/PRESENTATION_STUDY_GUIDE.md",
 ]) {
   const body = readFileSync(file, "utf8");
   if (
@@ -59,7 +58,6 @@ for (const file of [
       "docs/FEATURES.md",
       "docs/IMPLEMENTATION_STATUS.md",
       "docs/ARCHITECTURE.md",
-      "docs/PRESENTATION_STUDY_GUIDE.md",
     ].includes(file) &&
     !new RegExp(`${QUESTIONS.length} (authored )?questions`).test(body)
   )

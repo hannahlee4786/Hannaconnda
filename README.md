@@ -10,7 +10,7 @@ You're Jules, the new engineer at Synergia Systems. Read the room, survive the i
 
 [How it works: design, architecture and tech stack](docs/ARCHITECTURE.md)
 
-[Five files to show judges](presentation/README.md) · [Presentation study guide](docs/PRESENTATION_STUDY_GUIDE.md) · [Demo script](docs/QA_AND_DEMO.md) · [Documentation index](docs/README.md) · [Where data is stored](docs/DATA_STORAGE.md)
+[Five files to show judges](presentation/README.md) · [Demo script](docs/QA_AND_DEMO.md) · [Documentation index](docs/README.md)
 
 **Adaptive scenarios:** [Adaptive questions](docs/ADAPTIVE_QUESTIONS.md) adds rank-aware
 scene generation and checked reply touch-ups, outcome-based reframing, 30 authored challenges and

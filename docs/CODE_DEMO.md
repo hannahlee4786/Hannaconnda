@@ -35,4 +35,4 @@ The next job receives the upgraded profile. A completed job is not rescored unde
 
 Avoid opening private environment files, provider consoles or raw secret configuration. Explain the configuration names from `.env.example` if asked. The stable folder name `first-promotion` now contains the whole game's UI; it does not mean only the first chapter works.
 
-Use the [study guide](PRESENTATION_STUDY_GUIDE.md) for explanations and [demo script](QA_AND_DEMO.md) for timing.
+Use the [demo script](QA_AND_DEMO.md) for timing.

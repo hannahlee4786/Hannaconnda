@@ -1,11 +1,11 @@
 # Documentation
 
-Start with the [project README](../README.md), [study guide](PRESENTATION_STUDY_GUIDE.md) and [demo script](QA_AND_DEMO.md) and [code walkthrough](CODE_DEMO.md). Current behavior is checked against the source; older plans and measurements are retained as records of their own builds.
+Start with the [project README](../README.md), [demo script](QA_AND_DEMO.md) and [code walkthrough](CODE_DEMO.md). Current behavior is checked against the source; older plans and measurements are retained as records of their own builds.
 
 ## Current guides
 
 - [Features](FEATURES.md) and [implementation status](IMPLEMENTATION_STATUS.md): what is delivered and what remains outside scope.
-- [Architecture](ARCHITECTURE.md) and [data storage](DATA_STORAGE.md): stack, state, local saves, server requests and both AI features.
+- [Architecture](ARCHITECTURE.md): stack, state and both AI features.
 - [Adaptive questions](ADAPTIVE_QUESTIONS.md) and [director runtime](AI_DIRECTOR.md): scene generation, answer-key protection and failure handling.
 - [Intern runtime](AI_INTERN_TEAM_RUNTIME.md) and [Pip design](PIP_TRAINING_DESIGN.md): five attributes, training tokens, simulated tools and reports.
 - [Priority Board](PRIORITY_BOARD.md): scheduling rules and scoring.

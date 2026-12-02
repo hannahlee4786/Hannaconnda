@@ -27,4 +27,4 @@ npm run presentation:check
 
 Refresh replaces these five copies from `src/`. Edit the originals when changing the game. The copies retain original import paths for reading, so they are excluded from the app's TypeScript, ESLint and formatting inputs. Their contents are checked separately against the originals during `npm run check`.
 
-For the fuller explanation, use the [study guide](../docs/PRESENTATION_STUDY_GUIDE.md), [code map](../docs/CODE_DEMO.md) and [data storage guide](../docs/DATA_STORAGE.md). Never open private environment files during a public demo.
+Use the [code map](../docs/CODE_DEMO.md) and [demo script](../docs/QA_AND_DEMO.md) for the walkthrough. Never open private environment files during a public demo.

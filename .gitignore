@@ -14,3 +14,7 @@ playwright-report/
 test-results/
 .director-local/
 outputs/agent-live/
+
+# Personal preparation guides stay outside the public repository.
+**/PRESENTATION_STUDY_GUIDE.md
+**/DATA_STORAGE.md

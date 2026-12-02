@@ -10,7 +10,7 @@ v9, the optional director in `src/server/director.ts`, and the intern controller
 `src/server/team.ts`. The application is Next.js/React/TypeScript with Node 24 and
 npm 11. Production follows main in `mihirduvedi/Hannaconnda`.
 
-The [presentation study guide](PRESENTATION_STUDY_GUIDE.md) and [demo script](QA_AND_DEMO.md) gives a short route and an honest fallback.
+The [demo script](QA_AND_DEMO.md) gives a short route and an honest fallback.
 [Public deployment operations](PUBLIC_DEPLOYMENT.md) cover credentials, existing
 shared quotas and rollback. [Presentation update verification](verification/PRESENTATION_UPDATE.md)
 records new content and direct demo checks. Never reset production quota state or

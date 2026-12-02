@@ -1,6 +1,6 @@
 # How Corporate Ladder works
 
-Current architecture, December 1, 2026. See the [study guide](PRESENTATION_STUDY_GUIDE.md) for a presentation walkthrough and [data storage](DATA_STORAGE.md) for what stays local and what reaches the server.
+Current architecture, December 1, 2026. See the [demo script](QA_AND_DEMO.md) for a presentation walkthrough.
 
 [Try the live demo](https://corporate-ladder-scope.vercel.app/demo) or return to the
 [project overview](../README.md).

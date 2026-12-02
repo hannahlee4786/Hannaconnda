@@ -1,6 +1,6 @@
 # Current implementation status
 
-Updated December 1, 2026. [Play](https://corporate-ladder-scope.vercel.app), [try a feature](https://corporate-ladder-scope.vercel.app/demo), or use the [presentation study guide](PRESENTATION_STUDY_GUIDE.md). Production follows `main` in `mihirduvedi/Hannaconnda`.
+Updated December 1, 2026. [Play](https://corporate-ladder-scope.vercel.app), [try a feature](https://corporate-ladder-scope.vercel.app/demo), or follow the [demo script](QA_AND_DEMO.md). Production follows `main` in `mihirduvedi/Hannaconnda`.
 
 ## Delivered
 

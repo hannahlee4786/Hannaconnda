@@ -2,7 +2,7 @@
 
 Open [the demo shelf](https://corporate-ladder-scope.vercel.app/demo) before presenting. Each feature opens a temporary career; refreshing restarts it without changing normal progress. Opening a demo alone makes no AI call. The current game has 38 phrase cards and 167 authored questions.
 
-Read the [study guide](PRESENTATION_STUDY_GUIDE.md) for technical explanations and [data storage](DATA_STORAGE.md) for local versus server data.
+See [architecture](ARCHITECTURE.md) for technical details and the [code walkthrough](CODE_DEMO.md) for functions to show.
 
 ## A three-minute route
 
